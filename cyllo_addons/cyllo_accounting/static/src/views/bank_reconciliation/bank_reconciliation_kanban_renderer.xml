@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_accounting.BankReconciliationKanbanRenderer" owl="1">
+        <div class="o_bank_reconciliation_workspace o_kanban_view">
+            <div class="d-flex justify-content-end mb-2">
+                <button type="button" class="btn btn-primary" t-on-click="() => this.toggleNewTransaction(true)">
+                    New Transaction
+                </button>
+            </div>
+
+            <div t-if="this.newTransactionState.isOpen" class="card o_bank_reconciliation_new_transaction mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title m-0 text-primary">New Transaction</h5>
+                        <button type="button" class="btn-close" aria-label="Close"
+                                t-on-click="() => this.toggleNewTransaction(false)"/>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Date</label>
+                            <DateTimeInput type="'date'" onChange.bind="this.onDateChange" value="this.newTransactionState.date"/>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Payment Reference</label>
+                            <input type="text" class="o_input" t-model.proxy="this.newTransactionState.paymentRef"/>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Partner</label>
+                            <Many2XAutocomplete resModel="'res.partner'"
+                                                getDomain="() => []"
+                                                update.bind="this.onUpdatePartner"
+                                                fieldString="'Partner'"
+                                                activeActions="{}"
+                                                value="this.newTransactionState.partner?.display_name"
+                                                placeholder="'Select a partner'"/>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text" t-if="this.amountCurrency.symbol and this.amountCurrency.position !== 'after'">
+                                    <t t-out="this.amountCurrency.symbol"/>
+                                </span>
+                                <input type="text" inputmode="decimal" class="o_input form-control"
+                                       t-att-value="this.newTransactionState.amount"
+                                       t-on-change="this.onChangeAmount"/>
+                                <span class="input-group-text" t-if="this.amountCurrency.symbol and this.amountCurrency.position === 'after'">
+                                    <t t-out="this.amountCurrency.symbol"/>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Foreign Currency</label>
+                            <Many2XAutocomplete resModel="'res.currency'"
+                                                getDomain="() => this.baseCurrency ? [['id', '!=', this.baseCurrency.id]] : []"
+                                                update.bind="this.onUpdateForeignCurrency"
+                                                fieldString="'Foreign Currency'"
+                                                activeActions="{}"
+                                                value="this.newTransactionState.foreignCurrency?.display_name"
+                                                placeholder="'Select foreign currency'"/>
+                        </div>
+                        <div class="col-md-3" t-if="this.newTransactionState.foreignCurrency">
+                            <label class="form-label">Amount in Currency</label>
+                            <div class="input-group">
+                                <span class="input-group-text" t-if="this.foreignAmountCurrency.symbol and this.foreignAmountCurrency.position !== 'after'">
+                                    <t t-out="this.foreignAmountCurrency.symbol"/>
+                                </span>
+                                <input type="text" inputmode="decimal" class="o_input form-control"
+                                       t-att-value="this.newTransactionState.foreignAmount"
+                                       t-on-change="this.onChangeForeignAmount"/>
+                                <span class="input-group-text" t-if="this.foreignAmountCurrency.symbol and this.foreignAmountCurrency.position === 'after'">
+                                    <t t-out="this.foreignAmountCurrency.symbol"/>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-12" t-if="this.newTransactionState.errorMessage">
+                            <div class="alert alert-danger py-2 mb-0">
+                                <t t-out="this.newTransactionState.errorMessage"/>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="button" class="btn btn-primary" t-on-click="this.onSaveNewTransaction">
+                                Save Record
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div t-if="this.props.list.records.length === 0" class="text-center text-muted py-5">
+                <h4>No statements to reconcile!</h4>
+            </div>
+            <t t-foreach="this.groupedRows" t-as="row" t-key="row.key">
+                <StatementGroupHeader t-if="row.type === 'header'" record="row.record"/>
+                <StatementLineCard t-if="row.type === 'record'"
+                                   record="row.record"
+                                   onChanged.bind="this.onCardChanged"
+                                   onDeleted.bind="this.onCardDeleted"/>
+            </t>
+        </div>
+    </t>
+</templates>

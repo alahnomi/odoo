@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_self_order.OrderTrackerDropdown" t-inherit="point_of_sale.OrderTrackerDropdown" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('form-switch')]" position="attributes">
+            <attribute name="t-if" separator=" and " add="!externalOrder.counter"/>
+        </xpath>
+        <xpath expr="//div[hasclass('form-switch')]" position="after">
+            <div t-if="externalOrder.counter" class="px-2 py-1 ms-2 text-bg-warning rounded fw-bold medium" t-on-click="() => this.snoozeSelfOrdering()">
+                <t t-out="externalOrder.counter"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@t-out='externalOrder.done']" position="replace">
+            <div t-if="externalOrder.type === 'SOURCE'" class="fs-3">
+                <i class="oi" data-icon="open_in_new" aria-hidden="true"/>
+            </div>
+            <t t-else="">$0</t>
+        </xpath>
+    </t>
+</templates>

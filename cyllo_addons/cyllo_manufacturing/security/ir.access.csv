@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_bom_stock_report_mrp_user,bom.stock.report,model_bom_stock_report,mrp.group_mrp_user,r,
+access_bom_stock_report_mrp_manager,bom.stock.report,model_bom_stock_report,mrp.group_mrp_manager,r,
+access_ir_model_fields_mrp_user,ir.model.fields,base.model_ir_model_fields,mrp.group_mrp_user,r,
+bom_stock_report_company_rule,BOM Stock Report multi-company,model_bom_stock_report,,r,"[('company_id', 'in', company_ids + [False])]"

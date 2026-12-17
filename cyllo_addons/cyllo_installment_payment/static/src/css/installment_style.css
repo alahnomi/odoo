@@ -1,0 +1,9 @@
+/* Style for buttons in the one2many tree view.
+   Colours (including hover) come from the theme's btn-primary. */
+.o_list_view .o_data_row .btn-installment{
+    padding: 5px 10px;
+    margin: 0;
+    font-size: 14px;
+    height: 30px;
+    width: 100px;
+}

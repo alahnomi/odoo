@@ -1,0 +1,137 @@
+
+/* ── Shopfloor Navbar ─────────────────────────────────── */
+/* Mirrors .o_navbar .o_main_navbar from cyllo_base/main.scss */
+
+.cy-sf-navbar {
+    background-color: #fff !important;
+    color: var(--dark-gray, #505050);
+    font-size: 14px;
+    padding: 8px 16px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Heading inside the navbar — matches .o_menu_brand */
+.cy-sf-navbar h1 {
+    font-size: 18px !important;
+    color: var(--text, #121212) !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+
+.cy-sf-breadcrumb-ellipsis,
+.cy-sf-breadcrumb-ellipsis-separator {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .cy-sf-navbar {
+        height: auto;
+        min-height: 60px;
+    }
+
+    .cy-sf-navbar h1 {
+        font-size: 14px !important;
+        line-height: 1.2 !important;
+        flex-wrap: wrap;
+    }
+
+    .cy-sf-navbar h1 > span:first-child {
+        flex: 0 1 auto;
+    }
+
+    .cy-sf-navbar h1 > .cy-sf-breadcrumb-workorder {
+        flex: 0 0 100%;
+        min-width: 0;
+    }
+
+    .cy-sf-breadcrumb-root-collapsed {
+        display: none;
+    }
+
+    .cy-sf-breadcrumb-ellipsis,
+    .cy-sf-breadcrumb-ellipsis-separator {
+        display: inline;
+    }
+
+    .cy-sf-navbar .dropdown > button.dropdown-toggle {
+        background-color: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0.25rem 0.5rem;
+    }
+
+}
+
+/* ── Shopfloor Progress Bar ───────────────────────────── */
+
+/* Shopfloor — progress bar track (always visible) */
+.cy-sf-progress {
+    height: 6px;
+    border-radius: 3px;
+    background-color: #d0d0d0;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Green fill — grows from 0% to 100% as jobs complete */
+.cy-sf-progress-bar {
+    height: 100%;
+    background-color: var(--primary, #9EA700);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    min-width: 0;
+}
+
+[data-darkreader-scheme="dark"] {
+    .cy-sf-navbar{
+        color: #FFFFFF;
+    }
+    .cy_shopfloor_bg{
+         background-color: rgb(24, 26, 27) !important
+    }
+}
+
+
+
+
+/* ── Blocked workcenter card ──────────────────────────── */
+/* Light red tint with a thin red border; the content keeps its normal
+   colours so the card stays readable (solid red made it unreadable). */
+.o_shopfloor_screen .card.cy-sf-card-blocked {
+    background-color: #fdeeee !important;
+    border: 1px solid var(--bs-danger, #dc3545) !important;
+}
+
+.o_shopfloor_screen .card.cy-sf-card-blocked .card-body {
+    background-color: transparent;
+}
+
+.o_shopfloor_screen .card.cy-sf-card-blocked .btn-danger {
+    background-color: var(--bs-danger, #dc3545);
+    border-color: var(--bs-danger, #dc3545);
+    color: #fff;
+}
+
+/* ── Operator avatar ──────────────────────────────────── */
+/* Without a size the (fallback) picture was rendered at its natural size
+   and covered the navbar. */
+.cy-floor-operator-avatar {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+[data-darkreader-scheme="dark"] .o_shopfloor_screen .card.cy-sf-card-blocked {
+    background-color: rgba(220, 53, 69, 0.18) !important;
+}

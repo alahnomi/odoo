@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_login_user_detail,access.login.user.detail,login.user.detail,base.group_user,r,
+access_ir_access_group_user,access.ir.access.user,ir.access,base.group_user,r,
+access_weather_setup_wizard_user,access.weather.setup.wizard.user,weather.setup.wizard,base.group_user,crud,

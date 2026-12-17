@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_web.StickyNotesContainer">
+        <StickyNotes isPanelOpen="this.state.isOpen"/>
+    </t>
+
+    <t t-name="cyllo_web.StickyNotesSystray">
+        <button type="button"
+                class="o-dropdown dropdown-toggle dropdowntoggle bg-transparent tray_sticky_notes_icon"
+                data-tooltip="Sticky Notes"
+                t-on-click="this.sticky_note">
+            <i class="ri-sticky-note-line fa-lg" role="img" aria-label="Sticky Notes"/>
+            <span t-if="this.props.nameShow" class="ms-1">Sticky Notes</span>
+        </button>
+    </t>
+</templates>

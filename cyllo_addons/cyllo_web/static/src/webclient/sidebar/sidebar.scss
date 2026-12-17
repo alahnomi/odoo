@@ -1,0 +1,422 @@
+body:has(.cy_menu_sidebar) .o_navbar,
+body:has(.cy_menu_sidebar) .o_action_manager {
+    padding-left: 66px !important;
+}
+
+body:has(header.o_navbar[style*="display: none"]) .o_navbar,
+body:has(header.o_navbar[style*="display: none"]) .o_action_manager {
+    padding-left: 0 !important;
+}
+
+.cy_menu_sidebar {
+    --sidebar-text-color: #BCBBA7;
+    --sidebar-bg-color: #26261A;
+    --sidebar-border-color: #373627;
+    --sidebar-bg-active: #373627;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 66px;
+    // Ubuntu-dock look: dark translucent panel with a thin light edge.
+    background-color: var(--sidebar-bg-color);
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    // The sidebar itself never scrolls: only the app list does, so the header
+    // and the search button stay in place.
+    overflow: hidden;
+}
+
+.cy_menu_sidebar_open:has(.cy_menu_sidebar) {
+
+    .o_navbar,
+    .o_action_manager {
+        padding-left: 16% !important;
+    }
+
+    .cy_menu_sidebar {
+        width: 16%;
+    }
+}
+
+.cy_menu_sidebar_header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    flex-shrink: 0;
+    height: 60px;
+    background-color: var(--sidebar-bg-color);
+    z-index: 1;
+    border-bottom: 1px solid var(--sidebar-border-color);
+}
+
+.cy_navbar_brand_icon {
+    width: auto;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.cy_menu_sidebar_header .cy_image,
+.cy_menu_sidebar_header .cy_icons,
+.cy_menu_sidebar_header .cy_svg_container svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+    color: var(--sidebar-text-color) !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px !important;
+}
+
+.cy_menu_sidebar_current_app {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    min-width: 0;
+    color: var(--sidebar-text-color);
+    padding-left: 8px;
+}
+
+.cy_menu_sidebar_current_app span {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 10px;
+}
+
+.cy_menu_sidebar_home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    color: var(--sidebar-text-color);
+    border-radius: 8px;
+    font-size: 30px;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.cy_menu_sidebar_open .cy_menu_sidebar_home {
+    background-color: var(--sidebar-bg-color);
+    color: var(--sidebar-text-color);
+}
+
+.cy_menu_sidebar_home>.cy_svg_container,
+.cy_menu_sidebar_home>.cy_image,
+.cy_menu_sidebar_home:hover>img,
+.cy_menu_sidebar_home>i {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    opacity: 1;
+    transform: scale(1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: normal;
+}
+
+.cy_menu_sidebar_home .cy_icons {
+    color: var(--sidebar-text-color) !important;
+    font-size: 30px !important;
+}
+
+.cy_menu_sidebar_home_arrow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    i {
+        line-height: normal;
+    }
+}
+
+.cy_menu_sidebar_home:hover>.cy_svg_container,
+.cy_menu_sidebar_home:hover>.cy_image,
+.cy_menu_sidebar_home:hover>img,
+.cy_menu_sidebar_home:hover>i {
+    transform: scale(0.9);
+}
+
+.cy_menu_sidebar_home:hover .cy_menu_sidebar_home_arrow {
+    transform: scale(1);
+}
+
+.cy_menu_sidebar_home .cy_image {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.cy_menu_sidebar_home .cy_svg_container svg {
+    width: 30px;
+    height: 30px;
+
+}
+
+.cy_menu_sidebar_apps {
+    list-style: none;
+    padding: 10px 8px;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    // Scrolls between the header and the search button.
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    // Fade the icons out under the top button and above the search button
+    // instead of cutting them off.
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.cy_menu_sidebar_apps li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    width: 100%;
+    height: 50px;
+    padding: 5px;
+    cursor: pointer;
+    color: var(--sidebar-text-color);
+    transition: background-color 0.2s;
+    border-radius: 12px;
+    filter: grayscale(0.8);
+
+    .cy_image,
+    .cy_svg_container,
+    .cy_icons {
+        transition: transform 0.18s ease;
+    }
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+
+        .cy_image,
+        .cy_svg_container,
+        .cy_icons {
+            transform: scale(1.1);
+        }
+    }
+
+    &:active {
+        .cy_image,
+        .cy_svg_container,
+        .cy_icons {
+            transform: scale(0.94);
+        }
+    }
+}
+
+.cy_menu_sidebar_apps li.active {
+    background-color: rgba(255, 255, 255, 0.14);
+    outline: 2px solid $o-brand-primary;
+    outline-offset: -2px;
+    filter: grayscale(0);
+}
+
+.cy_menu_sidebar_apps .cy_image {
+    padding: 5px;
+}
+
+.cy_menu_sidebar_apps .cy_image,
+.cy_menu_sidebar_apps .cy_svg_container {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cy_menu_sidebar_apps .cy_svg_container svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+.cy_menu_sidebar_apps .cy_icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 30px !important;
+    flex-shrink: 0;
+    color: var(--sidebar-text-color) !important;
+}
+
+.cy_menu_sidebar_app_name {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    padding-right: 8px;
+    opacity: 0;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cy_menu_sidebar_open .cy_menu_sidebar_app_name {
+    opacity: 1;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+.cy_menu_sidebar_toggle {
+    margin-top: auto;
+    color: var(--sidebar-text-color);
+    font-size: 20px;
+    padding: 0.5em;
+    align-self: flex-end;
+    transition: color 0.2s;
+}
+
+.cy_menu_sidebar_toggle:hover {
+    color: $o-brand-primary;
+}
+
+.cy_menu_sidebar_search {
+    margin-top: auto;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 0 8px 8px;
+}
+
+.cy_menu_sidebar_search_container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    padding: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--sidebar-text-color);
+    transition: background-color 0.2s;
+}
+
+.cy_menu_sidebar_search_container:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cy_menu_sidebar_launchpad_toggle {
+    margin-top: 0;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 8px 8px 0;
+}
+
+.cy_menu_sidebar_search_container .ri-search-line,
+.cy_menu_sidebar_search_container .ri-apps-2-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    width: 50px;
+    height: 40px;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.cy_menu_sidebar_search_text_col {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-right: 12px;
+}
+
+.cy_menu_sidebar_search_text {
+    display: block;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cy_menu_sidebar_search_text_hotkey {
+    background-color: var(--sidebar-bg-active);
+    border-radius: 4px;
+    font-size: 12px;
+    padding: 0 6px;
+    opacity: 0;
+}
+
+.cy_menu_sidebar_open .cy_menu_sidebar_search_text,
+.cy_menu_sidebar_open .cy_menu_sidebar_search_text_hotkey {
+    opacity: 1;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+}
+
+@keyframes cy_menu_icon_rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+// The icon rail is a desktop navigation pattern. On mobile the navbar burger
+// menu gives access to the app menus and the launchpad, so hide the rail and
+// reclaim the space it reserves.
+@include media-breakpoint-down(md) {
+
+    .cy_menu_sidebar {
+        display: none !important;
+    }
+
+    body:has(.cy_menu_sidebar) .o_navbar,
+    body:has(.cy_menu_sidebar) .o_action_manager,
+    body.cy_menu_sidebar_open:has(.cy_menu_sidebar) .o_navbar,
+    body.cy_menu_sidebar_open:has(.cy_menu_sidebar) .o_action_manager {
+        padding-left: 0 !important;
+    }
+}

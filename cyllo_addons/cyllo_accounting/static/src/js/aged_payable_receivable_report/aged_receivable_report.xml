@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="AgedReceivable" t-inherit="AccountingReportBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('cy_accounting_report_filters_sub')]" position="inside">
+            <t t-call="AgedReceivableFilters"/>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_table_main_view')]" position="inside">
+            <t t-call="AgedReceivableBody"/>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_filtered_data_body')]" position="before">
+            <div t-if="this.pager.total > 50" class="d-flex justify-content-end me-3 p-0" t-attf-class="{{ this.uiState.isSideBarActive ? this.sidebarClass.pagerOn : this.sidebarClass.pagerOff}}">
+                <Pager total="this.pager.total"
+                       offset="this.pager.offset"
+                       limit="this.pager.limit"
+                       isEditable="false"
+                       onUpdate.bind="this.onPagerChanged"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_table_main_view')]" position="attributes">
+            <attribute name="class" remove="cy_accounting_report_table_main_view" add="cy_accounting_report_aged_pr_view" separator=" "/>
+        </xpath>
+    </t>
+    <t t-name="CustomDateFilter">
+        <label for="end_date" class="dropdown-item">Date:</label>
+        <input type="date" id="end_date" t-model.proxy="this.filters.endDate"
+               t-attf-class="{{!this.filters.endDate and 'cy_accounting_report_date_alert'}}"
+               t-on-change="(ev) => this.onDateChange(ev, 'endDate')" name="end_date"
+               class="form-control datepicker dropdown-item"/>
+    </t>
+    <t t-name="AgedReceivableFilters">
+        <t t-call="partnerFilterInline"/>
+        <!-- Time Range -->
+        <t t-call="dateRange" dateFilterTemplate="'CustomDateFilter'"/>
+
+        <!-- Options Dropdown -->
+        <div class="drop dropdown">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-filter"/>
+                    Options
+                    <span class="code"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" onSelected.bind="this.toggleUnfold">
+                    <span t-if="this.state.isFolded" class="mx-2">UnFold All</span>
+                    <span t-else="" class="mx-2">Fold All</span>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+    <t t-name="AgedReceivableBody">
+        <div class="cy_accounting_report_table_age_pr" t-attf-class="{{  this.uiState.isSideBarActive ? 'cy_accounting_report_table_age_pr_side_bar' : 'cy_accounting_report_table_age_pr_side_bar_off' }}">
+        <table class="cy_accounting_report_table table-hover table-hover w-100">
+            <thead>
+                <tr class="text-nowrap">
+                    <th colspan="6"/>
+                    <th class="text-center">Invoice Date</th>
+                    <th class="text-end">Amount Currency</th>
+                    <th>Currency</th>
+                    <th class="text-center">Account</th>
+                    <th class="text-center">Expected Date</th>
+                    <th class="text-end">At Date</th>
+                    <th class="text-end">1-30</th>
+                    <th class="text-end">31-60</th>
+                    <th class="text-end">61-90</th>
+                    <th class="text-end">91-120</th>
+                    <th class="text-end">Older</th>
+                    <th class="text-end pe-3">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <LinesHeader t-foreach="this.state.data" t-as="ml_total" t-key="ml_total_index" mlTotal="ml_total"
+                             model="this.model" accountType="this.args[0]" date="this.filters.endDate" ledgerId="this.ledgerId"
+                             openAnnotation.bind="this.openAnnotation" removeAnnotation.bind="this.removeAnnotation"
+                             openAccounts="this.state.openAccounts"
+                             callBackFn.bind="this.addPartnerToAccounts"
+                             saveSession.bind="this.saveSession"
+                             searchViewId="this.searchViewId"
+                />
+                <tr>
+                    <th/>
+                    <th colspan="10">
+                        Total
+                    </th>
+                    <th class="text-end">
+                        <t t-out="this.state.grandTotal.currency"/>
+                        <span class="ms-1"
+                              t-out="(this.state.grandTotal.diff0_sum || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                    </th>
+                    <th class="text-end">
+                        <t t-out="this.state.grandTotal.currency"/>
+                        <span class="ms-1"
+                              t-out="(this.state.grandTotal.diff1_sum || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                    </th>
+                    <th class="text-end">
+                        <t t-out="this.state.grandTotal.currency"/>
+                        <span class="ms-1"
+                              t-out="(this.state.grandTotal.diff2_sum || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                    </th>
+                    <th class="text-end">
+                        <t t-out="this.state.grandTotal.currency"/>
+                        <span class="ms-1"
+                              t-out="(this.state.grandTotal.diff3_sum || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                    </th>
+                    <th class="text-end">
+                        <t t-out="this.state.grandTotal.currency"/>
+                        <span class="ms-1"
+                              t-out="(this.state.grandTotal.diff4_sum || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                    </th>
+                    <th class="text-end">
+                        <t t-out="this.state.grandTotal.currency"/>
+                        <span class="ms-1"
+                              t-out="(this.state.grandTotal.diff5_sum || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                    </th>
+                    <th class="text-end">
+                        <t t-out="this.state.grandTotal.currency"/>
+                        <span class="ms-1 me-2"
+                              t-out="(this.state.grandTotal.total || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                    </th>
+                </tr>
+
+            </tbody>
+        </table>
+        </div>
+    </t>
+</templates>

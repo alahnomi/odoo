@@ -1,0 +1,41 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_account_payment_line,access.account.payment.line,model_account_payment_line,base.group_user,r,
+access_account_payment_line_invoice,access.account.payment.line,model_account_payment_line,account.group_account_invoice,crud,
+access_account_asset_type,access.account.asset.type,model_account_asset_type,account.group_account_readonly,r,
+access_account_asset_type_manager,access.account.asset.type,model_account_asset_type,account.group_account_manager,crud,
+access_account_asset_type_invoice,access.account.asset.type,model_account_asset_type,account.group_account_invoice,crud,
+access_account_asset_asset,access.account.asset.asset,model_account_asset_asset,account.group_account_readonly,r,
+access_account_asset_asset_manager,access.account.asset.asset,model_account_asset_asset,account.group_account_manager,crud,
+access_account_asset_asset_invoice,access.account.asset.asset,model_account_asset_asset,account.group_account_invoice,crud,
+access_account_asset_modify,access.account.asset.modify,model_account_asset_modify,account.group_account_readonly,r,
+access_account_asset_modify_manager,access.account.asset.modify,model_account_asset_modify,account.group_account_manager,crud,
+access_account_asset_modify_invoice,access.account.asset.modify,model_account_asset_modify,account.group_account_invoice,crud,
+access_account_fiscal_year,access.account.fiscal.year,model_account_fiscal_year,account.group_account_readonly,r,
+access_account_fiscal_year_manager,access.account.fiscal.year,model_account_fiscal_year,account.group_account_manager,crud,
+access_account_fiscal_year_invoice,access.account.fiscal.year,model_account_fiscal_year,account.group_account_invoice,crud,
+access_annotation_mixin,access.annotation.mixin,model_annotation_mixin,base.group_user,crud,
+access_online_bank_provider_admin,online.bank.provider:base.group_system,model_online_bank_provider,base.group_system,crud,
+access_online_bank_provider_user,online.bank.provider:account.group_account_user,model_online_bank_provider,account.group_account_user,crud,
+access_online_saltedge_connection_admin,saltedge.connection:base.group_system,model_saltedge_connection,base.group_system,crud,
+access_online_saltedge_connection_user,saltedge.connection:account.group_account_user,model_saltedge_connection,account.group_account_user,crud,
+access_import_bank_statement,access.import.import.bank.statement,model_import_bank_statement,base.group_user,crud,
+access_batch_payment_readonly,batch.payment.readonly,model_batch_payment,account.group_account_readonly,r,
+access_batch_payment_manager,batch.payment.manager,model_batch_payment,account.group_account_manager,crud,
+access_batch_payment_invoice,batch.payment.invoice,model_batch_payment,account.group_account_invoice,crud,
+access_account_move_lock_manager,access.account.move.lock,model_account_move_lock,account.group_account_manager,crud,
+access_tax_return_wizard,access.tax.return.wizard,model_tax_return_wizard,base.group_user,crud,
+access_account_return,access_account_return,model_account_return,account.group_account_manager,crud,
+access_account_return_readonly,access_account_return_readonly,model_account_return,account.group_account_readonly,r,
+access_account_return_checks,access_account_return_checks,model_account_return_checks,account.group_account_manager,crud,
+access_account_return_checks_readonly,access_account_return_checks_readonly,model_account_return_checks,account.group_account_readonly,r,
+access_account_return_validation,access_account_return_validation,model_account_return_validation,account.group_account_manager,crud,
+access_account_return_validation_readonly,access_account_return_validation_readonly,model_account_return_validation,account.group_account_readonly,r,
+account_asset_asset_multi_company_rule,Deferred revenue/expense multi-company,model_account_asset_asset,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+account_asset_type_multi_company_rule,Deferred revenue/expense type multi-company,model_account_asset_type,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+account_fiscal_year_multi_company_rule,Fiscal Year multi-company,model_account_fiscal_year,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+online_bank_provider_company_rule,Online Bank Provider multi-company,model_online_bank_provider,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+batch_payment_multi_company_rule,Batch Payment multi-company,model_batch_payment,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+account_return_multi_company_rule,Tax Return multi-company,model_account_return,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+account_return_checks_multi_company_rule,Tax Return Checks multi-company,model_account_return_checks,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+account_return_validation_multi_company_rule,Tax Return Validation multi-company,model_account_return_validation,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+access_account_bank_transaction_wizard,access.account.bank.transaction.wizard,model_account_bank_transaction_wizard,account.group_account_invoice,crud,

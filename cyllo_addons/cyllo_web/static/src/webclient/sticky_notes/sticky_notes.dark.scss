@@ -1,0 +1,73 @@
+:root {
+    --cy-sticky-panel-bg: #{$cy-dark-surface};
+    --cy-sticky-surface: #{$cy-dark-surface};
+    --cy-sticky-surface-raised: #{$cy-dark-surface-raised};
+    --cy-sticky-surface-sunken: #{$cy-dark-surface-sunken};
+    --cy-sticky-surface-sunken-hover: #{$cy-dark-active};
+
+    --cy-sticky-text: #eceada;
+    --cy-sticky-text-strong: #eceada;
+    --cy-sticky-text-secondary: #d8d5c4;
+    --cy-sticky-muted: #b1ae9e;
+    --cy-sticky-icon: #b9b6a6;
+    --cy-sticky-icon-hover: #e7e4d6;
+    --cy-sticky-placeholder: #8f8c7f;
+
+    --cy-sticky-line: var(--border-color, #{$cy-dark-border});
+    --cy-sticky-line-strong: #{$cy-dark-border};
+    --cy-sticky-divider: rgba(255, 255, 255, 0.06);
+    --cy-sticky-input-border: #{$cy-dark-border};
+
+    --cy-sticky-hover-bg: rgba(255, 255, 255, 0.08);
+    --cy-sticky-shadow: rgba(0, 0, 0, 0.5);
+    --cy-sticky-shadow-card: rgba(0, 0, 0, 0.4);
+
+    --cy-sticky-accent: #c3cc1a;
+    --cy-sticky-accent-strong: #cdd459;
+    --cy-sticky-accent-soft: rgba(158, 166, 0, 0.18);
+    --cy-sticky-accent-border: rgba(200, 210, 0, 0.45);
+    --cy-sticky-accent-ring: rgba(200, 210, 0, 0.2);
+    --cy-sticky-on-accent: #ffffff;
+
+    --cy-sticky-save-from: #a8b100;
+    --cy-sticky-save-to: #8e9900;
+    --cy-sticky-save-hover-from: #b3bc0d;
+    --cy-sticky-save-hover-to: #99a400;
+    --cy-sticky-save-shadow: rgba(0, 0, 0, 0.4);
+
+    --cy-sticky-edit-bg: rgba(0, 0, 0, 0.25);
+    --cy-sticky-edit-bg-hover: rgba(0, 0, 0, 0.35);
+    --cy-sticky-edit-text: #b9b6a6;
+    --cy-sticky-field-bg: rgba(0, 0, 0, 0.18);
+    --cy-sticky-field-bg-focus: rgba(0, 0, 0, 0.28);
+    --cy-sticky-field-border: rgba(255, 255, 255, 0.12);
+    --cy-sticky-affordance-bg: rgba(255, 255, 255, 0.04);
+    --cy-sticky-affordance-text: #d8d5c4;
+    --cy-sticky-palette-ring: rgba(255, 255, 255, 0.18);
+    --cy-sticky-accent-wash: rgba(158, 166, 0, 0.1);
+    --cy-sticky-row-hover: rgba(255, 255, 255, 0.05);
+    --cy-sticky-checkbox-border: rgba(255, 255, 255, 0.3);
+    --cy-sticky-checkbox-border-hover: rgba(255, 255, 255, 0.5);
+    --cy-sticky-checkbox-bg: rgba(255, 255, 255, 0.1);
+    --cy-sticky-remove: #b9b6a6;
+    --cy-sticky-danger: #ff6b6b;
+    --cy-sticky-ghost-title: #eceada;
+    --cy-sticky-ghost-desc: #b9b6a6;
+}
+
+.cy_sticky_notes_drawing_card {
+    background: var(--cy-sticky-surface) !important;
+
+    > .d-flex.align-items-center.justify-content-between,
+    > .px-3.py-2.border-bottom {
+        background: var(--cy-sticky-surface-raised) !important;
+    }
+
+    h5 {
+        color: var(--cy-sticky-text) !important;
+    }
+
+    i {
+        color: var(--cy-sticky-text-secondary);
+    }
+}

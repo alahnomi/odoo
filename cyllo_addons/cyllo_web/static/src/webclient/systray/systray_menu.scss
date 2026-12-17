@@ -1,0 +1,302 @@
+$tray-entry-size: 26px;
+$tray-pill-padding: 3px;
+$tray-pill-border-width: 1px;
+$tray-pill-height: $tray-entry-size + 2 * $tray-pill-padding + 2 * $tray-pill-border-width;
+$tray-chip-bg: var(--cy-tray-chip-bg);
+$tray-chip-active-bg: var(--cy-tray-chip-active-bg);
+
+.tray_menu {
+    gap: 2px;
+
+    .tray_pill {
+        display: inline-flex;
+        background-color: var(--cy-surface-muted);
+        border: #{$tray-pill-border-width} solid var(--border-color);
+        gap: 8px;
+        padding: #{$tray-pill-padding};
+        border-radius: 10px;
+        align-items: center;
+        margin-right: 8px;
+
+        .tray_entry,
+        .tray_toggle,
+        .tray_trigger {
+            height: #{$tray-entry-size};
+            width: #{$tray-entry-size};
+
+            i {
+                line-height: normal;
+            }
+
+            button {
+                height: #{$tray-entry-size};
+                width: #{$tray-entry-size};
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+
+            }
+        }
+
+        .tray_entry :is(button, a, [role="button"]),
+        .tray_toggle {
+            border-radius: 7px;
+            transition: background-color 0.15s;
+
+            &:hover,
+            &:focus-visible {
+                background-color: #{$tray-chip-bg} !important;
+            }
+
+            &:active {
+                background-color: #{$tray-chip-active-bg} !important;
+            }
+        }
+
+        .tray_entry button {
+            position: relative;
+        }
+
+        .tray_entry .badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            margin-right: 0;
+            transform: none;
+        }
+
+    }
+
+    .tray_entry,
+    >.tray_trigger {
+        align-items: center;
+    }
+
+    .tray_toggle {
+        height: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        color: inherit;
+        background: transparent;
+
+        i {
+            font-size: 18px;
+            transition: transform 0.15s;
+        }
+
+        &[aria-expanded="true"] {
+            background-color: #{$tray-chip-bg} !important;
+
+            i {
+                transform: rotate(180deg);
+            }
+        }
+    }
+}
+
+.o-dropdown--menu:has(> .tray_manager) {
+    margin-top: calc(#{map-get($spacers, 1)} + (var(--o-navbar-height, #{$o-navbar-height}) - #{$tray-pill-height}) / 2 + #{$tray-pill-padding} + #{$tray-pill-border-width});
+    margin-right: -#{$tray-pill-padding + $tray-pill-border-width} !important;
+}
+
+.o-dropdown--menu:has(> .o-mail-MessagingMenu):not(.o-dropdown--menu-submenu),
+.o-dropdown--menu:has(> .o-mail-ActivityMenu):not(.o-dropdown--menu-submenu) {
+    margin-top: calc(#{map-get($spacers, 1)} + (var(--o-navbar-height, #{$o-navbar-height}) - #{$tray-pill-height}) / 2 + #{$tray-pill-padding} + #{$tray-pill-border-width});
+}
+
+.tray_manager {
+
+    .tray_row {
+        position: relative;
+        padding: 2px 2px 2px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        color: var(--cy-text);
+        transition: background-color 0.12s;
+        user-select: none;
+
+        &:hover {
+            background-color: $dropdown-link-hover-bg;
+        }
+
+        &.o_dragging {
+            opacity: 0.25;
+        }
+
+        img {
+            -webkit-user-drag: none;
+            user-select: none;
+        }
+
+        .tray_trigger {
+            width: 26px;
+            min-height: 26px;
+            flex: 0 0 auto;
+
+            .o-mail-MessagingMenu-counter,
+            .o-mail-ActivityMenu-counter {
+                display: none;
+            }
+
+            button {
+                min-height: 28px;
+                min-width: 28px;
+                height: 28px;
+                width: 28px;
+                padding: 0 !important;
+                border: 0;
+                background: transparent;
+                border-radius: 8px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                color: var(--NavBar-entry-color, var(--cy-navbar-text));
+
+                &.o-dropdown-caret::after {
+                    display: none;
+                }
+            }
+
+            img {
+                width: 20px;
+                height: 20px;
+                object-fit: cover;
+                border-radius: 50%;
+            }
+
+            span,
+            .fa-circle {
+                display: none;
+            }
+        }
+
+        .tray_label {
+            margin-left: 8px;
+            margin-right: 4px;
+            font-size: 14px;
+        }
+
+        .tray_handle {
+            flex: 0 0 auto;
+            width: 26px;
+            height: 30px;
+            margin-left: 12px;
+            border-radius: 4px;
+            color: var(--cy-tray-handle);
+            font-size: 18px;
+            cursor: grab;
+            transition: color 0.12s;
+
+            &:hover {
+                color: var(--cy-text);
+            }
+
+            &:active {
+                cursor: grabbing;
+            }
+        }
+
+        .tray_empty {
+            font-size: 12px;
+        }
+    }
+
+    &.o_tray_dragging .tray_row:hover,
+    &.o_tray_hover_off .tray_row:hover {
+        background-color: transparent;
+    }
+
+    &.o_tray_dragging .tray_row .tray_handle:hover,
+    &.o_tray_hover_off .tray_row .tray_handle:hover {
+        color: var(--cy-tray-handle);
+        background-color: transparent;
+    }
+}
+
+.tray_menu .tray_pill .tray_entry:has(> .tray_meta_icon),
+.tray_manager .tray_trigger:has(> .tray_meta_icon) {
+    position: relative;
+
+    > .tray_meta_icon {
+        position: absolute;
+        inset: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--NavBar-entry-color, var(--cy-navbar-text));
+        line-height: normal;
+        pointer-events: none;
+    }
+
+    > :not(.tray_meta_icon) {
+        opacity: 0;
+    }
+}
+
+.tray_menu .tray_pill .tray_entry:has(> .tray_meta_icon) {
+    .o-discuss-CallMenu-buttonContent {
+        position: static;
+    }
+
+    > .dropdown > button {
+        border: 0 !important;
+        padding: 0 !important;
+    }
+
+    .o-discuss-CallMenu-dropdownMore {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+}
+
+.tray_menu .tray_pill .tray_entry:has(> .tray_meta_icon) {
+    border-radius: 7px;
+    transition: background-color 0.15s;
+
+    &:hover,
+    &:focus-within {
+        background-color: #{$tray-chip-bg} !important;
+    }
+
+    &:active {
+        background-color: #{$tray-chip-active-bg} !important;
+    }
+}
+
+.tray_manager .tray_trigger:has(> .tray_meta_icon) {
+    font-size: 16px;
+}
+
+$tray-idle-row: ".tray_manager .tray_row"
+    + ":not(:has(.tray_trigger button:not(.d-md-none)))"
+    + ":not(:has(.tray_trigger a))"
+    + ":not(:has(.tray_trigger [role='button']))"
+    + ":not(:has(.tray_trigger [data-tooltip]))";
+
+
+@media (min-width: 768px) {
+
+    #{$tray-idle-row} {
+        display: none !important;
+    }
+}
+
+.o_debug_manager {
+    i.fa-bug {
+        font-size: 18px;
+    }
+}
+
+// Company switcher is a fixed tray item rendered outside the pill, so its
+// icon would otherwise stay at the navbar's base 1em. Match the fa-lg size
+// used by the other tray icons.
+.o_main_navbar .o_switch_company_menu button i.fa-building {
+    font-size: 1.3333em;
+    line-height: 1;
+}

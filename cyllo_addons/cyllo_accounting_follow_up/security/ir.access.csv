@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_accounting_followup_line,access.accounting.followup.line,model_accounting_followup_line,account.group_account_readonly,r,
+access_accounting_followup_line_manager,access.accounting.followup.line,model_accounting_followup_line,account.group_account_manager,crud,
+access_accounting_followup_line_invoice,access.accounting.followup.line,model_accounting_followup_line,account.group_account_invoice,crud,
+accounting_followup_line_rule,Accounting Follow Up Line multi company rule,model_accounting_followup_line,,crud,"[('company_id', 'in', company_ids + [False])]"

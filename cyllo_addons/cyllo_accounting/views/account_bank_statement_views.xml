@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- =====================================================
+         Cyllo — Bank Statement Form View
+         Override of the account.bank.statement form view
+         styled with Cyllo dark navy & gold aesthetics.
+    ===================================================== -->
+    <record id="view_bank_statement_form" model="ir.ui.view">
+        <field name="name">view.account.bank.statement.form</field>
+        <field name="model">account.bank.statement</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Bank Statement">
+                <sheet>
+                    <!-- Header title & badge -->
+                    <div class="oe_title mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="cy_statement_form_badge">
+                                <i class="fa fa-university"/>
+                                Bank Statement
+                            </span>
+                            <h1 class="mb-0">
+                                <field name="name" placeholder="Statement Reference"/>
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Status Badges -->
+                    <div class="cy_statement_status_bar mb-3 d-flex align-items-center gap-3">
+                        <span class="badge bg-warning text-dark p-2" invisible="is_complete">
+                            <i class="fa fa-exclamation-circle me-1"/> Incomplete
+                        </span>
+                        <span class="badge bg-success p-2" invisible="not is_complete">
+                            <i class="fa fa-check-circle me-1"/> Complete
+                        </span>
+                        <span class="badge bg-danger p-2" invisible="is_valid">
+                            <i class="fa fa-times-circle me-1"/> Invalid Balance Chain
+                        </span>
+                        <span class="badge bg-info p-2" invisible="not is_valid">
+                            <i class="fa fa-shield me-1"/> Valid Chain
+                        </span>
+                    </div>
+
+                    <!-- Details & Balances -->
+                    <group>
+                        <group string="Statement Details" class="cy_statement_form_group">
+                            <field name="name" string="Reference"/>
+                            <field name="date"/>
+                            <field name="journal_id" options="{'no_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+
+                        <group string="Balance Summary" class="cy_statement_form_group">
+                            <field name="reference" string="External Reference"/>
+                            <field name="balance_start" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="balance_end_real" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="balance_end" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="first_line_index" string="First Line Index" readonly="1" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+
+                    <!-- Notebook tabs -->
+                    <notebook>
+                        <page string="Statement Lines" name="statement_lines">
+                            <field name="line_ids"
+                                   widget="one2many_list"
+                                   mode="list"
+                                   context="{'default_statement_id': id}">
+                                <list editable="bottom"
+                                      decoration-danger="amount &lt; 0"
+                                      decoration-success="amount &gt; 0"
+                                      string="Statement Lines">
+                                    <field name="date"/>
+                                    <field name="payment_ref" string="Label"/>
+                                    <field name="partner_id" string="Partner"/>
+                                    <field name="amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="journal_id" string="Journal" optional="hide"/>
+                                    <field name="running_balance" string="Running Balance" readonly="1"/>
+                                    <field name="statement_id" optional="hide" readonly="1"/>
+                                    <field name="id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Validation &amp; Status" name="extra_info">
+                            <group>
+                                <group string="Status Info">
+                                    <field name="is_complete" string="Is Complete" readonly="1"/>
+                                    <field name="is_valid" string="Is Valid" readonly="1"/>
+                                    <field name="journal_has_invalid_statements" invisible="1"/>
+                                </group>
+                                <group string="Validation Message">
+                                    <field name="problem_description" string="Problem Description" readonly="1" invisible="not problem_description"/>
+                                </group>
+                            </group>
+                            <group string="Attachments">
+                                <field name="attachment_ids" widget="many2many_binary" string="Attachments"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

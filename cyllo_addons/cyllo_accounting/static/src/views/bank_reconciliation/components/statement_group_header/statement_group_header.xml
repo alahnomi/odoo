@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_accounting.StatementGroupHeader" owl="1">
+        <div class="o_bank_reconciliation_statement_header d-flex align-items-center gap-2 mt-3 mb-1">
+            <a href="#" class="fw-bold" t-on-click.prevent="this.openStatement">
+                <t t-out="this.data.statement_name"/>
+            </a>
+            <span class="text-muted small">
+                Ending balance: <t t-out="this.formatCurrency(this.data.statement_balance_end_real, this.data.currency_id.id)"/>
+            </span>
+            <span class="badge bg-danger" t-if="!this.data.statement_complete || !this.data.statement_valid">
+                Invalid
+            </span>
+        </div>
+    </t>
+</templates>

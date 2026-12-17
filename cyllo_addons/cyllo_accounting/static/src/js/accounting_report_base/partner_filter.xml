@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="cyllo_accounting.PartnerFilter">
+        <Dropdown menuClass="'cy_partner_filter_menu'">
+            <button class="btn dropdown-toggle">
+                <span class="fa fa-user"/>
+                Partners
+                <span t-if="this.props.resIds.length" class="cy_partner_filter_count"
+                      t-out="this.props.resIds.length"/>
+            </button>
+            <t t-set-slot="content">
+                <DropdownItem closingMode="'none'"
+                              t-foreach="this.state.partners" t-as="partner" t-key="partner.id"
+                              onSelected="() => this.toggle(partner.id)">
+                    <span class="cy_filter_check">
+                        <i t-if="this.isSelected(partner.id)" class="fa fa-check"/>
+                    </span>
+                    <span class="mx-2" t-out="partner.display_name"/>
+                </DropdownItem>
+                <div t-if="!this.state.partners.length" class="px-3 py-2 text-muted">(no result)</div>
+                <div role="separator" class="dropdown-divider"/>
+                <!-- Always offered, not only past INLINE_LIMIT: it is also how
+                     you reach the full search facets on a short list. -->
+                <DropdownItem class="'o_m2o_dropdown_option'" onSelected.bind="this.onSearchMore">
+                    <span class="cy_filter_check"/>
+                    <span class="mx-2">Search More...</span>
+                </DropdownItem>
+                <!-- A partner picked through the dialog can fall outside the
+                     inline list, leaving no row to untick - so always keep a
+                     way back to an empty selection. -->
+                <DropdownItem t-if="this.props.resIds.length" closingMode="'none'"
+                              onSelected.bind="this.clearSelection">
+                    <span class="cy_filter_check"/>
+                    <span class="mx-2">Clear selection</span>
+                </DropdownItem>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Cyllo: the Discuss pane sits directly under the navbar, so the
+         original `border-top border-secondary` reads as a stray divider. -->
+    <t t-name="cyllo_web.Discuss"
+       t-inherit="mail.Discuss"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-mail-Discuss')]" position="attributes">
+            <attribute name="t-att-class">{ 'flex-column align-items-center': this.ui.isSmall }</attribute>
+        </xpath>
+    </t>
+</templates>

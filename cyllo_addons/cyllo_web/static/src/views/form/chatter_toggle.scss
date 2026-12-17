@@ -1,0 +1,42 @@
+.o_control_panel .o_control_panel_main_buttons .chatter-toggle {
+    margin-inline-start: auto;
+    padding: 6px;
+    line-height: 1;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+
+    &::before {
+        content: "\eb50";
+        font-family: "remixicon";
+        font-size: 18px;
+        line-height: 1;
+        vertical-align: middle;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--cy-text);
+        background-color: var(--cy-hover-bg);
+    }
+
+    &.chatter-toggle-closed::before {
+        content: "\eb51";
+    }
+}
+
+
+body.chatter-toggle-closed .o_form_renderer>.o-mail-Form-chatter.o-aside {
+    flex-grow: 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    border-left: 0 !important;
+}
+
+.o_form_renderer>.o-mail-Form-chatter:not(.o-aside) {
+    scroll-margin-top: 56px;
+}

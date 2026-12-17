@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="cyllo_web.AppIcon" owl="1">
+        <!-- A broken icon falls back to the default app icon. -->
+        <img t-if="this.failedIcons[app.id]" class="cy_image" t-att-alt="app.name" src="/cyllo_base/static/src/icons/demo_app_icon.svg"/>
+        <t t-elif="app.webIcon or app.webIconData">
+            <t t-if="app.webIcon &amp;&amp; app.webIcon.endsWith('.svg')">
+                <t t-set="svgContainerId" t-value="'svg-container-' + (iconKey ?? app.id)"/>
+                <t t-set="svg_icon" t-value="this.getSvg(app.webIcon, svgContainerId, app)"/>
+                <div t-att-id="svgContainerId" class="cy_svg_container"/>
+            </t>
+            <img t-elif="app.webIcon &amp;&amp; app.webIcon.includes('/')" class="cy_image" t-on-error="() => this.onIconError(app)"
+                 t-attf-src="/{{app.webIcon.split(',')[0]}}/{{app.webIcon.split(',')[1]}}"/>
+            <i t-elif="app.webIcon &amp;&amp; !app.webIcon.includes('/')" class="cy_icons m-0"
+               t-att-class="app.webIcon.split(',')[0]"
+               t-att-style="(app.webIcon.split(',')[1] ? 'color: ' + app.webIcon.split(',')[1] + ';' : '') + (app.webIcon.split(',')[2] ? ' background-color: ' + app.webIcon.split(',')[2] : '')"/>
+            <img t-elif="app.webIconData" class="cy_image" t-att-alt="app.name" t-on-error="() => this.onIconError(app)"
+                 t-att-src="app.webIconData.startsWith('data:') || app.webIconData.startsWith('/') ? app.webIconData : 'data:image/png;base64,' + app.webIconData"/>
+        </t>
+        <i class="cy_icons cy_icons_fallback m-0 ri-apps-line" t-if="!app.webIcon and !app.webIconData" t-att-title="app.name"/>
+    </t>
+
+    <!-- <t t-inherit="web.NavBar" t-inherit-mode="extension" owl="1">
+        <xpath expr="//header[hasclass('o_navbar')]" position="inside">
+            <nav t-if="!isWebsiteEditing" t-ref="this.cyMenuSidebarRef" t-attf-class="cy_menu_sidebar">
+                <div class="cy_menu_sidebar_header" t-if="menuSidebarState.isSidebarOpen">
+                    <div class="cy_menu_sidebar_current_app">
+                        <img src="/cyllo_web/static/src/img/cyllo_logo.svg" class="cy_navbar_brand_icon" alt="Cyllo"/>
+                    </div>
+                </div>
+
+                <div class="cy_menu_sidebar_search cy_menu_sidebar_launchpad_toggle">
+                    <div class="cy_menu_sidebar_search_container" t-att-data-tooltip="!menuSidebarState.isSidebarOpen and 'Apps'" data-tooltip-position="right" t-on-click="onSidebarAppsClick">
+                        <i class="ri-apps-2-line"/>
+                        <div class="cy_menu_sidebar_search_text_col">
+                            <span class="cy_menu_sidebar_search_text text-truncate">Apps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="cy_menu_sidebar_apps">
+                    <t t-foreach="orderedApps" t-as="app" t-key="app.id">
+                        <li t-att-class="isAppActive(app) ? 'active' : ''" t-att-data-tooltip="!menuSidebarState.isSidebarOpen and app.name" data-tooltip-position="right" t-on-click="() => this.onNavBarDropdownItemSelection(app)">
+                            <t t-call="cyllo_web.AppIcon"/>
+                            <span class="cy_menu_sidebar_app_name" t-out="app.name"/>
+                        </li>
+                    </t>
+                </ul>
+
+                <div class="cy_menu_sidebar_search">
+                    <div class="cy_menu_sidebar_search_container" t-att-data-tooltip="!menuSidebarState.isSidebarOpen and ('Search...')" data-tooltip-position="right" t-on-click="handleSearchClick" data-hotkey="f">
+                        <i class="ri-search-line"/>
+                        <div class="cy_menu_sidebar_search_text_col">
+                            <span class="cy_menu_sidebar_search_text text-truncate">Search...</span>
+                            <span class="cy_menu_sidebar_search_text_hotkey text-truncate"><t t-out="searchShortcutKey"/> + F</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </xpath>
+    </t> -->
+</templates>

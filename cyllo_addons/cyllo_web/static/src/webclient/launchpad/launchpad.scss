@@ -1,0 +1,135 @@
+.cy_launchpad {
+    --cy-launchpad-bg: #f4f4f1;
+    --cy-launchpad-dot: #d8d8d0;
+    --cy-launchpad-tile-bg: #ffffff;
+    --cy-launchpad-tile-shadow: 0 2px 6px rgba(31, 31, 20, 0.14);
+    --cy-launchpad-tile-shadow-hover: 0 6px 14px rgba(31, 31, 20, 0.18);
+    --cy-launchpad-text: #2f2f26;
+
+    height: 100%;
+    padding: 40px 48px;
+    overflow-y: auto;
+    background-color: var(--cy-launchpad-bg);
+    background-image: radial-gradient(var(--cy-launchpad-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+    color: var(--cy-launchpad-text);
+    animation: cy_launchpad_fade_in 0.18s ease-out;
+}
+
+// Keep the app grid close to the screen edges on phones.
+@include media-breakpoint-down(md) {
+    .cy_launchpad {
+        padding: 16px;
+    }
+}
+
+// The action manager gives every controller root the .o_action class
+// (display: flex; height: 100%; overflow: hidden). The launchpad keeps its own
+// block layout and scrolling instead.
+body.cy_launchpad_open .o_action_manager > .cy_launchpad {
+    display: block;
+    height: 100%;
+    overflow-y: auto;
+}
+
+// While the launchpad action is active, hide the sidebar and reclaim its
+// space so the launchpad can use the full width below the navbar.
+body.cy_launchpad_open {
+    overflow: hidden;
+
+    .cy_menu_sidebar {
+        display: none !important;
+    }
+
+    &:has(.cy_menu_sidebar) .o_navbar,
+    &:has(.cy_menu_sidebar) .o_action_manager {
+        padding-left: 0 !important;
+    }
+}
+
+// Also beat the expanded-sidebar padding rule (same specificity, but defined
+// before this file) when the sidebar was expanded before opening the launchpad.
+body.cy_launchpad_open.cy_menu_sidebar_open .o_navbar,
+body.cy_launchpad_open.cy_menu_sidebar_open .o_action_manager {
+    padding-left: 0 !important;
+}
+
+.cy_launchpad_grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+    gap: 34px 20px;
+    width: 100%;
+    // Center the whole grid block while keeping the tiles left-aligned.
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cy_launchpad_app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 120px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cy-launchpad-text);
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.cy_launchpad_app_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    background-color: var(--cy-launchpad-tile-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cy_launchpad_app:hover .cy_launchpad_app_icon {
+    transform: translateY(-2px);
+    box-shadow: var(--cy-launchpad-tile-shadow);
+}
+
+.cy_launchpad_app:focus-visible .cy_launchpad_app_icon,
+.cy_launchpad_app_active .cy_launchpad_app_icon {
+    outline: 2px solid $o-brand-primary;
+    outline-offset: 2px;
+}
+
+.cy_launchpad_app_image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--cy-launchpad-text);
+}
+
+.cy_launchpad_app_name {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+@keyframes cy_launchpad_fade_in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,15 @@
+<templates>
+    <t t-name="Many2OneButtonTemplate">
+        <div class="o_followup_button_cell" t-att-class="{no_click: !this.canClick}">
+            <t t-if="this.props.record.data[this.props.name]">
+                <button class="btn btn-sm btn-primary followup-button"
+                        t-att-title="this.followupLabel"
+                        t-on-click.stop="this.onClickFollowupAction">
+                    <span class="followup-text">
+                        <t t-out="this.followupLabel"/>
+                    </span>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="PnlReport" t-inherit="AccountingReportBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('cy_accounting_report_filters_sub')]" position="inside">
+            <t t-call="PnlHeaderButtons"/>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_table_main_view')]" position="inside">
+            <div>
+                <div class="cy_accounting_report_table_view_dfr">
+                    <div>
+                        <div class="table_main_view">
+                            <table class="cy_accounting_report_table cy_pnl_report_table" cellspacing="0" width="100%">
+                                <thead>
+                                    <tr class="o_heading cy_accounting_report_acc_year">
+                                        <th colspan="6"/>
+                                        <th t-foreach="this.periodData" t-as="period" t-key="period_index" class="text-end"
+                                            t-out="period"/>
+                                    </tr>
+                                    <tr class="cy_accounting_report_h_1_rem o_heading cy_accounting_report_acc_year">
+                                        <th colspan="6"/>
+                                        <th t-foreach="this.periodData" t-as="period" t-key="period_index" class="text-end">Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="pnl_report_body">
+                                    <tr class="cy_accounting_report_h_2_rem gl-line">
+                                        <th colspan="6">
+                                            <span class="cy_accounting_report_balance_sheet_heading">
+                                                Net Profit
+                                            </span>
+                                        </th>
+                                        <th t-foreach="this.records" t-as="data" t-key="data_index" class="text-end">
+                                            <span class="fw-bolder cy_accounting_report_balance_sheet_heading">
+                                                <t t-if="data.total">
+                                                    <t t-out="this.currencySymbol"/>
+                                                    <span class="mx-1" t-out="data.total"/>
+                                                </t>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <tr class="cy_accounting_report_h_2_rem border-bottom border-dark cy_accounting_report_line_acc">
+                                        <th colspan="6">
+                                            <span class="ms-2">
+                                                Income
+                                            </span>
+                                        </th>
+                                        <th t-foreach="this.records" t-as="data" t-key="data_index" class="text-end">
+                                            <span>
+                                                <t t-out="this.currencySymbol"/>
+                                                <span class="mx-1" t-out="data.total_income"/>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <tr class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+                                        <th colspan="6">
+                                            <span class="ms-3">
+                                                Gross Profit
+                                            </span>
+                                        </th>
+                                        <th t-foreach="this.records" t-as="data" t-key="data_index" class="text-end">
+                                            <span>
+                                                <t t-out="this.currencySymbol"/>
+                                                <span class="mx-1" t-out="data.gross_profit"/>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <t t-set="accountLines" t-value="this.getAccountLines('income')"/>
+                                    <ReportDropdown t-if="accountLines.length" t-props="this.commonReportDropdownProps"
+                                                    accountLines="accountLines" displayTemplate="'pnlGeneralValDT'"
+                                                    pnlKey="'income'" title="'Operating Income'"/>
+                                    <tr t-else=""
+                                        class="cy_accounting_report_h_2_rem border-bottom border-gainsboro hide-at-zero cy_accounting_report_line_acc">
+                                        <th colspan="9">
+                                            <span class="ms-4">
+                                                Operating
+                                                Income
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <t t-set="accountLines" t-value="this.getAccountLines('expense_direct_cost')"/>
+                                    <ReportDropdown t-if="accountLines.length" t-props="this.commonReportDropdownProps"
+                                                    title="'Cost of Revenue'" displayTemplate="'pnlGeneralValDT'"
+                                                    pnlKey="'expense_direct_cost'" accountLines="accountLines"/>
+
+                                    <tr t-else=""
+                                        class="cy_accounting_report_h_2_rem border-bottom border-gainsboro hide-at-zero cy_accounting_report_line_acc">
+                                        <th colspan="9">
+                                            <span class="ms-4">Cost of Revenue</span>
+                                        </th>
+                                    </tr>
+                                    <t t-set="accountLines" t-value="this.getAccountLines('income_other')"/>
+                                    <ReportDropdown t-if="accountLines.length" t-props="this.commonReportDropdownProps"
+                                                    displayTemplate="'pnlGeneralValDT'" pnlKey="'income_other'"
+                                                    title="'Other income'" accountLines="accountLines"/>
+
+                                    <tr t-else=""
+                                        class="cy_accounting_report_h_2_rem border-bottom border-gainsboro hide-at-zero cy_accounting_report_line_acc">
+                                        <th colspan="9">
+                                            <span class="ms-4">Other income</span>
+                                        </th>
+                                    </tr>
+                                    <tr class="cy_accounting_report_h_2_rem border-bottom border-gainsboro hide-at-zero cy_accounting_report_line_acc">
+                                        <th colspan="6">
+                                            <span class="ms-2">Total Income</span>
+                                        </th>
+                                        <th t-foreach="this.records" t-as="record" t-key="record_index" class="text-end">
+                                            <span>
+                                                <t t-out="this.currencySymbol"/>
+                                                <span class="mx-1" t-out="record.total_income"/>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <tr class="cy_accounting_report_h_2_rem border-bottom border-dark cy_accounting_report_line_acc">
+                                        <th colspan="6">
+                                            <span class="ms-1">
+                                                Expenses
+                                            </span>
+                                        </th>
+                                        <th t-foreach="this.records" t-as="record" t-key="record_index" class="text-end">
+                                            <span>
+                                                <t t-out="this.currencySymbol"/>
+                                                <span class="mx-1" t-out="record.total_expense"/>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <t t-set="accountLines" t-value="this.getAccountLines('expense')"/>
+                                    <ReportDropdown t-if="accountLines.length" t-props="this.commonReportDropdownProps"
+                                                    title="'Expenses'"
+                                                    displayTemplate="'pnlGeneralValDT'" pnlKey="'expense'"
+                                                    accountLines="accountLines"/>
+                                    <tr t-else=""
+                                        class="cy_accounting_report_h_2_rem border-bottom border-gainsboro hide-at-zero cy_accounting_report_line_acc">
+                                        <th colspan="9">
+                                            <span class="ms-2">Expenses
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <t t-set="accountLines" t-value="this.getAccountLines('expense_depreciation')"/>
+                                    <ReportDropdown t-if="accountLines.length" t-props="this.commonReportDropdownProps"
+                                                    title="'Depreciation'" displayTemplate="'pnlGeneralValDT'"
+                                                    pnlKey="'expense_depreciation'" accountLines="accountLines"/>
+                                    <tr t-else=""
+                                        class="cy_accounting_report_h_2_rem border-bottom border-gainsboro hide-at-zero cy_accounting_report_line_acc">
+                                        <th colspan="9">
+                                            <span class="ms-2">Depreciation
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <tr class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+                                        <th colspan="6">
+                                            <span class="cy_accounting_report_balance_sheet_heading fw-bolder ms-2">
+                                                Total
+                                                Expenses
+                                            </span>
+                                        </th>
+                                        <th t-foreach="this.records" t-as="record" t-key="record_index" class="text-end">
+                                            <span class="cy_accounting_report_balance_sheet_heading fw-bolder">
+                                                <t t-out="this.currencySymbol"/>
+                                                <span class="mx-1" t-out="record.total_expense"/>
+                                            </span>
+                                        </th>
+                                    </tr>
+                                    <tr class="cy_accounting_report_h_2_rem"/>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="commonPNLParent">
+        <tr t-on-click="this.onClickParent" class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+            <th colspan="6">
+                <div class="ms-3 collapsed">
+                    <a class="btn header">
+                        <span class="cy_accounting_report_toggle_icon">
+                            <i t-att-class="this.caretDropdown"/>
+                        </span>
+                        <span class="ms-3 cy_accounting_report_sub_heading" t-out="this.props.title"/>
+                    </a>
+                </div>
+            </th>
+            <t t-foreach="this.props.records" t-as="data" t-key="data_index">
+                <th class="text-end">
+                    <span>
+                        <t t-out="this.props.currencySymbol"/>
+                        <t t-call="{{this.props.displayTemplate}}" data="data"/>
+                    </span>
+                </th>
+            </t>
+        </tr>
+    </t>
+    <t t-name="pnlGeneralValDT">
+        <span t-if="this.props.pnlKey" class="mx-1 cy_accounting_report_sub_heading" t-out="data[this.props.pnlKey][1]"/>
+    </t>
+    <t t-name="pnlTotalIncomeDT">
+        <span class="mx-1" t-out="data.total_income"/>
+    </t>
+    <t t-name="commonPNLChild">
+        <t t-foreach="this.props.accountLines[0]" t-as="account" t-key="account_index">
+            <t t-set="accAmountIncome" t-value="this.props.getAccountLine(account.id, this.props.accountLines)"/>
+            <tr t-if="accAmountIncome.length" class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+                <th colspan="6">
+                    <div class="d-flex">
+                        <span class="ms-5 cy_accounting_report_sub_heading">
+                            <t t-out="account.name"/>
+                        </span>
+                        <t t-set="annotation"
+                           t-value="account.annotations and account.annotations.hasOwnProperty(this.props.ledgerId) ? account.annotations[this.props.ledgerId] : ''"/>
+                        <Dropdown>
+                            <button class="btn p-0 cy_accounting_report_border_unset_button">
+                                <span class="mx-2 fa fa-caret-down"/>
+                            </button>
+                            <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.props.openGeneralLedger(account.id)">
+                                General Ledger
+                            </DropdownItem>
+                            <DropdownItem
+                                    onSelected="() => this.props.openAnnotation(account.id, annotation, this.props.pnlKey)">
+                                Annotation
+                            </DropdownItem>
+                            </t>
+                        </Dropdown>
+                        <div t-on-click="() => this.props.openAnnotation(account.id, annotation, this.props.pnlKey)"
+                             t-if="annotation" class="mx-2 cy_accounting_report_cursor_pointer position-relative">
+                            <div class="cy_accounting_report_annotation_tooltip">
+                                <span class="ri-ball-pen-line"/>
+                            </div>
+                            <div class="cy_accounting_report_annotation_tooltip_content justify-content-around modal_background position-absolute"
+                                 t-out="annotation"/>
+                        </div>
+                        <div class="mx-1 cy_accounting_report_delete_on_h_show ri-delete-bin-6-line cy_accounting_report_on_h_red cy_accounting_report_cursor_pointer"
+                             t-if="annotation" t-on-click="() => this.props.removeAnnotation(account.id, this.props.pnlKey)"
+                             title="Remove Annotation"/>
+                    </div>
+                </th>
+                <th t-foreach="accAmountIncome" t-as="amountIncome" t-key="amountIncome_index" class="text-end">
+                    <span>
+                        <t t-out="this.props.currencySymbol"/>
+                        <span class="mx-1 cy_accounting_report_sub_heading" t-out="amountIncome.format_amount"/>
+                    </span>
+                </th>
+            </tr>
+        </t>
+    </t>
+</templates>

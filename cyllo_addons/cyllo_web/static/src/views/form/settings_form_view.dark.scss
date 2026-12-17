@@ -1,0 +1,15 @@
+.o_base_settings_view .o_form_renderer {
+    --settings__tab-bg: #{$cy-dark-surface-muted};
+    --settings__title-bg: #{$cy-dark-active};
+
+    .o_setting_container .settings_tab {
+        .tab:hover,
+        .tab.selected {
+            color: #{$o-gray-900};
+        }
+    }
+
+    .pos_res_config_container .sticky-top.bg-white {
+        background-color: #{$cy-dark-surface} !important;
+    }
+}

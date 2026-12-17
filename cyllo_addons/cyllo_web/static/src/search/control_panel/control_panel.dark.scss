@@ -1,0 +1,8 @@
+.o_control_panel {
+    --cy-text: #e8eaed;
+    --cy-text-soft: #c9cdd4;
+
+    --cy-surface-muted: #{$cy-dark-surface-muted};
+    --cy-hover-bg: rgba(255, 255, 255, 0.07);
+    --cy-active-bg: #{$cy-dark-active};
+}

@@ -1,0 +1,40 @@
+.o_web_client.o_mail_discuss {
+    --mail-Discuss-surface-dark: #{$cy-dark-bg};
+
+    .o-mail-discussSidebarBgColor,
+    .o-mail-DiscussContent-header {
+        background-color: var(--mail-Discuss-surface-dark) !important;
+    }
+
+    .o-mail-DiscussSidebar-item {
+        --mail-DiscussSidebar-itemActiveBgColor: var(--cy-active-soft);
+        --mail-DiscussSidebar-itemActiveOutlineColor: color-mix(in srgb, var(--cy-accent-strong) 55%, var(--cy-surface-muted));
+    }
+
+    .o-mail-DiscussSidebar-item:not(.o-active):hover {
+        background-color: #{$cy-dark-surface-muted} !important;
+        outline-color: var(--border-color) !important;
+    }
+
+    .o-livechat-LivechatStatusLabel-Sidebar:not(.bg-info):not(.bg-warning) {
+        background-color: transparent !important;
+    }
+
+    .o-mail-DiscussSearch-inputContainer {
+        --border-opacity: 1;
+
+        &,
+        & input {
+            background-color: var(--cy-surface) !important;
+        }
+
+        border-color: var(--border-color) !important;
+
+        &:has(.o-mail-DiscussSearch-inputClickable:hover) {
+            &,
+            & input {
+                background-color: #{$cy-dark-surface-muted} !important;
+            }
+        }
+    }
+}

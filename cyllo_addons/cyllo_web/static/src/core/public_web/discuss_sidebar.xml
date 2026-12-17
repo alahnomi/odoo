@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Cyllo: icon rail + conversation panel, modelled after Discuss in the
+         next Odoo generation. -->
+    <t t-name="cyllo_web.CylloDiscussSidebar">
+        <div class="cy-CylloSidebar d-flex h-100">
+            <nav class="cy-CylloSidebar-rail d-flex flex-column align-items-center flex-shrink-0" role="tablist" aria-orientation="vertical">
+                <button t-foreach="this.tabs" t-as="tab" t-key="tab.id"
+                        type="button"
+                        class="cy-CylloSidebar-tab"
+                        t-att-class="{ 'active': tab.id === this.state.activeTabId }"
+                        t-att-aria-selected="tab.id === this.state.activeTabId"
+                        role="tab"
+                        t-on-click="() => this.selectTab(tab)">
+                    <span class="cy-CylloSidebar-tabIcon position-relative d-flex align-items-center justify-content-center">
+                        <img t-if="tab.iconImg" class="cy-CylloSidebar-iconImg" t-att-src="tab.iconImg" alt=""/>
+                        <span t-elif="tab.iconText" class="cy-CylloSidebar-iconText" t-out="tab.iconText"/>
+                        <i t-elif="tab.iconClass" t-attf-class="cy-CylloSidebar-icon {{ tab.iconClass }}"/>
+                        <span t-if="this.tabCounter(tab) > 0" class="cy-CylloSidebar-tabBadge" t-out="this.tabCounter(tab)"/>
+                    </span>
+                    <span class="cy-CylloSidebar-tabLabel" t-out="tab.label"/>
+                </button>
+            </nav>
+
+            <div class="cy-CylloSidebar-panel d-flex flex-column flex-grow-1 min-w-0">
+                <div class="cy-CylloSidebar-header flex-shrink-0">
+                    <div class="cy-CylloSidebar-searchRow d-flex align-items-center">
+                        <button t-if="this.newAction" type="button" class="btn btn-sm btn-primary d-flex align-items-center gap-1 flex-shrink-0" t-on-click="this.onClickNew">
+                            <i class="ri-add-large-line"/>
+                            <span t-out="this.newAction.label"/>
+                        </button>
+                        <div class="cy-CylloSidebar-search d-flex align-items-center flex-grow-1 min-w-0">
+                            <i class="ri-search-line cy-CylloSidebar-searchIcon" role="presentation"/>
+                            <input type="text"
+                                   class="cy-CylloSidebar-searchInput flex-grow-1"
+                                   t-model.proxy="this.state.searchTerm"
+                                   placeholder="Search"
+                                   aria-label="Search"/>
+                        </div>
+                        <Dropdown position="'bottom-end'" menuClass="'cy-CylloSidebar-filterMenu'">
+                            <button type="button" class="btn cy-CylloSidebar-filterBtn flex-shrink-0" title="Filter conversations">
+                                <i class="ri-filter-line"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <div class="d-flex flex-column">
+                                    <button t-foreach="this.filters" t-as="filter" t-key="filter.id"
+                                            type="button"
+                                            class="dropdown-item dropdown-item_active_noarrow cy-CylloSidebar-filterMenuItem d-flex align-items-center"
+                                            t-att-class="{ 'active': this.state.filterId === filter.id }"
+                                            t-on-click="() => this.selectFilter(filter.id)">
+                                        <i class="ri-check-line cy-CylloSidebar-filterMenuIcon" t-att-class="{ 'invisible': this.state.filterId !== filter.id }"/>
+                                        <span t-out="filter.label"/>
+                                    </button>
+                                </div>
+                            </t>
+                        </Dropdown>
+                    </div>
+                    <div class="cy-CylloSidebar-filters d-flex align-items-center flex-nowrap">
+                        <button t-foreach="this.filters" t-as="filter" t-key="filter.id"
+                                type="button"
+                                class="cy-CylloSidebar-filter flex-shrink-0"
+                                t-att-class="{ 'o-active': this.state.filterId === filter.id }"
+                                t-att-aria-pressed="this.state.filterId === filter.id"
+                                t-on-click="() => this.selectFilter(filter.id)"
+                                t-out="filter.label"/>
+                    </div>
+                </div>
+
+                <div class="cy-CylloSidebar-body d-flex flex-column flex-grow-1 overflow-auto o-scrollbar-thin">
+                    <div t-if="this.showPushPermission" class="cy-CylloSidebar-notification d-flex" role="button" t-on-click="this.onClickEnableNotifications">
+                        <div class="cy-CylloSidebar-notifAvatar position-relative flex-shrink-0">
+                            <img t-att-src="this.notificationRequest.partner.avatarUrl" alt="" aria-hidden="true"/>
+                            <ImStatus persona="this.notificationRequest.partner" className="'cy-CylloSidebar-notifStatus position-absolute'"/>
+                        </div>
+                        <div class="cy-CylloSidebar-notifBody flex-grow-1 min-w-0">
+                            <div class="cy-CylloSidebar-notifTop d-flex align-items-center">
+                                <span class="cy-CylloSidebar-notifTitle flex-grow-1 text-truncate" t-out="this.notificationRequest.displayName"/>
+                                <button type="button" class="btn cy-CylloSidebar-enableBtn flex-shrink-0" t-on-click.stop="this.onClickEnableNotifications" t-out="this.enableText"/>
+                                <button type="button" class="btn cy-CylloSidebar-dismissBtn flex-shrink-0" title="Dismiss" t-on-click.stop="this.onClickDismissNotifications">
+                                    <i class="ri-close-line"/>
+                                </button>
+                            </div>
+                            <div class="cy-CylloSidebar-notifText" t-out="this.notificationRequest.body"/>
+                        </div>
+                    </div>
+
+                    <div t-if="this.isFetching" class="cy-CylloSidebar-loading d-flex align-items-center justify-content-center">
+                        <i class="fa fa-circle-o-notch fa-spin"/>
+                    </div>
+
+                    <CylloSidebarNotification t-foreach="this.notificationRows" t-as="notification" t-key="notification.id" notification="notification"/>
+
+                    <CylloSidebarThread t-foreach="this.rows" t-as="thread" t-key="thread.localId" thread="thread"/>
+
+                    <div t-if="!this.hasRows and !this.isFetching and !this.showPushPermission" class="cy-CylloSidebar-empty d-flex flex-column align-items-center justify-content-center text-center flex-grow-1">
+                        <img t-if="this.activeTab.emptyIconImg" class="cy-CylloSidebar-emptyImg" t-att-src="this.activeTab.emptyIconImg" alt=""/>
+                        <i t-else="" t-attf-class="cy-CylloSidebar-emptyIcon {{ this.activeTab.emptyIconClass || this.activeTab.iconClass || 'ri-chat-3-line' }}"/>
+                        <div class="cy-CylloSidebar-emptyTitle" t-out="this.emptyTitle"/>
+                        <div t-if="this.emptySubtitle" class="cy-CylloSidebar-emptyText" t-out="this.emptySubtitle"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- One conversation card. -->
+    <t t-name="cyllo_web.CylloSidebarThread">
+        <div class="cy-CylloSidebar-item d-flex align-items-center position-relative"
+             t-att-class="{
+                 'o-cy-unread': this.isUnread,
+                 'o-cy-active': this.isActive,
+                 'o-cy-muted': this.isMuted,
+             }"
+             role="button"
+             tabindex="0"
+             t-on-click="this.onClick"
+             t-on-keydown="this.onKeydown">
+            <div class="cy-CylloSidebar-avatar position-relative flex-shrink-0" t-att-class="{ 'cy-CylloSidebar-avatarIcon': this.mailboxIconClass }">
+                <i t-if="this.mailboxIconClass" t-attf-class="cy-CylloSidebar-avatarGlyph {{ this.mailboxIconClass }}" role="presentation"/>
+                <img t-else="" class="w-100 h-100 object-fit-cover" t-att-src="this.thread.avatarUrl" alt=""/>
+                <span t-if="this.statusClass" t-attf-class="cy-CylloSidebar-status position-absolute {{ this.statusClass }}"/>
+            </div>
+            <div class="cy-CylloSidebar-itemBody d-flex flex-column flex-grow-1 min-w-0">
+                <div class="cy-CylloSidebar-itemTop d-flex align-items-center">
+                    <span class="cy-CylloSidebar-itemName text-truncate" t-out="this.rowName"/>
+                    <span class="flex-grow-1"/>
+                    <span t-if="this.dateText" class="cy-CylloSidebar-itemDate flex-shrink-0" t-out="this.dateText"/>
+                </div>
+                <div class="cy-CylloSidebar-itemBottom d-flex align-items-center">
+                    <span class="cy-CylloSidebar-itemPreview text-truncate" t-out="this.preview"/>
+                    <span class="flex-grow-1"/>
+                    <span t-if="this.counter > 0" class="cy-CylloSidebar-counter flex-shrink-0" t-att-class="{ 'cy-CylloSidebar-counterMuted': this.counterMuted }" t-out="this.counter"/>
+                </div>
+            </div>
+            <div t-if="!this.mailboxIconClass" class="cy-CylloSidebar-itemActions position-absolute" t-on-click.stop="() => {}">
+                <Dropdown state="this.actionsDropdown" position="'right-start'" menuClass="'cy-CylloSidebar-itemMenu'">
+                    <button type="button" class="btn cy-CylloSidebar-itemMenuBtn d-flex align-items-center justify-content-center" t-att-title="this.actionsTitle">
+                        <i class="ri-more-fill"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <DiscussSidebarChannelActions thread="this.thread"/>
+                    </t>
+                </Dropdown>
+            </div>
+        </div>
+    </t>
+
+    <!-- One notification feed row: delivery failure or standalone Inbox
+         message, mirroring the systray notification list. -->
+    <t t-name="cyllo_web.CylloSidebarNotification">
+        <div class="cy-CylloSidebar-item cy-CylloSidebar-notificationItem d-flex align-items-center position-relative"
+             t-att-class="{ 'o-cy-unread': true }"
+             role="button"
+             tabindex="0"
+             t-on-click="this.onClick"
+             t-on-keydown="this.onKeydown">
+            <div class="cy-CylloSidebar-avatar cy-CylloSidebar-notificationAvatar position-relative flex-shrink-0">
+                <img class="w-100 h-100 object-fit-cover" t-att-src="this.iconSrc" alt=""/>
+            </div>
+            <div class="cy-CylloSidebar-itemBody d-flex flex-column flex-grow-1 min-w-0">
+                <div class="cy-CylloSidebar-itemTop d-flex align-items-center">
+                    <span class="cy-CylloSidebar-itemName text-truncate" t-out="this.name"/>
+                    <span class="flex-grow-1"/>
+                    <span t-if="this.dateText" class="cy-CylloSidebar-itemDate flex-shrink-0" t-out="this.dateText"/>
+                </div>
+                <div class="cy-CylloSidebar-itemBottom d-flex align-items-center">
+                    <span class="cy-CylloSidebar-itemPreview text-truncate" t-out="this.preview"/>
+                    <span class="flex-grow-1"/>
+                    <span t-if="this.counter > 0" class="cy-CylloSidebar-counter flex-shrink-0" t-out="this.counter"/>
+                </div>
+            </div>
+            <div class="cy-CylloSidebar-itemActions position-absolute" t-on-click.stop="() => {}">
+                <button type="button" class="btn cy-CylloSidebar-itemMenuBtn d-flex align-items-center justify-content-center" t-att-title="this.markAsReadTitle" t-on-click.stop="this.onClickMarkAsRead">
+                    <i class="ri-check-line"/>
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <!-- New chat / group dialog opened from the Chats and Groups tabs. -->
+    <t t-name="cyllo_web.CylloNewChatDialog">
+        <Dialog size="'md'" title="this.dialogTitle" contentClass="'o-mail-CreateChatDialog'" bodyClass="'py-0'">
+            <div class="d-flex flex-column flex-grow-1 bg-inherit w-100">
+                <div class="d-flex align-items-center px-0 mb-1 gap-1">
+                    <span class="ms-2 my-1 text-uppercase text-muted o-xsmaller opacity-75">
+                        <i class="oi oi-user-plus"/> Invite people
+                    </span>
+                </div>
+                <ChannelInvitation state="this.invitePeopleState"/>
+                <div t-if="!this.canConfirm" class="px-2 pb-2 text-muted o-xsmaller" t-out="this.confirmHint"/>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary me-2" t-att-disabled="!this.canConfirm" t-on-click="this.onClickConfirm" t-out="this.createText"/>
+                <button class="btn btn-secondary me-2" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+
+    <!-- Cyllo: replace the stock conversation list with the icon rail and the
+         card based conversation panel. -->
+    <t t-name="cyllo_web.DiscussSidebar"
+       t-inherit="mail.DiscussSidebar"
+       t-inherit-mode="extension">
+        <xpath expr="//ResizablePanel" position="attributes">
+            <attribute name="initialWidth">408</attribute>
+            <attribute name="minWidth">320</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o-mail-DiscussSidebar')]" position="replace">
+            <CylloDiscussSidebar/>
+        </xpath>
+    </t>
+
+</templates>

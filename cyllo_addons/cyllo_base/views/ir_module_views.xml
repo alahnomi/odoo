@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Activate" on the Apps screen: after the installation, open the app that
+         was just installed instead of Home. The flag is read by
+         ir.module.module.button_immediate_install (models/ir_module.py). -->
+    <record id="module_view_kanban_open_installed_app" model="ir.ui.view">
+        <field name="name">ir.module.module.kanban.open.installed.app</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_immediate_install']" position="attributes">
+                <attribute name="context">{'cyllo_open_installed_app': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="module_view_tree_open_installed_app" model="ir.ui.view">
+        <field name="name">ir.module.module.list.open.installed.app</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_immediate_install']" position="attributes">
+                <attribute name="context">{'cyllo_open_installed_app': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="module_view_form_open_installed_app" model="ir.ui.view">
+        <field name="name">ir.module.module.form.open.installed.app</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_immediate_install']" position="attributes">
+                <attribute name="context">{'cyllo_open_installed_app': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

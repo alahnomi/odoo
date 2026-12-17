@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_web.MasterSearchSystray">
+        <button type="button"
+                class="o-dropdown dropdown-toggle dropdowntoggle bg-transparent"
+                data-tooltip="Master Search"
+                aria-label="Master Search"
+                t-on-click="this.onClick">
+            <i class="ri-search-line fa-lg" role="img"/>
+        </button>
+    </t>
+</templates>

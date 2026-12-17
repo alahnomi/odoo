@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<templates>
+    <t t-name="trial_balanceHeaderButtons">
+        <t t-call="dateRange" dateFilterTemplate="'toAndFromDateFilter'" separateAt="3"/>
+        <t t-call="reportComparison"/>
+        <div class="drop journals_filter dropdown">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-book"/>
+                    Journals:
+                    <span class="code"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" t-foreach="this.state.journals" t-as="journal" t-key="journal_index"
+                              onSelected="() => this.addFilters(journal.id, 'journal_ids')">
+                    <i t-if="this.filterState.journal_ids.includes(journal.id)" class="fa fa-check"/>
+                    <span class="mx-2" t-out="journal.name"/>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+        <div class="drop analytic_filter">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-folder-open"/>
+                    Analytic Accounts
+                    <span class="analytic"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" t-foreach="this.state.analytics" t-as="analytic" t-key="analytic_index"
+                              onSelected="() => this.addFilters(analytic.id, 'analytic_ids')">
+                    <i t-if="this.filterState.analytic_ids.includes(analytic.id)" class="fa fa-check"/>
+                    <span class="mx-2" t-out="analytic.display_name"/>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+        <div class="drop search_Target_move" style="">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-filter"/>
+                    Options
+                    <span class="target"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem class="'btn d-flex align-items-center px-2 py-2 m-0'" onSelected="() => this.onSelectDraftEntries(!this.state.draft)">
+                    <i t-if="this.state.draft" class="fa fa-check"/>
+                    <span class="mx-2"> Include Draft Entries </span>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+</templates>

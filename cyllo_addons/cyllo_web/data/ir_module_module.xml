@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record model="ir.module.module" id="base.module_account">
+            <field name="to_buy" eval="True"/>
+        </record>
+        <record model="ir.module.module" id="base.module_cyllo_app_mass_install"
+                forcecreate="False">
+            <field name="to_buy" eval="True"/>
+        </record>
+    </data>
+</odoo>

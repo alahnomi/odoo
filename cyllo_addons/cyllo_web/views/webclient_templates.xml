@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="web_layout_title" inherit_id="web.layout"
+              name="Cyllo Web: page title">
+        <xpath expr="//head/title" position="replace">
+            <title t-out="title or 'Cyllo'"/>
+        </xpath>
+    </template>
+
+    <template id="web_layout_favicon" inherit_id="web.layout"
+              name="Cyllo Web: favicon">
+        <xpath expr="//head/link[@type='image/x-icon']" position="replace">
+            <link type="image/x-icon" rel="shortcut icon"
+                  t-att-href="x_icon or '/cyllo_web/static/src/img/cyllo_favicon.ico'"/>
+        </xpath>
+    </template>
+
+    <template id="webclient_offline" inherit_id="web.webclient_offline"
+              name="Cyllo Web: offline page">
+        <xpath expr="//t[@t-call='web.layout']" position="attributes">
+            <attribute name="title.translate">Cyllo | Offline</attribute>
+        </xpath>
+
+        <xpath expr="//t[@t-set='head']/script" position="replace">
+            <script type="text/javascript">
+                document.addEventListener("DOMContentLoaded", () => {
+                    const cookies = document.cookie.split(';').map(c => c.trim());
+                    if (cookies.includes('color_scheme=dark')) {
+                        document.body.classList.add('cy-offline-dark');
+                    }
+                });
+                window.addEventListener('online', () => location.reload());
+            </script>
+        </xpath>
+
+        <xpath expr="//t[@t-set='head']/style" position="replace">
+            <style>
+                * {
+                    box-sizing: border-box;
+                }
+                body {
+                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+                    padding: 24px;
+                    margin: 0;
+                    background-color: #ffffff;
+                    color: #1f2323;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    min-height: 100vh;
+                    width: 100%;
+                    user-select: none;
+                }
+                .card {
+                    width: 100%;
+                    max-width: 420px;
+                    padding: 40px 28px;
+                }
+                .card img {
+                    display: block;
+                    width: 96px;
+                    height: 96px;
+                    margin: 0 auto;
+                    object-fit: contain;
+                }
+                .card h1 {
+                    margin: 24px 0 8px;
+                    font-size: 1.55rem;
+                    font-weight: 600;
+                    letter-spacing: -.01em;
+                }
+                .card p {
+                    max-width: 100%;
+                    margin: 0 auto 24px;
+                    color: #6d7480;
+                    font-size: .95rem;
+                    line-height: 1.6;
+                    text-wrap: pretty;
+                }
+                .card button {
+                    padding: .65rem 1.5rem;
+                    background-color: #9EA700;
+                    color: #ffffff;
+                    border: 1px solid #9EA700;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    transition: background-color .15s ease, border-color .15s ease;
+                }
+                .card button:hover {
+                    background-color: #7C8300;
+                    border-color: #7C8300;
+                }
+                .card button:focus-visible {
+                    outline: 2px solid #7C8300;
+                    outline-offset: 2px;
+                }
+                body.cy-offline-dark {
+                    background-color: #11120e;
+                    color: #f1f2f4;
+                }
+                body.cy-offline-dark .card {
+                    background-color: #1c1e17;
+                    border-color: #2b2e24;
+                    box-shadow: none;
+                }
+                body.cy-offline-dark .card p {
+                    color: #a9ae9f;
+                }
+            </style>
+        </xpath>
+
+        <xpath expr="//div[hasclass('card')]" position="replace">
+            <div class="card">
+                <img t-attf-src="data:image/png;base64,{{cyllo_icon}}"
+                     alt="Cyllo logo"/>
+                <h1>You are offline</h1>
+                <p>Check your network connection and come back here. Cyllo will load as soon as you're back online.</p>
+                <button type="button" onclick="location.reload()">Check again</button>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="webclient_bootstrap_dark" inherit_id="web.webclient_bootstrap"
+              name="Cyllo Web dark assets">
+        <xpath expr="//t[@t-call-assets='web.assets_web_dark']" position="replace">
+            <t t-call-assets="cyllo_web.assets_backend_dark" media="screen" t-js="false"/>
+        </xpath>
+    </template>
+
+    <template id="login_layout" inherit_id="web.login_layout">
+        <xpath expr='//t[@t-call="web.frontend_layout"]' position="replace">
+            <t t-call="web.frontend_layout">
+                <t t-set="html_data" t-value="{'style': 'height: 100%;'}" />
+                <t t-set="body_classname" t-value="'bg-100'" />
+                <t t-set="no_header" t-value="True" />
+                <t t-set="no_footer" t-value="True" />
+                <section class="signup_page cy_authentication">
+                    <div class="container">
+                        <div class="wrapper">
+                            <div class="login_form_left items">
+                                <div class="login_img_wrapper">
+                                    <img src="/cyllo_web/static/src/img/cyllo_logo.png"
+                                        width="70" alt="" />
+                                </div>
+                            </div>
+                            <div class="login_form_right items">
+                                <div class="login_form_right_form">
+                                    <div class="form_heading">
+                                        <h4>Create your account.</h4>
+                                    </div>
+                                    <form class="oe_signup_form" role="form" method="post"
+                                        t-if="not message">
+                                        <input type="hidden" name="csrf_token"
+                                            t-att-value="request.csrf_token()" />
+                                        <t t-out="0" />
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </t>
+        </xpath>
+    </template>
+</odoo>

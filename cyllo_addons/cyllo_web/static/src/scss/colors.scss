@@ -1,0 +1,99 @@
+:root {
+    --cy-surface: #ffffff;
+    --cy-surface-muted: #f8f9fa;
+    --cy-surface-sunken: #f1f2f4;
+    --cy-surface-chip: #dee2e6;
+
+    --cy-text: #1f2323;
+    --cy-text-soft: #2f3437;
+    --cy-text-secondary: #495057;
+    --cy-text-muted: #6d7480;
+
+    --cy-accent: #9ea600;
+    --cy-accent-strong: #7c8300;
+    --cy-accent-text: #7c8300;
+    --cy-on-accent: #ffffff;
+
+    --cy-hover-bg: rgba(0, 0, 0, 0.05);
+    --cy-hover-bg-strong: rgba(0, 0, 0, 0.08);
+    --cy-active-bg: #ececec;
+    --cy-active-soft: color-mix(in srgb, var(--cy-accent) 16%, var(--cy-surface-muted));
+
+    --cy-icon-muted: rgba(0, 0, 0, 0.45);
+    --cy-shadow: rgba(15, 18, 25, 0.08);
+    --cy-shadow-strong: rgba(15, 18, 25, 0.18);
+
+    --cy-scrollbar-thumb: rgba(17, 24, 39, 0.28);
+    --cy-scrollbar-thumb-hover: rgba(17, 24, 39, 0.45);
+    --cy-scrollbar-thumb-active: rgba(17, 24, 39, 0.6);
+
+    --cy-navbar-bg: #ffffff;
+    --cy-navbar-text: rgba(0, 0, 0, 0.9);
+    --cy-navbar-text-hover: #000000;
+    --cy-navbar-border: transparent;
+    --cy-navbar-hover-bg: rgba(0, 0, 0, 0.06);
+    --cy-navbar-active-bg: rgba(0, 0, 0, 0.1);
+
+    --cy-tray-chip-bg: rgba(0, 0, 0, 0.08);
+    --cy-tray-chip-active-bg: rgba(0, 0, 0, 0.14);
+    --cy-tray-handle: #b4b8bd;
+
+    --cy-split-active-bg: #dcfe8d;
+    --cy-split-active-border: #dcfe8d;
+    --cy-split-active-hover-bg: color-mix(in srgb, #dcfe8d 84%, #000000);
+    --cy-split-active-text: #1f2323;
+
+    --cy-sticky-panel-bg: #ffffff;
+    --cy-sticky-surface: #ffffff;
+    --cy-sticky-surface-raised: #ffffff;
+    --cy-sticky-surface-sunken: #f1f2f4;
+    --cy-sticky-surface-sunken-hover: #e6e7ea;
+
+    --cy-sticky-text: #1f2328;
+    --cy-sticky-text-strong: #33373d;
+    --cy-sticky-text-secondary: #3f444c;
+    --cy-sticky-muted: #6d7480;
+    --cy-sticky-icon: #1f2328;
+    --cy-sticky-icon-hover: #1f2328;
+    --cy-sticky-placeholder: #9aa0a8;
+
+    --cy-sticky-line: var(--border-color, #dee2e6);
+    --cy-sticky-line-strong: #e2e4e8;
+    --cy-sticky-divider: rgba(17, 24, 39, 0.06);
+    --cy-sticky-input-border: rgba(17, 24, 39, 0.16);
+    --cy-sticky-hover-bg: rgba(17, 24, 39, 0.06);
+    --cy-sticky-shadow: rgba(15, 18, 25, 0.1);
+    --cy-sticky-shadow-card: rgba(15, 18, 25, 0.08);
+
+    --cy-sticky-accent: #9ea600;
+    --cy-sticky-accent-strong: #7c8300;
+    --cy-sticky-accent-soft: rgba(158, 166, 0, 0.12);
+    --cy-sticky-accent-border: rgba(158, 166, 0, 0.5);
+    --cy-sticky-accent-ring: rgba(158, 166, 0, 0.14);
+    --cy-sticky-on-accent: #ffffff;
+
+    --cy-sticky-save-from: #a8b100;
+    --cy-sticky-save-to: #8e9900;
+    --cy-sticky-save-hover-from: #9aa400;
+    --cy-sticky-save-hover-to: #7f8900;
+    --cy-sticky-save-shadow: rgba(124, 131, 0, 0.35);
+
+    --cy-sticky-edit-bg: rgba(255, 255, 255, 0.6);
+    --cy-sticky-edit-bg-hover: #ffffff;
+    --cy-sticky-edit-text: #454b53;
+    --cy-sticky-field-bg: rgba(255, 255, 255, 0.65);
+    --cy-sticky-field-bg-focus: rgba(255, 255, 255, 0.95);
+    --cy-sticky-field-border: rgba(15, 18, 25, 0.1);
+    --cy-sticky-affordance-bg: rgba(255, 255, 255, 0.62);
+    --cy-sticky-affordance-text: #4d5259;
+    --cy-sticky-palette-ring: rgba(255, 255, 255, 0.35);
+    --cy-sticky-accent-wash: rgba(158, 166, 0, 0.08);
+    --cy-sticky-row-hover: rgba(17, 24, 39, 0.03);
+    --cy-sticky-checkbox-border: rgba(0, 0, 0, 0.3);
+    --cy-sticky-checkbox-border-hover: rgba(0, 0, 0, 0.55);
+    --cy-sticky-checkbox-bg: rgba(255, 255, 255, 0.75);
+    --cy-sticky-remove: #666666;
+    --cy-sticky-danger: #dc4b4b;
+    --cy-sticky-ghost-title: #222222;
+    --cy-sticky-ghost-desc: #555555;
+}

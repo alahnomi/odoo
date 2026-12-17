@@ -1,0 +1,8 @@
+.o_spreadsheet_dashboard_action {
+    background-color: #{$cy-dark-surface} !important;
+
+    .o_renderer .o-spreadsheet .o-grid,
+    .o_content.o_mobile_dashboard .o-mobile-figure {
+        filter: invert(1) hue-rotate(170deg) contrast(0.85) brightness(1.2);
+    }
+}

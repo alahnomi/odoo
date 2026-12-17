@@ -1,0 +1,287 @@
+.o_list_split_on {
+    >main.o_content {
+        display: flex;
+    }
+
+    >main.o_content>.o_list_renderer {
+        flex: 1 1 0%;
+        width: auto;
+        min-width: 0;
+        overflow-x: auto;
+
+        .o_data_row.o_split_view_active>td {
+            background-color: color-mix(in srgb, var(--primary) 8%, #{$o-view-background-color});
+        }
+
+        .o_data_row.o_split_view_active>td:first-child {
+            box-shadow: inset 3px 0 0 var(--primary);
+        }
+    }
+
+    >main.o_content>.o_search_panel {
+        flex: 0 0 auto;
+    }
+
+    >main.o_content> :is(.o_purchase_dashboard, .o_expense_container) {
+        display: none !important;
+    }
+
+    >main.o_content>.o_split_form_pane {
+        position: relative;
+        flex: 0 0 50%;
+        max-width: 50%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        border-inline-start: 1px solid var(--border-color);
+    }
+
+    .o_split_form_close {
+        position: absolute;
+        top: 10px;
+        inset-inline-end: 0;
+        z-index: 2;
+        color: var(--cy-icon-muted);
+        display: inline-flex;
+        align-items: center;
+        padding-block: 0;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--danger, #c9302c);
+        }
+
+        i {
+            font-size: 28px;
+            line-height: 1;
+        }
+    }
+
+    .o_split_form_pane_body {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+
+
+        >.o_view_controller {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+    }
+
+    .o_form_renderer {
+        flex-flow: column nowrap !important;
+        height: auto !important;
+        max-height: 100%;
+
+        .o_form_sheet_bg:has(+ .o-mail-Form-chatter) {
+            --formView-sheetBg-padding-right: var(--formView-sheetBg-padding-x, 32px);
+        }
+
+        .o-mail-ChatterContainer:not(.o-aside) {
+            border-left: 0;
+        }
+    }
+}
+
+.o_split_form_pane {
+    container-type: inline-size;
+    container-name: split-form;
+
+    .o_control_panel_navigation {
+        margin-inline-end: 40px;
+    }
+
+    .o_control_panel .o_control_panel_main {
+        row-gap: 8px !important;
+    }
+
+    .o_control_panel_main_buttons {
+        max-width: 100cqw;
+    }
+}
+
+@container split-form (max-width: 991.98px) {
+
+    .o_form_view .o_group>[class*="col-lg-"] {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .o_form_view .o_form_sheet {
+        padding-inline: #{"min(var(--formView-sheet-padding-x), #{map-get($spacers, 3)})"};
+ padding-block: #{"min(var(--formView-sheet-padding-y), #{map-get($spacers, 3)})"};
+
+    }
+}
+
+@container split-form (max-width: 767.98px) {
+
+    .o_form_view {
+        .o_form_label:not(.o_invisible_modifier) {
+            padding-bottom: 4px;
+        }
+
+        .o_group {
+            margin-top: 0;
+
+            .o_inner_group {
+                margin-bottom: 0 !important;
+
+                &:last-child {
+                    margin-bottom: map-get($spacers, 3) !important;
+                }
+            }
+        }
+
+        .o_form_statusbar .o_field_widget:first-child:last-child {
+            width: 100%;
+        }
+
+        .btn-add-record {
+            margin-left: 0 !important;
+            margin-bottom: 10px !important;
+        }
+
+        button.btn.o_external_button.fa {
+            padding-right: 0 !important;
+        }
+
+        .oe_inline.o_field_widget.o_field_many2one {
+            width: 100% !important;
+        }
+    }
+}
+
+@container split-form (max-width: 575.98px) {
+
+    .o_form_view {
+        .o_inner_group {
+            --fieldWidget-margin-bottom: 0;
+
+            grid-template-columns: minmax(0, 1fr);
+            margin-bottom: $o-form-spacing-unit * 4;
+            row-gap: 0;
+
+            .o_cell {
+                max-width: 100%;
+
+                &.o_wrap_label {
+                    line-height: $o-label-font-size-factor;
+                }
+
+                .o_field_widget {
+                    &:not(.o_field_boolean) {
+                        width: 100%;
+                    }
+
+                    &.o_field_boolean {
+                        margin-right: 0;
+                    }
+                }
+
+                .o_input_dropdown {
+                    width: auto;
+                    max-width: 100%;
+                }
+            }
+
+            .o_cell.mb-sm-0,
+            .o_wrap_field_boolean.mb-sm-0 {
+                margin-bottom: 1rem !important;
+            }
+        }
+
+        .o_form_editable .o_inner_group {
+
+            .o_address_type,
+            .o_address_format {
+                --fieldWidget-margin-bottom: #{$o-form-spacing-unit * 2};
+            }
+        }
+
+        .oe_title {
+            max-width: 100%;
+        }
+
+        .o_field_text.oe_inline {
+            width: 100% !important;
+        }
+
+        .o_checkbox_optional_field {
+            .o_field_boolean {
+                order: -1;
+            }
+
+            .o_field_boolean+div {
+                width: 100%;
+            }
+        }
+
+        .o_wrap_field_boolean.d-sm-contents {
+            display: flex !important;
+        }
+
+        .o_wrap_field_boolean .o_wrap_input.order-sm-0 {
+            order: -1 !important;
+        }
+    }
+}
+
+@container split-form (max-width: 991.98px) {
+    .o_split_form_pane .o-form-buttonbox {
+        width: auto !important;
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+
+        .oe_stat_button {
+            flex: 0 0 auto;
+            min-width: 7.5em;
+            max-width: 100%;
+        }
+
+        .oe_stat_button:has(> .o_button_more) {
+            flex: 0 0 auto;
+            min-width: 0;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_list_split_on>main.o_content>.o_split_form_pane {
+        display: none;
+    }
+}
+
+
+.o_list_split_toggle {
+    color: var(--cy-text);
+
+    &::before {
+        content: "\ee8d";
+    }
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--cy-hover-bg-strong);
+    }
+
+    &:focus-visible {
+        outline: 1px solid currentcolor;
+    }
+
+    &.o_list_split_active {
+        color: var(--cy-split-active-text);
+        background-color: var(--cy-split-active-bg);
+        border-color: var(--cy-split-active-border);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--cy-split-active-hover-bg);
+            border-color: var(--cy-split-active-hover-bg);
+        }
+    }
+}

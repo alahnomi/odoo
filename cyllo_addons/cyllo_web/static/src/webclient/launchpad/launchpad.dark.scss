@@ -1,0 +1,8 @@
+.cy_launchpad {
+    --cy-launchpad-bg: #{$cy-dark-bg};
+    --cy-launchpad-dot: #{$cy-dark-surface-muted};
+    --cy-launchpad-tile-bg: #{$cy-dark-surface-muted};
+    --cy-launchpad-tile-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    --cy-launchpad-tile-shadow-hover: 0 6px 14px rgba(0, 0, 0, 0.6);
+    --cy-launchpad-text: #d7dae0;
+}

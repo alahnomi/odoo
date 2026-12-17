@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<t t-name="LinesHeaderPartnerLedger">
+    <t t-set="partner_ledger_total" t-value="this.props.partner_ledger_total"/>
+    <tr class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc cy_accounting_report_hover_show" t-on-click="this.onClickHeader">
+        <th>
+            <div class="ms-3">
+                <div class="cy_accounting_report_cursor_pointer header o_heading">
+                    <div class="d-flex justify-content-left">
+                        <span class="me-2">
+                            <i class="fa" t-att-class="this.state.show_lines ? 'fa-caret-down' : 'fa-caret-right'"/>
+                        </span>
+                        <span t-attf-class="{{ this.state.show_lines and 'cy_accounting_report_fw_bold'}}" t-out="partner_ledger_total?.partner_name"/>
+                    </div>
+                </div>
+            </div>
+        </th>
+        <th colspan="5">
+            <!-- Journal Items Button -->
+            <button class="btn btn-outline-primary btn-sm me-1 mt-1 mb-1"
+                    t-on-click="()=> this.goToJournalItem(partner_ledger_total?.partner_id)">
+                Journal Items
+            </button>
+        </th>
+        <th/>
+        <th/>
+        <th/>
+        <th/>
+        <th/>
+        <th>
+            <span>
+                <t t-if="partner_ledger_total?.total_debit"
+                   t-out="partner_ledger_total?.currency_id"/>
+                <t t-if="partner_ledger_total?.total_debit"
+                   t-out="partner_ledger_total?.total_debit?.toFixed(2)"/>
+            </span>
+        </th>
+        <th>
+            <span>
+                <t t-if="partner_ledger_total?.total_credit"
+                   t-out="partner_ledger_total?.currency_id"/>
+                <t t-if="partner_ledger_total?.total_credit"
+                   t-out="partner_ledger_total?.total_credit"/>
+            </span>
+        </th>
+        <th/>
+        <th class="text-nowrap">
+            <span class="fw-bolder">
+                <t t-out="partner_ledger_total?.currency_id"/>
+                <t t-out="(partner_ledger_total?.total_debit - partner_ledger_total?.total_credit).toFixed(2)"/>
+            </span>
+            <sup class="cy_report_info me-1 position-relative">
+                <span t-if="this.pager.total > 100" class="cy_accounting_report_info_ques position-absolute" title="The total presented represents the cumulative sum of all move lines, inclusive of those beyond the current page of pagination.">
+                    ?
+                </span>
+            </sup>
+        </th>
+
+    </tr>
+    <t t-if="this.state.show_lines">
+        <tr t-if="this.pager.total > 100" class="cy_accounting_report_h_2_rem border-gainsboro">
+            <th colspan="12" class="border-0"/>
+            <th colspan="6" class="border-0">
+                <div class="d-flex justify-content-end p-0">
+                    <Pager total="this.pager.total"
+                           offset="this.pager.offset"
+                           limit="this.pager.limit"
+                           isEditable="false"
+                           onUpdate.bind="this.onPagerChanged"/>
+                </div>
+            </th>
+        </tr>
+        <LinesPartnerLedger move_lines="partner_ledger_total?.move_lines"
+                            currency_id="partner_ledger_total?.currency_id" ledgerId="this.props.ledgerId"
+                            openAnnotation.bind="this.props.openAnnotation" removeAnnotation.bind="this.props.removeAnnotation" saveSession="this.props.saveSession"/>
+    </t>
+</t>

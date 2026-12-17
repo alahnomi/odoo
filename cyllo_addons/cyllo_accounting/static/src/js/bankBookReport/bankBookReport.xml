@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="BankBookReport" t-inherit="AccountingReportBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('cy_accounting_report_filters_sub')]" position="inside">
+            <t t-call="BankBookFilter"/>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_table_main_view')]" position="inside">
+            <div>
+                <div class="cy_accounting_report_table_view_dfr">
+                    <div>
+                        <table class="table cy_accounting_report_table table-sm table-reports">
+                            <thead>
+                                <tr>
+                                    <th/>
+                                    <th>Journal</th>
+                                    <th>Partner</th>
+                                    <th>Reference</th>
+                                    <th>Accounting Date</th>
+                                    <th>Entry Label</th>
+                                    <th>Debit</th>
+                                    <th>Credit</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.state.accountEntries"
+                                   t-as="account"
+                                   t-key="account_index">
+                                    <ReportDropdownWithPager
+                                            parentTemplate="'commonBNKBookParent'"
+                                            childTemplate="'commonBNKBookChild'"
+                                            account="account"
+                                            accountEntries="this.state.accountEntries"
+                                            currencySymbol="this.currencySymbol"
+                                            ledgerId="this.ledgerId"
+                                            openJournal.bind="this.openJournal"
+                                            openAnnotation.bind="this.openAnnotation"
+                                            removeAnnotation.bind="this.removeAnnotation"
+                                            accountDataPage="this.state.accountEntries[account][4]"
+                                            updateMoveLines.bind="this.updateMoveLines"
+                                            callBackKey="'bankBook'"
+                                            onClickAccount.bind="this.onClickAccount"
+                                            subAccounts="this.state.openAccounts"
+                                    />
+                                </t>
+                                <tr class="cy_accounting_report_line_acc">
+                                    <th/>
+                                    <th colspan="4" class="o_heading">
+                                        Total
+                                    </th>
+                                    <th/>
+                                    <th class="o_heading">
+                                        <t t-out="this.currencySymbol"/>
+                                        <span class="mx-1" t-out="(this.state.totalDebit || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                                    </th>
+                                    <th class="o_heading">
+                                        <t t-out="this.currencySymbol"/>
+                                        <span class="mx-1" t-out="(this.state.totalCredit || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                                    </th>
+                                    <th class="o_heading">
+                                        <t t-out="this.currencySymbol"/>
+                                        <span class="mx-1" t-out="(this.state.totalBalance || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                                    </th>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+    <t t-name="commonBNKBookParent">
+        <tr t-on-click="this.onClickParent" class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+            <th class="cy_accounting_report_cursor_pointer">
+                <span class="cy_accounting_report_toggle_icon">
+                    <i t-att-class="this.caretDropdown"/>
+                </span>
+                <span class="ms-2" t-attf-class="{{ this.state.showChildren and 'cy_accounting_report_fw_bold'}}" t-out="this.props.account"/>
+            </th>
+            <th/>
+            <th/>
+            <th/>
+            <th/>
+            <th/>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="(this.props.accountEntries[this.props.account][1] || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="(this.props.accountEntries[this.props.account][2] || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                </span>
+            </th>
+            <th>
+                <strong>
+                    <span>
+                        <t t-out="this.props.currencySymbol"/>
+                        <span class="mx-1" t-out="(this.props.accountEntries[this.props.account][3] || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                    </span>
+                </strong>
+            </th>
+        </tr>
+    </t>
+    <t t-name="commonBNKBookChild">
+        <tr t-if="this.pager.total > 100" class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+            <th t-foreach="Array(7)" t-as="th" t-key="th_index"/>
+            <th colspan="6">
+                <div class="d-flex justify-content-end me-3 p-0">
+                    <Pager total="this.pager.total"
+                           offset="this.pager.offset"
+                           limit="this.pager.limit"
+                           isEditable="false"
+                           onUpdate.bind="this.onPagerChanged"/>
+                </div>
+            </th>
+        </tr>
+        <tr t-foreach="this.props.accountEntries[this.props.account][0]" t-as="entry" t-key="entry_index"
+            class="border-bottom border-gainsboro cy_accounting_report_line_acc">
+            <th>
+                <span class="d-flex gap-2">
+                    <span class="mx-1" t-out="entry.move_name"/>
+                    <t t-set="annotation"
+                       t-value="entry.annotations and entry.annotations.hasOwnProperty(this.props.ledgerId) ? entry.annotations[this.props.ledgerId] : ''"/>
+                    <Dropdown>
+                        <button class="btn p-0 cy_accounting_report_border_unset_button">
+                            <span class="mx-2 fa fa-caret-down"/>
+                        </button>
+                        <t t-set-slot="content">
+                        <DropdownItem onSelected="() => this.props.openJournal(entry.move_id[0], entry.move_id[1])">
+                            View Entry
+                        </DropdownItem>
+                        <DropdownItem
+                                onSelected="() => this.props.openAnnotation(entry.id, annotation, entry.account_id[1])">
+                            Annotation
+                        </DropdownItem>
+                        </t>
+                    </Dropdown>
+                    <div t-on-click="() => this.props.openAnnotation(entry.id, annotation, entry.account_id[1])"
+                         t-if="annotation" class="mx-2 cy_accounting_report_cursor_pointer position-relative">
+                        <div class="cy_accounting_report_annotation_tooltip">
+                            <span class="ri-ball-pen-line"/>
+                        </div>
+                        <div class="cy_accounting_report_annotation_tooltip_content justify-content-around modal_background position-absolute"
+                             t-out="annotation"/>
+                    </div>
+                    <div class="mx-1 cy_accounting_report_delete_on_h_show ri-delete-bin-6-line cy_accounting_report_on_h_red cy_accounting_report_cursor_pointer" t-if="annotation"
+                         t-on-click="() => this.props.removeAnnotation(entry.id, entry.account_id[1])"
+                         title="Remove Annotation"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <span class="mx-1" t-out="entry['journal_id'][1]"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <t t-if="entry['partner_id']">
+                        <span class="mx-1" t-out="entry['partner_id'][1]"/>
+                    </t>
+                </span>
+            </th>
+            <th/>
+            <th>
+                <span>
+                    <span class="mx-1" t-out="entry.date"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <span class="mx-1" t-out="entry.name"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="(entry.debit || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="(entry.credit || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="(entry.balance || 0).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                </span>
+            </th>
+        </tr>
+    </t>
+    <t t-name="BankBookFilter">
+        <t t-call="partnerFilterInline"/>
+        <t t-call="dateRange" dateFilterTemplate="'toAndFromDateFilter'" separateAt="3"/>
+        <div class="drop accounts_filter">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-book"/>
+                    Accounts
+                    <span class="account"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" t-foreach="this.state.all_account" t-as="account"
+                              t-key="account_index" onSelected="()=> this.addFilters(account.id, 'account_ids')">
+                    <i t-if="this.filterState.account_ids.includes(account.id)" class="fa fa-check"/>
+
+                    <span class="mx-2" t-out="account.name"/>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+        <div class="drop search_Target_move">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-filter"/>
+                    Options
+                    <span class="target"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" onSelected="() => this.addFilters('draft', 'target_move')">
+                    <i t-if="this.filterState.target_move.includes('draft')" class="fa fa-check"/>
+                    <span class="mx-2">Include Draft Entries</span>
+                </DropdownItem>
+                <DropdownItem closingMode="'none'" onSelected.bind="this.toggleUnfold">
+                    <span t-if="this.state.isFolded" class="mx-2">UnFold All</span>
+                    <span t-else="" class="mx-2">Fold All</span>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+</templates>

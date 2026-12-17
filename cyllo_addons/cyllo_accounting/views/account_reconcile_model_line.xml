@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <record id="view_account_reconcile_model_form_inherit_view" model="ir.ui.view">
+        <field name="name">account.reconcile.model.inherit.view</field>
+        <field name="model">account.reconcile.model</field>
+        <field name="inherit_id" ref="account.view_account_reconcile_model_form"/>
+        <field name="priority">110</field>
+        <field name="arch" type="xml">
+             <xpath expr="//field[@name='account_id']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

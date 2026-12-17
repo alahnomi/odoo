@@ -1,0 +1,51 @@
+.o_pivot {
+    table {
+        --table-color: var(--cy-text);
+        --table-bg: transparent;
+        --table-border-color: var(--border-color);
+        --table-hover-bg: var(--cy-hover-bg);
+        --table-hover-color: var(--cy-text);
+
+        background-color: transparent;
+
+        th,
+        td {
+            border-color: var(--border-color) !important;
+            color: var(--cy-text) !important;
+        }
+
+        thead th,
+        tbody th,
+        .o_pivot_measure_row,
+        .o_pivot_origin_row,
+        .o_pivot_header_cell_closed,
+        .o_pivot_header_cell_opened {
+            background-color: var(--cy-surface-muted) !important;
+        }
+
+        thead th:hover,
+        tbody th:hover,
+        .o_pivot_measure_row:hover,
+        .o_pivot_origin_row:hover,
+        .o_pivot_header_cell_closed:hover,
+        .o_pivot_header_cell_opened:hover {
+            background-color: var(--cy-active-bg) !important;
+            color: var(--cy-text) !important;
+        }
+
+        .o_pivot_cell_value {
+            background-color: var(--cy-surface) !important;
+            color: var(--cy-text) !important;
+
+            &.o_cell_hover,
+            &:hover {
+                background-color: var(--cy-hover-bg) !important;
+            }
+        }
+
+        &.o_enable_linking .o_pivot_cell_value:not(.o_empty):hover,
+        &.o_enable_linking .o_pivot_cell_value:not(.o_empty):focus {
+            color: var(--cy-accent-strong) !important;
+        }
+    }
+}

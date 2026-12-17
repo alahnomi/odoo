@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_main_buttons')]/t[@t-call-slot='control-panel-buttons']"
+               position="after">
+            <button t-if="this.showShortcutButton" type="button"
+                    class="btn btn-secondary o_cy_shortcut_button"
+                    t-att-class="{ 'o_cy_shortcut_button_added': this.shortcutState.id }"
+                    t-att-disabled="this.shortcutState.busy"
+                    t-att-data-tooltip="this.shortcutButtonLabel"
+                    t-on-click="this.onClickShortcut">
+                <i t-if="this.shortcutState.busy" class="fa fa-circle-o-notch fa-spin" role="img"/>
+                <i t-elif="this.shortcutState.id" class="ri-folder-reduce-line" role="img"/>
+                <i t-else="" class="ri-folder-add-line" role="img"/>
+                <t t-out="this.shortcutButtonLabel"/>
+            </button>
+        </xpath>
+    </t>
+
+</templates>

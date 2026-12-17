@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+     <t t-name="LinesPartnerLedger">
+         <t t-foreach="this.props.move_lines" t-as="move_line" t-key="move_line_index">
+             <tr class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+                    <th colspan="6">
+                        <span class="d-flex gap-2">
+                            <th>
+                        <span class="mx-3">
+                            <t t-out="move_line.move_name"/>
+                        </span>
+                    </th>
+                            <t t-set="annotation"
+                               t-value="move_line.annotations and move_line.annotations.hasOwnProperty(this.props.ledgerId) ? move_line.annotations[this.props.ledgerId] : ''"/>
+                            <Dropdown>
+                        <button class="btn p-0 cy_accounting_report_border_unset_button">
+                            <span class="mx-2 fa fa-caret-down"/>
+                        </button>
+                        <t t-set-slot="content">
+                                <DropdownItem onSelected="() => this.goToJournalEntry(move_line.move_id)">
+                            View Entry
+                        </DropdownItem>
+                                <DropdownItem
+                                        onSelected="() => this.props.openAnnotation(move_line.id,annotation, move_line.partner_id)">
+                            Annotation
+                        </DropdownItem>
+                        </t>
+                    </Dropdown>
+                            <div t-on-click="() => this.props.openAnnotation(move_line.id,annotation, move_line.partner_id)"
+                                 t-if="annotation" class="mx-2 cy_accounting_report_cursor_pointer">
+                        <div class="cy_accounting_report_annotation_tooltip">
+                            <span class="ri-ball-pen-line"/>
+                        </div>
+                                <div class="cy_accounting_report_annotation_tooltip_content justify-content-around modal_background"
+                                     t-out="annotation"/>
+                    </div>
+                            <div class="mx-1 cy_accounting_report_delete_on_h_show ri-delete-bin-6-line cy_accounting_report_on_h_red cy_accounting_report_cursor_pointer"
+                                 t-if="annotation"
+                                 t-on-click="() => this.props.removeAnnotation(move_line.id, move_line.partner_id)"/>
+                        </span>
+                    </th>
+                 <th>
+                        <span>
+                            <t t-out="move_line.jrnl"/>
+                        </span>
+                    </th>
+                 <th>
+                        <span>
+                            <t t-out="move_line.code"/>
+                        </span>
+                    </th>
+                 <th>
+                        <span>
+                            <t t-if="move_line.date" t-out="move_line.date"/>
+                        </span>
+                    </th>
+                 <th>
+                        <span t-if="move_line.date_maturity">
+                            <t t-out="move_line.date_maturity"/>
+                        </span>
+                    </th>
+                 <th>
+                     <span>
+                            <t t-if="move_line.matching_number" t-out="move_line.matching_number"/>
+                     </span>
+                 </th>
+                 <th>
+                        <span>
+                            <t t-if="move_line.debit" t-out="this.props.currency_id"/>
+                            <t t-if="move_line.debit" t-out="move_line.debit"/>
+                        </span>
+                    </th>
+                 <th>
+                        <span>
+                            <t t-if="move_line.credit" t-out="this.props.currency_id"/>
+                            <t t-if="move_line.credit" t-out="move_line.credit"/>
+                        </span>
+                    </th>
+                 <th>
+                        <span>
+                            <t t-if="move_line.amount_currency" t-out="move_line.currency_symbol"/>
+                            <t t-if="move_line.amount_currency" t-out="move_line.amount_currency"/>
+                        </span>
+                    </th>
+                    <th/>
+                </tr>
+        </t>
+     </t>
+</templates>

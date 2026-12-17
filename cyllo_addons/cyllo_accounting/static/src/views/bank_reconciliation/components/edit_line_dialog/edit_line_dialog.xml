@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_accounting.EditLineDialog" owl="1">
+        <Dialog title="this.title" size="'md'">
+            <div class="o_bank_reconciliation_edit_line d-flex flex-column gap-3">
+                <div class="alert alert-info py-2 mb-0" t-if="this.isInvoiceMatch">
+                    This row is matched to an invoice/bill/payment - only the
+                    applied amount can be changed here. Reducing it will park
+                    the difference as an open balance.
+                </div>
+                <div>
+                    <label class="form-label fw-bold">Account</label>
+                    <Many2XAutocomplete t-if="!this.isInvoiceMatch"
+                                        resModel="'account.account'"
+                                        getDomain="() => []"
+                                        update.bind="this.onUpdateAccount"
+                                        value="this.accountValue"
+                                        placeholder="'Select an account'"
+                                        fieldString="'Account'"
+                                        activeActions="{}"/>
+                    <div t-else="" class="o_input text-muted"><t t-out="this.accountValue"/></div>
+                </div>
+                <div>
+                    <label class="form-label fw-bold">Partner</label>
+                    <Many2XAutocomplete t-if="!this.isInvoiceMatch"
+                                        resModel="'res.partner'"
+                                        getDomain="() => []"
+                                        update.bind="this.onUpdatePartner"
+                                        value="this.partnerValue"
+                                        placeholder="'Select a partner'"
+                                        fieldString="'Partner'"
+                                        activeActions="{}"/>
+                    <div t-else="" class="o_input text-muted"><t t-out="this.partnerValue"/></div>
+                </div>
+                <div>
+                    <label class="form-label fw-bold">Amount</label>
+                    <input type="number"
+                           class="o_input"
+                           t-att-value="this.state.amount"
+                           t-on-change="this.onChangeAmount"
+                           step="0.01"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary"
+                        t-att-disabled="this.state.isSaving"
+                        t-on-click="this.onConfirm">
+                    Save
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

@@ -1,0 +1,1724 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_accounting
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-12-13 09:08+0000\n"
+"PO-Revision-Date: 2023-12-13 09:08+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_payment.py:0
+#, python-format
+msgid ""
+"\n"
+"There are already some invoice lines.First remove the lines"
+msgstr ""
+"\n"
+"Il y a déjà des lignes de facture."
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#, python-format
+msgid "%s: Depreciation"
+msgstr "%s: Dépréciation"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__account_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__account_id
+msgid "Account"
+msgstr "Compte"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_asset_asset
+msgid "Account Asset"
+msgstr "Actif de compte"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_asset_modify
+msgid "Account Asset Modify"
+msgstr "Asset de compte Modifier"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_asset_type
+msgid "Account Asset Type"
+msgstr "Type d'actif de compte"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Account for deferred expense"
+msgstr "Compte des dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Account for deferred revenue"
+msgstr "Compte des revenus différés"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Account for recognizing the expense"
+msgstr "Tenir compte de la reconnaissance des dépenses"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Account for recognizing the revenue"
+msgstr "Compte pour la reconnaissance des revenus"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_needaction
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_needaction
+msgid "Action Needed"
+msgstr "Action nécessaire"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__active
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_ids
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Décoration d'exception d'activité"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_state
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_state
+msgid "Activity State"
+msgstr "État d'activité"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône de type d'activité"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/wizard/account_asset_modify.py:0
+#, python-format
+msgid "All revenues are posted"
+msgstr "Tous les revenus sont affichés"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_asset.py:0
+#, python-format
+msgid "All the lines must be posted"
+msgstr "Toutes les lignes doivent être affichées"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_asset.py:0
+#, python-format
+msgid "All the lines should be from the same account"
+msgstr "Toutes les lignes doivent provenir du même compte"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__pay_amount
+msgid "Amount Due"
+msgstr "Montant dû"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__asset_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_id
+msgid "Asset"
+msgstr "Actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_amount
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_amount
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_amount
+msgid "Asset Amount"
+msgstr "Montant des actifs"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__asset_type
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_type
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_type
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_type
+msgid "Asset Type"
+msgstr "Type d'actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_days
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_days
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_days
+msgid "Asset days"
+msgstr "Jours d'actifs"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__name
+msgid "Asset name"
+msgstr "Nom de l'actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__name
+msgid "Asset type"
+msgstr "Type d'actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_ids
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_ids
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move_line__asset_ids
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_ids
+msgid "Assets"
+msgstr "Actifs"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_modify_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__state__cancel
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__check_increment
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__check_increment
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__check_increment
+msgid "Check Increment move"
+msgstr "Vérifier le mouvement de l'incrément"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__state__close
+msgid "Closed"
+msgstr "Fermé"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__company_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__company_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__company_id
+msgid "Company"
+msgstr "Entreprise"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__computation_method
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__computation_method
+msgid "Computation Method"
+msgstr "Méthode de calcul"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Compute"
+msgstr "Calculer"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_payment_form
+msgid "Confirm"
+msgstr "Confirmer"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__computation_method__constant_period
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_type__computation_method__constant_period
+msgid "Constant Period"
+msgstr "Période constante"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__create_from_payment
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__create_from_payment
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__create_from_payment
+msgid "Create Move From Payment"
+msgstr "Créer un déménagement du paiement"
+
+#. module: cyllo_accounting
+#: model_terms:ir.actions.act_window,help:cyllo_accounting.action_view_deferred_expenses
+msgid "Create new deferred expense"
+msgstr "Créer de nouvelles dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.actions.act_window,help:cyllo_accounting.action_view_deferred_expense_types
+msgid "Create new deferred expense type"
+msgstr "Créer un nouveau type de dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.actions.act_window,help:cyllo_accounting.action_view_deferred_revenues
+msgid "Create new deferred revenue"
+msgstr "Créer de nouveaux revenus différés"
+
+#. module: cyllo_accounting
+#: model_terms:ir.actions.act_window,help:cyllo_accounting.action_view_deferred_revenue_types
+msgid "Create new deferred revenue type"
+msgstr "Créer un nouveau type de revenus différés"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__create_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__create_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__create_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__create_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__create_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__create_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__create_date
+msgid "Created on"
+msgstr "Créé sur"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__cum_residual_amount
+msgid "Cumulative Amount"
+msgstr "Montant cumulatif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__currency_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__currency_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__currency_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__computation_method__daily_compute
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_type__computation_method__daily_compute
+msgid "Daily Computation"
+msgstr "Calcul quotidien"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__date
+msgid "Date"
+msgstr "Date"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_end_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_end_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_end_date
+msgid "Date of asset"
+msgstr "Date d'actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__asset_type__expense
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_type__type__expense
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_move_line__move_asset_type__expense
+msgid "Deferred Expense"
+msgstr "Dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Deferred Expense Account"
+msgstr "Compte de dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_search
+msgid "Deferred Expense Type"
+msgstr "Type de dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_tree
+msgid "Deferred Expense Types"
+msgstr "Types de dépenses différées"
+
+#. module: cyllo_accounting
+#: model:ir.actions.act_window,name:cyllo_accounting.action_view_deferred_expense_types
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_form
+msgid "Deferred Expense types"
+msgstr "Types de dépenses différées"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#: model:ir.actions.act_window,name:cyllo_accounting.action_view_deferred_expenses
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_move_form
+#, python-format
+msgid "Deferred Expenses"
+msgstr "Dépenses différées"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__asset_type__revenue
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_type__type__revenue
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_move_line__move_asset_type__revenue
+msgid "Deferred Revenue"
+msgstr "Revenus reportés"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Deferred Revenue Account"
+msgstr "Compte de revenus différé"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_search
+msgid "Deferred Revenue Type"
+msgstr "Type de revenus différé"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_tree
+msgid "Deferred Revenue Types"
+msgstr "Types de revenus différés"
+
+#. module: cyllo_accounting
+#: model:ir.actions.act_window,name:cyllo_accounting.action_view_deferred_revenue_types
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_form
+msgid "Deferred Revenue types"
+msgstr "Types de revenus différés"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#: model:ir.actions.act_window,name:cyllo_accounting.action_view_deferred_revenues
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_move_form
+#, python-format
+msgid "Deferred Revenues"
+msgstr "Revenus reportés"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_tree
+msgid "Deferred expense"
+msgstr "Dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Deferred expense name"
+msgstr "Nom des dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Deferred expense type"
+msgstr "Type de dépenses différées"
+
+#. module: cyllo_accounting
+#: model:ir.ui.menu,name:cyllo_accounting.menu_deferred_expense_types
+msgid "Deferred expense types"
+msgstr "Types de dépenses différées"
+
+#. module: cyllo_accounting
+#: model:ir.ui.menu,name:cyllo_accounting.menu_deferred_expenses
+msgid "Deferred expenses"
+msgstr "Dépenses différées"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_tree
+msgid "Deferred revenue"
+msgstr "Revenus reportés"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Deferred revenue name"
+msgstr "Nom des revenus différés"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Deferred revenue type"
+msgstr "Type de revenus différé"
+
+#. module: cyllo_accounting
+#: model:ir.ui.menu,name:cyllo_accounting.menu_deferred_revenue_types
+msgid "Deferred revenue types"
+msgstr "Types de revenus différés"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move_line__asset
+msgid "Deferred revenue/expense"
+msgstr "Revenus / dépenses différées"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move_line__asset_type_id
+msgid "Deferred revenue/expense type"
+msgstr "Type de revenus / dépenses différées"
+
+#. module: cyllo_accounting
+#: model:ir.ui.menu,name:cyllo_accounting.menu_deferred_revenues
+msgid "Deferred revenues"
+msgstr "Revenus reportés"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__depreciation_move_ids
+msgid "Depreciation Lines"
+msgstr "Lignes d'amortissement"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__display_name
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__display_name
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__display_name
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__display_name
+msgid "Display Name"
+msgstr "Afficher un nom"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__state__done
+msgid "Done"
+msgstr "Fait"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__state__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__number_of_entries
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__number_of_entries
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__number_of_entries
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_modify_form
+msgid "Duration"
+msgstr "Durée"
+
+#. module: cyllo_accounting
+#. odoo-javascript
+#: code:addons/cyllo_accounting/static/src/js/relational_utils.js:0
+#, python-format
+msgid "Error"
+msgstr "Erreur"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Expense"
+msgstr "Frais"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__expense_account_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__expense_account_id
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Expense Account"
+msgstr "Compte de dépenses"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Expense Board"
+msgstr "Commission des dépenses"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Expense Date"
+msgstr "Date de dépense"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__first_recognition_date
+msgid "First Recognition Date"
+msgstr "Première date de reconnaissance"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_follower_ids
+msgid "Followers"
+msgstr "Suiveurs"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Suiveurs (partenaires)"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__activity_type_icon
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône géniale de police, par exempleFA-TASS"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/wizard/account_asset_modify.py:0
+#, python-format
+msgid ""
+"For Keeping the audit trail, you cannot delete the journal entries once they"
+" have been posted.Instead, you can cancel the journal entry"
+msgstr ""
+"Pour garder la piste d'audit, vous ne pouvez pas supprimer les entrées du "
+"journal une fois qu'elles ont été publiées."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_bank_statement_line__residual_amount
+#: model:ir.model.fields,help:cyllo_accounting.field_account_move__residual_amount
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment__residual_amount
+msgid "For changing the amount residual"
+msgstr "Pour changer le montant résiduel"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__modify_value
+msgid "Gross Increase Value"
+msgstr "Valeur de l'augmentation brute"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_search
+msgid "Group By..."
+msgstr "Par groupe..."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__has_message
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__id
+msgid "ID"
+msgstr "IDENTIFIANT"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__message_needaction
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "S'il est vérifié, les nouveaux messages nécessitent votre attention."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__message_has_error
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__message_has_error
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "S'il est vérifié, certains messages ont une erreur de livraison."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment__multi_invoice_payment
+msgid "If it is true then can choose multiple invoices for payment"
+msgstr "S'il est vrai, peut choisir plusieurs factures pour le paiement"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__move_id
+msgid "Invoice"
+msgstr "Facture"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__payment_line_ids
+msgid "Invoices"
+msgstr "Factures"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_is_follower
+msgid "Is Follower"
+msgstr "Est suiveur"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__journal_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__journal_id
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_expense_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_search
+msgid "Journal"
+msgstr "Journal"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_asset.py:0
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+#, python-format
+msgid "Journal Entries"
+msgstr "Entrées du journal"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_move
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Journal Entry"
+msgstr "Journal Entrée"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_move_line
+msgid "Journal Item"
+msgstr "Article de journal"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__invoice_line_ids
+msgid "Journal Items"
+msgstr "Articles de journal"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#, python-format
+msgid ""
+"Journal Items of {account} should have a label in order to generate an asset"
+msgstr ""
+"Les éléments du journal de {account} devraient avoir une étiquette afin de "
+"générer un actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__journal_id
+msgid "Journal for this type"
+msgstr "Journal pour ce type"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__write_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__write_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__write_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__write_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__write_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__write_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_payment_form
+msgid "Lines"
+msgstr "Lignes"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_main_attachment_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Attachement principal"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_has_error
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur de livraison de messages"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_ids
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_ids
+msgid "Messages"
+msgstr "messages"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_modify_form
+msgid "Modify"
+msgstr "Modifier"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Modify Expense"
+msgstr "Modifier les dépenses"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Modify Revenue"
+msgstr "Modifier les revenus"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__period__1
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_modify__period__1
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_type__period__1
+msgid "Months"
+msgstr "Mois"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__move_ids
+msgid "Move"
+msgstr "Se déplacer"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move_line__move_asset_type
+msgid "Move Asset Type"
+msgstr "Déplacer le type d'actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move_line__multi_invoice_payment
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__multi_invoice_payment
+msgid "Multi Invoice Payment"
+msgstr "Paiement multi-factures"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Ma date limite d'activité"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__name
+msgid "Name of the asset type"
+msgstr "Nom du type d'actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Date limite d'activité suivante"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_summary
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de l'activité suivante"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type d'activité suivante"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__computation_method__no_prorata
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_type__computation_method__no_prorata
+msgid "No Prorata"
+msgstr "Pas de proine"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__not_depreciable_value
+msgid "Not Depreciable Value"
+msgstr "Valeur non dépréciable"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__entries_count
+msgid "Number of entries"
+msgstr "Nombre d'entrées"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur de livraison"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__original_value
+msgid "Original Value"
+msgstr "Valeur d'origine"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__paid_amount
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_payment_form
+msgid "Paid Amount"
+msgstr "Montant payé"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment_line__paid_amount
+msgid "Paid amount from payment"
+msgstr "Montant payant du paiement"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__partner_id
+msgid "Partner"
+msgstr "Partenaire"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment_line__partner_id
+msgid "Partner of corresponding Invoice"
+msgstr "Partenaire de la facture correspondante"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_payment_form
+msgid "Pay Amount"
+msgstr "Montant"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment_line__pay_amount
+msgid "Pay amount from Invoice"
+msgstr "Montage de la facture"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_payment_line
+msgid "Payment Item"
+msgstr "Article de paiement"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__payment_id
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment_line__payment_id
+msgid "Payment Reference"
+msgstr "Référence de paiement"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment__payment_line_ids
+msgid "Payment lines"
+msgstr "Lignes de paiement"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/wizard/account_payment_register.py:0
+#: model:ir.model,name:cyllo_accounting.model_account_payment
+#, python-format
+msgid "Payments"
+msgstr "Paiements"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__period
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__period
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__period
+msgid "Period"
+msgstr "Période"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__prorata_date
+msgid "Prorata Date"
+msgstr "Données prorata"
+
+#. module: cyllo_accounting
+#: model:ir.actions.act_window,name:cyllo_accounting.action_view_account_asset_modify
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_modify_form
+msgid "Re-evaluate"
+msgstr "Réévaluer"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__name
+msgid "Reason"
+msgstr "Raison"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Recognized expense"
+msgstr "Dépenses reconnues"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Recognized revenue"
+msgstr "Revenus reconnus"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_payment_register
+msgid "Register Payment"
+msgstr "Enregistrer un paiement"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+msgid "Related Expenses"
+msgstr "Dépenses connexes"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Related Sales"
+msgstr "Ventes connexes"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__total_residual
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__total_residual
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__total_residual
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Residual"
+msgstr "Résiduel"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_residual_amount
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_residual_amount
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_residual_amount
+msgid "Residual Amount"
+msgstr "Montant résiduel"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__residual_value
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_modify__residual_value
+msgid "Residual Value"
+msgstr "Valeur résiduelle"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_asset.py:0
+#: code:addons/cyllo_accounting/wizard/account_asset_modify.py:0
+#, python-format
+msgid "Residual value should be greater than zero"
+msgstr "La valeur résiduelle doit être supérieure à zéro"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Revenue"
+msgstr "Revenu"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_type_deferred_revenue_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Revenue Account"
+msgstr "Compte de revenus"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Revenue Board"
+msgstr "Conseil des revenus"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Revenue Date"
+msgstr "Date de revenus"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__state__running
+msgid "Running"
+msgstr "En cours d'exécution"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur de livraison SMS"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_asset.py:0
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+#, python-format
+msgid "Save Template"
+msgstr "Enregistrer le modèle"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__asset_type_id
+#: model:ir.model.fields,help:cyllo_accounting.field_account_move_line__asset_type_id
+msgid "Select Asset Type"
+msgstr "Sélectionner le type d'actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment__move_ids
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment_line__move_id
+msgid "Select Invoices"
+msgstr "Sélectionner les factures"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__set_asset_move
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__set_asset_move
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__set_asset_move
+msgid "Set Asset Move"
+msgstr "Définir le mouvement de l'actif"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_expense_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_asset_deferred_revenue_form
+msgid "Set to Running"
+msgstr "Réglé sur la course"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__state
+msgid "Status"
+msgstr "Statut"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__activity_state
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut basé sur les activités\n"
+"En retard: la date d'échéance est déjà adoptée\n"
+"Aujourd'hui: la date d'activité est aujourd'hui\n"
+"Planifié: activités futures."
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_asset.py:0
+#, python-format
+msgid ""
+"The amount you have entered does not match the Related Purchase's value "
+msgstr ""
+"Le montant que vous avez saisi ne correspond pas à la valeur de l'achat connexe"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__number_of_entries
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_modify__number_of_entries
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__number_of_entries
+msgid "The number of entries"
+msgstr "Le nombre d'entrées"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__period
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_modify__period
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__period
+msgid "The time between the entries"
+msgstr "Le temps entre les entrées"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment_line__total_amount
+msgid "Total Amount"
+msgstr "Montant total"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__total_invoice_amount
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment__total_invoice_amount
+msgid "Total Invoice Amount"
+msgstr "Montant total de facture"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_payment_form
+msgid "Total Paid"
+msgstr "Total payé"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment_line__total_amount
+msgid "Total amount from Invoice"
+msgstr "Montant total de la facture"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__total_value
+msgid "Total depreciable Value"
+msgstr "Valeur amortissable totale"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__purchase_value
+msgid "Total purchase value"
+msgstr "Valeur d'achat total"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_payment_form
+msgid "Total to Pay"
+msgstr "Le total à payer"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__type
+msgid "Type"
+msgstr "Taper"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type de l'activité d'exception enregistrée."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_type__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site Web"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__website_message_ids
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_type__website_message_ids
+msgid "Website communication history"
+msgstr "Historique de communication du site Web"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_asset_asset__state
+msgid ""
+"When it is created, the status is 'Draft'.\n"
+"If the it is confirmed, the status in 'Running' and the lines can be posted.\n"
+"You can close it\n"
+msgstr ""
+"Lorsqu'il est créé, le statut est 'brouillon'.\n"
+"Si il est confirmé, le statut en «course» et les lignes peuvent être affichés.\n"
+"Vous pouvez le fermer\n"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_asset__period__12
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_modify__period__12
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_asset_type__period__12
+msgid "Years"
+msgstr "Ans"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_asset.py:0
+#, python-format
+msgid "You cannot delete a document that is in %s state."
+msgstr "Vous ne pouvez pas supprimer un document qui est dans% s."
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_asset.py:0
+#, python-format
+msgid ""
+"You cannot delete a record linked to posted entries.\n"
+"You can cancel the linked journal entries."
+msgstr ""
+"Vous ne pouvez pas supprimer un enregistrement lié aux entrées publiées.\n"
+"Vous pouvez annuler les entrées de journal liées."
+
+#. module: cyllo_accounting
+#. odoo-javascript
+#: code:addons/cyllo_accounting/static/src/js/relational_utils.js:0
+#, python-format
+msgid "You cannot register payment for draft journal entries"
+msgstr ""
+"Vous ne pouvez pas enregistrer le paiement pour les inscriptions à la rédaction du journal"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#, python-format
+msgid "You cannot reset to draft, The related asset is already posted"
+msgstr ""
+"Vous ne pouvez pas réinitialiser avec le projet, l'actif connexe est déjà affiché"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__asset_count
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__asset_count
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__asset_count
+msgid "asset Moves"
+msgstr "actif se déplace"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_asset_asset__asset_type_id
+msgid "asset type"
+msgstr "type d'actif"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_move_line__asset
+msgid "create deferred revenue/expense based on the move"
+msgstr "Créer des revenus / dépenses différées en fonction de la décision"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment_line__currency_id
+msgid "currency of corresponding Invoice"
+msgstr "devise de facture correspondante"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_asset_modify_form
+msgid "in"
+msgstr "dans"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__residual_amount
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__residual_amount
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__residual_amount
+msgid "residual"
+msgstr "résiduel"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_fiscal_year
+msgid "Account Fiscal Year"
+msgstr "Compte exercice"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_needaction
+msgid "Action Needed"
+msgstr "Action nécessaire"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_fiscal_year_close_form
+msgid "All the periods in this fiscal year will be closed"
+msgstr "Toutes les périodes de cet exercice seront fermées"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_fiscal_year_close_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: cyllo_accounting
+#: model:ir.actions.server,name:cyllo_accounting.model_account_fiscal_year_period_action_close_periods
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_form
+msgid "Close"
+msgstr "Fermer"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__all_periods
+msgid "Close All Periods"
+msgstr "Fermez toutes les périodes"
+
+#. module: cyllo_accounting
+#: model:ir.actions.act_window,name:cyllo_accounting.action_view_close_fiscal_year
+msgid "Close Fiscal Year"
+msgstr "Exercice fermé"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_fiscal_year_close
+msgid "Close fiscal year"
+msgstr "Exercice fermé"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_fiscal_year_close__end_period
+msgid "Close until this Month Period"
+msgstr "Fermer jusqu'à ce mois"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_fiscal_year__state__close
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_fiscal_year_period__state__close
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_search
+msgid "Closed"
+msgstr "Fermé"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__company_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__company_id
+msgid "Company"
+msgstr "Entreprise"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_fiscal_year_close_form
+msgid "Confirm"
+msgstr "Confirmer"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#, python-format
+msgid "Create Fiscal Year"
+msgstr "Créer l'exercice"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#, python-format
+msgid "Create Period"
+msgstr "Créer des règles"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_form
+msgid "Create Periods"
+msgstr "Créer des périodes"
+
+#. module: cyllo_accounting
+#: model_terms:ir.actions.act_window,help:cyllo_accounting.action_view_fiscal_years
+msgid "Create new fiscal year"
+msgstr "Créer un nouvel exercice"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__create_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__create_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__create_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__create_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__create_date
+msgid "Created on"
+msgstr "Créé sur"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__display_name
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__display_name
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__display_name
+msgid "Display Name"
+msgstr "Afficher un nom"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_fiscal_year__state__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__end_date
+msgid "End Date"
+msgstr "Date de fin"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year__end_date
+msgid "End date for the fiscal year"
+msgstr "Date de fin pour l'exercice"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#, python-format
+msgid "First Open the Fiscal Year"
+msgstr "Ouvrez d'abord l'exercice"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__fiscal_year_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__name
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__fiscal_year_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__fiscal_year_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__fiscal_year_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__fiscal_year_id
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_move_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_search
+msgid "Fiscal Year"
+msgstr "Exercice fiscal"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_fiscal_year_period
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_search
+msgid "Fiscal Year Period"
+msgstr "Période d'exercice"
+
+#. module: cyllo_accounting
+#: model:ir.actions.act_window,name:cyllo_accounting.action_view_periods
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_tree
+msgid "Fiscal Year Periods"
+msgstr "Périodes d'exercice"
+
+#. module: cyllo_accounting
+#: model:ir.actions.act_window,name:cyllo_accounting.action_view_fiscal_years
+#: model:ir.ui.menu,name:cyllo_accounting.menu_fiscal_years
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_tree
+msgid "Fiscal Years"
+msgstr "Exercice"
+
+#. module: cyllo_accounting
+#: model:ir.ui.menu,name:cyllo_accounting.menu_fiscal_years_and_periods_categ
+msgid "Fiscal Years and Periods"
+msgstr "Exercices et périodes"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_follower_ids
+msgid "Followers"
+msgstr "Suiveurs"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Suiveurs (partenaires)"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__start_date
+msgid "From"
+msgstr "Depuis"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_search
+msgid "Group By..."
+msgstr "Par groupe..."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__id
+msgid "ID"
+msgstr "IDENTIFIANT"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year_period__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "S'il est vérifié, les nouveaux messages nécessitent votre attention."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year_period__message_has_error
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year_period__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "S'il est vérifié, certains messages ont une erreur de livraison."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_is_follower
+msgid "Is Follower"
+msgstr "Est suiveur"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_fiscal_year_close__all_periods
+msgid "It will close all the periods in the fiscal year"
+msgstr "Il fermera toutes les périodes de l'exercice"
+
+#. module: cyllo_accounting
+#: model:ir.model,name:cyllo_accounting.model_account_move
+msgid "Journal Entry"
+msgstr "Journal Entrée"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__write_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__write_uid
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__write_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__write_date
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur de livraison du message"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year__name
+msgid "Name for the fiscal year"
+msgstr "Nom de l’année fiscale"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year_period__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year_period__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur de livraison"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_fiscal_year__state__open
+#: model:ir.model.fields.selection,name:cyllo_accounting.selection__account_fiscal_year_period__state__open
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_form
+msgid "Open"
+msgstr "Ouvrir"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_search
+msgid "Opened"
+msgstr "Ouvert"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_bank_statement_line__period_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__name
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_move__period_id
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_payment__period_id
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_move_search
+msgid "Period"
+msgstr "Période"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__period_ids
+#: model:ir.ui.menu,name:cyllo_accounting.menu_periods
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_form
+msgid "Periods"
+msgstr "Périodes"
+
+#. module: cyllo_accounting
+#: model:ir.actions.server,name:cyllo_accounting.model_account_fiscal_year_period_action_re_open_periods
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_form
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_form
+msgid "Re-Open"
+msgstr "Rouvrir"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur de livraison SMS"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_form
+msgid "Set to draft"
+msgstr "Réglé à la rédaction"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__start_date
+msgid "Start Date"
+msgstr "Date de début"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year__start_date
+msgid "Start date for the fiscal year"
+msgstr "Date de début pour l'exercice"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year__state
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__state
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_period_search
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_account_fiscal_year_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#, python-format
+msgid "The Date %s Must Be Within a Fiscal Year Period"
+msgstr "Le% de date doit être dans un délai d'exercice"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_move.py:0
+#, python-format
+msgid "The Fiscal year period is already closed"
+msgstr "La période d'exercice est déjà fermée"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_fiscal_year.py:0
+#, python-format
+msgid "The ending date must not be prior to the starting date."
+msgstr "La date de fin ne doit pas être avant la date de début."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_bank_statement_line__fiscal_year_id
+#: model:ir.model.fields,help:cyllo_accounting.field_account_bank_statement_line__period_id
+#: model:ir.model.fields,help:cyllo_accounting.field_account_move__fiscal_year_id
+#: model:ir.model.fields,help:cyllo_accounting.field_account_move__period_id
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment__fiscal_year_id
+#: model:ir.model.fields,help:cyllo_accounting.field_account_payment__period_id
+msgid "The invoice date within the fiscal year"
+msgstr "La date de facture au cours de l'exercice"
+
+#. module: cyllo_accounting
+#: model_terms:ir.ui.view,arch_db:cyllo_accounting.view_fiscal_year_close_form
+msgid "The periods until this month will be closed"
+msgstr "Les périodes jusqu'à ce mois seront fermées"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_fiscal_year.py:0
+#, python-format
+msgid "There are already periods for the fiscal year"
+msgstr "Il y a déjà des périodes pour l'exercice"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_fiscal_year.py:0
+#, python-format
+msgid ""
+"This fiscal year %s overlaps with %s.\n"
+"Please correct the start and/or end dates of your fiscal years."
+msgstr ""
+"Cet exercice financier %s chevauche celui de %s.\n"
+"Veuillez corriger les dates de début et/ou de fin de vos exercices."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__end_date
+msgid "To"
+msgstr "Fin"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_fiscal_year_close__end_period
+msgid "Until this Period"
+msgstr "Jusqu'à cette période"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,field_description:cyllo_accounting.field_account_fiscal_year_period__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site Web"
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year_period__website_message_ids
+msgid "Website communication history"
+msgstr "Historique de communication du site Web"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_fiscal_year.py:0
+#, python-format
+msgid "You cannot delete a fiscal year if there is open periods"
+msgstr ""
+"Vous ne pouvez pas supprimer un exercice s'il y a des périodes ouvertes"
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_fiscal_year.py:0
+#, python-format
+msgid ""
+"You cannot delete a fiscal year in open state first close the fiscal year."
+msgstr ""
+"Vous ne pouvez pas supprimer un exercice à l'état ouvert fermer d'abord "
+"l'exercice."
+
+#. module: cyllo_accounting
+#. odoo-python
+#: code:addons/cyllo_accounting/models/account_fiscal_year_period.py:0
+#, python-format
+msgid "You cannot delete a period in open state first close the period."
+msgstr ""
+"Vous ne pouvez pas supprimer une période à l'état ouvert fermer d'abord la période."
+
+#. module: cyllo_accounting
+#: model:ir.model.fields,help:cyllo_accounting.field_account_fiscal_year_period__fiscal_year_id
+#: model:ir.model.fields,help:cyllo_accounting.field_fiscal_year_close__fiscal_year_id
+msgid "fiscal year for the period"
+msgstr "Exercice pour la période"

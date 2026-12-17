@@ -1,0 +1,71 @@
+:root {
+    --cy-dash-surface: var(--cy-surface);
+    --cy-dash-surface-muted: var(--cy-surface-muted);
+    --cy-dash-surface-sunken: var(--cy-surface-sunken);
+    --cy-dash-surface-soft: var(--cy-surface-muted);
+    --cy-dash-control: var(--cy-active-bg);
+    --cy-dash-control-hover: var(--border-color);
+    --cy-dash-crop-bg: #000;
+    --cy-dash-crop-grid: rgba(255, 255, 255, 0.7);
+
+    --cy-dash-border: var(--border-color);
+    --cy-dash-border-subtle: var(--border-color);
+    --cy-dash-border-soft: var(--border-color);
+    --cy-dash-border-light: var(--border-color);
+    --cy-dash-border-muted: var(--border-color);
+    --cy-dash-border-dashed: #{$cy-dark-border-strong};
+    --cy-dash-border-input: #{$cy-dark-border-strong};
+
+    --cy-dash-text: var(--cy-text);
+    --cy-dash-text-strong: #{$o-gray-900};
+    --cy-dash-text-heading: #{$o-gray-900};
+    --cy-dash-text-title: var(--cy-text);
+    --cy-dash-text-label: var(--cy-text-secondary);
+    --cy-dash-text-label-soft: var(--cy-text-soft);
+    --cy-dash-text-body: var(--cy-text-soft);
+    --cy-dash-text-control: var(--cy-text-soft);
+    --cy-dash-text-secondary: var(--cy-text-secondary);
+    --cy-dash-text-muted: var(--cy-text-muted);
+    --cy-dash-text-subtle: var(--cy-text-muted);
+    --cy-dash-text-faint: #{$o-gray-600};
+    --cy-dash-text-placeholder: #{$o-gray-600};
+    --cy-dash-text-separator: #{$cy-dark-border-strong};
+    --cy-dash-text-ghost: #{$cy-dark-border-strong};
+    --cy-dash-icon: var(--cy-text-muted);
+    --cy-dash-on-accent: var(--cy-surface);
+
+    --cy-dash-accent: var(--cy-accent);
+    --cy-dash-accent-strong: var(--cy-accent-strong);
+    --cy-dash-accent-text: var(--cy-accent-text);
+    --cy-dash-accent-icon: var(--cy-accent-strong);
+    --cy-dash-accent-soft: color-mix(in srgb, var(--cy-accent) 16%, var(--cy-surface));
+    --cy-dash-accent-soft-strong: color-mix(in srgb, var(--cy-accent) 24%, var(--cy-surface));
+    --cy-dash-accent-wash: color-mix(in srgb, var(--cy-accent) 8%, var(--cy-surface));
+    --cy-dash-accent-wash-soft: color-mix(in srgb, var(--cy-accent) 12%, var(--cy-surface));
+    --cy-dash-accent-border: color-mix(in srgb, var(--cy-accent) 35%, transparent);
+    --cy-dash-accent-border-strong: color-mix(in srgb, var(--cy-accent) 50%, transparent);
+    --cy-dash-accent-border-soft: color-mix(in srgb, var(--cy-accent) 35%, transparent);
+    --cy-dash-accent-border-hover: color-mix(in srgb, var(--cy-accent) 55%, transparent);
+    --cy-dash-accent-tint: color-mix(in srgb, var(--cy-accent) 12%, transparent);
+    --cy-dash-accent-shadow: color-mix(in srgb, var(--cy-accent) 22%, transparent);
+
+    --cy-dash-danger-bg: rgba(255, 107, 107, 0.14);
+    --cy-dash-danger-bg-hover: rgba(255, 107, 107, 0.22);
+    --cy-dash-danger-border: rgba(255, 107, 107, 0.35);
+    --cy-dash-danger-border-hover: rgba(255, 107, 107, 0.5);
+    --cy-dash-danger-text: #ff8f8f;
+    --cy-dash-danger-icon: #ff8982;
+    --cy-dash-warning-icon: #f9aa4f;
+    --cy-dash-info-bg: rgba(255, 255, 255, 0.05);
+    --cy-dash-info-bg-hover: rgba(255, 255, 255, 0.09);
+    --cy-dash-info-border: rgba(255, 255, 255, 0.12);
+    --cy-dash-info-border-hover: rgba(255, 255, 255, 0.2);
+    --cy-dash-info-text: #79b8f3;
+
+    --cy-dash-loader-track: var(--cy-surface-muted);
+    --cy-dash-skeleton-base: var(--cy-surface-muted);
+    --cy-dash-skeleton-shine: var(--cy-active-bg);
+    --cy-dash-skeleton-end: var(--cy-surface-muted);
+
+    --cy-dash-chart-muted: color-mix(in srgb, var(--cy-accent) 30%, var(--cy-surface));
+}

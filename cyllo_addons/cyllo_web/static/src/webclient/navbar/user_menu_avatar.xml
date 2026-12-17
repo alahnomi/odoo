@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.UserMenu" t-inherit-mode="extension">
+        <xpath expr="//DiscussAvatar" position="replace">
+            <div t-if="this.store.self_user" class="position-relative d-flex flex-shrink-0 bg-inherit">
+                <img class="o_avatar o_user_avatar rounded" t-att-src="this.source" alt="User"/>
+                <ImStatus className="'o-web-UserMenu-imStatus position-absolute'" user="this.store.self_user" size="'md'"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

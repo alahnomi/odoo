@@ -1,0 +1,984 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record forcecreate="0" id="base.rateUSD" model="res.currency.rate">
+            <field name="rate">1.0</field>
+            <field name="currency_id" ref="base.USD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateVEF" model="res.currency.rate">
+            <field name="rate">5.864</field>
+            <field name="currency_id" ref="base.VEF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCAD" model="res.currency.rate">
+            <field name="rate">1.3388</field>
+            <field name="currency_id" ref="base.CAD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCHF" model="res.currency.rate">
+            <field name="rate">1.3086</field>
+            <field name="currency_id" ref="base.CHF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBRL" model="res.currency.rate">
+            <field name="rate">2.2344</field>
+            <field name="currency_id" ref="base.BRL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCNY" model="res.currency.rate">
+            <field name="rate">8.7556</field>
+            <field name="currency_id" ref="base.CNY"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCOP" model="res.currency.rate">
+            <field name="rate">2933.8378</field>
+            <field name="currency_id" ref="base.COP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCZK" model="res.currency.rate">
+            <field name="rate">26.5634</field>
+            <field name="currency_id" ref="base.CZK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateDKK" model="res.currency.rate">
+            <field name="rate">7.4445</field>
+            <field name="currency_id" ref="base.DKK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateHUF" model="res.currency.rate">
+            <field name="rate">271.5621</field>
+            <field name="currency_id" ref="base.HUF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateIDR1" model="res.currency.rate">
+            <field name="rate">14352.00</field>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="name">2009-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateIDR" model="res.currency.rate">
+            <field name="rate">11796.39</field>
+            <field name="currency_id" ref="base.IDR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateLVL" model="res.currency.rate">
+            <field name="rate">0.7086</field>
+            <field name="currency_id" ref="base.LVL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateNOK" model="res.currency.rate">
+            <field name="rate">7.8668</field>
+            <field name="currency_id" ref="base.NOK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateXPF" model="res.currency.rate">
+            <field name="rate">119.331742</field>
+            <field name="currency_id" ref="base.XPF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.ratePAB" model="res.currency.rate">
+            <field name="rate">1.2676</field>
+            <field name="currency_id" ref="base.PAB"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.ratePLN" model="res.currency.rate">
+            <field name="rate">4.1005</field>
+            <field name="currency_id" ref="base.PLN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSEK" model="res.currency.rate">
+            <field name="rate">10.3004</field>
+            <field name="currency_id" ref="base.SEK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateARS" model="res.currency.rate">
+            <field name="rate">5.0881</field>
+            <field name="currency_id" ref="base.ARS"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateINR" model="res.currency.rate">
+            <field name="rate">59.9739</field>
+            <field name="currency_id" ref="base.INR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateAUD" model="res.currency.rate">
+            <field name="rate">1.4070</field>
+            <field name="currency_id" ref="base.AUD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateUAH" model="res.currency.rate">
+            <field name="rate">10.1969</field>
+            <field name="currency_id" ref="base.UAH"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateVND" model="res.currency.rate">
+            <field name="rate">26330.01</field>
+            <field name="currency_id" ref="base.VND"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateHKD" model="res.currency.rate">
+            <field name="rate">11.1608</field>
+            <field name="currency_id" ref="base.HKD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateJPY" model="res.currency.rate">
+            <field name="rate">133.62</field>
+            <field name="currency_id" ref="base.JPY"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBGN" model="res.currency.rate">
+            <field name="rate">1.9558</field>
+            <field name="currency_id" ref="base.BGN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateLTL" model="res.currency.rate">
+            <field name="rate">3.4528</field>
+            <field name="currency_id" ref="base.LTL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateRON" model="res.currency.rate">
+            <field name="rate">4.2253</field>
+            <field name="currency_id" ref="base.RON"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateHRK" model="res.currency.rate">
+            <field name="rate">7.2936</field>
+            <field name="currency_id" ref="base.HRK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateRUB" model="res.currency.rate">
+            <field name="rate">43.16</field>
+            <field name="currency_id" ref="base.RUB"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTRY" model="res.currency.rate">
+            <field name="rate">2.1411</field>
+            <field name="currency_id" ref="base.TRY"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKRW" model="res.currency.rate">
+            <field name="rate">1662.37</field>
+            <field name="currency_id" ref="base.KRW"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMXN" model="res.currency.rate">
+            <field name="rate">18.6664</field>
+            <field name="currency_id" ref="base.MXN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMYR" model="res.currency.rate">
+            <field name="rate">4.8887</field>
+            <field name="currency_id" ref="base.MYR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateNZD" model="res.currency.rate">
+            <field name="rate">1.9764</field>
+            <field name="currency_id" ref="base.NZD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.ratePHP" model="res.currency.rate">
+            <field name="rate">66.1</field>
+            <field name="currency_id" ref="base.PHP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSGD" model="res.currency.rate">
+            <field name="rate">2.0126</field>
+            <field name="currency_id" ref="base.SGD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateZAR" model="res.currency.rate">
+            <field name="rate">10.5618</field>
+            <field name="currency_id" ref="base.ZAR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCRC" model="res.currency.rate">
+            <field name="rate">691.3153</field>
+            <field name="currency_id" ref="base.CRC"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMUR" model="res.currency.rate">
+            <field name="rate">40.28</field>
+            <field name="currency_id" ref="base.MUR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateXOF" model="res.currency.rate">
+            <field name="rate">655.957</field>
+            <field name="currency_id" ref="base.XOF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateXAF" model="res.currency.rate">
+            <field name="rate">655.957</field>
+            <field name="currency_id" ref="base.XAF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateUGX" model="res.currency.rate">
+            <field name="rate">3401.91388</field>
+            <field name="currency_id" ref="base.UGX"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateHNL" model="res.currency.rate">
+            <field name="rate">25</field>
+            <field name="currency_id" ref="base.HNL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCLP" model="res.currency.rate">
+            <field name="rate">710</field>
+            <field name="currency_id" ref="base.CLP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateUYU" model="res.currency.rate">
+            <field name="rate">28.36</field>
+            <field name="currency_id" ref="base.UYU"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateUYI" model="res.currency.rate">
+            <field name="rate">5.7778</field>
+            <field name="currency_id" ref="base.UYI"/>
+            <field name="name">2023-09-13</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateAFN" model="res.currency.rate">
+            <field name="rate">59.33</field>
+            <field name="currency_id" ref="base.AFN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateAOA" model="res.currency.rate">
+            <field name="rate">117.080</field>
+            <field name="currency_id" ref="base.AOA"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateXCD" model="res.currency.rate">
+            <field name="rate">3.32</field>
+            <field name="currency_id" ref="base.XCD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateAMD" model="res.currency.rate">
+            <field name="rate">506.02</field>
+            <field name="currency_id" ref="base.AMD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateAWG" model="res.currency.rate">
+            <field name="rate">0.45</field>
+            <field name="currency_id" ref="base.AWG"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateAZN" model="res.currency.rate">
+            <field name="rate">0.96</field>
+            <field name="currency_id" ref="base.AZN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBSD" model="res.currency.rate">
+            <field name="rate">1.23</field>
+            <field name="currency_id" ref="base.BSD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBHD" model="res.currency.rate">
+            <field name="rate">0.46</field>
+            <field name="currency_id" ref="base.BHD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBDT" model="res.currency.rate">
+            <field name="rate">100.59</field>
+            <field name="currency_id" ref="base.BDT"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBBD" model="res.currency.rate">
+            <field name="rate">2.46</field>
+            <field name="currency_id" ref="base.BBD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBYR" model="res.currency.rate">
+            <field name="rate">10228.19</field>
+            <field name="currency_id" ref="base.BYR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBYN" model="res.currency.rate">
+            <field name="rate">2.23151</field>
+            <field name="currency_id" ref="base.BYN"/>
+            <field name="name">2016-07-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBZD" model="res.currency.rate">
+            <field name="rate">2.33</field>
+            <field name="currency_id" ref="base.BZD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBMD" model="res.currency.rate">
+            <field name="rate">1.23</field>
+            <field name="currency_id" ref="base.BMD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBTN" model="res.currency.rate">
+            <field name="rate">67.81</field>
+            <field name="currency_id" ref="base.BTN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBOB" model="res.currency.rate">
+            <field name="rate">8.50</field>
+            <field name="currency_id" ref="base.BOB"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBAM" model="res.currency.rate">
+            <field name="rate">1.96</field>
+            <field name="currency_id" ref="base.BAM"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBWP" model="res.currency.rate">
+            <field name="rate">9.45</field>
+            <field name="currency_id" ref="base.BWP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBIF" model="res.currency.rate">
+            <field name="rate">1736.73</field>
+            <field name="currency_id" ref="base.BIF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKHR" model="res.currency.rate">
+            <field name="rate">5054.53</field>
+            <field name="currency_id" ref="base.KHR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKYD" model="res.currency.rate">
+            <field name="rate">1.007</field>
+            <field name="currency_id" ref="base.KYD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKMF" model="res.currency.rate">
+            <field name="rate">492.23</field>
+            <field name="currency_id" ref="base.KMF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCDF" model="res.currency.rate">
+            <field name="rate">1112.80</field>
+            <field name="currency_id" ref="base.CDF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCUP" model="res.currency.rate">
+            <field name="rate">1.226</field>
+            <field name="currency_id" ref="base.CUP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateANG" model="res.currency.rate">
+            <field name="rate">2.11</field>
+            <field name="currency_id" ref="base.ANG"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateXCG" model="res.currency.rate">
+            <field name="rate">1.80302</field>
+            <field name="currency_id" ref="base.XCG"/>
+            <field name="name">2025-01-15</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateDJF" model="res.currency.rate">
+            <field name="rate">222.22</field>
+            <field name="currency_id" ref="base.DJF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateDOP" model="res.currency.rate">
+            <field name="rate">48.09</field>
+            <field name="currency_id" ref="base.DOP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateEGP" model="res.currency.rate">
+            <field name="rate">7.46</field>
+            <field name="currency_id" ref="base.EGP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSVC" model="res.currency.rate">
+            <field name="rate">10.74</field>
+            <field name="currency_id" ref="base.SVC"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateERN" model="res.currency.rate">
+            <field name="rate">18.89</field>
+            <field name="currency_id" ref="base.ERN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateEEB" model="res.currency.rate">
+            <field name="rate">21.94</field>
+            <field name="currency_id" ref="base.ETB"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateFKP" model="res.currency.rate">
+            <field name="rate">0.78</field>
+            <field name="currency_id" ref="base.FKP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateFJD" model="res.currency.rate">
+            <field name="rate">2.22</field>
+            <field name="currency_id" ref="base.FJD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateGEL" model="res.currency.rate">
+            <field name="rate">2.018</field>
+            <field name="currency_id" ref="base.GEL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateGIP" model="res.currency.rate">
+            <field name="rate">0.786</field>
+            <field name="currency_id" ref="base.GIP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateGNF" model="res.currency.rate">
+            <field name="rate">8835.85</field>
+            <field name="currency_id" ref="base.GNF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateGYD" model="res.currency.rate">
+            <field name="rate">247.31</field>
+            <field name="currency_id" ref="base.GYD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateHTG" model="res.currency.rate">
+            <field name="rate">51.69</field>
+            <field name="currency_id" ref="base.HTG"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateISK" model="res.currency.rate">
+            <field name="rate">158.70</field>
+            <field name="currency_id" ref="base.ISK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateIRR" model="res.currency.rate">
+            <field name="rate">15059.97</field>
+            <field name="currency_id" ref="base.IRR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateIQD" model="res.currency.rate">
+            <field name="rate">1432.27</field>
+            <field name="currency_id" ref="base.IQD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateILS" model="res.currency.rate">
+            <field name="rate">4.89</field>
+            <field name="currency_id" ref="base.ILS"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateJMD" model="res.currency.rate">
+            <field name="rate">108.94</field>
+            <field name="currency_id" ref="base.JMD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateJOD" model="res.currency.rate">
+            <field name="rate">0.87</field>
+            <field name="currency_id" ref="base.JOD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKZT" model="res.currency.rate">
+            <field name="rate">184.09</field>
+            <field name="currency_id" ref="base.KZT"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKES" model="res.currency.rate">
+            <field name="rate">103.43</field>
+            <field name="currency_id" ref="base.KES"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKWD" model="res.currency.rate">
+            <field name="rate">0.35</field>
+            <field name="currency_id" ref="base.KWD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKGS" model="res.currency.rate">
+            <field name="rate">57.93</field>
+            <field name="currency_id" ref="base.KGS"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateLAK" model="res.currency.rate">
+            <field name="rate">9847.72</field>
+            <field name="currency_id" ref="base.LAK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateLBP" model="res.currency.rate">
+            <field name="rate">1853.94</field>
+            <field name="currency_id" ref="base.LBP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateLSL" model="res.currency.rate">
+            <field name="rate">10.06</field>
+            <field name="currency_id" ref="base.LSL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateLRD" model="res.currency.rate">
+            <field name="rate">90.28</field>
+            <field name="currency_id" ref="base.LRD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateLYD" model="res.currency.rate">
+            <field name="rate">1.54</field>
+            <field name="currency_id" ref="base.LYD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMOP" model="res.currency.rate">
+            <field name="rate">9.81</field>
+            <field name="currency_id" ref="base.MOP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMKD" model="res.currency.rate">
+            <field name="rate">60.29</field>
+            <field name="currency_id" ref="base.MKD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMGA" model="res.currency.rate">
+            <field name="rate">2775.86</field>
+            <field name="currency_id" ref="base.MGA"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMWK" model="res.currency.rate">
+            <field name="rate">329.79</field>
+            <field name="currency_id" ref="base.MWK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMVR" model="res.currency.rate">
+            <field name="rate">18.89</field>
+            <field name="currency_id" ref="base.MVR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMRO" model="res.currency.rate">
+            <field name="rate">362.23</field>
+            <field name="currency_id" ref="base.MRO"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMDL" model="res.currency.rate">
+            <field name="rate">15.27</field>
+            <field name="currency_id" ref="base.MDL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMNT" model="res.currency.rate">
+            <field name="rate">1643.57</field>
+            <field name="currency_id" ref="base.MNT"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMAD" model="res.currency.rate">
+            <field name="rate">10.9962499</field>
+            <field name="currency_id" ref="base.MAD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateBND" model="res.currency.rate">
+            <field name="rate">1.54</field>
+            <field name="currency_id" ref="base.BND"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateDZD" model="res.currency.rate">
+            <field name="rate">99.65</field>
+            <field name="currency_id" ref="base.DZD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateGHS" model="res.currency.rate">
+            <field name="rate">2.39</field>
+            <field name="currency_id" ref="base.GHS"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateGMD" model="res.currency.rate">
+            <field name="rate">38.89</field>
+            <field name="currency_id" ref="base.GMD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMZN" model="res.currency.rate">
+            <field name="rate">33.65</field>
+            <field name="currency_id" ref="base.MZN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateMMK" model="res.currency.rate">
+            <field name="rate">1080.82</field>
+            <field name="currency_id" ref="base.MMK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateNAD" model="res.currency.rate">
+            <field name="rate">10.06</field>
+            <field name="currency_id" ref="base.NAD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateNPR" model="res.currency.rate">
+            <field name="rate">108.33</field>
+            <field name="currency_id" ref="base.NPR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateALL" model="res.currency.rate">
+            <field name="rate">138.00</field>
+            <field name="currency_id" ref="base.ALL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateNIO" model="res.currency.rate">
+            <field name="rate">28.97</field>
+            <field name="currency_id" ref="base.NIO"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateNGN" model="res.currency.rate">
+            <field name="rate">196.77</field>
+            <field name="currency_id" ref="base.NGN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateKPW" model="res.currency.rate">
+            <field name="rate">1105.24376765</field>
+            <field name="currency_id" ref="base.KPW"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateZIG" model="res.currency.rate">
+            <field name="rate">14.69</field>
+            <field name="currency_id" ref="base.ZIG"/>
+            <field name="name">2024-04-08</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateZMW" model="res.currency.rate">
+            <field name="rate">11.61</field>
+            <field name="currency_id" ref="base.ZMW"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateYER" model="res.currency.rate">
+            <field name="rate">264.784483</field>
+            <field name="currency_id" ref="base.YER"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateEUR" model="res.currency.rate">
+            <field name="rate">1.2834</field>
+            <field name="currency_id" ref="base.EUR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateVUV" model="res.currency.rate">
+            <field name="rate">114.024315363</field>
+            <field name="currency_id" ref="base.VUV"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateUZS" model="res.currency.rate">
+            <field name="rate">2331.3093</field>
+            <field name="currency_id" ref="base.UZS"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateAED" model="res.currency.rate">
+            <field name="rate">4.51253195</field>
+            <field name="currency_id" ref="base.AED"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTMT" model="res.currency.rate">
+            <field name="rate">4.31</field>
+            <field name="currency_id" ref="base.TMT"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTND" model="res.currency.rate">
+            <field name="rate">34.0661408</field>
+            <field name="currency_id" ref="base.TND"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTTD" model="res.currency.rate">
+            <field name="rate">8.61926302</field>
+            <field name="currency_id" ref="base.TTD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTOP" model="res.currency.rate">
+            <field name="rate">31.1217</field>
+            <field name="currency_id" ref="base.TOP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTHB" model="res.currency.rate">
+            <field name="rate">38.4070124</field>
+            <field name="currency_id" ref="base.THB"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTZS" model="res.currency.rate">
+            <field name="rate">1947.06815</field>
+            <field name="currency_id" ref="base.TZS"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTJS" model="res.currency.rate">
+            <field name="rate">6.15</field>
+            <field name="currency_id" ref="base.TJS"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateTWD" model="res.currency.rate">
+            <field name="rate">36.8329536</field>
+            <field name="currency_id" ref="base.TWD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSYP" model="res.currency.rate">
+            <field name="rate">78.8338</field>
+            <field name="currency_id" ref="base.SYP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSZL" model="res.currency.rate">
+            <field name="rate">10.07</field>
+            <field name="currency_id" ref="base.SZL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSRD" model="res.currency.rate">
+            <field name="rate">9.17930</field>
+            <field name="currency_id" ref="base.SRD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSDG" model="res.currency.rate">
+            <field name="rate">3.1999</field>
+            <field name="currency_id" ref="base.SDG"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateLKR" model="res.currency.rate">
+            <field name="rate">163.552526</field>
+            <field name="currency_id" ref="base.LKR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSSP" model="res.currency.rate">
+            <field name="rate">5.528</field>
+            <field name="currency_id" ref="base.SSP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateGBP" model="res.currency.rate">
+            <field name="rate">0.784221994</field>
+            <field name="currency_id" ref="base.GBP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSOS" model="res.currency.rate">
+            <field name="rate">1993.71</field>
+            <field name="currency_id" ref="base.SOS"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSBD" model="res.currency.rate">
+            <field name="rate">8.6605</field>
+            <field name="currency_id" ref="base.SBD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSLL" model="res.currency.rate">
+            <field name="rate">5320.43478</field>
+            <field name="currency_id" ref="base.SLL"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSLE" model="res.currency.rate">
+            <field name="rate">22.5847</field>
+            <field name="currency_id" ref="base.SLE"/>
+            <field name="name">2023-06-08</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSCR" model="res.currency.rate">
+            <field name="rate">18.2587287</field>
+            <field name="currency_id" ref="base.SCR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateRSD" model="res.currency.rate">
+            <field name="rate">117.381295</field>
+            <field name="currency_id" ref="base.RSD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSAR" model="res.currency.rate">
+            <field name="rate">4.58898972</field>
+            <field name="currency_id" ref="base.SAR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSTD" model="res.currency.rate">
+            <field name="rate">24105.86</field>
+            <field name="currency_id" ref="base.STD"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateWST" model="res.currency.rate">
+            <field name="rate">2.8628</field>
+            <field name="currency_id" ref="base.WST"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateSHP" model="res.currency.rate">
+            <field name="rate">0.7856</field>
+            <field name="currency_id" ref="base.SHP"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateRWF" model="res.currency.rate">
+            <field name="rate">752.57</field>
+            <field name="currency_id" ref="base.RWF"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateQAR" model="res.currency.rate">
+            <field name="rate">4.45500218</field>
+            <field name="currency_id" ref="base.QAR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.ratePEN" model="res.currency.rate">
+            <field name="rate">3.20731573</field>
+            <field name="currency_id" ref="base.PEN"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.ratePYG" model="res.currency.rate">
+            <field name="rate">5343.66812</field>
+            <field name="currency_id" ref="base.PYG"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.ratePGK" model="res.currency.rate">
+            <field name="rate">2.5903895</field>
+            <field name="currency_id" ref="base.PGK"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.ratePKR" model="res.currency.rate">
+            <field name="rate">115.97432</field>
+            <field name="currency_id" ref="base.PKR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateOMR" model="res.currency.rate">
+            <field name="rate">0.472921728</field>
+            <field name="currency_id" ref="base.OMR"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateCVE" model="res.currency.rate">
+            <field name="rate">0.61</field>
+            <field name="currency_id" ref="base.CVE"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+        <record forcecreate="0" id="base.rateGTQ" model="res.currency.rate">
+            <field name="rate">11.2020</field>
+            <field name="currency_id" ref="base.GTQ"/>
+            <field name="name">2010-01-01</field>
+        </record>
+
+    </data>
+</odoo>

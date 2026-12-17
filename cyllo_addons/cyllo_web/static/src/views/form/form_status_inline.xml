@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_main_buttons')]/t[@t-call-slot='control-panel-buttons']"
+               position="after">
+            <t t-call-slot="control-panel-status-indicator"/>
+        </xpath>
+
+        <xpath expr="//t[@t-set-slot='breadcrumb-status-indicator']/t"
+               position="replace"/>
+    </t>
+
+</templates>

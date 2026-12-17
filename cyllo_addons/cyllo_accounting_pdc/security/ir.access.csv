@@ -1,0 +1,6 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_account_pdc_payment,access.account.pdc.payment,model_account_pdc_payment,account.group_account_readonly,r,
+access_account_pdc_payment_manager,access.account.pdc.payment,model_account_pdc_payment,account.group_account_manager,crud,
+access_account_pdc_payment_invoice,access.account.pdc.payment,model_account_pdc_payment,account.group_account_invoice,crud,
+access_account_pdc_payment_register,access.account.pdc.payment.register,model_account_pdc_payment_register,account.group_account_invoice,cru,
+access_account_pdc_bounce_reason,access.account.pdc.bounce.reason,model_account_pdc_bounce_reason,account.group_account_invoice,cru,

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Runs on install and on every upgrade: fill the tax closing accounts
+         of tax groups of companies whose chart is already loaded. -->
+    <function model="account.chart.template" name="_fill_tax_group_closing_accounts"/>
+</odoo>

@@ -1,0 +1,37 @@
+:root {
+    --border-color: #{$cy-dark-border};
+
+    --cy-surface: #{$cy-dark-surface};
+    --cy-surface-muted: #{$cy-dark-surface-muted};
+    --cy-surface-sunken: #{$cy-dark-surface-sunken};
+    --cy-surface-chip: #{$cy-dark-border};
+
+    --cy-text: #e8eaed;
+    --cy-text-soft: #c9cdd4;
+    --cy-text-secondary: #b6bbc4;
+    --cy-text-muted: #9aa0ab;
+
+    --cy-navbar-text: #d7dae0;
+    --cy-navbar-text-hover: #ffffff;
+
+    --cy-accent: #9ea700;
+    --cy-accent-strong: #c3cc1a;
+    --cy-accent-text: #9ea700;
+
+    --cy-hover-bg: rgba(255, 255, 255, 0.07);
+    --cy-hover-bg-strong: rgba(255, 255, 255, 0.1);
+    --cy-active-bg: #{$cy-dark-active};
+    --cy-active-soft: color-mix(in srgb, var(--cy-accent) 24%, var(--cy-surface-muted));
+
+    --cy-icon-muted: rgba(255, 255, 255, 0.55);
+    --cy-shadow: rgba(0, 0, 0, 0.45);
+    --cy-shadow-strong: rgba(0, 0, 0, 0.65);
+
+    --cy-scrollbar-thumb: rgba(255, 255, 255, 0.24);
+    --cy-scrollbar-thumb-hover: rgba(255, 255, 255, 0.38);
+    --cy-scrollbar-thumb-active: rgba(255, 255, 255, 0.52);
+}
+
+html {
+    color-scheme: dark;
+}

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_web.StickyNotesItem">
+        <div class="cy_sticky_notes_card d-flex flex-column"
+             draggable="false"
+             t-on-dragstart.prevent="() => {}"
+             t-att-class="(this.props.is_pinned ? 'cy_sticky_notes_is_pinned ' : '') + (this.props.pin_scope ? 'cy_sticky_notes_is_context_pinned ' : '') + (!this.props.is_edit ? 'cy_sticky_notes_card_draggable' : '')"
+             t-att-data-note-id="this.props.id"
+             t-att-style="'position: relative; min-height: ' + (this.props.is_edit ? '260px' : '90px') + '; word-wrap: break-word; background-color: ' + this.state.edit_color">
+            <div t-if="this.state.confirmDelete"
+                 class="d-flex flex-column align-items-center justify-content-center p-3 text-center"
+                 style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: 16px; z-index: 20; border: 1.5px solid #9ea600;">
+                <div style="font-size: 13.5px; font-weight: 700; color: #1f2328; margin-bottom: 10px;">
+                    Delete this note?
+                </div>
+                <div class="d-flex justify-content-center" style="gap: 8px;">
+                    <button class="btn btn-sm" style="background: rgba(255, 255, 255, 0.85); color: #495057; font-size: 12px; padding: 4px 14px; font-weight: 600; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 9px;" t-on-click.stop="this._cancelDelete" type="button">
+                        Cancel
+                    </button>
+                    <button class="btn btn-sm" style="background-color: #9ea600; color: #ffffff; font-size: 12px; padding: 4px 14px; font-weight: 600; border: none; border-radius: 9px;" t-on-click.stop="() => this._confirmDelete(this.props.id)" type="button">
+                        Delete
+                    </button>
+                </div>
+            </div>
+            <div class="cy_sticky_notes_date"
+                 style="position: absolute; top: 8px; left: 10px; cursor: pointer;">
+                <span class="cy_sticky_notes_date_text" t-out="this._formatDate(this.props.create_date)"/>
+            </div>
+            <div t-if="this.props.is_floating and !this.props.is_edit" class="cy_sticky_notes_redock_icon"
+                 t-on-click.stop="() => this._redock(this.props.id)"
+                 title="Return to panel"
+                 style="position: absolute; top: 8px; right: 10px; cursor: pointer; opacity: 0.7;">
+                <i class="ri-close-line" style="font-size: 14px;"/>
+            </div>
+
+            <div t-if="this.props.show_remove and !this.props.is_edit" class="cy_sticky_notes_remove_icon"
+                 t-on-click.stop="() => this._remove(this.props.id)"
+                 title="Delete Note"
+                 t-att-style="'position: absolute; top: 8px; right: ' + (this.props.is_floating ? '30px' : '10px') + '; cursor: pointer; opacity: 0.7;'">
+                <i class="ri-delete-bin-line" style="font-size: 13.5px;"/>
+            </div>
+
+            <div t-if="!this.props.is_edit" class="o_pin_view"
+                 t-on-click.stop="() => this._togglePinContext(this.props.id)"
+                 t-att-title="this.props.pin_scope === 'record' ? 'Pinned to this record — click to unpin' : (this.props.pin_scope === 'view' ? 'Pinned to this view — click to unpin' : 'Pin to this view or record')"
+                 style="position: absolute; top: 8px; right: 50px; cursor: pointer;">
+                <i class="ri-map-pin-line" t-att-style="this.props.pin_scope ? 'font-size: 14px; color: #7c8300;' : 'font-size: 14px; opacity: 0.45;'"/>
+            </div>
+
+            <div t-if="!this.props.is_floating and (this.props.show_remove || this.props.is_pinned) and !this.props.is_edit" class="cy_sticky_notes_pin_icon"
+                 t-on-click.stop="() => this._pin(this.props.id)"
+                 t-att-title="this.props.is_pinned ? 'Pinned to top — click to unpin' : 'Pin to top of list'"
+                 style="position: absolute; top: 8px; right: 30px; cursor: pointer;">
+                <i class="ri-pushpin-line" t-att-style="this.props.is_pinned ? 'font-size: 13px; color: #7c8300;' : 'font-size: 13px; opacity: 0.55; transform: rotate(-45deg);'"/>
+            </div>
+            <div t-if="this.props.is_edit" class="o_cancel_edit"
+                 t-on-click="() => this._cancel_edit(this.props.id)"
+                 title="Close without saving"
+                 style="position: absolute; top: 8px; right: 10px; cursor: pointer;">
+                <i class="ri-close-line" style="font-size: 14px; opacity: 0.7;"/>
+            </div>
+
+            <h2 t-if="this.props.is_edit" class="cy_sticky_notes_heading mt-1 mb-2">
+                <input type="text" t-ref="this.titleRef"
+                       t-att-value="this.state.title"
+                       t-on-input="(ev) => this.state.title = ev.target.value"
+                       placeholder="Title"
+                       class="form-control"
+                       t-att-style="'background-color: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.65);'"/>
+            </h2>
+            <h2 t-elif="this.props.title and this.props.title.trim() !== ''"
+                class="cy_sticky_notes_heading mt-1 mb-2">
+                <t t-out="this.props.title"/>
+            </h2>
+
+            <div class="cy_sticky_notes_description_box flex-grow-1">
+                <div t-if="!this.props.is_edit and (this.props.drawing or this.state.drawing)"
+                     class="note-drawing-view mb-2"
+                     style="background: rgba(255, 255, 255, 0.55); border-radius: 10px; padding: 6px; border: 1.5px dashed rgba(0, 0, 0, 0.10);">
+                    <img t-att-src="this.props.drawing || this.state.drawing"
+                         style="width: 100%; max-height: 180px; object-fit: contain; border-radius: 8px; display: block; cursor: pointer;"
+                         t-on-click="this.openDrawingViewer"
+                         title="Click to view"/>
+                </div>
+
+                <div t-if="this.props.is_edit and this.state.drawing"
+                     class="note-drawing-edit mb-2 position-relative"
+                     style="background: rgba(255, 255, 255, 0.65); border-radius: 10px; padding: 6px; border: 1.5px dashed rgba(0, 0, 0, 0.12);">
+                    <img t-att-src="this.state.drawing"
+                         style="width: 100%; max-height: 180px; object-fit: contain; border-radius: 8px; cursor: pointer; display: block;"
+                         t-on-click="this.openDrawingDialog"
+                         title="Click to edit drawing"/>
+                    <button class="btn-close position-absolute"
+                            style="top: 8px; right: 8px; width: 18px; height: 18px; font-size: 9px; opacity: 0.65;"
+                            t-on-click="this.removeDrawing" type="button" aria-label="Remove drawing"/>
+                </div>
+                <div t-if="this.props.is_edit and !this.state.drawing" class="mb-2">
+                    <div t-on-click="this.openDrawingDialog" class="note-add-drawing-btn" role="button" title="Draw a sketch">
+                        <i class="ri-paint-brush-line"/>
+                        <span>Add a drawing</span>
+                    </div>
+                </div>
+
+                <div t-if="!this.props.is_edit and this.state.images.length"
+                     class="note-images-grid mb-2 d-flex flex-wrap" style="gap: 6px;">
+                    <t t-foreach="this.state.images" t-as="img" t-key="img_index">
+                        <div class="note-image-thumb"
+                             style="width: 52px; height: 52px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.10); cursor: pointer;">
+                            <img t-att-src="img.data" t-on-click="() => this.openImageViewer(img_index)"
+                                 style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
+                        </div>
+                    </t>
+                </div>
+
+                <div t-if="this.props.is_edit and this.state.images.length"
+                     class="note-images-grid mb-2 d-flex flex-wrap" style="gap: 6px;">
+                    <t t-foreach="this.state.images" t-as="img" t-key="img_index">
+                        <div class="note-image-thumb position-relative"
+                             style="width: 56px; height: 56px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.12); cursor: pointer;">
+                            <img t-att-src="img.data" t-on-click="() => this.openImageViewer(img_index)"
+                                 style="width: 100%; height: 100%; object-fit: cover; display: block;"/>
+                            <button class="btn-close position-absolute"
+                                    style="top: 2px; right: 2px; width: 15px; height: 15px; font-size: 6px; background-color: rgba(255, 255, 255, 0.85); border-radius: 50%; padding: 0;"
+                                    t-on-click.stop="() => this.removeImage(img_index)" type="button" aria-label="Remove image"/>
+                        </div>
+                    </t>
+                </div>
+                <div t-if="this.props.is_edit" class="mb-2">
+                    <div t-on-click="this.triggerImagePicker" class="note-add-image-btn" role="button" title="Attach images">
+                        <i class="ri-image-line"/>
+                        <span>Add images</span>
+                    </div>
+                    <input type="file" t-ref="this.imageInput" accept="image/*" multiple="multiple"
+                           style="display: none;" t-on-change="this.onImagesSelected"/>
+                </div>
+
+                <t t-if="!this.state.showChecklist">
+                    <textarea t-if="this.props.is_edit" t-ref="this.descRef" class="form-control"
+                              placeholder="Write your note here..."
+                              rows="3"
+                              style="resize: none;"
+                              t-att-style="'background-color: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.65); width: 100%;'">
+                        <t t-out="this.props.description"/>
+                    </textarea>
+                    <div t-elif="this.props.description and this.props.description.trim() !== ''"
+                         style="white-space: pre-wrap; word-break: break-word; font-size: 13px; line-height: 1.45; color: inherit;">
+                        <t t-out="this.props.description"/>
+                    </div>
+                </t>
+
+                <div t-if="!this.props.is_edit and this.state.checklistItems.length > 0"
+                     class="cy_sticky_notes_checklist_view" style="margin-top: 4px;">
+                    <t t-foreach="this.state.checklistItems" t-as="item" t-key="item_index">
+                        <div class="d-flex align-items-center" style="gap: 8px; margin-bottom: 5px;">
+                            <input type="checkbox"
+                                   class="form-check-input"
+                                   t-att-checked="item.done"
+                                   t-on-change="(ev) => this._viewToggleCheck(item_index, ev.target.checked)"/>
+                            <span t-att-style="'font-size: 13px; cursor: pointer; flex-grow: 1; word-break: break-word; ' + (item.done ? 'text-decoration: line-through; opacity: 0.55;' : '')"
+                                  t-on-click="() => this._viewToggleCheck(item_index, !item.done)"
+                                  t-out="item.text"/>
+                        </div>
+                    </t>
+                    <div style="margin-top: 8px; background: rgba(0, 0, 0, 0.08); border-radius: 4px; height: 4px; overflow: hidden;">
+                        <div t-att-style="'height: 4px; border-radius: 4px; background: #9ea600; width: ' + this._checklistProgress() + '%; transition: width 0.3s ease;'"/>
+                    </div>
+                </div>
+
+                <div t-if="this.props.is_edit and this.state.showChecklist"
+                     class="cy_sticky_notes_checklist_section" style="margin-top: 4px;" t-ref="this.checklistRef">
+                    <t t-foreach="this.state.checklistItems" t-as="item" t-key="item_index">
+                        <div class="cy_sticky_notes_checklist_row d-flex align-items-center" style="gap: 8px; margin-bottom: 5px;">
+                            <input type="checkbox"
+                                   class="form-check-input"
+                                   t-att-checked="item.done"
+                                   t-on-change="(ev) => this._toggleCheckItem(item_index, ev.target.checked)"/>
+                            <input type="text"
+                                   class="cy_sticky_notes_checklist_input"
+                                   t-att-value="item.text"
+                                   t-on-input="(ev) => this._updateCheckItem(item_index, ev.target.value)"
+                                   t-on-keydown="(ev) => this._checklistKeydown(ev, item_index)"
+                                   placeholder="List item..."
+                                   t-att-style="item.done ? 'text-decoration: line-through; opacity: 0.55;' : ''"/>
+                            <span class="cy_sticky_notes_checklist_remove_btn"
+                                  t-on-click="() => this._removeCheckItem(item_index)"
+                                  title="Delete item">
+                                <i class="ri-close-line"/>
+                            </span>
+                        </div>
+                    </t>
+                    <div class="cy_sticky_notes_checklist_add_btn" t-on-click="this._addCheckItem">
+                        <i class="ri-add-line me-1"/> Add item
+                    </div>
+                </div>
+            </div>
+
+            <div t-if="this.props.is_edit" t-ref="this.pallet" class="cy_sticky_notes_palette">
+                <div t-foreach="this.paletteColours" t-as="colour" t-key="colour"
+                     class="cy_sticky_notes_palette_block" role="button"
+                     t-att-style="'background-color: ' + colour + ';'"
+                     t-att-class="this.isColourSelected(colour) ? 'cy_sticky_notes_color_selected' : ''"
+                     t-on-click="this.click_pallet"/>
+            </div>
+
+            <div t-if="this.props.is_edit" class="cy_sticky_notes_save_row d-flex">
+                <button class="btn cy_sticky_notes_save_btn cy_sticky_notes_btn_cancel"
+                        t-on-click="() => this._cancel_edit(this.props.id)" type="button">Cancel</button>
+                <button class="btn cy_sticky_notes_save_btn cy_sticky_notes_btn_save" type="button"
+                        t-on-click="() => this._item_save(this.props.id)">Save</button>
+            </div>
+
+            <div t-if="!this.props.is_edit" class="d-flex justify-content-end mt-auto" style="padding-top: 6px;">
+                <div class="cy_sticky_notes_edit_btn"
+                     t-on-click="() => this._item_edit(this.props.id)"
+                     title="Edit note" role="button">
+                    <i class="ri-ball-pen-line" t-att-style="'font-size: 15px; color: ' + this.state.edit_color + ';'"/>
+                </div>
+            </div>
+
+            <StickyNoteDrawingDialog t-if="this.state.showDrawingDialog"
+                                     drawing="this.state.drawing || this.props.drawing"
+                                     onSave="this.onSaveDrawing"
+                                     close="this.closeDrawingDialog"/>
+
+            <StickyNoteImageViewer t-if="this.state.showImageViewer"
+                                    images="this.state.images"
+                                    startIndex="this.state.viewerIndex"
+                                    close="this.closeImageViewer"/>
+
+            <StickyNoteImageViewer t-if="this.state.showDrawingViewer"
+                                    images="[{name: 'Drawing', data: this.props.drawing || this.state.drawing}]"
+                                    startIndex="0"
+                                    close="this.closeDrawingViewer"/>
+        </div>
+    </t>
+</templates>

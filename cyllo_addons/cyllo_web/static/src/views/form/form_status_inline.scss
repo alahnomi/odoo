@@ -1,0 +1,38 @@
+.o_control_panel_main_buttons {
+    >.o_form_status_indicator {
+        align-self: center !important;
+
+        .o_form_button_save::after {
+            content: "Save"
+        }
+
+        .o_form_button_save i.fa-cloud-upload::before {
+            content: "\f0b3";
+        }
+
+        .o_form_button_cancel::after {
+            content: "Discard"
+        }
+    }
+}
+
+.o-settings-form-view {
+
+    .o_form_button_save::before,
+    .o_form_button_cancel::before {
+        font-family: "remixicon" !important;
+        font-style: normal;
+        font-weight: normal;
+        display: inline-block;
+        line-height: 1;
+        font-size: 16px;
+    }
+
+    .o_form_button_save::before {
+        content: "\f0b3";
+    }
+
+    .o_form_button_cancel::before {
+        content: "\f4c7";
+    }
+}

@@ -1,0 +1,55 @@
+/* Cyllo Discuss: conversation pane. Design tokens for the sidebar/content
+ * live in `discuss_sidebar.scss`; both selectors target the same root. */
+
+.o_web_client.o_mail_discuss .o-mail-Discuss {
+    background-color: var(--cy-discuss-panel-bg);
+}
+
+.o_web_client.o_mail_discuss .o-mail-DiscussContent {
+    border-top: 1px solid var(--cy-discuss-panel-border);
+    background-color: var(--cy-discuss-panel-bg);
+    overflow: hidden;
+
+    .o-mail-DiscussContent-header {
+        min-height: 49px;
+    }
+
+    .o-mail-Thread {
+
+        // >div {
+        //     max-width: 820px;
+        //     margin: 0 auto;
+        // }
+
+        .o-mail-Message.o-selfAuthored {
+            flex-direction: row-reverse;
+
+            .o-mail-Message-core,
+            .o-mail-Message-textContent {
+                flex-direction: row-reverse;
+            }
+
+            .o-mail-Message-sidebar {
+                align-items: flex-end !important;
+            }
+
+            .o-mail-Message-header {
+                justify-content: flex-end;
+            }
+
+            .o-mail-Message-author {
+                display: none;
+            }
+
+            .o-mail-MessageReactions {
+                justify-content: flex-end;
+                margin-left: 0 !important;
+                margin-right: 1rem !important;
+            }
+
+            .o-mail-AttachmentList>div {
+                justify-content: flex-end;
+            }
+        }
+    }
+}

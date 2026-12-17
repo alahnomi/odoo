@@ -1,0 +1,205 @@
+.o_main_navbar {
+    background: var(--cy-navbar-bg);
+    // Odoo's navbar reads these before falling back to the Sass variables.
+    --NavBar-entry-color: var(--cy-navbar-text);
+    --NavBar-entry-color--hover: var(--cy-navbar-text-hover);
+    --NavBar-entry-color--active: var(--cy-navbar-text-hover);
+    --NavBar-brand-color: var(--cy-navbar-text);
+    // Odoo paints systray/menu entries with $o-navbar-background (a fixed
+    // white) at rest, which shows as white boxes in dark mode. Use the theme.
+    --NavBar-entry-backgroundColor: transparent;
+    --NavBar-entry-backgroundColor--hover: var(--cy-navbar-hover-bg);
+    --NavBar-entry-backgroundColor--focus: var(--cy-navbar-hover-bg);
+    --NavBar-entry-backgroundColor--active: var(--cy-navbar-active-bg);
+
+    .o_menu_brand {
+        // No href anymore (it opens the launchpad), so ask for the pointer.
+        cursor: pointer;
+        padding-left: 0.25rem;
+        font-size: 1rem;
+        // font-family: 'Cyllo-Regular', sans-serif;
+    }
+
+    // The app brand and sections menu fade in when they come back (e.g. when
+    // closing the launchpad).
+    .o_menu_brand,
+    .o_menu_sections {
+        animation: cy-launchpad-fade-in 0.2s ease;
+    }
+
+    // Closes the launchpad (only rendered while it is open) / opens it.
+    .cy_navbar_launchpad_close,
+    .cy_navbar_apps_btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        margin: auto 0 auto 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--cy-navbar-text);
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    // Only the launchpad's Close button gets a hover background; the Apps
+    // button shows the "<" arrow on hover instead.
+    .cy_navbar_launchpad_close:hover {
+        background-color: var(--cy-navbar-hover-bg);
+        color: var(--cy-navbar-text-hover);
+    }
+
+    // In the launchpad the arrow points right: it turns from the "<" shown by
+    // the Apps button when the launchpad opens.
+    .cy_navbar_launchpad_close i {
+        display: inline-block;
+        transform: rotate(180deg);
+        animation: cy-launchpad-close-rotate 0.25s ease;
+    }
+
+    // Current app icon inside the Apps button.
+    .cy_navbar_apps_btn {
+        .cy_image,
+        .cy_icons,
+        .cy_svg_container,
+        .cy_svg_container svg {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            object-fit: contain;
+        }
+
+        .cy_icons {
+            font-size: 22px;
+        }
+    }
+
+    // The "back" arrow cross-fades with the app icon while the icon or the app
+    // name is hovered (they behave as a single control that opens the
+    // launchpad).
+    .cy_navbar_apps_btn {
+        position: relative;
+
+        > :not(.cy_navbar_apps_back) {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .cy_navbar_apps_back {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            opacity: 0;
+            transform: translateX(4px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            pointer-events: none;
+        }
+    }
+
+    &:has(.cy_navbar_apps_btn:hover, .o_menu_brand:hover) .cy_navbar_apps_btn {
+        color: var(--cy-navbar-text-hover);
+
+        > :not(.cy_navbar_apps_back) {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .cy_navbar_apps_back {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .o_menu_sections_more {
+        button .fa-plus:before {
+            content: "\ef76";
+        }
+    }
+
+    .o_menu_systray .badge {
+        position: absolute;
+        right: -10px;
+        top: 1px;
+        text-shadow: none;
+        background-color: var(--danger);
+        color: var(--white);
+        font-size: 10px;
+        border-radius: 4px !important;
+        padding: 1px;
+    }
+
+    .o_menu_sections {
+
+        align-items: center;
+
+        .o-dropdown-item,
+        .o-dropdown {
+            border-radius: var(--border-radius);
+            height: 30px;
+        }
+    }
+
+    .o_user_menu {
+        .o-web-UserMenu-imStatus {
+            bottom: -4px;
+            right: -4px;
+
+            i {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        // Odoo 20: the button itself is .o_user_menu (no .dropdown-toggle child).
+        .o_user_avatar {
+            height: calc(var(--o-navbar-height) - 20px);
+            outline: 1px solid var(--primary);
+            outline-offset: 1px;
+        }
+    }
+}
+
+@keyframes cy-launchpad-close-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes cy-launchpad-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .o_main_navbar .o_menu_brand,
+    .o_main_navbar .o_menu_sections {
+        animation: none !important;
+    }
+
+    .o_main_navbar .cy_navbar_launchpad_close i {
+        animation: none !important;
+    }
+
+    .o_main_navbar .cy_navbar_apps_btn > *,
+    .o_main_navbar .cy_navbar_apps_btn .cy_navbar_apps_back {
+        transition: none !important;
+    }
+}

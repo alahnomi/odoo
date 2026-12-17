@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="ReportDropdown">
+        <t t-call="{{this.props.parentTemplate}}"/>
+        <t t-if="this.state.showChildren" t-call="{{this.props.childTemplate}}"/>
+    </t>
+</templates>

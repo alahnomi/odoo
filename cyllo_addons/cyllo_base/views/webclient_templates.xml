@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="cyllo_web_layout" inherit_id="web.layout" name="Cyllo: Web layout">
+        <xpath expr="//head/link[@type='image/x-icon']" position="replace">
+            <link type="image/x-icon" rel="shortcut icon"
+                  t-att-href="x_icon or '/cyllo_base/static/src/img/cyllo-favicon.ico'"/>
+        </xpath>
+    </template>
+</odoo>

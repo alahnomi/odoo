@@ -1,0 +1,49 @@
+/* Cyllo: the mobile bottom bar can now hold up to 7 tabs (Notifications,
+ * Chats, Channels, Live Chats, Meetings, AI, Starred). Stock only sizes the
+ * 4/5/6 tabs variants, so on narrow screens the extra tabs get a compact
+ * icon/label scale to keep every label readable in the available width. */
+
+.o-mail-MessagingMenu-navbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 540px) {
+    .o-mail-MessagingMenu-navbar {
+
+        &.o-mail-MessagingMenu-navbar-with-6-elements,
+        &.o-mail-MessagingMenu-navbar-with-7-elements {
+            justify-content: space-between;
+            gap: 0.125rem !important;
+            padding-inline: 0.25rem !important;
+
+            .o-mail-MessagingMenu-tab {
+                flex: 0 0 auto !important;
+                min-width: 0;
+                padding-inline: 0 !important;
+            }
+
+            .o-mail-MessagingMenu-tabIcon {
+                width: 2rem;
+                height: 2rem;
+                padding: 0.25rem !important;
+                font-size: 1rem !important;
+            }
+
+            .o-mail-MessagingMenu-tab > .o-xsmaller {
+                font-size: 0.625rem;
+                white-space: nowrap;
+            }
+        }
+    }
+}
+
+/* Image based tab icons (Cyllo AI) keep the same pill as icon fonts. */
+.o-mail-MessagingMenu-tabImg {
+    width: 3rem;
+    height: 3rem;
+    object-fit: contain;
+}

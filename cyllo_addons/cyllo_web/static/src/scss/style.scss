@@ -1,0 +1,150 @@
+:root {
+    --border-radius: 0.5rem;
+    --border-radius-kanban: 0.75rem;
+}
+
+.modal {
+    --modal-border-radius: 1rem;
+    --modal-border-color: transparent;
+
+    .modal-header .o_expand_button {
+        font-size: 18px;
+        padding: 0 8px;
+
+        &::before {
+            content: "\f4d1";
+        }
+
+    }
+}
+
+.popover {
+    --popover-border-radius: 0.75rem;
+
+    .card.rounded {
+        border-radius: calc(var(--popover-border-radius) - var(--border-width)) !important;
+    }
+
+    .card-body.rounded {
+        border-radius: calc(var(--popover-border-radius) - var(--border-width)) !important;
+    }
+
+}
+
+.o-mail-ActivityListPopover {
+    .bg-100 {
+        background-color: transparent !important;
+    }
+
+    .btn.btn-secondary {
+        border-radius: 0 0 11px 11px !important;
+    }
+}
+
+.dropdown-menu {
+    padding: var(--dropdown-padding-y);
+
+    .dropdown-item {
+        --dropdown-item-border-radius: 4px;
+        border-radius: var(--dropdown-item-border-radius);
+    }
+
+    .o-mail-ActionList-group>.dropdown-item {
+        border-radius: var(--dropdown-item-border-radius) !important;
+    }
+}
+
+.o-dropdown--menu.o-dropdown--menu-submenu {
+    margin-left: calc(var(--dropdown-padding-y) + var(--border-width) + 1px) !important;
+    margin-right: calc(var(--dropdown-padding-y) + var(--border-width) + 1px) !important;
+}
+
+.popover:has(.o-tooltip) {
+    --tooltip-border-radius-sm: 0.25rem;
+    border-radius: calc(var(--tooltip-border-radius-sm) + 1px) !important;
+
+    .bs-popover-end>.popover-arrow::before,
+    .bs-popover-auto[data-popper-placement^="right"]>.popover-arrow::before {
+        left: 1px;
+    }
+}
+
+.o-tooltip.tooltip-inner {
+    border-radius: var(--tooltip-border-radius-sm) !important;
+}
+
+.badge {
+    line-height: normal;
+}
+
+.btn {
+    border-radius: var(--border-radius);
+}
+
+// Empty-state illustration. Core paints the default Odoo face through this
+// pseudo-element, so replacing its background keeps every backend no-content
+// helper on the Cyllo artwork.
+.o_view_nocontent .o_nocontent_help .o_view_nocontent_smiling_face:before {
+    background: transparent url("/cyllo_base/static/src/img/cyllo_smiling_face.svg") no-repeat center;
+    background-size: contain;
+}
+
+
+@supports (-moz-appearance: none) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--cy-scrollbar-thumb) transparent;
+    }
+}
+
+*::-webkit-scrollbar {
+    width: 12px !important;
+    height: 12px !important;
+    background: transparent !important;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+
+*::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--cy-scrollbar-thumb) !important;
+    border: 4px solid transparent !important;
+    border-radius: 100px !important;
+    background-clip: padding-box !important;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--cy-scrollbar-thumb-hover) !important;
+}
+
+*::-webkit-scrollbar-thumb:active {
+    background-color: var(--cy-scrollbar-thumb-active) !important;
+}
+
+@supports not (-moz-appearance: none) {
+
+    .dropdown-menu:not(.o-hb-select-dropdown),
+    .o-scrollbar-thin,
+    .o_search_panel.account_root,
+    .o-tab-content {
+        scrollbar-width: auto !important;
+        scrollbar-color: auto !important;
+    }
+}
+// File fields: Odoo 20 shows the selected file's name in placeholder colour,
+// so a chosen file looks like an empty field, and the name box stays narrow.
+// Show the name in the normal text colour and let it fill the row.
+.o_field_binary input.o_input.o_select_file_button {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--cy-text, #{$input-color});
+    text-overflow: ellipsis;
+}

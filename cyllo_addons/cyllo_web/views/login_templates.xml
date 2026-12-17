@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<template id="login" inherit_id="web.login" name="Login">
+		<xpath expr="//t[@t-call='web.login_layout']" position="replace">
+			<t t-call="web.frontend_layout">
+				<t t-set="html_data" t-value="{'style': 'height: 100%;'}" />
+				<t t-set="body_classname" t-value="'bg-100'" />
+				<t t-set="no_header" t-value="True" />
+				<t t-set="no_footer" t-value="True" />
+				<section class="cy_instance cy_instance_login"
+					t-att-data-already-logged-in="'1' if request.session.uid else '0'">
+
+					<div class="cy_instance_bg">
+						<img src="/cyllo_web/static/src/img/box.svg" alt=""
+							class="cy_instance_bg_img" />
+					</div>
+
+					<div id="cy_toast_container" class="cy_toast_container"></div>
+
+					<div class="cy_instance_box">
+						<div class="cy_instance_content">
+
+							<div class="cy_login_logo_wrap">
+								<img src="/cyllo_web/static/src/img/cyllo_logo.svg" alt="Cyllo logo"
+									class="cy_login_logo_img" />
+								<span t-if="request and request.db" class="cy_current_db_name">
+									<i class="ri-database-2-line"></i>
+									<t t-out="request.db" />
+								</span>
+							</div>
+
+							<div class="cy_step4 cy_form">
+								<form role="form"
+									t-attf-action="/web/login"
+									method="post"
+									novalidate="novalidate"
+									onsubmit="this.action = '/web/login' + location.hash">
+
+									<div class="cy_form_title">
+										<span class="cy_instance_title">Welcome back!</span>
+										<span class="cy_login_subtitle">Please login to your account
+											to
+											continue</span>
+									</div>
+
+									<div t-if="request.session.uid" class="cy_login_warning" role="alert">
+										<i class="ri-information-line"></i>
+										<span>You are already logged in. Please log out before trying to log in again.</span>
+									</div>
+
+									<input type="hidden" name="csrf_token"
+										t-att-value="request.csrf_token()" />
+
+									<div class="floating_label_group">
+										<input type="text"
+											name="login"
+											id="login"
+											class="form-control cy_input"
+											t-att-value="login"
+											required="required"
+											autofocus="autofocus"
+											autocapitalize="off"
+											t-att-readonly="'readonly' if request.session.uid else None"
+											placeholder=" " />
+										<label for="login">Email</label>
+									</div>
+
+									<div class="floating_label_group cy_password_group"
+										t-attf-class="floating_label_group cy_password_group#{' cy_password_group__error' if error else ''}"
+										id="password_group"
+										t-attf-style="display: #{'block' if error else 'none'};">
+										<input type="password"
+											class="form-control cy_input"
+											name="password"
+											id="password"
+											placeholder=" "
+											required="required"
+											t-attf-class="form-control cy_input#{' cy_input__error' if error else ''}" />
+										<label for="password">Password</label>
+									</div>
+
+									<p t-if="error"
+										id="cy_server_error"
+										class="cy_server_error_hidden"
+										t-out="error" />
+
+									<div class="cy_login_actions">
+										<div class="cy_login_buttons">
+											<button type="button" id="continue_button"
+												class="btn btn1"
+												t-att-disabled="'disabled' if request.session.uid else None">Continue</button>
+											<button type="submit" id="login_button"
+												class="btn btn1 cy_hidden"
+												t-att-disabled="'disabled' if request.session.uid else None">Login</button>
+											<a t-if="request.session.uid" href="/web"
+												class="btn btn2 cy_login_dashboard_link">Go to Dashboard</a>
+											<t t-if="debug == '1'">
+												<button type="submit" name="redirect"
+													value="/web/become" class="btn btn2">
+													Log in as superuser
+												</button>
+											</t>
+										</div>
+
+										<div class="cy_login_bottom">
+
+											<div t-if="not request.session.uid" class="cy_login_forgot_row">
+												<a t-if="reset_password_enabled"
+													class="click"
+													t-attf-href="/web/reset_password?{{ keep_query() }}">
+													Forgot Password?
+												</a>
+											</div>
+
+											<div t-if="not request.session.uid" class="cy_login_signup_row">
+												<p t-if="signup_enabled" class="para">
+													Don't have an
+														account?
+													<a
+														t-attf-href="/web/signup?{{ keep_query() }}"
+														class="click">Sign Up</a>
+												</p>
+											</div>
+										</div>
+
+									</div>
+
+									<input type="hidden" name="redirect" t-att-value="redirect" />
+									<div class="o_login_auth d-none" />
+								</form>
+							</div>
+
+							<p class="para cy_login_db_link">
+								Looking to organize your database?
+								<a
+									class="click db_click" href="/web/database/selector">Click Here</a>
+							</p>
+
+						</div>
+					</div>
+
+					<script>
+						localStorage.setItem('mainMenuVisibility', 'true');
+						localStorage.setItem("cy_selected_app", false);
+						localStorage.setItem("isSidebarOn", true);
+					</script>
+				</section>
+			</t>
+		</xpath>
+	</template>
+</odoo>

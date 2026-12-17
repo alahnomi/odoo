@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_web.Launchpad" owl="1">
+        <div class="cy_launchpad" t-ref="this.rootRef" role="region" aria-label="Apps">
+            <div class="cy_launchpad_grid">
+                <t t-foreach="this.apps" t-as="app" t-key="app.id">
+                    <button type="button" class="cy_launchpad_app"
+                            t-att-class="{ 'cy_launchpad_app_active': this.isCurrent(app) }"
+                            t-on-click="() => this.onAppClick(app)">
+                        <span class="cy_launchpad_app_icon">
+                            <t t-call="cyllo_web.LaunchpadAppIcon"/>
+                        </span>
+                        <span class="cy_launchpad_app_name" t-out="app.name"/>
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="cyllo_web.LaunchpadAppIcon" owl="1">
+        <!-- A broken icon image falls back to the default app icon. -->
+        <img t-if="this.failedIcons[app.id]" class="cy_launchpad_app_image" t-att-alt="app.name" src="/cyllo_base/static/src/icons/demo_app_icon.svg"/>
+        <t t-elif="app.webIcon and app.webIcon.includes('/')">
+            <img class="cy_launchpad_app_image" t-att-alt="app.name" t-on-error="() => this.onIconError(app)"
+                 t-attf-src="/{{ app.webIcon.split(',')[0] }}/{{ app.webIcon.split(',')[1] }}"/>
+        </t>
+        <t t-elif="app.webIconData">
+            <img class="cy_launchpad_app_image" t-att-alt="app.name" t-on-error="() => this.onIconError(app)"
+                 t-att-src="app.webIconData.startsWith('data:') || app.webIconData.startsWith('/') ? app.webIconData : 'data:image/png;base64,' + app.webIconData"/>
+        </t>
+        <t t-elif="app.webIcon">
+            <i t-att-class="'cy_launchpad_app_image ' + app.webIcon.split(',')[0]"/>
+        </t>
+        <i t-else="" class="cy_launchpad_app_image ri-apps-line"/>
+    </t>
+</templates>

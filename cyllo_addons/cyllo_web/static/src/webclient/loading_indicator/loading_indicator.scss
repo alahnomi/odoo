@@ -1,0 +1,59 @@
+.o_loading_indicator {
+    --cy-loading-bg: #ffffff;
+    --cy-loading-text: #262626;
+    --cy-loading-accent: #{$o-brand-primary};
+    --cy-loading-shadow: 0 8px 28px rgba(16, 24, 40, 0.14),
+        0 2px 6px rgba(16, 24, 40, 0.06);
+
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: $zindex-modal + 1;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.325rem 0.725rem;
+    border-radius: 10rem;
+    background-color: var(--cy-loading-bg);
+    border: 1px solid var(--border-color);
+    color: var(--cy-loading-text);
+    box-shadow: var(--cy-loading-shadow);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: none;
+
+    transition:
+        opacity 0.4s,
+        transform 0.4s;
+    &.o-fade-leave,
+    &.o-fade-enter {
+        opacity: 0;
+        transform: translateY(0.5rem) scale(0.96);
+    }
+
+    .o_loading_indicator_icon {
+        display: inline-block;
+        font-size: 1.25rem;
+        line-height: 1;
+        color: var(--cy-loading-accent);
+        animation: o_loading_indicator_spin 0.9s linear infinite;
+    }
+
+    .o_loading_indicator_label::after {
+        content: "...";
+    }
+}
+
+@keyframes o_loading_indicator_spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_loading_indicator .o_loading_indicator_icon {
+        animation-duration: 1.8s;
+    }
+}

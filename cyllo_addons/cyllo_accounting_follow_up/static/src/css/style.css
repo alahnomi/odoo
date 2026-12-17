@@ -1,0 +1,17 @@
+/* Compact, single-line button so it fits a normal list row. */
+.followup-button {
+    max-width: 100%;
+    padding: 1px 8px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+.followup-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.no_click button.btn-primary {
+    opacity: 0.5;
+    cursor: default;
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Cyllo: some tabs (Cyllo AI) use an image instead of an icon font. -->
+    <t t-name="cyllo_web.MessagingMenu"
+       t-inherit="mail.MessagingMenu.content"
+       t-inherit-mode="extension">
+        <xpath expr="//i[contains(@t-attf-class, 'o-mail-MessagingMenu-tabIcon')]" position="attributes">
+            <attribute name="t-if">!this.tab.iconImg</attribute>
+        </xpath>
+        <xpath expr="//i[contains(@t-attf-class, 'o-mail-MessagingMenu-tabIcon')]" position="before">
+            <img t-if="this.tab.iconImg"
+                 class="o-mail-MessagingMenu-tabIcon o-mail-MessagingMenu-tabImg rounded-pill mx-auto p-2 fs-5"
+                 t-att-src="this.tab.iconImg"
+                 alt=""/>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_web.StickyNotes">
+        <div t-if="this.props.isPanelOpen" class="menu cy_sticky_notes_panel" t-ref="this.menuRef">
+            <div class="header cy_sticky_notes_header d-flex align-items-center justify-content-between">
+                <h5>Notes</h5>
+                <div class="d-flex align-items-center">
+                    <div t-att-class="'cy_sticky_notes_header_icon' + (this.state.showSearch ? ' cy_sticky_notes_header_icon_active' : '')"
+                         role="button" title="Search notes" tabindex="0" t-on-click="this._toggleSearch">
+                        <i class="ri-search-line"/>
+                    </div>
+                    <button type="button" class="cy_sticky_notes_header_icon" id="close_to_do_sidebar"
+                            t-on-click="this._close_note" aria-label="Close notes panel">
+                        <i class="ri-close-line"/>
+                    </button>
+                </div>
+            </div>
+
+            <div t-if="this.state.showSearch" class="cy_sticky_notes_search_bar">
+                <div class="cy_sticky_notes_search_chip">
+                    <i class="ri-search-line"/>
+                    <input type="text" class="flex-grow-1"
+                           placeholder="Search title, description..."
+                           t-att-value="this.state.searchQuery"
+                           t-on-input="this._onSearchInput"
+                           t-ref="this.searchInputRef"/>
+                    <i t-if="this.state.searchQuery" class="ri-close-line" role="button"
+                       title="Clear search" t-on-click="this._clearSearch"/>
+                </div>
+            </div>
+
+            <hr class="cy_sticky_notes_divider m-0"/>
+
+            <div class="content cy_sticky_notes_content">
+                <StickyNoteAdd t-if="!this.state.edit_note_id and !this.state.searchQuery" mode="this.state.isEdit"
+                               onAddText="() => { this.state.isEdit = true; this.state.startWithChecklist = false; this.state.startWithDrawing = false; }"
+                               onAddList="() => { this.state.isEdit = true; this.state.startWithChecklist = true; this.state.startWithDrawing = false; }"
+                               onAddDrawing="() => { this.state.isEdit = true; this.state.startWithChecklist = false; this.state.startWithDrawing = true; }"
+                               onBack="() => { this.state.isEdit = false; this.state.startWithChecklist = false; this.state.startWithDrawing = false; }"/>
+                <br t-if="!this.state.edit_note_id and !this.state.searchQuery"/>
+                <StickyNoteCreate t-if="this.state.isEdit" startWithChecklist="this.state.startWithChecklist" startWithDrawing="this.state.startWithDrawing"/>
+
+                <div t-if="this.state.showRedockZone" class="cy_sticky_notes_redock_zone">
+                    <i class="ri-inbox-line me-2"/>Return to panel
+                </div>
+
+                <t t-if="this.filteredNotes.length > 0">
+                    <div class="cy_sticky_notes_list" t-ref="this.notesListRef"
+                         t-on-pointerdown="this.onNotePointerDown"
+                         t-on-dragstart.prevent="() => {}">
+                        <t t-foreach="this.filteredNotes" t-as="notes" t-key="notes.id">
+                            <div class="cy_sticky_notes_note_wrapper" t-att-data-id="notes.id" t-on-dragstart.prevent="() => {}">
+                                <StickyNoteItem id="notes.id" title="notes.title" description="notes.description"
+                                                create_date="notes.create_date" colour="notes.colour"
+                                                checklist="notes.checklist" drawing="notes.drawing"
+                                                images="notes.images"
+                                                is_pinned="notes.is_pinned" pin_scope="notes.pin_scope"
+                                                is_edit="this.state.edit_note_id === notes.id" show_remove="!this.state.edit_note_id"/>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-elif="this.state.searchQuery">
+                    <div class="text-center text-muted mt-4" style="font-size: 13px;">
+                        <i class="ri-search-line mb-2 d-block opacity-50" style="font-size: 28px;"/>
+                        No notes found matching "<t t-out="this.state.searchQuery"/>"
+                    </div>
+                </t>
+            </div>
+        </div>
+
+        <Portal target="'body'">
+            <t t-foreach="this.visibleFloatingNotes" t-as="fn" t-key="fn.id">
+                <div class="cy_sticky_notes_floating_wrapper"
+                     t-att-data-note-id="fn.id"
+                     t-att-style="'left:' + fn.x + 'px; top:' + fn.y + 'px;'"
+                     t-on-pointerdown="(ev) => this.onFloatingNotePointerDown(ev, fn.id)"
+                     t-on-dragstart.prevent="() => {}">
+                    <StickyNoteItem id="fn.id" title="fn.title" description="fn.description"
+                                    create_date="fn.create_date" colour="fn.colour"
+                                    checklist="fn.checklist" drawing="fn.drawing"
+                                    images="fn.images"
+                                    is_pinned="fn.is_pinned"
+                                    is_floating="true"
+                                    pin_scope="fn.pin_scope"
+                                    is_edit="this.state.edit_note_id === fn.id"
+                                    show_remove="true"/>
+                </div>
+            </t>
+        </Portal>
+    </t>
+</templates>

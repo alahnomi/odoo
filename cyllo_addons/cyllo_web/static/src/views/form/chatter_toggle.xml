@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_main_buttons')]" position="inside">
+            <button t-if="chatterToggleVisible" type="button"
+                    class="btn chatter-toggle"
+                    t-att-class="{'chatter-toggle-closed': chatterToggleClosed}"
+                    data-tooltip="Chatter panel"
+                    aria-label="Toggle chatter panel"
+                    t-on-click="onChatterToggle"/>
+        </xpath>
+    </t>
+
+</templates>

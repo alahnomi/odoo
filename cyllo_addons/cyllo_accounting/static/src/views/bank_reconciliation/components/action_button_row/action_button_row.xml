@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_accounting.ActionButtonRow" owl="1">
+        <div class="o_bank_reconciliation_button_row d-flex flex-wrap gap-2">
+            <t t-if="!this.data.is_reconciled or this.hasOpenBalance">
+                <t t-if="!this.data.to_check">
+                    <button type="button" class="btn btn-sm btn-outline-primary" t-if="!this.data.partner_id" t-on-click="this.onSetPartner">
+                        Set Partner
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="this.onSetAccount">
+                        Set Account
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary"
+                            t-att-disabled="!this.data.partner_id" t-on-click="this.onSetReceivable">
+                        Receivable
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary"
+                            t-att-disabled="!this.data.partner_id" t-on-click="this.onSetPayable">
+                        Payable
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" t-on-click="this.onReconcile">
+                        Reconcile
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" t-on-click="this.onBatchPayment">
+                        Batch Payment
+                    </button>
+                </t>
+                <!-- Always available, even while To Check - it's the only
+                     way to un-flag the line and unlock the buttons above. -->
+                <button type="button" class="btn btn-sm btn-outline-secondary" t-on-click="this.onToggleToCheck">
+                    <t t-out="this.data.to_check ? 'Set as Checked' : 'To Check'"/>
+                </button>
+                <!-- Owl Dropdown, not raw data-bs-toggle markup: the enclosing
+                     .o_bank_reconciliation_card_body has t-on-click.stop, which
+                     swallows the bubble-phase listener Bootstrap puts on
+                     `document` to close open menus, so a Bootstrap dropdown here
+                     opens but never closes again. -->
+                <Dropdown t-if="!this.data.to_check and this.props.reconcileModels.length"
+                          position="'bottom-end'">
+                    <button type="button" class="btn btn-sm btn-outline-secondary o-no-caret" title="Reconcile Model">
+                        <i class="fa fa-ellipsis-v"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <t t-foreach="this.props.reconcileModels" t-as="model" t-key="model.id">
+                            <DropdownItem onSelected="() => this.onApplyReconcileModel(model.id)">
+                                <t t-out="model.display_name"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+            </t>
+            <t t-if="this.data.is_reconciled">
+                <button type="button" class="btn btn-sm btn-outline-secondary" t-on-click="this.onReset">
+                    Reset
+                </button>
+            </t>
+            <button type="button" class="btn btn-sm btn-outline-danger ms-auto" t-on-click="this.onDeleteTransaction">
+                Delete Transaction
+            </button>
+        </div>
+    </t>
+</templates>

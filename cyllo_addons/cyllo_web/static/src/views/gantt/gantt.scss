@@ -1,0 +1,64 @@
+.cy_gantt_container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--cy-surface);
+
+    .cy_gantt_date_container {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+
+        .cy_gantt_current_date {
+            margin: 0;
+            white-space: nowrap;
+        }
+    }
+
+    .cy_gantt_timeline {
+        flex: 1 1 auto;
+        height: 82vh;
+        overflow-y: auto;
+    }
+
+    // vis-timeline overrides, scoped to the gantt container
+    .vis-content {
+        top: 0 !important;
+        transform: none !important;
+    }
+
+    .vis-timeline {
+        border: none;
+        border-bottom: 1px solid var(--border-color)
+    }
+
+    .vis-group {
+        min-height: 35px !important;
+
+        .vis-delete {
+            display: flex;
+            align-items: center;
+            height: 100% !important;
+        }
+    }
+
+    .vis-labelset .vis-label {
+        min-height: 35px !important;
+    }
+
+    .vis-foreground .vis-group {
+        min-height: 60px !important;
+    }
+
+    .vis-today {
+        background: #e7f7021a;
+        color: #000000 !important;
+    }
+
+    .vis-saturday,
+    .vis-sunday {
+        background: #aba4a41a;
+    }
+}

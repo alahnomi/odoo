@@ -1,0 +1,45 @@
+.o_kanban_renderer {
+    --KanbanColumn__highlight-selected: #e6e8c8;
+    
+}
+
+.o_kanban_renderer.o_kanban_ungrouped .o_kanban_record {
+    border-radius: var(--border-radius-kanban);
+}
+
+.o_kanban_renderer.o_kanban_grouped .o_kanban_group>.o_kanban_record:nth-child(1 of .o_kanban_record) {
+    border-start-start-radius: var(--border-radius-kanban);
+    border-start-end-radius: var(--border-radius-kanban);
+}
+
+.o_kanban_renderer.o_kanban_grouped .o_kanban_group>.o_kanban_record:nth-last-child(1 of .o_kanban_record) {
+    border-end-start-radius: var(--border-radius-kanban);
+    border-end-end-radius: var(--border-radius-kanban);
+}
+
+.o_kanban_record {
+
+    overflow: hidden;
+
+    .o_dropdown_kanban {
+        .oi-ellipsis-v::before {
+            content: "\ef76"
+        }
+    }
+
+    @for $size from 2 through length($o-colors) {
+
+        &.o_kanban_color_#{$size - 1}::after {
+            $-color: nth($o-colors, $size);
+
+            @include o-position-absolute(0, auto, 0, 0);
+            border-left: $border-width solid rgba($-color, 0.5);
+            border-right: ($border-width * 2) solid $-color;
+            content: "";
+        }
+    }
+}
+
+.o_kanban_quick_create {
+    border-radius: var(--border-radius-kanban);
+}

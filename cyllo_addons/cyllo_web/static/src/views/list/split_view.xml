@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cyllo_web.SplitPane">
+        <div t-if="this.split.active and this.split.resId"
+             t-key="this.split.resId"
+             class="o_split_form_pane">
+            <button type="button" class="btn btn-link o_split_form_close"
+                    title="Close split form" aria-label="Close split form"
+                    t-on-click="this.closeSplit">
+                <i class="ri-close-line" role="img"/>
+            </button>
+            <div class="o_split_form_pane_body">
+                <t t-component="this.splitHostComponent" viewProps="this.splitViewProps"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-inherit="web.ListView" t-inherit-mode="extension">
+        <!-- Appended to the Layout body: inserting right after the Renderer would split
+             its `t-if` / `t-elif` (offline) chain. -->
+        <xpath expr="//t[@t-component='this.props.Renderer']/parent::Layout" position="inside">
+            <t t-call="cyllo_web.SplitPane"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_main_buttons')]/t[@t-call-slot='control-panel-buttons']"
+               position="after">
+            <button t-if="this.splitToggleVisible"
+                    type="button"
+                    class="btn o_list_split_toggle"
+                    t-att-class="{ o_list_split_active: this.splitToggleActive }"
+                    t-on-click="this.toggleSplitFromControlPanel"
+                    data-tooltip="Split form beside list"
+                    aria-label="Toggle split form view">
+                Split View
+            </button>
+        </xpath>
+    </t>
+
+</templates>

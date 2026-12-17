@@ -1,0 +1,32 @@
+/* Cyllo Discuss sidebar, dark variant. */
+
+.o_web_client.o_mail_discuss {
+    --cy-discuss-rail-bg: var(--cy-surface-muted);
+    --cy-discuss-panel-bg: var(--cy-surface);
+    --cy-discuss-panel-border: var(--border-color);
+    --cy-discuss-item-bg: var(--cy-surface-muted);
+    --cy-discuss-item-border: var(--border-color);
+    --cy-discuss-item-hover: var(--cy-hover-bg-strong);
+    --cy-discuss-item-active: var(--cy-active-bg);
+    --cy-discuss-text: var(--cy-text);
+    --cy-discuss-tab-text: var(--cy-text-muted);
+    --cy-discuss-muted: var(--cy-text-muted);
+    --cy-discuss-preview: var(--cy-text-muted);
+    --cy-discuss-faint: var(--cy-text-muted);
+    --cy-discuss-placeholder: var(--cy-text-muted);
+    --cy-discuss-accent: var(--cy-accent-text);
+    --cy-discuss-accent-bg: color-mix(in srgb, var(--cy-accent) 20%, var(--cy-surface-muted));
+    --cy-discuss-accent-border: color-mix(in srgb, var(--cy-accent) 45%, var(--cy-surface-muted));
+    --cy-discuss-primary: var(--cy-accent);
+    --cy-discuss-primary-hover: var(--cy-accent-strong);
+    --cy-discuss-on-primary: var(--cy-surface);
+    --cy-discuss-badge: #ef5151;
+    --cy-discuss-notif-bg: color-mix(in srgb, var(--cy-accent) 16%, var(--cy-surface-muted));
+    --cy-discuss-notif-btn: var(--cy-discuss-primary);
+    --cy-discuss-notif-btn-hover: var(--cy-discuss-primary-hover);
+    --cy-discuss-notif-text: var(--cy-text-soft);
+    --cy-discuss-search-bg: var(--cy-surface-sunken);
+    --cy-discuss-search-border: var(--border-color);
+    --cy-discuss-status-ring: var(--cy-surface-muted);
+    --cy-discuss-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}

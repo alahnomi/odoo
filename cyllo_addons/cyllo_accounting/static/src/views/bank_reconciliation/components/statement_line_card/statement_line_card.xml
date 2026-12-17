@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_accounting.StatementLineCard" owl="1">
+        <div class="o_bank_reconciliation_card card mb-2">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3" style="cursor: pointer;" t-on-click="this.toggleUnfolded">
+                    <i t-attf-class="fa {{ this.state.isUnfolded ? 'fa-chevron-down' : 'fa-chevron-right' }}"/>
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">
+                            <t t-out="this.data.payment_ref"/>
+                        </div>
+                        <div class="text-muted small">
+                            <t t-out="this.data.date.toISODate()"/>
+                            <t t-if="this.data.partner_id"> - <t t-out="this.data.partner_id.display_name"/></t>
+                        </div>
+                    </div>
+                    <div t-if="this.data.is_reconciled and this.matchSummary" class="text-muted small d-none d-md-block">
+                        <t t-out="this.matchSummary"/>
+                    </div>
+                    <span t-att-class="this.data.amount &lt; 0 ? 'text-danger fw-bold' : 'fw-bold'">
+                        <t t-out="this.formatCurrency(this.data.amount, this.data.currency_id.id)"/>
+                    </span>
+                    <span class="badge bg-warning text-dark" t-if="this.data.to_check">To Check</span>
+                    <span class="fa fa-check-circle text-success" t-if="this.data.is_reconciled" title="Reconciled"/>
+                    <button type="button" class="btn btn-link p-0" t-if="!this.data.is_reconciled and !this.data.to_check"
+                            t-on-click.stop="this.onEditTransaction" title="Edit Transaction">
+                        <i class="fa fa-pencil"/>
+                    </button>
+                    <button type="button" class="btn btn-link p-0" t-on-click.stop="this.toggleChatter" title="Log note / Chatter">
+                        <i class="fa fa-comments"/>
+                    </button>
+                </div>
+
+                <div t-if="this.state.isUnfolded" class="o_bank_reconciliation_card_body mt-3" t-on-click.stop="">
+                    <table class="table table-sm" t-if="this.otherLineRows.length">
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th>Partner</th>
+                                <th>Debit</th>
+                                <th>Credit</th>
+                                <th>Reconciled With</th>
+                                <th/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="o_bank_reconciliation_bank_row text-muted">
+                                <td><t t-out="this.data.journal_default_account_id ? this.data.journal_default_account_id.display_name : ''"/></td>
+                                <td><t t-out="this.data.partner_id ? this.data.partner_id.display_name : ''"/></td>
+                                <td><t t-if="this.bankLineDebit" t-out="this.formatCurrency(this.bankLineDebit, this.data.currency_id.id)"/></td>
+                                <td><t t-if="this.bankLineCredit" t-out="this.formatCurrency(this.bankLineCredit, this.data.currency_id.id)"/></td>
+                                <td>Bank Transaction</td>
+                                <td/>
+                            </tr>
+                            <tr t-foreach="this.otherLineRows" t-as="row" t-key="row.kind + '_' + row.index">
+                                <td><t t-out="this.getRowAccountLabel(row)"/></td>
+                                <td><t t-out="this.getRowPartnerLabel(row)"/></td>
+                                <td><t t-if="this.getRowDebit(row)" t-out="this.formatCurrency(this.getRowDebit(row), this.data.currency_id.id)"/></td>
+                                <td><t t-if="this.getRowCredit(row)" t-out="this.formatCurrency(this.getRowCredit(row), this.data.currency_id.id)"/></td>
+                                <td>
+                                    <a href="#" t-if="this.getReconciledRecordId(row)"
+                                       t-on-click.prevent="() => this.onOpenReconciledRecord(row)">
+                                        <t t-out="this.getReconciledRecordLabel(row)"/>
+                                    </a>
+                                    <span t-elif="row.line.is_open_balance" class="text-muted fst-italic" title="Not matched to anything yet - still available to reconcile against another invoice/bill">
+                                        Open Balance
+                                    </span>
+                                    <span t-elif="row.line.is_exchange_difference" class="text-muted fst-italic" title="Currency-rate gap between this match's booked value and its current value">
+                                        Exchange Difference
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-sm" t-if="!row.line.is_exchange_difference" t-on-click="() => this.onEditRow(row)">
+                                        <i class="fa fa-pencil"/>
+                                    </button>
+                                    <button type="button" class="btn btn-sm" t-if="!row.line.is_open_balance and !row.line.is_exchange_difference" t-on-click="() => this.onRemoveRow(row)">
+                                        <i class="fa fa-trash-o"/>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="fw-bold border-top">
+                                <td colspan="2">Total</td>
+                                <td><t t-out="this.formatCurrency(this.totalDebit, this.data.currency_id.id)"/></td>
+                                <td><t t-out="this.formatCurrency(this.totalCredit, this.data.currency_id.id)"/></td>
+                                <td/>
+                                <td/>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <ActionButtonRow record="this.props.record"
+                                      reconcileModels="this.state.reconcileModels"
+                                      onDone.bind="this.onActionDone"
+                                      onDeleted="this.props.onDeleted"/>
+
+                    <div t-if="this.state.showChatter" class="mt-3">
+                        <Chatter threadModel="'account.bank.statement.line'" threadId="this.props.record.resId"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

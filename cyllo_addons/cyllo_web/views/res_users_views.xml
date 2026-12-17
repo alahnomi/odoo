@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_res_users_form_onboarding" model="ir.ui.view">
+        <field name="name">view.res.users.form.inherit.onboarding</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="first_time" invisible="1"/>
+                <div class="cy_app_install_guidance_message alert-success"
+                     role="status"
+                     invisible="first_time">
+                    You will be able to create and edit the user by navigating to
+                    Settings → Users &amp; Companies → Users
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='login']" position="attributes">
+                <attribute name="readonly">not first_time and id == context.get('uid')</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_users_form_dark_mode" model="ir.ui.view">
+        <field name="name">res.users.form.dark.mode</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='other_preferences']" position="inside">
+                <field name="cyllo_dark_mode"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_form_simple_modif_dark_mode" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.dark.mode</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='other_preferences']" position="inside">
+                <field name="cyllo_dark_mode"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

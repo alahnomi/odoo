@@ -1,0 +1,169 @@
+/* =====================================================
+   Cyllo — Bank Reconciliation (single-column card screen)
+   ===================================================== */
+
+.o_bank_reconciliation_workspace {
+    padding: 16px;
+    background-color: var(--cy-accounting-bg) !important;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.o_bank_reconciliation_new_transaction {
+    border: 1px solid #dfdfdf;
+    border-radius: 8px;
+    margin-bottom: 0.5rem !important;
+}
+
+.o_bank_reconciliation_new_transaction .card-body {
+    padding: 0.4rem 0.6rem;
+}
+
+.o_bank_reconciliation_new_transaction .d-flex.justify-content-between {
+    margin-bottom: 0.3rem !important;
+}
+
+.o_bank_reconciliation_new_transaction .row.g-3 {
+    --bs-gutter-y: 0.3rem;
+    --bs-gutter-x: 0.4rem;
+}
+
+.o_bank_reconciliation_new_transaction .form-label {
+    margin-bottom: 0.1rem;
+    line-height: 1.1;
+}
+
+.o_bank_reconciliation_new_transaction .btn {
+    padding: 0.1rem 0.5rem;
+    line-height: 1.3;
+}
+
+.o_bank_reconciliation_new_transaction input.o_input,
+.o_bank_reconciliation_new_transaction .input-group-text {
+    padding: 0.1rem 0.35rem;
+    line-height: 1.3;
+    min-height: unset;
+    height: auto;
+}
+
+.o_bank_reconciliation_card {
+    border-radius: 8px;
+    border: 1px solid #e2e5ec;
+    border-left: 4px solid transparent;
+    box-shadow: 0 2px 5px rgba(15, 42, 68, 0.05);
+    transition: all 0.2s ease;
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem !important;
+}
+
+.o_bank_reconciliation_card:hover {
+    border-left: 4px solid rgba(255, 106, 0, 0.5);
+    box-shadow: 0 4px 10px rgba(15, 42, 68, 0.1);
+}
+
+/* Card ~half its previous footprint: tighter body padding, header gap,
+   row spacing and table cells, scaled down from Bootstrap's defaults. */
+.o_bank_reconciliation_card .card-body {
+    padding: 0.6rem 0.75rem;
+}
+
+.o_bank_reconciliation_card .card-body > .d-flex.gap-3 {
+    gap: 0.5rem !important;
+}
+
+.o_bank_reconciliation_card_body {
+    border-top: 1px solid #e2e5ec;
+    padding-top: 6px;
+    margin-top: 0.5rem !important;
+}
+
+.o_bank_reconciliation_card table.table-sm > :not(caption) > * > * {
+    padding: 0.25rem 0.4rem;
+}
+
+.o_bank_reconciliation_button_row {
+    gap: 0.35rem !important;
+}
+
+.o_bank_reconciliation_button_row button {
+    margin-bottom: 0;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+[data-darkreader-scheme="dark"] {
+    .o_bank_reconciliation_card,
+    .o_bank_reconciliation_new_transaction {
+        background-color: var(--cy-accounting-navy-light) !important;
+    }
+
+    .cy_accounting_report_filtered_data_body .cy_accounting_report_table_main_view,
+    .cy_accounting_report_aged_pr_view,
+    .cy_accounting_report_table tr:nth-child(2n+1) {
+        background-color: var(--cy-accounting-navy-light) !important;
+    }
+
+    .cy_accounting_report_table tr {
+        background-color: var(--cy-accounting-navy) !important;
+    }
+}
+
+/* =====================================================
+   Cyllo — Bank Statement Form View Styles
+   ===================================================== */
+
+/* Badge header pill in form titles */
+.cy_statement_form_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, var(--cy-accounting-navy), var(--cy-accounting-navy-light));
+    color: var(--cy-accounting-primary);
+    border: 1px solid var(--cy-accounting-primary);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.cy_statement_form_badge .fa {
+    font-size: 14px;
+    color: var(--cy-accounting-primary) !important;
+}
+
+/* Status bar row below the title */
+.cy_statement_status_bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(15, 42, 68, 0.08);
+    margin-bottom: 12px;
+}
+
+.cy_statement_status_item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cy-accounting-text-color);
+}
+
+.cy_statement_status_item .fa {
+    font-size: 15px;
+}
+
+/* Group section header styling for Cyllo form */
+.cy_statement_form_group .o_group_label {
+    background-color: var(--cy-accounting-bg);
+    border-left: 3px solid var(--cy-accounting-primary);
+    padding: 4px 10px;
+    font-weight: 700;
+    color: var(--cy-accounting-navy);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 8px;
+}

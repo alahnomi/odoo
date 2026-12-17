@@ -1,0 +1,133 @@
+@font-face {
+    font-family: "Cyllo-Font-Bold";
+    src: url("/cyllo_web/static/fonts/cyllofont-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Bold";
+    src: url("/cyllo_web/static/fonts/cyllofont-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Font-Medium";
+    src: url("/cyllo_web/static/fonts/Cyllo-Font-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Medium";
+    src: url("/cyllo_web/static/fonts/Cyllo-Font-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Font-Regular";
+    src: url("/cyllo_web/static/fonts/cyllofont-Regular.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Regular";
+    src: url("/cyllo_web/static/fonts/cyllofont-Regular.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Font-Semibold";
+    src: url("/cyllo_web/static/fonts/cyllofont-Semibold.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Semibold";
+    src: url("/cyllo_web/static/fonts/cyllofont-Semibold.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Font-Extrabold";
+    src: url("/cyllo_web/static/fonts/cyllofont-Extrabold.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Extrabold";
+    src: url("/cyllo_web/static/fonts/cyllofont-Extrabold.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Cyllo-Font-Bold-Alt";
+    src: url("/cyllo_web/static/fonts/Cyllo-Font-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Baloo 2";
+    src: url("/cyllo_web/static/fonts/Baloo2-VariableFont.ttf") format("truetype-variations");
+    font-weight: 400 800;
+    font-display: swap;
+    font-style: normal;
+}
+
+.cyllo_bold {
+    font-family: "Cyllo-Font-Bold", "Cyllo-Bold", sans-serif !important;
+}
+
+.cyllo_semibold {
+    font-family: "Cyllo-Font-Semibold", "Cyllo-Semibold", sans-serif !important;
+}
+
+.cyllo_regular {
+    font-family: "Cyllo-Font-Regular", "Cyllo-Regular", sans-serif !important;
+}
+
+.cyllo_medium {
+    font-family: "Cyllo-Font-Medium", "Cyllo-Medium", sans-serif !important;
+}
+
+.cyllo_extrabold {
+    font-family: "Cyllo-Font-Extrabold", "Cyllo-Extrabold", sans-serif !important;
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("/cyllo_web/static/fonts/Roboto-VariableFont_wdth,wght.ttf") format("truetype-variations");
+    font-weight: 100 900;
+    font-stretch: 75% 125%;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("/cyllo_web/static/fonts/Roboto-Italic-VariableFont_wdth,wght.ttf") format("truetype-variations");
+    font-weight: 100 900;
+    font-stretch: 75% 125%;
+    font-style: italic;
+    font-display: swap;
+}

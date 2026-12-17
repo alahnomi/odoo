@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_web.GanttView">
+        <div t-att-class="this.className" t-ref="this.rootRef">
+            <Layout className="this.model.useSampleModel ? 'o_view_sample_data' : ''" display="this.display">
+                <t t-set-slot="control-panel-buttons">
+                    <button t-if="!this.model.root.editedRecord and this.activeActions.create and this.props.createRecord"
+                            type="button"
+                            class="btn btn-primary cy_gantt_button_add"
+                            data-hotkey="c"
+                            t-on-click="() => this.createRecord()">
+                        New
+                    </button>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler" autofocus="this.firstLoad"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-if="!this.nbSelected" t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                </t>
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu/>
+                </t>
+                <t t-component="this.props.Renderer"
+                   list="this.model.root"
+                   archInfo="this.props.archInfo"
+                   Compiler="this.props.Compiler"
+                   readonly="true"
+                   noContentHelp="this.props.info.noContentHelp"/>
+            </Layout>
+        </div>
+    </t>
+
+    <t t-name="cyllo_web.GanttRenderer">
+        <div class="cy_gantt_container" t-ref="this.rootRef">
+            <div class="cy_gantt_date_container">
+                <div class="btn-group">
+                    <button type="button"
+                            class="btn btn-secondary cy_gantt_button_prev"
+                            title="Previous"
+                            aria-label="Previous"
+                            t-on-click="() => this.updateDateRange(false)">
+                        <i class="oi oi-arrow-left"/>
+                    </button>
+                    <button type="button"
+                            class="btn btn-secondary cy_gantt_button_next"
+                            title="Next"
+                            aria-label="Next"
+                            t-on-click="() => this.updateDateRange(true)">
+                        <i class="oi oi-arrow-right"/>
+                    </button>
+                </div>
+                <ViewScaleSelector scales="this.scales"
+                                    currentScale="this.state.scale"
+                                    setScale.bind="this.setScale"/>
+                <button type="button"
+                        class="btn btn-secondary cy_gantt_button_today"
+                        t-on-click="() => this.updateViewMode(this.state.scale)">
+                    Today
+                </button>
+                <h5 class="cy_gantt_current_date d-inline-flex ps-lg-2 mb-0">
+                    <t t-out="this.state.displayDate"/>
+                    <span t-if="this.state.scale === 'week'"
+                          class="cy_gantt_week_badge badge bg-100 rounded px-1 ms-1">
+                        Week <t t-out="this.state.weekNumber"/>
+                    </span>
+                </h5>
+            </div>
+            <div class="cy_gantt_timeline" t-ref="this.timelineRef"/>
+        </div>
+    </t>
+</templates>

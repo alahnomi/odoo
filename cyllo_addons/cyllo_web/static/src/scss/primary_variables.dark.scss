@@ -1,0 +1,157 @@
+$cy-dark-bg: #11120e !default;
+$cy-dark-surface: #11120e !default;
+$cy-dark-surface-raised: #0c0d0a !default;
+$cy-dark-surface-muted: #1c1e17 !default;
+$cy-dark-surface-sunken: #0c0d09 !default;
+$cy-dark-active: #24261b !default;
+$cy-dark-border: #2c2e26 !default;
+$cy-dark-border-strong: #3a3d32 !default;
+
+$o-webclient-color-scheme: dark;
+
+$o-gray-100: $cy-dark-bg;
+$o-gray-200: $cy-dark-surface;
+$o-gray-300: $cy-dark-border;
+$o-gray-400: $cy-dark-border-strong;
+$o-gray-500: #5f6570;
+$o-gray-600: #8f95a1;
+$o-gray-700: #c3c7cf;
+$o-gray-800: #e0e3e8;
+$o-gray-900: #f3f4f6;
+
+$o-grays: (
+    100: $o-gray-100,
+    200: $o-gray-200,
+    300: $o-gray-300,
+    400: $o-gray-400,
+    500: $o-gray-500,
+    600: $o-gray-600,
+    700: $o-gray-700,
+    800: $o-gray-800,
+    900: $o-gray-900,
+);
+
+$o-brand-lightsecondary: $o-gray-100;
+
+$o-main-text-color: $o-gray-800;
+$o-main-bg-color: $o-gray-100;
+$o-main-color-muted: rgba($o-main-text-color, $o-opacity-muted);
+$o-main-headings-color: $o-gray-900;
+$o-main-link-color: lighten($o-brand-primary, 18%);
+$o-main-code-color: #ff7ab2;
+
+$o-component-active-color: $o-gray-900;
+$o-component-active-bg: mix($o-action, $o-gray-100, 22%);
+$o-component-active-border: $o-action;
+
+$o-view-background-color: $cy-dark-surface;
+$o-webclient-background-color: $cy-dark-surface-raised;
+$o-kanban-background: $cy-dark-surface-raised;
+$o-form-separator-color: rgba(255, 255, 255, 0.12);
+$o-shadow-color: #000000;
+$o-form-lightsecondary: $o-gray-300;
+
+$o-list-group-active-color: $o-gray-900;
+$o-list-group-active-bg: mix($o-action, $o-view-background-color, 16%);
+$o-list-footer-color: $o-main-text-color;
+
+$o-input-hover-border-color: $o-gray-400;
+$o-datepicker-week-color: $o-gray-500;
+
+$input-placeholder-color: $o-gray-600;
+
+$body-emphasis-color: $o-gray-900;
+$btn-close-color: $o-gray-800;
+$primary-bg-subtle: $o-component-active-bg;
+$primary-border-subtle: mix($o-action, $cy-dark-border-strong, 35%);
+$primary-text-emphasis: $o-main-link-color;
+$secondary-bg-subtle: $cy-dark-active;
+$secondary-border-subtle: $cy-dark-border;
+$secondary-text-emphasis: $o-gray-700;
+$mark-bg: $cy-dark-active;
+$mark-color: $o-gray-900;
+$nav-tabs-link-active-bg: $o-view-background-color;
+$nav-tabs-link-active-color: $o-gray-900;
+$nav-pills-link-active-color: $cy-dark-bg;
+$popover-bg: $o-view-background-color;
+$tooltip-bg: $cy-dark-surface-raised;
+$tooltip-color: $o-gray-900;
+
+$dropdown-link-color: $o-main-text-color;
+$dropdown-link-hover-color: $o-gray-900;
+$dropdown-link-hover-bg: rgba(255, 255, 255, 0.08);
+$dropdown-link-active-color: $o-gray-900;
+$dropdown-link-active-bg: rgba(255, 255, 255, 0.12);
+$list-group-hover-bg: $dropdown-link-hover-bg;
+$list-group-action-hover-color: $o-gray-900;
+$o-burger-base-bg: $o-gray-100;
+$o-burger-topbar-bg: $o-gray-200;
+
+$o-text-colors-custom: (
+    "action": $o-action,
+    "favourite": $o-main-favorite-color,
+);
+
+$o-bg-colors-custom: (
+    "action": $o-action,
+    "view": $o-view-background-color,
+    "favourite": $o-main-favorite-color,
+);
+
+$o-btns-bs-override: (
+    "primary": (
+        background: $o-brand-primary,
+        border: $o-brand-primary,
+        color: $cy-dark-bg,
+
+        hover-background: lighten($o-brand-primary, 8%),
+        hover-border: lighten($o-brand-primary, 8%),
+        hover-color: $cy-dark-bg,
+
+        active-background: darken($o-brand-primary, 8%),
+        active-border: darken($o-brand-primary, 8%),
+        active-color: $cy-dark-bg,
+    ),
+    "secondary": (
+        background: $o-gray-300,
+        border: $o-gray-300,
+        color: $o-gray-800,
+
+        hover-background: $o-gray-400,
+        hover-border: $o-gray-400,
+        hover-color: $o-gray-900,
+
+        active-background: $o-component-active-bg,
+        active-border: $o-component-active-border,
+        active-color: $o-component-active-color,
+    ),
+    "light": (
+        background: $o-gray-200,
+        border: $o-gray-200,
+        color: $o-gray-800,
+
+        hover-background: $o-gray-300,
+        hover-border: $o-gray-300,
+        hover-color: $o-gray-900,
+
+        active-background: $o-component-active-bg,
+        active-border: $o-component-active-border,
+        active-color: $o-component-active-color,
+    ),
+);
+
+$o-btns-bs-outline-override: (
+    "secondary": (
+        background: transparent,
+        border: $o-gray-400,
+        color: $o-gray-700,
+
+        hover-background: $o-gray-300,
+        hover-border: $o-gray-400,
+        hover-color: $o-gray-900,
+
+        active-background: $o-component-active-bg,
+        active-border: $o-component-active-border,
+        active-color: $o-component-active-color,
+    ),
+);

@@ -1,0 +1,15 @@
+.o_list_split_on {
+    .o_split_form_close {
+        --cy-icon-muted: rgba(255, 255, 255, 0.55);
+    }
+}
+
+.o_list_split_toggle {
+    --cy-text: #e8eaed;
+    --cy-hover-bg-strong: rgba(255, 255, 255, 0.1);
+
+    --cy-split-active-bg: #46500a;
+    --cy-split-active-border: #5c6810;
+    --cy-split-active-hover-bg: #55610d;
+    --cy-split-active-text: #f1f7c6;
+}

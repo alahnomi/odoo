@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="dateRange">
+        <div class="drop cy_accounting_report_date_range filter d-flex ms-auto">
+            <Dropdown>
+                <button class="btn dropdown-toggle time_range">
+                    <span t-attf-class="{{(!this.filters.startDate or !this.filters.endDate) and 'cy_accounting_report_date_alert'}}">
+                        <span class="fa fa-calendar"
+                              title="Dates"
+                              role="img"
+                              aria-label="Dates"/>
+                        <span class="mx-2" t-out="this.dateFilterValue"/>
+                    </span>
+                </button>
+                <t t-set-slot="content">
+                <t t-foreach="this.timeFrame" t-as="time" t-key="time_index">
+                    <div t-if="time_index === separateAt" role="separator"
+                         class="dropdown-divider"/>
+                    <DropdownItem t-if="time !== 'custom'"
+                                  class="'btn d-flex align-items-center px-2 py-2 m-0'"
+                                  title="this.timeFrame[time]" onSelected="() => this.onSelectTimeFrame(time)">
+                        <i t-if="time === this.filters.dateFilterValue" class="fa fa-check"/>
+                        <span class="mx-2" t-out="this.timeFrame[time]"/>
+                    </DropdownItem>
+                </t>
+                <t t-if="dateFilterTemplate">
+                    <div role="separator"
+                         class="dropdown-divider"/>
+                    <t t-call="{{dateFilterTemplate}}"/>
+                </t>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+    <t t-name="toAndFromDateFilter">
+        <label for="start_date" class="dropdown-item" style="margin-left: -2%">Start Date:
+            <input type="date" t-model.proxy="this.filters.startDate" id="start_date"
+               t-on-change="(ev) => this.onDateChange(ev, 'startDate')"
+               t-attf-class="{{!this.filters.startDate and 'cy_accounting_report_date_alert'}}"
+               name="start_date" class="form-control datepicker dropdown-item" t-att-max="this.filters.endDate"/>
+        </label>
+        <label for="end_date" class="dropdown-item" style="margin-left: -2%">End Date:
+            <input type="date" id="end_date" t-model.proxy="this.filters.endDate"
+                   t-attf-class="{{!this.filters.endDate and 'cy_accounting_report_date_alert'}}"
+                   t-on-change="(ev) => this.onDateChange(ev, 'endDate')" name="end_date"
+                   class="form-control datepicker dropdown-item" t-att-min="this.filters.startDate"/>
+        </label>
+    </t>
+    <t t-name="reportComparison">
+        <div class="drop comparison_range">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-signal fa-signal"
+                          title="Comparison"
+                          role="img"
+                          aria-label="Comparison"/>
+                    Comparison
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem class="'cy_accounting_report_filter_button cy-report-filter'" onSelected.bind="this.setDefaultComparison">
+                    No Comparison
+                </DropdownItem>
+                <div role="separator" class="dropdown-divider"/>
+                <div class="form-control datepicker dropdown-item">
+                    <div class="mt-2">Previous Period</div>
+                    <div>Number of Periods:</div>
+                    <input class="mt-2 form-control datepicker dropdown-item cy_accounting_report_minimal_border" type="number"
+                           min="1" max="5" t-model.proxy="this.state.comparisonCopy"
+                    />
+                    <button class="m-2 btn btn-primary cy_accounting_report_comparison_apply_btn"
+                            type="button"
+                            t-on-click="() => this.applyComparisonPeriod('month')">
+                        Apply
+                    </button>
+                </div>
+                <div role="separator" class="dropdown-divider"/>
+                <div class="form-control datepicker dropdown-item">
+                    <div class="mt-2">Same Period Last Year</div>
+                    <div>Number of Periods:</div>
+                    <input class="mt-2 form-control datepicker dropdown-item cy_accounting_report_minimal_border" type="number"
+                           min="1" max="5" t-model.proxy="this.state.comparisonCopy"
+                    />
+                    <button class="m-2 btn btn-primary cy_accounting_report_comparison_apply_btn"
+                            type="button"
+                            t-on-click="() => this.applyComparisonPeriod('year')">
+                        Apply
+                    </button>
+                </div>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+    <t t-name="partnerFilterInline">
+        <div class="drop cy_partner_filter_inline">
+            <PartnerFilter resIds="this.selectedPartnerIds"
+                           domain="this.partnerFilterDomain"
+                           update.bind="this.addPartner"/>
+        </div>
+    </t>
+    <t t-name="journalTemplate">
+        <div class="drop journals_filter dropdown">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-book"/>
+                    Journals
+                    <span class="code"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" t-foreach="this.state.journals" t-as="journal" t-key="journal_index"
+                              onSelected="() => this.addFilters(journal.id, 'journal_ids')">
+                    <i t-if="this.filterState.journal_ids.includes(journal.id)" class="fa fa-check"/>
+                    <span class="mx-2" t-out="journal.name"/>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+    <t t-name="accountTemplate">
+        <div class="drop accounts_filter">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-book"/>
+                    Accounts
+                    <span class="account"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" t-foreach="this.state.accounts" t-as="account" t-key="account_index"
+                              onSelected="() => this.addFilters(account.id, 'account_ids')">
+                    <i t-if="this.filterState.account_ids.includes(account.id)" class="fa fa-check"/>
+                    <span class="mx-2" t-out="account.name"/>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+    <t t-name="reportExtraOptions">
+        <div class="drop search_Target_move">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-filter"/>
+                    Options
+                    <span class="target"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" onSelected="() => this.addFilters('draft', 'target_move')">
+                    <i t-if="this.filterState.target_move.includes('draft')" class="fa fa-check"/>
+                    <span class="mx-2">Include Draft Entries</span>
+                </DropdownItem>
+                <DropdownItem closingMode="'none'" onSelected.bind="this.toggleUnfold">
+                    <span t-if="this.state.isFolded" class="mx-2">UnFold All</span>
+                    <span t-else="" class="mx-2">Fold All</span>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+            <t t-if="this.anotherDropdown" t-call="{{this.anotherDropdown}}"/>
+        </div>
+    </t>
+    <t t-name="analyticAccountTemplate">
+        <div class="drop analytic_filter">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-folder-open"/>
+                    Analytic Accounts
+                    <span class="analytic"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" t-foreach="this.state.analytics" t-as="analytic"
+                              t-key="analytic_index"
+                              onSelected="() => this.addFilters(analytic.id, 'analytic_ids')">
+                    <i t-if="this.filterState.analytic_ids.includes(analytic.id)" class="fa fa-check"/>
+                    <span class="mx-2" t-out="analytic.display_name"/>
+                </DropdownItem>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+</templates>

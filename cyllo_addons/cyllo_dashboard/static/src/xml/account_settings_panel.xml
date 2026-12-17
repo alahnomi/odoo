@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_dashboard.AccountSettingsPanel">
+        <div class="cy_dashboard_account_panel">
+            <div class="cy_dashboard_account_grid">
+                <div class="cy_dashboard_account_row cy_dashboard_account_row_wide">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="cy_dashboard_account_label">Email Signature</span>
+                        <button
+                            t-on-click="() => this.editSignature()"
+                            type="button"
+                            class="btn cy_dashboard_account_edit_btn"
+                            title="Edit signature">
+                            <i class="ri-pencil-fill" />
+                        </button>
+                    </div>
+                    <div class="cy_dashboard_account_signature">
+                        <t t-out="this.markupSignature" />
+                    </div>
+                </div>
+                <div class="cy_dashboard_account_row cy_dashboard_account_row_wide">
+                    <span class="cy_dashboard_account_label pb-1">Notification Type</span>
+                    <div class="cy_dashboard_account_notif_row" role="radiogroup">
+                        <div class="form-check cy_dashboard_notif_toggle_item">
+                            <input
+                                t-att-checked="this.props.notifType === 'email'"
+                                t-on-change="(ev) => this.onInputNotifType(ev)"
+                                t-att-id="this.notifRadioIds.email"
+                                t-att-name="this.notifGroupName"
+                                type="radio"
+                                class="form-check-input cy_dashboard_notif_toggle_input"
+                                value="email" />
+                            <label
+                                class="cy_dashboard_notif_toggle_text cy_dashboard_notif_toggle_label"
+                                t-att-for="this.notifRadioIds.email">
+                                Handle by Email
+                            </label>
+                        </div>
+                        <div class="form-check cy_dashboard_notif_toggle_item">
+                            <input
+                                t-att-checked="this.props.notifType === 'inbox'"
+                                t-on-change="(ev) => this.onInputNotifType(ev)"
+                                t-att-id="this.notifRadioIds.inbox"
+                                t-att-name="this.notifGroupName"
+                                type="radio"
+                                class="form-check-input cy_dashboard_notif_toggle_input"
+                                value="inbox" />
+                            <label
+                                class="cy_dashboard_notif_toggle_text cy_dashboard_notif_toggle_label"
+                                t-att-for="this.notifRadioIds.inbox">
+                                Handle in Cyllo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cy_dashboard_access_grid">
+                <div
+                    t-on-click="this.onClickGroups"
+                    class="cy_dashboard_access_tile cy_dashboard_access_tile_btn">
+                    <i class="ri-group-fill cy_dashboard_access_tile_icon" />
+                    <span>Groups</span>
+                </div>
+                <div
+                    t-on-click="this.onClickAccessRights"
+                    class="cy_dashboard_access_tile cy_dashboard_access_tile_btn">
+                    <i class="ri-folders-fill cy_dashboard_access_tile_icon" />
+                    <span>Access Right</span>
+                </div>
+                <div
+                    t-on-click="this.onClickRecordRules"
+                    class="cy_dashboard_access_tile cy_dashboard_access_tile_btn">
+                    <i class="ri-stack-fill cy_dashboard_access_tile_icon" />
+                    <span>Record Rules</span>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="cyllo_dashboard.SignatureEditDialog">
+        <Dialog size="'md'" title="'Email Signature'">
+            <textarea
+                t-att-value="this.state.draft"
+                t-on-input="(ev) => this.onSignatureInput(ev)"
+                name="email_signature"
+                class="w-100 cy_dashboard_signature_input"
+                placeholder="--"
+                rows="5"
+                autofocus="autofocus" />
+            <t t-set-slot="footer">
+                <button
+                    t-on-click="() => this.save()"
+                    class="btn btn-primary"
+                    type="button">
+                    Save
+                </button>
+                <button
+                    t-on-click="() => this.props.close()"
+                    class="btn btn-secondary"
+                    type="button">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

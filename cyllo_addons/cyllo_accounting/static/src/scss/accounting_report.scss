@@ -1,0 +1,762 @@
+// Accounting report styles.
+// Project-owned classes use the cy_accounting_report_ prefix and underscores
+// instead of hyphens. Bootstrap/Odoo classes keep their original names.
+//
+// ==========================================================================
+// Root layout
+// ==========================================================================
+
+.cy_accounting_report_main {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+// ==========================================================================
+// Control panel
+// ==========================================================================
+
+.cy_accounting_report_control_panel {
+  .o_control_panel_main {
+    align-items: center;
+  }
+
+  .o_cp_searchview {
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .o_searchview_input_container {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .cy_accounting_report_filters_sub {
+    display: contents;
+
+    >* {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    .cy_accounting_report_date_range {
+      gap: 0;
+      margin-left: 0 !important;
+    }
+
+    .dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      background-color: var(--cy-surface-muted);
+      border-color: var(--border-color);
+
+      &:hover,
+      &.show {
+        background-color: var(--cy-active-bg);
+        border-color: var(--border-color);
+      }
+
+      &::after {
+        margin-left: 3px;
+      }
+
+      >span {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .cy_accounting_report_filter_code,
+      .cy_accounting_report_filter_target,
+      .cy_accounting_report_filter_analytic,
+      .cy_accounting_report_filter_account {
+        display: none;
+      }
+    }
+
+    .cy_accounting_report_dropdown_toggle_none::after {
+      display: none !important;
+    }
+  }
+}
+
+@media (min-width: 1200px) {
+  .cy_accounting_report_control_panel {
+    .o_control_panel_main {
+      grid-template-columns: minmax(200px, 1fr) auto fit-content(760px) minmax(min-content, 1fr);
+    }
+
+    .o_cp_searchview {
+      max-width: 760px;
+    }
+  }
+}
+
+// ==========================================================================
+// Filters
+// ==========================================================================
+
+.cy_accounting_report_date_range {
+  #start_date {
+    border: none;
+    border-bottom: 1px solid #dee2e6;
+    padding: 5px;
+    outline: none;
+  }
+
+  .cy_accounting_report_filter_button {
+    border: none;
+    background-color: inherit;
+    padding: 4px 20px;
+    cursor: pointer;
+    width: 100%;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    position: relative;
+    font-size: 0.875rem;
+  }
+
+  #end_date {
+    border: none;
+    border-bottom: 1px solid #dee2e6;
+    padding: 5px;
+    outline: none;
+  }
+}
+
+.cy_accounting_report_filters_sub {
+  .cy_accounting_report_filter_button {
+    border: none;
+    background-color: inherit;
+    padding: 4px 20px;
+    cursor: pointer;
+    width: 100%;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    position: relative;
+    font-size: 0.875rem;
+  }
+
+  .cy_accounting_report_comparison {
+    position: relative;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 82%;
+    border: 1px solid black;
+    align-content: center;
+    justify-content: center;
+    margin-left: 17px;
+  }
+}
+
+// ==========================================================================
+// Report body
+// ==========================================================================
+
+.cy_accounting_report_filtered_data_body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  .cy_accounting_report_table_main_view {
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+
+    >div {
+      height: 100%;
+      width: 100%;
+    }
+  }
+}
+
+.cy_accounting_report_div_body_sheet.cy_accounting_report_div_table_body_sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  >div {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+.cy_accounting_report_table_main_view {
+  display: flex;
+  justify-content: center;
+}
+
+.cy_accounting_report_aged_pr_view {
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  overflow-x: auto;
+}
+
+.cy_accounting_report_table_age_pr {
+  height: 100%;
+  overflow-y: auto;
+}
+
+// The ageing report has 14 columns: let it use the full width instead of the
+// shared 1200px cap (the container scrolls horizontally if it still overflows).
+.cy_accounting_report_filtered_data_body .cy_accounting_report_table_age_pr .cy_accounting_report_table {
+  max-width: none;
+}
+
+// ==========================================================================
+// Comparison controls
+// ==========================================================================
+
+.cy_accounting_report_comparison_input {
+  border: none;
+  border-bottom: 1px solid #000;
+  padding: 5px;
+  outline: none;
+}
+
+.cy_accounting_report_comparison_apply_btn {
+  margin-left: 19px;
+  margin-top: 4px;
+}
+
+// ==========================================================================
+// Shared utilities
+// ==========================================================================
+
+.cy_accounting_report_minimal_border {
+  border: 1px solid #dfdfdf;
+}
+
+.cy_accounting_report_h_2_rem {
+  height: 2rem;
+}
+
+.cy_accounting_report_h_1_rem {
+  height: 1rem;
+}
+
+.cy_accounting_report_div_table_body_sheet {
+
+  .cy_accounting_report_table_view {
+    padding: 0 16px;
+  }
+
+  .cy_accounting_report_table_view_dfr,
+  .cy_accounting_report_table_view_gl {
+    overflow-y: auto;
+    height: 100%;
+  }
+}
+
+// ==========================================================================
+// Report lines
+// ==========================================================================
+
+.cy_accounting_report_line_acc {
+  transition: height 0.33s ease;
+}
+
+.cy_accounting_report_o_journal {
+  background-color: transparent;
+  color: #0d3554;
+  border: 2px solid grey;
+  width: fit-content;
+  border-radius: 4px;
+  font-size: 13px;
+  padding: 0.1rem 0.8rem;
+}
+
+.cy_accounting_report_acc_info,
+.cy_accounting_report_info_ques {
+  cursor: pointer;
+  display: none;
+}
+
+.cy_accounting_report_line_acc.cy_accounting_report_hover_show:hover {
+  .cy_accounting_report_acc_info {
+    display: inline;
+  }
+
+  .cy_accounting_report_info_ques {
+    display: inline;
+  }
+}
+
+.cy_accounting_report_border_unset_button {
+  background: unset;
+  border: none;
+}
+
+// ==========================================================================
+// Report actions
+// ==========================================================================
+
+.cy_accounting_report_action_btn,
+.cy_accounting_report_toggle.btn {
+  border: none !important;
+  background-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.cy_accounting_report_action_btn:hover,
+.cy_accounting_report_action_btn:focus,
+.cy_accounting_report_toggle.btn:hover,
+.cy_accounting_report_toggle.btn:focus {
+  background-color: var(--cy-surface-sunken) !important;
+  color: inherit !important;
+}
+
+.cy_accounting_report_action_btn:active,
+.cy_accounting_report_action_btn.show,
+.cy_accounting_report_toggle.btn:active {
+  background-color: var(--cy-active-bg) !important;
+  color: inherit !important;
+}
+
+.cy_accounting_report_action_btn {
+  margin-left: 0.5rem;
+  flex: 0 0 auto;
+}
+
+// One shared height/typography for every report dropdown item.
+.cy_accounting_report_dropdown_menu {
+
+  .dropdown-item,
+  .o-dropdown-item {
+    display: flex;
+    align-items: center;
+  }
+}
+
+// ==========================================================================
+// Report annotations
+// ==========================================================================
+
+.cy_accounting_report_cursor_pointer {
+  cursor: pointer;
+}
+
+.cy_accounting_report_on_h_red:hover {
+  color: red;
+}
+
+.cy_accounting_report_annotation_tooltip {
+  position: relative;
+  display: inline-block;
+
+  &:hover+.cy_accounting_report_annotation_tooltip_content {
+    display: block;
+  }
+}
+
+.cy_accounting_report_annotation_tooltip_content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+  font-size: smaller;
+}
+
+.cy_accounting_report_o_heading {
+  font-weight: 500;
+  color: var(--cy-text);
+}
+
+.cy_accounting_report_delete_on_h_show {
+  display: none;
+}
+
+.cy_accounting_report_line_acc:hover {
+  .cy_accounting_report_delete_on_h_show {
+    display: block;
+  }
+}
+
+.cy_accounting_report_on_h_blue:hover {
+  color: #7777d1;
+}
+
+.cy_accounting_report_table_view_dfr_tax,
+.cy_accounting_report_table_view_dfr_tbr {
+  overflow-x: hidden;
+}
+
+.cy_accounting_report_date_alert {
+  border-color: red !important;
+  color: red;
+}
+
+.fa.fa-signal.fa-signal::before {
+  font-size: 15px !important;
+}
+
+.cy_accounting_report_fw_bold {
+  font-weight: bold;
+}
+
+// ==========================================================================
+// Report toggles and indentation
+// ==========================================================================
+
+.cy_accounting_report_filtered_data_body .cy_accounting_report_toggle {
+  --cy-toggle-gutter: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  padding-left: var(--cy-toggle-gutter);
+  padding-right: 0;
+}
+
+.cy_accounting_report_filtered_data_body .cy_accounting_report_toggle .cy_accounting_report_toggle_icon {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cy-toggle-gutter);
+}
+
+// Shared hierarchy indentation for report rows. The toggle variant keeps the
+// caret in a gutter so its label lines up with plain rows at the same level.
+.cy_accounting_report_indent_0 {
+  margin-left: 0 !important;
+}
+
+.cy_accounting_report_indent_1 {
+  margin-left: 1rem !important;
+}
+
+.cy_accounting_report_indent_2 {
+  margin-left: 2rem !important;
+}
+
+.cy_accounting_report_indent_3 {
+  margin-left: 3rem !important;
+}
+
+.cy_accounting_report_toggle.cy_accounting_report_indent_0 {
+  margin-left: calc(0rem - var(--cy-toggle-gutter)) !important;
+}
+
+.cy_accounting_report_toggle.cy_accounting_report_indent_1 {
+  margin-left: calc(1rem - var(--cy-toggle-gutter)) !important;
+
+  .cy_accounting_report_sub_heading {
+    font-weight: 600;
+    color: var(--cy-text);
+  }
+}
+
+.cy_accounting_report_toggle.cy_accounting_report_indent_2 {
+  margin-left: calc(2rem - var(--cy-toggle-gutter)) !important;
+}
+
+.cy_accounting_report_toggle.cy_accounting_report_indent_3 {
+  margin-left: calc(3rem - var(--cy-toggle-gutter)) !important;
+}
+
+@media (max-width: 1480px) {
+  .cy_accounting_report_table_main_view_side_bar {
+    min-width: unset !important;
+    //width: 83vw;
+  }
+
+  .cy_accounting_report_table_main_view_side_bar_off {
+    min-width: unset !important;
+    width: 92vw;
+  }
+}
+
+// ==========================================================================
+// Report table
+// ==========================================================================
+
+.cy_accounting_report_filtered_data_body .cy_accounting_report_table {
+  width: 100%;
+  max-width: 1200px;
+  margin: 16px auto;
+  border: 1px solid var(--border-color);
+  border-collapse: collapse;
+  color: var(--cy-text-secondary);
+  font-variant-numeric: tabular-nums;
+
+  >thead>tr>th {
+    height: 40px;
+    background-color: var(--cy-surface-muted);
+    color: var(--cy-text);
+    font-weight: 500;
+    font-size: 14px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+    border-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    // Space between columns: without it, adjacent cells (amounts, ageing
+    // buckets) run into each other on tables without Bootstrap's .table.
+    padding-left: 12px;
+    padding-right: 12px;
+
+    &:first-child {
+      padding-left: 32px;
+    }
+
+    &:last-child {
+      padding-right: 32px;
+    }
+  }
+
+  >tbody>tr>th,
+  >tbody>tr>td,
+  >tr>th,
+  >tr>td {
+    height: 32px;
+    background-color: var(--cy-surface);
+    color: var(--cy-text-secondary);
+    font-weight: 400;
+    vertical-align: middle;
+    white-space: nowrap;
+    border-top: 0;
+    border-bottom: 0 !important;
+    padding-left: 12px;
+    padding-right: 12px;
+
+    &:first-child {
+      padding-left: 32px;
+    }
+
+    &:last-child {
+      padding-right: 32px;
+    }
+  }
+
+  >tbody>tr .btn.btn-outline-primary,
+  >tr .btn.btn-outline-primary {
+    width: auto;
+    min-width: 98px;
+    height: 22px;
+    margin: 0 0 0 0.75rem;
+    padding: 0 8px;
+    font-size: 13px;
+    line-height: 20px;
+    white-space: nowrap;
+    border-radius: 8px;
+  }
+
+  .cy_accounting_report_journal_items_col {
+    width: 1%;
+    padding-left: 0 !important;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  >tbody>tr,
+  >tr {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  >tbody>tr:nth-child(odd)>*,
+  >tbody>tr:nth-child(even)>*,
+  >tr:nth-child(odd)>*,
+  >tr:nth-child(even)>* {
+    background-color: var(--cy-surface);
+  }
+
+  >tbody>tr:hover>*,
+  >tr:hover>* {
+    background-color: var(--cy-surface-sunken);
+  }
+
+  >tbody>tr>th.cy_accounting_report_o_heading,
+  >tr>th.cy_accounting_report_o_heading {
+    color: var(--cy-text);
+    font-weight: 500;
+  }
+}
+
+.cy_accounting_report_balance_sheet_heading,
+.cy_accounting_report_group_heading {
+  font-size: 14px;
+  font-weight: 600 !important;
+  color: var(--cy-text) !important;
+}
+
+.cy_accounting_report_total_row {
+  border-bottom: 1px solid var(--border-color) !important;
+
+  >th,
+  >td {
+    font-weight: 600 !important;
+    color: var(--cy-text) !important;
+  }
+}
+
+.cy_accounting_report_sub_heading {
+  font-size: 14px;
+  color: #5b6268;
+}
+
+.cy_accounting_report_acc_year {
+  font-size: 14px;
+  font-weight: 600 !important;
+}
+
+.cy_accounting_report_table {
+  .border-dark {
+    border-color: var(--border-color) !important;
+  }
+}
+
+.cy_accounting_report_name_desc {
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.cy_accounting_report_gn_tbody {
+  text-wrap: nowrap;
+}
+
+.cy_accounting_report_gl_div_container_scroll {
+  overflow: auto;
+}
+
+.cy_accounting_report_dropdown_toggle_none::after {
+  display: none !important;
+}
+
+// ==========================================================================
+// dec_10.2-only rules (not in the dec_8 stylesheet)
+// Report header row, print buttons, partner filter and EIA api-key help.
+// Kept verbatim/adapted so dec_10.2-only templates keep their styling.
+// ==========================================================================
+
+.cy_accounting_report_title {
+  font-size: 20px !important;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+  color: #686363;
+}
+
+.cy_accounting_filters-main {
+  justify-content: space-between;
+}
+
+.cy_accounting_report_filters_sub {
+  gap: 5px;
+}
+
+.cy_accounting_report_main .cy_accounting_sub {
+  border-bottom: 1px solid #d8dadd;
+}
+
+.cy_accounting_report_print {
+  gap: 10px;
+  display: flex;
+}
+
+.cy_accounting_report_print .btn-report-print {
+  position: relative;
+  border-radius: 4px;
+}
+
+.cy_accounting_report_filters_sub .cy_accounting_report_date_range {
+  gap: 1.5rem;
+}
+
+// Partner filter. The toggle itself is a plain .dropdown-toggle under
+// .cy_accounting_report_filters_sub, so it picks up the shared token-based
+// dropdown styling above and sits flush with the Journals / Accounts
+// buttons - nothing to override here.
+.cy_partner_filter_count {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  border-radius: 10px;
+  background: #6c757d;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+// Fixed-width tick column so the labels line up whether or not a row is
+// selected, instead of shifting sideways as items are ticked.
+.cy_filter_check {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+}
+
+// Up to INLINE_LIMIT (80) partners can be listed, so the menu has to scroll
+// rather than run off the bottom of the viewport.
+.cy_partner_filter_menu {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.o_eia_api_key_link {
+  color: #0d6efd !important;
+  text-decoration: underline;
+
+  &:hover,
+  &:focus {
+    color: #0a58ca !important;
+  }
+}
+
+.o_eia_api_key_help {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px 12px 16px;
+  border-radius: 12px;
+  background: rgba(15, 42, 68, 0.04);
+  border: 1px solid rgba(15, 42, 68, 0.08);
+  max-width: 360px;
+}
+
+.o_eia_api_key_section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.o_eia_api_key_help_title {
+  color: var(--cy-accounting-navy, #0f2a44);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.o_eia_api_key_help_text {
+  color: #556575;
+  font-size: 14px;
+  line-height: 1.35;
+}

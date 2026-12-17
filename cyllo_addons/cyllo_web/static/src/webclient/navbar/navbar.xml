@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_web.NavBar.AppsMenuRemoveDesktop"
+       t-inherit="web.NavBar.AppsMenu"
+       t-inherit-mode="extension">
+        <xpath expr="//t[@t-else='']" position="replace"/>
+    </t>
+
+    <t t-inherit="web.NavBar" t-inherit-mode="extension" owl="1">
+        <!-- Keep the default navbar as-is, except while the launchpad is open:
+             the app brand and sections menu are replaced by a Close button. -->
+        <!-- Apps button: opens the launchpad. -->
+        <xpath expr="//t[@t-call='web.NavBar.AppsMenu']" position="after">
+            <button t-if="!this.launchpadState.isOpen" type="button" class="cy_navbar_apps_btn d-none d-md-inline-flex"
+                    data-tooltip="Home menu" data-tooltip-position="bottom" aria-label="Home menu" data-hotkey="h"
+                    t-on-click="this.onSidebarAppsClick">
+                <t t-if="this.currentApp">
+                    <!-- Parameters go in as t-call attributes: OWL 3 does not expose body t-set to the callee. -->
+                    <t t-call="cyllo_web.AppIcon" app="this.currentApp" iconKey="'navbar-' + this.currentApp.id"/>
+                </t>
+                <i t-else="" class="ri-apps-2-fill"/>
+                <i class="cy_navbar_apps_back ri-arrow-left-s-line"/>
+            </button>
+        </xpath>
+        <xpath expr="//DropdownItem[@t-out='this.currentApp.name']" position="attributes">
+            <attribute name="t-if">!this.launchpadState.isOpen and !this.ui.isSmall and this.currentApp</attribute>
+            <!-- Clicking the app name opens the launchpad, like the Apps button. -->
+            <attribute name="onSelected">() => this.onSidebarAppsClick()</attribute>
+            <attribute name="attrs">{ 'data-menu-xmlid': this.currentApp.xmlid, 'data-section': this.currentApp.id, 'data-tooltip': 'Home menu', 'data-tooltip-position': 'bottom' }</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='web.NavBar.SectionsMenu']" position="attributes">
+            <attribute name="t-if">!this.launchpadState.isOpen and this.currentAppSections.length</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_navbar_breadcrumbs')]" position="before">
+            <button t-if="this.launchpadState.isOpen" type="button" class="cy_navbar_launchpad_close"
+                    data-tooltip="Close" data-tooltip-position="bottom" aria-label="Close" data-hotkey="h"
+                    t-on-click="this.closeLaunchpad">
+                <i class="ri-arrow-left-s-line"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

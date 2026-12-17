@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="GeneralLedgerReport" t-inherit="AccountingReportBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('cy_accounting_report_div_table_body_sheet')]" position="attributes">
+            <attribute name="class" add="cy_accounting_report_gl_div_container_scroll" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_filters_sub')]" position="inside">
+            <t t-call="generalLedgerHeader"/>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_table_main_view')]" position="inside">
+            <div>
+                <div class="cy_accounting_report_table_view_gl">
+                    <div>
+                        <div class="table_main_view">
+                            <table class="cy_accounting_report_table" cellspacing="0" width="100%">
+                                <thead>
+                                    <tr class="o_heading">
+                                        <th colspan="6"/>
+                                        <th>Date</th>
+                                        <th>Communication</th>
+                                        <th>Partner</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="cy_accounting_report_gn_tbody">
+                                    <t t-foreach="this.records" t-as="account" t-key="account_index">
+                                        <ReportDropdownWithPager
+                                                t-props="this.reportDropdownProps"
+                                                account="account"
+                                        />
+                                    </t>
+                                    <tr class="cy_accounting_report_h_2_rem cy_accounting_report_line_acc">
+                                        <th/>
+                                        <th colspan="8" class="cy_accounting_report_o_heading">
+                                            Total
+                                        </th>
+                                        <th class="cy_accounting_report_o_heading">
+                                            <t t-out="this.currencySymbol"/>
+                                            <span class="mx-1" t-out="this.grandTotal.totalDebit.toLocaleString()"/>
+                                        </th>
+                                        <th class="cy_accounting_report_o_heading">
+                                            <t t-out="this.currencySymbol"/>
+                                            <span class="mx-1" t-out="this.grandTotal.totalCredit.toLocaleString()"/>
+                                        </th>
+                                        <th class="cy_accounting_report_o_heading">
+                                            <t t-out="this.currencySymbol"/>
+                                            <span class="mx-1" t-out="this.grandTotal.grandTotal.toLocaleString()"/>
+                                        </th>
+                                    </tr>
+                                    <tr class="cy_accounting_report_h_2_rem"/>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+    <t t-name="parentGeneralLedger">
+        <tr t-on-click="this.onClickParent"
+            class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc cy_accounting_report_hover_show">
+            <t t-set="sumAccount" t-value="this.props.sumRecords[this.props.account]"/>
+            <th>
+                <div class="ms-3 collapsed">
+                    <a class="btn header o_heading cy_accounting_report_toggle cy_accounting_report_indent_0">
+                        <span class="cy_accounting_report_toggle_icon" >
+                            <i t-att-class="this.caretDropdown"/>
+                        </span>
+                        <span t-attf-class="{{ this.state.showChildren and 'cy_accounting_report_fw_bold'}}" class="mx-2" t-out="this.props.account"/>
+                    </a>
+                </div>
+            </th>
+            <th colspan="5">
+                <button class="btn btn-outline-primary btn-sm mb-1 mt-1"
+                        t-on-click.stop.prevent="() => this.props.gotoJournalItem(sumAccount[0]?.account_id, this.props.account)">
+                    Journal Items
+                </button>
+            </th>
+            <th/>
+            <th/>
+            <th/>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="sumAccount[0]?.total_debit.toLocaleString() || 0"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="sumAccount[0]?.total_credit.toLocaleString() || 0"/>
+                </span>
+            </th>
+            <th>
+                <span class="fw-bolder">
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1"
+                          t-out="((sumAccount[0]?.total_debit || 0) - (sumAccount[0]?.total_credit || 0)).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})"/>
+                </span>
+                <sup class="cy_report_info mx-1 position-relative">
+                    <span t-if="this.pager.total > 100" class="cy_accounting_report_info_ques position-absolute" title="The total presented represents the cumulative sum of all move lines, inclusive of those beyond the current page of pagination.">
+                        ?
+                    </span>
+                </sup>
+            </th>
+        </tr>
+    </t>
+    <t t-name="childGeneralLedger">
+        <tr t-if="this.pager.total > 100" class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+            <th t-foreach="Array(7)" t-as="th" t-key="th_index"/>
+            <th colspan="6">
+                <div class="d-flex justify-content-end me-3 p-0">
+                    <Pager total="this.pager.total"
+                           offset="this.pager.offset"
+                           limit="this.pager.limit"
+                           isEditable="false"
+                           onUpdate.bind="this.onPagerChanged"/>
+                </div>
+            </th>
+        </tr>
+        <tr t-foreach="this.props.records[this.props.account]" t-as="record" t-key="record_index"
+            class="cy_accounting_report_h_2_rem border-bottom border-gainsboro cy_accounting_report_line_acc">
+            <th colspan="6" class="annotate_header">
+                <div class="mx-4 d-flex">
+                    <span class="d-flex gap-3" t-out="record.move_name"/>
+                    <t t-set="annotation"
+                       t-value="record.annotations and record.annotations.hasOwnProperty(this.props.ledgerId) ? record.annotations[this.props.ledgerId] : ''"/>
+                    <Dropdown>
+                        <button class="cy_accounting_report_border_unset_button btn p-0">
+                            <span class="mx-2 fa fa-caret-down"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.props.openJournal(record.move_id, record.move_name)">
+                                View Entry
+                            </DropdownItem>
+                            <DropdownItem
+                                    onSelected="() => this.props.openAnnotation(record.id, annotation, this.props.account)">
+                                Annotation
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+                    <div t-on-click="() => this.props.openAnnotation(record.id, annotation, this.props.account)"
+                         t-if="annotation" class="mx-2 cy_accounting_report_cursor_pointer position-relative">
+                        <div class="cy_accounting_report_annotation_tooltip">
+                            <span class="ri-ball-pen-line"/>
+                        </div>
+                        <div class="cy_accounting_report_annotation_tooltip_content justify-content-around modal_background position-absolute"
+                             t-out="annotation"/>
+                    </div>
+                    <div class="mx-1 cy_accounting_report_delete_on_h_show ri-delete-bin-6-line cy_accounting_report_on_h_red cy_accounting_report_cursor_pointer" t-if="annotation"
+                         t-on-click="() => this.props.removeAnnotation(record.id, this.props.account)" title="Remove Annotation"/>
+                </div>
+            </th>
+            <th>
+                <span t-out="record.date"/>
+            </th>
+            <th class="cy_accounting_report_name_desc">
+                <span t-out="record.name"/>
+            </th>
+            <th>
+                <span t-out="record.partner_name"/>
+            </th>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="record.debit.toLocaleString() || 0"/>
+                </span>
+            </th>
+            <th>
+                <span>
+                    <t t-out="this.props.currencySymbol"/>
+                    <span class="mx-1" t-out="record.credit.toLocaleString() || 0"/>
+                </span>
+            </th>
+            <th/>
+        </tr>
+    </t>
+
+    <t t-name="generalLedgerHeader">
+        <t t-call="dateRange" dateFilterTemplate="'toAndFromDateFilter'" separateAt="3"/>
+        <t t-call="journalTemplate"/>
+        <t t-call="analyticAccountTemplate"/>
+        <t t-call="reportExtraOptions"/>
+    </t>
+
+</templates>

@@ -1,0 +1,61 @@
+$cy-form-sheet-radius: 0.5rem;
+
+.o_form_view {
+
+    $border-radius: var(--border-radius);
+
+    .oe_stat_button,
+    .oe_stat_button>button {
+        border-radius: 0;
+    }
+
+    .o-form-buttonbox>.oe_stat_button:first-child,
+    .o-form-buttonbox>div:first-child>.oe_stat_button {
+        @include border-start-radius($border-radius);
+    }
+
+    .o-form-buttonbox>button.oe_stat_button:last-child,
+    .o-form-buttonbox>div:last-child>.oe_stat_button,
+    .o-form-buttonbox>div.oe_stat_button:last-child>button {
+        @include border-end-radius($border-radius);
+    }
+
+
+    .o_form_statusbar {
+        background-color: var(--cy-surface);
+    }
+
+    .o_form_sheet_bg {
+        max-width: none;
+        background-color: var(--cy-surface);
+
+        .o_form_sheet {
+            border: none;
+        }
+    }
+
+    .o-mail-ChatterContainer,
+    .o_todo_chatter {
+        border-left: 1px solid var(--border-color);
+
+        .o-mail-Chatter-top {
+            padding-left: var(--Chatter-default-padding-x);
+        }
+
+        .o-mail-Chatter-content {
+            padding-left: 16px !important;
+        }
+    }
+
+}
+
+
+.o_popover.o-form-buttonbox {
+    border: 1px solid var(--border-color) !important;
+}
+
+@media screen and (max-width: 1920px) {
+    .o_form_sheet_bg:has(+ .o-mail-Form-chatter.o-aside) {
+        --formView-sheetBg-padding-right: 16px;
+    }
+}

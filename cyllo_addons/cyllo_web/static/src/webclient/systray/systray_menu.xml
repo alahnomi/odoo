@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cyllo_web.SystrayMenu">
+        <div class="tray_menu d-flex align-items-center">
+            <div class="tray_pill">
+                <t t-foreach="this.trayItems" t-as="item" t-key="item.key">
+                    <div class="tray_entry d-flex align-items-center"
+                         t-on-click.capture="(ev) => this.onMetaEntryClick(item, ev)">
+                        <i t-if="item.metaIcon" t-attf-class="tray_meta_icon fa-lg {{ item.metaIcon }}" role="img"/>
+                        <ErrorHandler onError="error => this.handleItemError(error, item)">
+                            <t t-component="item.Component" t-props="item.props"/>
+                        </ErrorHandler>
+                    </div>
+                </t>
+
+                <Dropdown position="'bottom-end'">
+                    <button type="button" class="tray_toggle btn" data-tooltip="Show all tray items">
+                        <i class="ri-arrow-down-s-line fa-lg" role="img"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="tray_manager" t-att-class="{
+                                o_tray_dragging: this.state.dragging,
+                                o_tray_hover_off: this.state.hoverSuppressed,
+                            }">
+                            <div t-foreach="this.managedItems" t-as="item" t-key="item.key"
+                                class="tray_row d-flex align-items-center"
+                                t-att-class="{
+                                    o_dragging: this.state.dragging === item.key,
+                                }"
+                                t-att-data-systray-key="item.key"
+                                draggable="true"
+                                t-on-dragstart="(ev) => this.onDragStart(item, ev)"
+                                t-on-dragend="(ev) => this.onDragEnd(ev)"
+                                t-on-click="(ev) => this.onRowClick(item, ev)">
+                                <div class="tray_trigger d-inline-flex align-items-center justify-content-center"
+                                     t-on-click.capture="(ev) => this.onMetaEntryClick(item, ev)">
+                                    <i t-if="item.metaIcon" t-attf-class="tray_meta_icon fa-lg {{ item.metaIcon }}" role="img"/>
+                                    <ErrorHandler onError="error => this.handleItemError(error, item)">
+                                        <t t-component="item.Component" t-props="item.props"/>
+                                    </ErrorHandler>
+                                </div>
+                                <span class="tray_label flex-grow-1 text-truncate" t-out="item.label"/>
+                                <span class="tray_handle d-inline-flex align-items-center justify-content-center"
+                                      role="img">
+                                    <i class="ri-draggable" role="img"/>
+                                </span>
+                            </div>
+                            <div t-if="!this.managedItems.length" class="tray_empty px-2 py-3 text-muted text-center">
+                                No extra tray items registered
+                            </div>
+                        </div>
+                    </t>
+                </Dropdown>
+            </div>
+
+            <t t-foreach="this.fixedItems" t-as="item" t-key="item.key">
+                <ErrorHandler onError="error => this.handleItemError(error, item)">
+                    <t t-component="item.Component" t-props="item.props"/>
+                </ErrorHandler>
+            </t>
+        </div>
+    </t>
+
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_menu_systray')]" position="replace">
+            <div class="o_menu_systray d-flex flex-shrink-0 ms-auto bg-inherit" role="menu">
+                <SystrayMenu/>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,68 @@
+:root {
+    --background-color: #{$cy-dark-bg};
+
+    --grey-100: #{$cy-dark-surface-raised};
+    --grey-600: #9aa0ab;
+    --grey-800: #dfe2e7;
+    --grey-900: #f3f4f6;
+    --dark-gray: #d0d3d9;
+    --border-color: #{$cy-dark-border};
+    --bg-dark-500: #aab0ba;
+
+    --bg-white-100: #{$cy-dark-surface};
+    --bg-light-100: #{$cy-dark-surface};
+    --bg-light-200: #{$cy-dark-bg};
+    --bg-steel-100: #{$cy-dark-surface-raised};
+    --bg-steel-200: #{$cy-dark-active};
+    --bg-steel-300: #{$cy-dark-border};
+    --bg-steel-400: #{$cy-dark-border-strong};
+    --bg-steel-500: #6b7280;
+    --bg-primary-500: #d9dde8;
+    --bg-secondary-300: #b7c24a;
+    --bg-secondary-400: #a8b23a;
+    --bg-secondary-500: #8e9900;
+    --bg-secondary-600: #7c8300;
+    --bg-secondary-700: #666d00;
+    --bg-highlight-100: #{$cy-dark-surface-raised};
+    --bg-highlight-500: #7d8cff;
+    --bg-dark-700: #c9ccd2;
+    --bg-dark-800: #e3e5e9;
+    --bg-dark-900: #f5f6f8;
+
+    --cy-onboarding-accent: #c3cc1a;
+    --cy-onboarding-accent-hover: #d4dd33;
+    --cy-onboarding-accent-strong: #d8e24a;
+    --cy-onboarding-accent-text: #c3cc1a;
+    --cy-onboarding-accent-soft: #2c310f;
+    --cy-onboarding-accent-wash: #23270f;
+    --cy-onboarding-accent-muted: #3a4014;
+    --cy-onboarding-accent-icon-bg: #2a2e12;
+    --cy-onboarding-accent-border: rgba(195, 204, 26, 0.35);
+    --cy-onboarding-accent-ring: rgba(195, 204, 26, 0.2);
+    --cy-onboarding-accent-shadow: rgba(0, 0, 0, 0.4);
+    --cy-onboarding-on-accent: #{$cy-dark-bg};
+
+    --cy-onboarding-card-bg: #{$cy-dark-surface};
+    --cy-onboarding-input-bg: #{$cy-dark-surface-sunken};
+    --cy-onboarding-input-border: #{$cy-dark-border};
+    --cy-onboarding-icon-bg: #{$cy-dark-surface-raised};
+    --cy-onboarding-icon-bg-hover: #{$cy-dark-active};
+    --cy-onboarding-icon-bg-translucent: rgba($cy-dark-surface, 0.7);
+    --cy-onboarding-upload-bg: #{$cy-dark-surface-sunken};
+    --cy-onboarding-upload-bg-hover: #{$cy-dark-surface};
+    --cy-onboarding-upload-border: #{$cy-dark-border-strong};
+    --cy-onboarding-surface-muted: #{$cy-dark-surface-raised};
+    --cy-onboarding-main-bg: #{$cy-dark-bg};
+    --cy-onboarding-view-bg: #{$cy-dark-surface};
+
+    --cy-onboarding-text: #f0f2f5;
+    --cy-onboarding-text-secondary: #c3c7cf;
+    --cy-onboarding-text-muted: #9aa0ab;
+    --cy-onboarding-text-placeholder: #7f858f;
+    --cy-onboarding-success: #4ade80;
+    --cy-onboarding-success-text: #6ee7a0;
+    --cy-onboarding-success-soft: #14301e;
+    --cy-onboarding-success-border: #2b5c3c;
+    --cy-onboarding-danger: #f87171;
+    --cy-onboarding-spinner-track: rgba(255, 255, 255, 0.12);
+}

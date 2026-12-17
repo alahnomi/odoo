@@ -1,0 +1,12 @@
+.o_command_palette {
+    --cy-surface: #{$cy-dark-surface};
+    --cy-surface-muted: #{$cy-dark-surface-muted};
+
+    --cy-text: #e8eaed;
+    --cy-text-muted: #9aa0ab;
+    --cy-accent-text: #c3cc1a;
+
+    --cy-hover-bg: rgba(255, 255, 255, 0.07);
+    --cy-active-soft: color-mix(in srgb, var(--cy-accent) 24%, var(--cy-surface-muted));
+    --cy-shadow: rgba(0, 0, 0, 0.35);
+}

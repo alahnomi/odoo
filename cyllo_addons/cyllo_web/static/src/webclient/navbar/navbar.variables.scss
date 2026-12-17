@@ -1,0 +1,31 @@
+$o-navbar-height: 46px !default;
+$o-navbar-padding-v: 0px !default;
+$o-navbar-font-size: $o-font-size-base !default;
+
+// Odoo's SCSS uses this value in color functions such as darken(). Keep it a
+// Sass color, and apply the runtime theme variable on the navbar rule itself.
+$o-navbar-background: #ffffff;
+$o-navbar-border-bottom: 1px solid var(--cy-navbar-border);
+
+$o-navbar-entry-margin-h: 0 !default;
+$o-navbar-entry-padding-h: .63em !default;
+$o-navbar-entry-border-radius: 0 !default;
+// These too feed Sass color functions (e.g. website's `button-variant` calls
+// mix() on $o-navbar-entry-color), so they must stay Sass colors. The runtime
+// theme colors are passed via the --NavBar-entry-* properties in navbar.scss.
+$o-navbar-entry-color: rgba($o-black, .9);
+$o-navbar-entry-color--hover: $o-black;
+$o-navbar-entry-font-size: 1em !default;
+$o-navbar-entry-bg--hover: var(--cy-navbar-hover-bg);
+
+$o-navbar-entry-color--active: $o-navbar-entry-color--hover;
+$o-navbar-entry-bg--active: var(--cy-navbar-active-bg);
+
+$o-navbar-brand-font-size: 1.2em !default;
+$o-navbar-brand-color: $o-navbar-entry-color;
+
+$o-navbar-badge-size: 11px !default;
+$o-navbar-badge-padding: 4px !default;
+$o-navbar-badge-bg: $o-success !default;
+$o-navbar-badge-color: inherit !default;
+$o-navbar-badge-text-shadow: 1px 1px 0 rgba($o-black, .3);

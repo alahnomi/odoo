@@ -1,0 +1,22 @@
+.o_sp_dashboard_search {
+    align-items: center;
+
+    >.input-group {
+        background-color: var(--cy-surface-muted);
+        border: var(--border-width) solid var(--border-color);
+        border-radius: 1.5rem;
+        overflow: hidden;
+    }
+
+    .o_searchview {
+        background-color: transparent;
+        border-color: transparent !important;
+        box-shadow: none;
+    }
+
+    .o_searchview_dropdown_toggler {
+        background-color: transparent;
+        padding-right: 16px;
+        border-color: transparent !important;
+    }
+}

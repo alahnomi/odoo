@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="web.LoadingIndicator" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('o_loading_indicator')]" position="replace">
+            <span class="o_loading_indicator">
+                <i class="ri-loader-4-line o_loading_indicator_icon" aria-hidden="true" />
+                <span class="o_loading_indicator_label">
+                    Loading<t t-if="this.debugMode.isActive()" t-out="' (' + this.state.count + ')'" />
+                </span>
+            </span>
+        </xpath>
+    </t>
+
+</templates>

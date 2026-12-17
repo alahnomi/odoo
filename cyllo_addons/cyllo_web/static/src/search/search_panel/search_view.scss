@@ -1,0 +1,27 @@
+.o_cp_searchview {
+    background-color: var(--cy-surface-muted);
+    border-radius: 1.5rem;
+    border: var(--border-width) solid var(--border-color);
+
+    .o_searchview {
+
+        background-color: transparent;
+        border-color: transparent !important;
+
+        .o_facet_values {
+            background-color: var(--cy-surface-chip);
+        }
+
+        .o_searchview_input {
+            --background-color: transparent;
+        }
+    }
+
+    .o_searchview_dropdown_toggler {
+        background-color: transparent;
+        padding-right: 16px;
+        border-color: transparent !important;
+        border-bottom-right-radius: 100% !important;
+        border-top-right-radius: 100% !important;
+    }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_register_form_inherit_cyllo_accounting" model="ir.ui.view">
+        <field name="name">account.payment.register.form.inherit.cyllo.accounting</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='writeoff_account_id']/ancestor::div[hasclass('col-lg-12')]" position="replace">
+                <div class="col-lg-12 p-0 cy_payment_difference_writeoff"
+                     invisible="hide_writeoff_section or payment_difference_handling == 'open'">
+                    <div class="o_wrap_field d-flex flex-column mb-3">
+                        <div class="o_cell o_wrap_label text-break text-900 mb-1">
+                            <label for="writeoff_account_id"
+                                   string="Post Difference In"
+                                   class="oe_edit_only"/>
+                        </div>
+                        <div class="o_cell o_wrap_input text-break">
+                            <field name="writeoff_account_id"
+                                   string="Post Difference In"
+                                   options="{'no_create': True}"
+                                   required="payment_difference_handling == 'reconcile' and not early_payment_discount_mode"/>
+                        </div>
+                    </div>
+                    <div class="o_wrap_field d-flex flex-column mb-2">
+                        <div class="o_cell o_wrap_label text-break text-900 mb-1">
+                            <label for="writeoff_label"
+                                   class="oe_edit_only"
+                                   string="Label"
+                                   invisible="writeoff_is_exchange_account"/>
+                        </div>
+                        <div class="o_cell o_wrap_input text-break">
+                            <field name="writeoff_label"
+                                   required="payment_difference_handling == 'reconcile'"
+                                   invisible="writeoff_is_exchange_account"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

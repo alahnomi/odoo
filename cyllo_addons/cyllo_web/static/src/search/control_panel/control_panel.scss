@@ -1,0 +1,310 @@
+.o_control_panel {
+    padding-bottom: 0 !important;
+
+    @include media-only(screen) {
+        @include media-breakpoint-up(md) {
+            .o_control_panel_main {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) auto minmax(min-content, 1fr);
+                grid-template-areas:
+                    "bc ind nav"
+                    "act act act"
+                    "mb mb mb";
+                align-items: center !important;
+            }
+
+            .o_control_panel_main:not(:has(.o_control_panel_actions .o_cp_searchview)) {
+                grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+                grid-template-areas:
+                    "bc ind act nav"
+                    "mb mb mb mb";
+            }
+
+            .o_control_panel_main>.o_control_panel_breadcrumbs {
+                display: contents !important;
+            }
+
+            .o_control_panel_main>.o_control_panel_breadcrumbs>div.me-auto:empty {
+                display: none !important;
+            }
+
+            .o_control_panel_main>.o_control_panel_breadcrumbs>.o_breadcrumb {
+                grid-area: bc;
+
+                .o_cp_action_menus {
+                    button {
+                        --btn-hover-color: var(--cy-text);
+                        --btn-active-color: var(--cy-text);
+                        border-radius: 4px;
+
+                        &:hover {
+                            background-color: var(--btn-hover-bg);
+                        }
+
+                        &:active {
+                            background-color: var(--btn-active-bg);
+                        }
+
+                        .fa-cog {
+                            font-size: 16px;
+                            line-height: inherit;
+
+                            &::before {
+                                content: "\ef77";
+                                font-family: "remixicon" !important;
+                                font-weight: bold !important;
+                            }
+                        }
+
+                    }
+                }
+            }
+
+            .o_control_panel_main>.o_control_panel_breadcrumbs>.o_form_status_indicator {
+                grid-area: ind;
+                align-self: center !important;
+            }
+
+            .o_control_panel_main>.o_control_panel_breadcrumbs>section.o_control_panel_breadcrumbs_actions>* {
+                grid-area: act;
+            }
+
+            .o_control_panel_main>.o_control_panel_actions {
+                grid-area: act;
+            }
+
+            .o_control_panel_main>.o_control_panel_navigation {
+                grid-area: nav;
+            }
+
+            .o_control_panel_main>.o_control_panel_breadcrumbs>.o_control_panel_main_buttons {
+                grid-area: mb;
+                align-items: center;
+                flex-wrap: wrap;
+                padding-top: 4px;
+            }
+        }
+
+        @include media-breakpoint-up(lg) {
+            .o_control_panel_main {
+                grid-template-columns: minmax(200px, 1fr) auto fit-content(500px) minmax(min-content, 1fr);
+                grid-template-areas:
+                    "bc ind act nav"
+                    "mb mb mb mb";
+            }
+
+            .o_cp_searchview {
+                min-width: 300px;
+            }
+        }
+
+        @include media-breakpoint-up(xl) {
+            .o_control_panel_main {
+                grid-template-columns: minmax(200px, 1fr) auto fit-content(600px) minmax(min-content, 1fr);
+            }
+
+            .o_cp_searchview {
+                min-width: 400px;
+            }
+        }
+    }
+}
+
+.o_control_panel {
+    .o_control_panel_main_buttons {
+        gap: 4px 12px;
+        margin: 0 -16px;
+        padding: 8px 16px !important;
+        border-top: var(--border-width) solid var(--border-color);
+
+        .btn {
+            --btn-bg: transparent;
+            --btn-hover-bg: var(--cy-hover-bg);
+            --btn-active-bg: var(--cy-active-bg);
+            --btn-disabled-bg: transparent;
+            --btn-color: var(--cy-text);
+            --btn-hover-color: var(--cy-text);
+            --btn-active-color: var(--cy-text);
+            --btn-border-width: 0;
+            --btn-border-color: transparent;
+            --btn-hover-border-color: transparent;
+            --btn-active-border-color: transparent;
+            --btn-disabled-border-color: transparent;
+            --btn-box-shadow: none;
+            --btn-border-radius: 6px;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px 6px 8px;
+            line-height: 1.2;
+            height: 30px;
+
+            &::before {
+                font-family: "remixicon";
+                font-size: 15px;
+                line-height: 1;
+            }
+        }
+
+        .btn-primary {
+            --btn-color: color-mix(in srgb, var(--primary) 82%, var(--cy-text));
+            --btn-hover-color: color-mix(in srgb, var(--primary) 82%, var(--cy-text));
+            --btn-active-color: color-mix(in srgb, var(--primary) 82%, var(--cy-text));
+            font-weight: 600;
+        }
+
+        [class^="o_button_upload_"]::before,
+        [class*="o_button_upload"]::before {
+            content: "\f250";
+        }
+
+        .o_list_button_add::before,
+        .o_form_button_create::before,
+        .o-calendar-button-new::before,
+        .o-kanban-button-new::before {
+            content: "\f4b1";
+        }
+
+        .o_button_generate_leads::before {
+            content: "\f18b";
+        }
+    }
+}
+
+.o_control_panel {
+    .o_form_status_indicator {
+        .o_form_status_indicator_buttons {
+            gap: 4px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 8px !important;
+            border-radius: 6px !important;
+            background-color: transparent !important;
+            color: var(--cy-text);
+            line-height: 1.2 !important;
+            box-shadow: none;
+
+            i {
+                font-size: 15px;
+                line-height: 1;
+            }
+
+            &:hover:not(:disabled) {
+                background-color: var(--cy-hover-bg) !important;
+                color: var(--cy-text);
+            }
+
+            &:active:not(:disabled) {
+                background-color: var(--cy-active-bg) !important;
+            }
+
+            &:disabled {
+                background-color: transparent !important;
+                opacity: 0.45;
+                cursor: not-allowed;
+            }
+        }
+    }
+}
+
+.o_control_panel {
+    .o_control_panel_navigation {
+        height: 37px;
+
+        .o_cp_switch_buttons {
+            gap: 2px;
+            padding: 3px;
+            background-color: var(--cy-surface-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: none;
+
+            >.btn {
+                margin-left: 0;
+                font-size: 18px;
+
+                --btn-color: var(--cy-text-soft);
+                --btn-hover-color: var(--cy-text);
+                --btn-active-color: var(--cy-text);
+                --btn-bg: transparent;
+                --btn-hover-bg: var(--cy-hover-bg);
+                --btn-border-width: 0;
+                --btn-border-color: transparent;
+                --btn-hover-border-color: transparent;
+                --btn-active-border-color: transparent;
+                --btn-box-shadow: none;
+                --btn-border-radius: 7px;
+                border-radius: 7px !important;
+                box-shadow: none;
+                padding: 4px;
+                line-height: 1;
+
+                > .oi-fw[class^="ri-"],
+                > .oi-fw[class*=" ri-"] {
+                    display: inline-block;
+                }
+            }
+        }
+    }
+}
+
+
+.o_control_panel {
+    .o_cp_action_menus {
+
+        .o-dropdown,
+        [aria-expanded] {
+
+            >.btn,
+            &.btn {
+                &:hover:not(:disabled) {
+                    background-color: var(--cy-hover-bg);
+                }
+
+                &.show,
+                &[aria-expanded="true"],
+                &:active:not(:disabled) {
+                    background-color: var(--cy-active-bg);
+                }
+            }
+        }
+    }
+}
+
+.o_control_panel {
+    .o_pager {
+        .btn-group {
+            background-color: transparent;
+
+            >.btn {
+                --btn-bg: transparent;
+                --btn-hover-bg: var(--cy-hover-bg);
+                --btn-active-bg: var(--cy-active-bg);
+                --btn-color: var(--cy-text-soft);
+                --btn-hover-color: var(--cy-text);
+                --btn-active-color: var(--cy-text);
+                --btn-border-width: 0;
+                --btn-border-color: transparent;
+                --btn-hover-border-color: transparent;
+                --btn-active-border-color: transparent;
+                --btn-box-shadow: none;
+                --btn-border-radius: 8px;
+                border-radius: 8px !important;
+                box-shadow: none;
+                font-size: 18px;
+                padding: 0 6px;
+
+                &:disabled {
+                    --btn-disabled-color: var(--cy-text-soft);
+                    --btn-disabled-bg: transparent;
+                    cursor: not-allowed;
+                }
+            }
+        }
+    }
+}

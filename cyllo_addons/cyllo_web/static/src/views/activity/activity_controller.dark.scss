@@ -1,0 +1,34 @@
+.o_activity_view {
+    .o_activity_record:hover,
+    .o_activity_summary_cell.o_activity_empty_cell:hover {
+        background-color: var(--cy-hover-bg-strong);
+    }
+
+    .o_activity_summary_cell.o_activity_empty_cell:hover > i {
+        color: var(--cy-icon-muted);
+    }
+
+    .o_activity_summary_cell.done {
+        background-color: var(--cy-surface-muted);
+
+        a {
+            color: var(--cy-text);
+        }
+    }
+
+    .o_activity_filter_planned {
+        background-color: color-mix(in srgb, #{$o-success} 16%, var(--cy-surface));
+    }
+
+    .o_activity_filter_today {
+        background-color: color-mix(in srgb, #{$o-warning} 16%, var(--cy-surface));
+    }
+
+    .o_activity_filter_overdue {
+        background-color: color-mix(in srgb, #{$o-danger} 16%, var(--cy-surface));
+    }
+
+    .o_activity_view_table_footer {
+        background-color: var(--cy-surface-muted);
+    }
+}

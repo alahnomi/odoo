@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 850" version="1.1" id="svg16" sodipodi:docname="eCommerce.svg" inkscape:version="1.4.4 (1:1.4.4+202605061435+dcaf3e7d9e)">
+  <sodipodi:namedview id="namedview16" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:zoom="1.0658824" inkscape:cx="425" inkscape:cy="349.94481" inkscape:window-width="1920" inkscape:window-height="1131" inkscape:window-x="0" inkscape:window-y="0" inkscape:window-maximized="1" inkscape:current-layer="svg16" />
+  <defs id="defs1">
+    </defs>
+  <g transform="matrix(1.5011013,0,0,1.5011013,-212.96805,-209.98953)" id="g16">
+    <g id="Layer_2" data-name="Layer 2">
+      <g id="Layer_1-2" data-name="Layer 1">
+        <path d="m 324.42,200 a 8.11,8.11 0 0 0 -2.52,5.84 v 112.31 h 51.55 v -82.7 L 382,218.91 v -66.16 h -5 a 8.77,8.77 0 0 0 -6.08,2.42 z" id="path1" style="fill:#bbc14d" />
+        <path d="m 525.58,200 a 8.11,8.11 0 0 1 2.52,5.84 v 112.31 h -51.55 v -82.7 L 468,218.91 v -66.16 h 5 a 8.79,8.79 0 0 1 6.08,2.42 z" id="path2" style="fill:#9ea700" />
+        <path d="m 442.18,177.56 v 57.73 h -68.73 v -33 z" id="path3" style="fill:#adb426" />
+        <path d="m 476.55,202.42 v 33 l -34.38,-0.16 v -32.9 z" id="path4" style="fill:#969f00" />
+        <path d="m 468,152.75 h -25.82 l -34.36,24.81 34.36,24.81 h 34.37 V 161 A 8.44,8.44 0 0 0 468,152.75 Z" id="path5" style="fill:#bbc14d" />
+        <path d="m 373.45,161 v 41.35 h 68.73 v -49.6 H 382 a 8.44,8.44 0 0 0 -8.59,8.27 z" id="path6" style="fill:#8e9600" />
+        <path d="M 614,293.34 V 560.18 L 425,626.34 571,285.07 h 34.37 a 8.44,8.44 0 0 1 8.59,8.27 z" id="path7" style="fill:#8e9600" />
+        <path d="m 373.45,145.33 v -0.1 c -0.09,0.04 -0.07,0.07 0,0.1 z" id="path8" style="fill:#d2a073" />
+        <path d="m 236,293.34 v 266.84 l 343.66,66.16 v -333 a 8.44,8.44 0 0 0 -8.59,-8.27 H 244.58 a 8.43,8.43 0 0 0 -8.59,8.27 z" id="path9" style="fill:#9ea700" />
+        <path d="m 562.46,673.14 8.59,27.63 h 34.37 z" id="path10" style="fill:#bbc14d" />
+        <path d="m 244.58,609.8 v 91 h 326.47 a 8.44,8.44 0 0 0 8.6,-8.27 V 609.8 Z" id="path11" style="fill:#bbc14d" />
+        <path d="m 244.58,551.91 v 74.43 h 335.07 v -66.16 a 8.44,8.44 0 0 0 -8.6,-8.27 z" id="path12" style="fill:#8e9600" />
+        <path d="m 571.05,551.91 -8.59,27.64 43,-27.64 z" id="path13" style="fill:#8e9600" />
+        <path d="M 579.65,563 V 689.68 L 513.86,626.34 Z" id="path14" style="fill:#b1b933" />
+        <path d="m 336.13,626.34 -67.25,64.75 a 35.12,35.12 0 0 1 -24.3,9.68 A 8.44,8.44 0 0 1 236,692.5 V 560.18 a 8.43,8.43 0 0 1 8.59,-8.27 35,35 0 0 1 24.3,9.69 z" id="path15" style="fill:#b1b933" />
+        <path d="M 614,560.18 V 692.5 a 8.43,8.43 0 0 1 -8.59,8.27 35.13,35.13 0 0 1 -24.31,-9.68 l -1.46,-1.41 -34.37,-63.34 34.38,-63.34 1.46,-1.41 a 35.1,35.1 0 0 1 24.31,-9.69 8.44,8.44 0 0 1 8.59,8.27 z" id="path16" style="fill:#b1b933" />
+      </g>
+    </g>
+  </g>
+</svg>

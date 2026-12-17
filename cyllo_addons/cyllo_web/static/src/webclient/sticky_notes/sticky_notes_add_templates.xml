@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_web.StickyNotesAdd">
+        <t t-if="!this.props.mode">
+            <div class="d-flex cy_sticky_notes_add_row">
+                <div class="cy_sticky_notes_add_card flex-grow-1" t-on-click="this.props.onAddText"
+                     role="button" title="New text note">
+                    <i class="ri-add-line cy_sticky_notes_add_icon"/>
+                    <h6>Add New Note...</h6>
+                </div>
+                <div class="cy_sticky_notes_add_card cy_sticky_notes_add_toggle" t-on-click="this.props.onAddList"
+                     role="button" title="New checklist">
+                    <i class="ri-checkbox-line"/>
+                </div>
+                <div class="cy_sticky_notes_add_card cy_sticky_notes_add_toggle" t-on-click="this.props.onAddDrawing"
+                     role="button" title="New drawing">
+                    <i class="ri-paint-brush-line"/>
+                </div>
+            </div>
+        </t>
+        <t t-else="">
+            <div class="o_button_close cy_sticky_notes_header_icon" role="button" title="Back to notes"
+                 style="margin-bottom: 10px;" t-on-click="this.props.onBack">
+                <i class="ri-anticlockwise-line"/>
+            </div>
+        </t>
+    </t>
+
+    <t t-name="cyllo_web.StickyNotesUpdate">
+        <div class="box_update"
+             style="margin-top: 10px; width: 99%; height: 250px; margin-left: 2px; border: 1px solid black; display: none;">
+            <div class="d-flex p-3 bg-secondary text-white">
+                <div class="p-2 cy_sticky_notes_color_selected" role="button"
+                     style="background-color: #a2cffe;" t-on-click="this.pallet"/>
+                <div class="p-2 cy_sticky_notes_palette_block" role="button"
+                     style="background-color: #cff6f4;" t-on-click="this.pallet"/>
+                <div class="p-2 cy_sticky_notes_palette_block" role="button"
+                     style="background-color: #efc5b5;" t-on-click="this.pallet"/>
+                <div class="p-2 cy_sticky_notes_palette_block" role="button"
+                     style="background-color: #bfafb2;" t-on-click="this.pallet"/>
+                <div class="p-2 cy_sticky_notes_palette_block" role="button"
+                     style="background-color: #fdee73;" t-on-click="this.pallet"/>
+                <div class="p-2 cy_sticky_notes_palette_block" role="button"
+                     style="background-color: #95e3c0;" t-on-click="this.pallet"/>
+                <div class="p-2 cy_sticky_notes_palette_block" role="button"
+                     style="background-color: #f3c775;" t-on-click="this.pallet"/>
+            </div>
+            <div class="cy_sticky_notes_title_box border-bottom border-primary">
+                <input type="text" id="note_title_update"
+                       class="form-control note-title-input border-0"
+                       placeholder="Note a title"
+                       aria-describedby="to-do-button"/>
+            </div>
+            <div class="cy_sticky_notes_description_box mt-3">
+                 <input type="textarea" id="note_description_update"
+                        class="form-control note-title-input border-0"
+                        placeholder="Note a description"
+                        aria-describedby="to-do-button"/>
+            </div>
+            <div class="cy_sticky_notes_save_row mt-3 d-flex justify-content-end">
+                 <button class="btn btn-link note-add" type="button"
+                         data-update="0"
+                         t-on-click="this._note_update">Update</button>
+            </div>
+        </div>
+    </t>
+</templates>

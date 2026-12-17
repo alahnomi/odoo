@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_dashboard.BannerCropDialog">
+        <Dialog size="'md'" title="'Crop banner image'">
+            <div
+                class="cy_dashboard_banner_crop_wrapper"
+                t-ref="this.wrapperRef"
+                t-attf-style="width:{{ this.previewWidth }}px;height:{{ this.previewHeight }}px;"
+                t-on-pointerdown="this.onPointerDown"
+                t-on-pointermove="this.onPointerMove"
+                t-on-pointerup="this.onPointerUp"
+                t-on-pointerleave="this.onPointerUp"
+                t-on-wheel.prevent="this.onWheel">
+                <img
+                    t-if="this.state.ready"
+                    t-ref="this.imgRef"
+                    t-att-src="this.props.imageUrl"
+                    t-att-style="this.imgStyle"
+                    class="cy_dashboard_banner_crop_img"
+                    draggable="false"
+                    alt="" />
+                <div t-if="this.state.ready" class="cy_dashboard_banner_crop_grid" />
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" type="button" t-on-click="this._confirm">
+                    Save
+                </button>
+                <button class="btn btn-secondary" type="button" t-on-click="this._cancel">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

@@ -1,0 +1,701 @@
+/* Cyllo Discuss sidebar: icon rail + conversation panel, modelled after the
+ * Discuss design reference. The rail keeps the webclient background; the
+ * conversation list lives in a white rounded card. */
+
+.o_web_client.o_mail_discuss {
+    --cy-discuss-rail-bg: var(--cy-surface-muted, #f8f9fa);
+    --cy-discuss-panel-bg: var(--cy-surface, #ffffff);
+    --cy-discuss-panel-border: var(--border-color);
+    --cy-discuss-item-bg: transparent;
+    --cy-discuss-item-border: var(--border-color);
+    --cy-discuss-item-hover: var(--cy-surface-muted);
+    --cy-discuss-item-active: var(--cy-surface-muted);
+    --cy-discuss-text: var(--cy-text, #1f2323);
+    --cy-discuss-tab-text: var(--cy-text-secondary, #495057);
+    --cy-discuss-muted: var(--cy-text-muted, #6d7480);
+    --cy-discuss-preview: #7b8389;
+    --cy-discuss-faint: #8d949b;
+    --cy-discuss-placeholder: #a8b0b6;
+    /* Cyllo brand palette: the Odoo teal/purple accents are replaced by the
+     * Cyllo olive primary and its tints. */
+    --cy-discuss-accent: var(--cy-accent-text, #7c8300);
+    --cy-discuss-accent-bg: color-mix(in srgb, var(--cy-accent, #9ea600) 14%, var(--cy-surface, #ffffff));
+    --cy-discuss-accent-border: color-mix(in srgb, var(--cy-accent, #9ea600) 38%, var(--cy-surface, #ffffff));
+    --cy-discuss-primary: var(--cy-accent, #9ea600);
+    --cy-discuss-primary-hover: var(--cy-accent-strong, #7c8300);
+    --cy-discuss-on-primary: #ffffff;
+    --cy-discuss-badge: #ef5151;
+    --cy-discuss-notif-bg: color-mix(in srgb, var(--cy-accent, #9ea600) 16%, var(--cy-surface, #ffffff));
+    --cy-discuss-notif-btn: var(--cy-discuss-primary);
+    --cy-discuss-notif-btn-hover: var(--cy-discuss-primary-hover);
+    --cy-discuss-notif-text: color-mix(in srgb, var(--cy-accent-text, #7c8300) 55%, var(--cy-text-secondary, #495057));
+    --cy-discuss-search-bg: #ffffff;
+    --cy-discuss-search-border: #dfe3e6;
+    --cy-discuss-status-ring: #ffffff;
+    --cy-discuss-shadow: 0 1px 3px rgba(15, 18, 25, 0.06);
+}
+
+.cy-CylloSidebar {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Stock caps the Discuss inspector at 300px; the Cyllo panel is wider. */
+.o-mail-DiscussSidebar-resizablePanelContainer {
+    max-width: 100% !important;
+
+    >.o_resizable_panel {
+        flex-shrink: 0;
+    }
+}
+
+/* -------------------------------------------------------------------------
+ * Rail
+ * ------------------------------------------------------------------------- */
+
+.cy-CylloSidebar-rail {
+    width: 84px;
+    flex: 0 0 84px;
+    gap: 14px;
+    padding: 16px 0 8px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.cy-CylloSidebar-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cy-discuss-tab-text);
+    font-size: 13.5px;
+    line-height: 1.2;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--cy-discuss-text);
+    }
+
+    &:focus-visible {
+        outline: none;
+
+        .cy-CylloSidebar-tabIcon {
+            outline: 2px solid var(--cy-discuss-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    &.active {
+        color: var(--cy-discuss-accent);
+    }
+}
+
+.cy-CylloSidebar-tabIcon {
+    width: 48px;
+    height: 30px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    transition: background-color 120ms ease, box-shadow 120ms ease;
+
+    .cy-CylloSidebar-tab:hover & {
+        background-color: var(--cy-discuss-item-active);
+        box-shadow: inset 0 0 0 1px var(--cy-discuss-item-border);
+    }
+
+    .cy-CylloSidebar-tab.active & {
+        color: var(--cy-discuss-accent);
+        background-color: var(--cy-discuss-accent-bg);
+        box-shadow: inset 0 0 0 1px var(--cy-discuss-accent-border);
+    }
+}
+
+.cy-CylloSidebar-icon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.cy-CylloSidebar-iconImg {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.cy-CylloSidebar-iconText {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1;
+}
+
+.cy-CylloSidebar-tabLabel {
+    max-width: 80px;
+    margin-top: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    /* "Live Chats" must fit on one line in the 84px rail. */
+    font-size: 12px;
+}
+
+.cy-CylloSidebar-tabBadge {
+    position: absolute;
+    top: -7px;
+    right: -1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background-color: var(--cy-discuss-badge);
+    box-shadow: 0 0 0 2px var(--cy-discuss-rail-bg);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* -------------------------------------------------------------------------
+ * Conversation panel
+ * ------------------------------------------------------------------------- */
+
+.cy-CylloSidebar-panel {
+    min-width: 0;
+    border: 1px solid var(--cy-discuss-panel-border);
+    border-bottom: none;
+    border-top-left-radius: 12px;
+    background-color: var(--cy-discuss-panel-bg);
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.cy-CylloSidebar-header {
+    padding: 8px 8px 0;
+}
+
+.cy-CylloSidebar-searchRow {
+    gap: 8px;
+    min-height: 32px;
+}
+
+.cy-CylloSidebar-search {
+    height: 30px;
+    padding: 0 12px;
+    gap: 8px;
+    border: 1px solid var(--cy-discuss-search-border);
+    border-radius: 999px;
+    background-color: var(--cy-discuss-search-bg);
+    color: var(--cy-discuss-placeholder);
+
+    &:focus-within {
+        border-color: var(--cy-discuss-accent-border);
+        box-shadow: 0 0 0 2px var(--cy-discuss-accent-bg);
+    }
+}
+
+.cy-CylloSidebar-searchIcon {
+    flex-shrink: 0;
+    font-size: 15px;
+    color: var(--cy-discuss-placeholder);
+}
+
+.cy-CylloSidebar-searchInput {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--cy-discuss-text);
+    font-size: 15px;
+    line-height: 1.2;
+
+    &::placeholder {
+        color: var(--cy-discuss-placeholder);
+        opacity: 1;
+    }
+}
+
+.cy-CylloSidebar-filterBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--cy-discuss-search-border);
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--cy-discuss-text);
+    font-size: 14px;
+
+    &:hover,
+    &:focus {
+        border-color: var(--cy-discuss-accent-border);
+        background-color: var(--cy-discuss-accent-bg);
+        color: var(--cy-discuss-accent);
+    }
+}
+
+.cy-CylloSidebar-filters {
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.cy-CylloSidebar-filter {
+    height: 26px;
+    padding: 0 14px;
+    border: 1px solid var(--cy-discuss-search-border);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--cy-discuss-text);
+    font-size: 13.5px;
+    line-height: 1;
+    white-space: nowrap;
+
+    &:hover {
+        border-color: var(--cy-discuss-accent-border);
+    }
+
+    &.o-active {
+        border-color: var(--cy-discuss-accent-border);
+        background-color: var(--cy-discuss-accent-bg);
+        color: var(--cy-discuss-accent);
+        font-weight: 600;
+    }
+}
+
+.cy-CylloSidebar-body {
+    min-height: 0;
+    padding: 14px 8px 12px;
+    gap: 4px;
+}
+
+/* -------------------------------------------------------------------------
+ * Notification permission card
+ * ------------------------------------------------------------------------- */
+
+.cy-CylloSidebar-notification {
+    padding: 10px;
+    gap: 10px;
+    border-radius: 10px;
+    background-color: var(--cy-discuss-notif-bg);
+    cursor: pointer;
+}
+
+.cy-CylloSidebar-notifAvatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    >img {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+}
+
+.cy-CylloSidebar-notifStatus {
+    right: -3px;
+    bottom: -3px;
+    width: 17px;
+    height: 17px;
+    border: 2px solid var(--cy-discuss-notif-bg);
+    background-color: var(--cy-discuss-notif-bg);
+    font-size: 8px;
+}
+
+.cy-CylloSidebar-notifBody {
+    padding-top: 1px;
+}
+
+.cy-CylloSidebar-notifTop {
+    min-height: 22px;
+    gap: 5px;
+}
+
+.cy-CylloSidebar-notifTitle {
+    min-width: 0;
+    color: var(--cy-discuss-text);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.cy-CylloSidebar-notifText {
+    margin-top: 2px;
+    color: var(--cy-discuss-notif-text);
+    font-size: 13.5px;
+    line-height: 1.35;
+}
+
+.cy-CylloSidebar-enableBtn {
+    height: 24px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--cy-discuss-notif-btn);
+    color: var(--cy-discuss-on-primary);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+
+    &:hover,
+    &:focus {
+        background-color: var(--cy-discuss-notif-btn-hover);
+        color: var(--cy-discuss-on-primary);
+    }
+}
+
+.cy-CylloSidebar-dismissBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--cy-discuss-notif-text);
+    font-size: 13px;
+
+    &:hover {
+        color: var(--cy-discuss-text);
+    }
+}
+
+/* -------------------------------------------------------------------------
+ * Conversation row
+ * ------------------------------------------------------------------------- */
+
+.cy-CylloSidebar-item {
+    flex-shrink: 0;
+    min-height: 58px;
+    padding: 8px 10px;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background-color: var(--cy-discuss-item-bg);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 100ms ease;
+
+    &:hover,
+    &:focus-visible {
+        outline: none;
+        background-color: var(--cy-discuss-item-hover);
+        border: 1px solid var(--cy-discuss-item-border);
+
+    }
+
+    &.o-cy-muted {
+        opacity: 0.55;
+
+        &:hover {
+            opacity: 0.75;
+        }
+    }
+
+    /* The conversation currently open in Discuss stays highlighted, whatever
+     * its type (chat, channel, meeting or AI session). */
+    &.o-cy-active,
+    &.o-cy-active:hover,
+    &.o-cy-active:focus-visible {
+        border-color: var(--cy-discuss-accent-border);
+        background-color: var(--cy-discuss-accent-bg);
+    }
+}
+
+.cy-CylloSidebar-avatar {
+    width: 40px;
+    height: 40px;
+
+    img {
+        border-radius: 10px;
+        object-fit: cover;
+    }
+}
+
+/* Mailbox rows (Inbox, Starred, History) have no avatar. */
+.cy-CylloSidebar-avatarIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--cy-discuss-item-border);
+    border-radius: 10px;
+    background-color: var(--cy-discuss-item-active);
+    color: var(--cy-discuss-accent);
+}
+
+.cy-CylloSidebar-avatarGlyph {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.cy-CylloSidebar-status {
+    right: -2px;
+    bottom: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--cy-discuss-status-ring);
+
+    &.o-online {
+        background-color: #28a745;
+    }
+
+    &.o-away {
+        background-color: #f0ad4e;
+    }
+
+    &.o-busy {
+        background-color: #dc3545;
+    }
+}
+
+.cy-CylloSidebar-itemBody {
+    gap: 2px;
+    padding-right: 2px;
+}
+
+.cy-CylloSidebar-itemName {
+    min-width: 0;
+    color: var(--cy-discuss-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.cy-CylloSidebar-item.o-cy-unread .cy-CylloSidebar-itemName {
+    font-weight: 700;
+}
+
+.cy-CylloSidebar-itemPreview {
+    min-width: 0;
+    color: var(--cy-discuss-preview);
+    font-size: 13.5px;
+    line-height: 1.3;
+}
+
+.cy-CylloSidebar-itemDate {
+    margin-left: 8px;
+    color: var(--cy-discuss-faint);
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.cy-CylloSidebar-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background-color: var(--cy-discuss-badge);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* The Starred badge counts every starred message, like the stock sidebar:
+ * keep it muted so it is not mistaken for pending notifications. */
+.cy-CylloSidebar-counterMuted {
+    background-color: var(--cy-discuss-item-active);
+    box-shadow: inset 0 0 0 1px var(--cy-discuss-item-border);
+    color: var(--cy-discuss-muted);
+}
+
+.cy-CylloSidebar-itemActions {
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 100ms ease;
+
+    .cy-CylloSidebar-item:hover &,
+    .cy-CylloSidebar-item:focus-within & {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.cy-CylloSidebar-item:hover .cy-CylloSidebar-itemDate,
+.cy-CylloSidebar-item:focus-within .cy-CylloSidebar-itemDate {
+    visibility: hidden;
+}
+
+.cy-CylloSidebar-item:hover .cy-CylloSidebar-counter,
+.cy-CylloSidebar-item:focus-within .cy-CylloSidebar-counter {
+    display: none;
+}
+
+/* Keep the preview clear of the actions button. */
+.cy-CylloSidebar-item:hover .cy-CylloSidebar-itemBottom,
+.cy-CylloSidebar-item:focus-within .cy-CylloSidebar-itemBottom {
+    padding-right: 34px;
+}
+
+.cy-CylloSidebar-itemMenuBtn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--cy-discuss-panel-border);
+    border-radius: 50%;
+    background-color: var(--cy-discuss-panel-bg);
+    color: var(--cy-discuss-text);
+    font-size: 16px;
+    box-shadow: 0 1px 2px rgba(15, 18, 25, 0.08);
+
+    &:hover,
+    &:focus {
+        border-color: var(--cy-discuss-accent-border);
+        color: var(--cy-discuss-accent);
+    }
+}
+
+/* -------------------------------------------------------------------------
+ * Loading / empty states
+ * ------------------------------------------------------------------------- */
+
+.cy-CylloSidebar-loading {
+    padding: 32px 0;
+    color: var(--cy-discuss-muted);
+}
+
+.cy-CylloSidebar-empty {
+    gap: 6px;
+    padding: 36px 16px;
+    color: var(--cy-discuss-muted);
+}
+
+.cy-CylloSidebar-emptyIcon {
+    margin-bottom: 4px;
+    font-size: 30px;
+    opacity: 0.35;
+}
+
+.cy-CylloSidebar-emptyImg {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 6px;
+    object-fit: contain;
+    opacity: 0.65;
+}
+
+.cy-CylloSidebar-emptyTitle {
+    color: var(--cy-discuss-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cy-CylloSidebar-emptyText {
+    max-width: 220px;
+    font-size: 12.5px;
+    line-height: 1.35;
+}
+
+/* -------------------------------------------------------------------------
+ * Filter menu and conversation actions
+ * ------------------------------------------------------------------------- */
+
+.cy-CylloSidebar-filterMenu {
+    min-width: 180px;
+    padding: 4px;
+    border-radius: 10px;
+
+    .dropdown-item {
+        gap: 8px;
+        padding: 3px 8px;
+        border-radius: 6px;
+
+        &.active,
+        &:active {
+            background-color: var(--cy-discuss-accent-bg);
+            color: var(--cy-discuss-accent);
+        }
+    }
+}
+
+.cy-CylloSidebar-filterMenuIcon {
+    font-size: 15px;
+}
+
+.cy-CylloSidebar-itemMenu {
+    border-radius: 10px;
+}
+
+/* -------------------------------------------------------------------------
+ * Narrow layouts: the panel is resizable, the rail can lose its label.
+ * ------------------------------------------------------------------------- */
+
+@container (max-width: 280px) {
+    .cy-CylloSidebar-header {
+        // padding: 11px 8px 0;
+    }
+
+    .cy-CylloSidebar-body {
+        // padding: 12px 8px 10px;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .cy-CylloSidebar-rail {
+        width: 76px;
+        flex-basis: 76px;
+        gap: 12px;
+    }
+
+    .cy-CylloSidebar-tabIcon {
+        width: 46px;
+    }
+
+    .cy-CylloSidebar-tabLabel {
+        max-width: 72px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .cy-CylloSidebar {
+        padding: 6px 6px 6px 0;
+    }
+
+    .cy-CylloSidebar-rail {
+        width: 76px;
+        flex-basis: 76px;
+        padding-top: 12px;
+    }
+
+    .cy-CylloSidebar-tabIcon {
+        width: 42px;
+    }
+
+    .cy-CylloSidebar-tabLabel {
+        /* "Live Chats" must fit on one line. */
+        max-width: 72px;
+        font-size: 12px;
+    }
+}

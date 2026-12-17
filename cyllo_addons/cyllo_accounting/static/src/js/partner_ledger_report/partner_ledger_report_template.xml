@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <!--
+    The PartnerLedger template for the PartnerLedger component.
+
+    @param {Object} state - The state object containing the component's state data.
+    -->
+    <t t-name="PartnerLedger" t-inherit="AccountingReportBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('cy_accounting_report_filters_sub')]" position="inside">
+            <t t-call="PartnerLedgerFilters"/>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_table_main_view')]" position="inside">
+            <t t-call="PartnerLedgerBody"/>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_filtered_data_body')]" position="before">
+            <div t-if="this.pager.total > 50" class="d-flex justify-content-end me-3 p-0">
+                <Pager total="this.pager.total"
+                       offset="this.pager.offset"
+                       limit="this.pager.limit"
+                       isEditable="false"
+                       onUpdate.bind="this.onPagerChanged"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('cy_accounting_report_table_main_view')]" position="attributes">
+            <attribute name="class" remove="cy_accounting_report_table_main_view" add="cy_accounting_report_aged_pr_view" separator=" " />
+        </xpath>
+
+
+    </t>
+    <t t-name="PartnerLedgerFilters">
+        <t t-call="partnerFilterInline"/>
+        <!-- Time Range -->
+        <t t-call="dateRange" dateFilterTemplate="'toAndFromDateFilter'" separateAt="3"/>
+
+        <!--  Account Dropdown-->
+        <div class="drop dropdown">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-book" role="img"/>
+                    Account
+                    <t t-if="this.state.account_type.length"> : </t>
+                    <t t-foreach="this.state.account_type"
+                       t-as="account_key"
+                       t-key="account_key_index">
+                        <t t-out="account_key"/>
+                        <t t-if="account_key_index != Object.keys(this.state.account_type).length - 1">
+                            ,
+                        </t>
+                    </t>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" onSelected.bind="() => this.AccountType('Receivable')">
+                    <i t-if="this.state.account_type.includes('Receivable')" class="fa fa-check"/>
+                    <span class="mx-2">Receivable</span>
+                </DropdownItem>
+                <DropdownItem closingMode="'none'" onSelected.bind="() => this.AccountType('Payable')">
+                    <i t-if="this.state.account_type.includes('Payable')" class="fa fa-check"/>
+                    <span class="mx-2">Payable</span>
+                </DropdownItem>
+                </t>
+
+            </Dropdown>
+        </div>
+
+        <!-- Options Dropdown -->
+        <div class="drop dropdown">
+            <Dropdown>
+                <button class="btn dropdown-toggle">
+                    <span class="fa fa-filter"/>
+                    <t t-if="!this.state.parent_state">
+                        Options: Posted Entries
+                    </t>
+                    <t t-else="">
+                        Options: Posted Entries, Draft Entries
+                    </t>
+                    <span class="code"/>
+                </button>
+                <t t-set-slot="content">
+                <DropdownItem closingMode="'none'" onSelected.bind="this.toggleDraft">
+                    <i t-if="this.state.parent_state" class="fa fa-check"/>
+                    <span class="mx-2">Include Draft Entries</span>
+                </DropdownItem>
+                <DropdownItem closingMode="'none'" onSelected.bind="this.toggleUnfold">
+                    <span t-if="this.state.isFolded" class="mx-2">UnFold All</span>
+                    <span t-else="" class="mx-2">Fold All</span>
+                </DropdownItem>
+                </t>
+
+            </Dropdown>
+        </div>
+    </t>
+    <t t-name="PartnerLedgerBody">
+        <div class="cy_accounting_report_table_age_pr">
+        <table class="cy_accounting_report_table" cellspacing="0" width="100%">
+            <thead>
+                <tr class="o_heading cy_accounting_report_h_2_rem">
+                    <th colspan="6"/>
+                    <th>JRNL</th>
+                    <th>Account</th>
+                    <th>Accounting Date</th>
+                    <th>Due Date</th>
+                    <th>Matching Number</th>
+                    <th>Debit</th>
+                    <th>Credit</th>
+                    <th>Amount Currency</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+            <t t-if="this.state.data?.partner_totals">
+                <LinesHeaderPartnerLedger t-foreach="Object.values(this.state.data.partner_totals)"
+                                          t-as="partner_ledger_total"
+                                          model="this.model"
+                                          filters="this.filters"
+                                          parentState="this.state.parent_state"
+                                          account_type="this.state.account_type"
+                                          t-key="partner_ledger_total_index"
+                                          partner_ledger_total="partner_ledger_total"
+                                          ledgerId="this.ledgerId" openAnnotation.bind="this.openAnnotation"
+                                          removeAnnotation.bind="this.removeAnnotation"
+                                          openAccounts="this.state.openAccounts"
+                                          callBackFn.bind="this.addPartnerToAccounts"
+                                          saveSession.bind="this.saveSession"
+                                          searchViewId="this.searchViewId"/>
+            </t>
+            <tr class="cy_accounting_report_h_2_rem cy-report-line">
+                <th/>
+                <th colspan="10" class="o_heading">
+                    Total
+                </th>
+                <th class="o_heading">
+                    <t t-out="this.state.data?.currency_id"/>
+                    <t t-out="this.state.data?.totalDebitSum"/>
+                </th>
+                <th class="o_heading">
+                    <t t-out="this.state.data?.currency_id"/>
+                    <t t-out="this.state.data?.totalCreditSum"/>
+                </th>
+                <th/>
+                <th class="o_heading">
+                    <t t-out="this.state.data?.currency_id"/>
+                    <t t-out="(this.state.data?.totalDebitSum - this.state.data?.totalCreditSum).toFixed(2)"/>
+                </th>
+            </tr>
+        </table>
+        </div>
+    </t>
+</templates>

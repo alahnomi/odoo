@@ -1,0 +1,64 @@
+$cy-statusbar-active-color: $body-color;
+$cy-statusbar-muted-color: $text-muted;
+$cy-statusbar-border-color: $border-color;
+$cy-statusbar-hover-bg: $gray-200;
+$cy-statusbar-radius: 0.5rem;
+$cy-statusbar-caret-width: 0.75em;
+
+.o_field_statusbar {
+    >.o_statusbar_status {
+        --o-statusbar-radius: #{$cy-statusbar-radius};
+        --o-statusbar-caret-width: #{$cy-statusbar-caret-width};
+        --o-statusbar-padding-x: calc(var(--o-statusbar-caret-width) * 1.5);
+        --o-statusbar-padding-y: calc(#{$btn-padding-y} + #{$btn-border-width});
+        --o-statusbar-border: $cy-statusbar-border-color;
+        --o-statusbar-border-active: transparent;
+        --o-statusbar-background-hover: #{$cy-statusbar-hover-bg};
+
+        background-color: $o-view-background-color;
+        outline: 1px solid $cy-statusbar-border-color;
+        border-radius: calc(#{$cy-statusbar-radius} + #{$border-width});
+        padding: 0 #{$border-width * 2};
+
+        >.o_arrow_button:not(.d-none),
+        >.o_arrow_button_wrapper > .o_arrow_button:not(.d-none) {
+            border: solid transparent;
+            border-width: #{$border-width * 2} 0;
+            border-radius: 0;
+            background-clip: padding-box;
+
+            &.o_first {
+                border-top-right-radius: var(--o-statusbar-radius);
+                border-bottom-right-radius: var(--o-statusbar-radius);
+            }
+
+            &.o_last {
+                border-top-left-radius: var(--o-statusbar-radius);
+                border-bottom-left-radius: var(--o-statusbar-radius);
+            }
+
+            &::before {
+                display: none;
+            }
+
+            &:not(.o_arrow_button_current) {
+                background-color: transparent;
+
+                &:not(.dropdown-toggle) {
+                    color: $cy-statusbar-muted-color;
+
+                    &:hover:not(:disabled),
+                    &:focus-visible {
+                        background-color: var(--o-statusbar-background-hover);
+                        color: $body-color;
+                    }
+                }
+            }
+
+            &.o_arrow_button_current:disabled {
+                color: $cy-statusbar-active-color;
+                font-weight: $font-weight-semibold;
+            }
+        }
+    }
+}
