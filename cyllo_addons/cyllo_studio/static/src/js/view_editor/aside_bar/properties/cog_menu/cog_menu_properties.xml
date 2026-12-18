@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="cyllo_studio.CogMenuProperties" owl="1">
+        <div class="cy-cog-properties overall_container_list">
+            <t t-if="this.state.loading">
+                <div class="cy-cog-loading">Loading menu entries...</div>
+            </t>
+            <t t-else="">
+                <p class="cy-studio-origin-note">
+                    Hiding an entry only removes it from this menu. It does not
+                    restrict access: a user can still reach the action another
+                    way. Use groups or record rules for real restrictions.
+                </p>
+
+                <div class="cy-cog-section">Built-in</div>
+                <div class="cy-cog-row">
+                    <span class="cy-cog-row-label">Duplicate</span>
+                    <label class="cy-switch">
+                        <input type="checkbox" t-att-checked="this.state.static.duplicate"
+                               t-on-change="(ev) => this.toggleStatic('duplicate', ev)"/>
+                        <span class="cy-slider"/>
+                    </label>
+                </div>
+                <div class="cy-cog-row">
+                    <span class="cy-cog-row-label">Delete</span>
+                    <label class="cy-switch">
+                        <input type="checkbox" t-att-checked="this.state.static.delete"
+                               t-on-change="(ev) => this.toggleStatic('delete', ev)"/>
+                        <span class="cy-slider"/>
+                    </label>
+                </div>
+
+                <t t-foreach="[['print', 'Print', this.printEntries], ['action', 'Actions', this.actionEntries]]"
+                   t-as="section" t-key="section[0]">
+                    <div class="cy-cog-section" t-if="section[2].length"
+                         t-out="section[1]"/>
+                    <t t-foreach="section[2]" t-as="entry" t-key="this.entryKey(entry)">
+                        <div class="cy-cog-entry"
+                             t-att-class="entry.hidden_by ? 'cy-cog-entry-hidden' : ''">
+                            <div class="cy-cog-entry-head">
+                                <span class="cy-cog-entry-name" t-out="entry.name"/>
+                                <span t-if="entry.hidden_by" class="cy-cog-entry-badge"
+                                      t-out="entry.hidden_by === 'binding' ? 'Hidden for everyone' : 'Restricted'"/>
+                            </div>
+
+                            <t t-if="entry.can_edit">
+                                <label class="cy-cog-field-label">Visible to</label>
+                                <div class="cy-studio-custom-dropdown cy-cog-groups">
+                                    <MultiSelectDropDown allValues="this.state.allGroups"
+                                                         selectedValues="this.selectedGroups(entry)"
+                                                         onUpdate="(selected) => this.updateGroups(entry, selected)"/>
+                                </div>
+
+                                <div class="cy-cog-row cy-cog-row-stacked">
+                                    <span class="cy-cog-row-label">
+                                        Shown in the menu
+                                        <small class="cy-cog-entry-hint">
+                                            whole model, not just this view
+                                        </small>
+                                    </span>
+                                    <label class="cy-switch">
+                                        <input type="checkbox" t-att-checked="entry.bound"
+                                               t-att-disabled="this.isBusy(entry)"
+                                               t-on-change="(ev) => this.toggleBinding(entry, ev)"/>
+                                        <span class="cy-slider"/>
+                                    </label>
+                                </div>
+
+                                <button t-if="entry.hidden_by" class="cy-cog-restore"
+                                        t-att-disabled="this.isBusy(entry)"
+                                        t-on-click="() => this.restoreEntry(entry)">
+                                    <i class="ri-arrow-go-back-line"/>Restore
+                                </button>
+                            </t>
+                            <p t-else="" class="cy-studio-origin-note">
+                                This entry belongs to Studio itself and cannot be hidden.
+                            </p>
+                        </div>
+                    </t>
+                </t>
+
+                <div class="cy-cog-section">Add action</div>
+                <button t-if="!this.state.adding" class="cy-cog-add-trigger"
+                        t-on-click="() => this.state.adding = true">
+                    <i class="ri-add-line"/>New action
+                </button>
+                <div t-else="" class="cy-cog-add-form">
+                    <div class="mb-2">
+                        <label class="cy-cog-field-label">Name</label>
+                        <input type="text" class="cy-input" style="width:100%;"
+                               t-model.proxy="this.state.newAction.name" placeholder="Action name"/>
+                    </div>
+                    <div class="mb-2">
+                        <label class="cy-cog-field-label">Type</label>
+                        <div class="cy-studio-custom-dropdown">
+                            <CylloStudioDropdown options="this.actionTypeOptions"
+                                                 defaultValue="this.state.newAction.type"
+                                                 onChange="(value) => this.state.newAction.type = value"/>
+                        </div>
+                    </div>
+                    <div class="mb-2" t-if="this.state.newAction.type === 'object'">
+                        <label class="cy-cog-field-label">Method</label>
+                        <input type="text" class="cy-input" style="width:100%;"
+                               t-model.proxy="this.state.newAction.method" placeholder="action_confirm"/>
+                    </div>
+                    <div class="mb-2" t-else="">
+                        <label class="cy-cog-field-label">Python code</label>
+                        <textarea class="cy-input" style="width:100%;" rows="4"
+                                  t-model.proxy="this.state.newAction.code"
+                                  placeholder="for record in records: ..."/>
+                    </div>
+                    <div class="cy-cog-add-actions">
+                        <button class="cy-cog-btn-ghost"
+                                t-on-click="() => this.state.adding = false">Cancel</button>
+                        <button class="cy-cog-btn-primary" t-on-click="this.addAction">Create</button>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

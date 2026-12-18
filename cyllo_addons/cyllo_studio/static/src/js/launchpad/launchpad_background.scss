@@ -1,0 +1,12 @@
+// Company Launchpad background, loaded inside and outside Studio.
+.cy_launchpad.cy_launchpad_has_background {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+// Keep the app names readable over a custom image. The tile icons keep their
+// own colours because only the label is targeted.
+.cy_launchpad.cy_launchpad_has_background .cy_launchpad_app_name {
+    color: #d7dae0;
+}

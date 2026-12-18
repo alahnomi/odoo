@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+	<t t-name="cyllo_studio.CylloActivityDialog">
+		<t t-if="this.props.records and this.props.records.length">
+			<ActivityPopover inline="true"
+				archInfo="this.props.archInfo"
+				fields="this.props.fields"
+				activityResIds="this.props.activityResIds"
+				records="this.props.records"
+				model="this.props.model"
+				viewId="this.props.viewId"
+				viewType="this.props.viewType"
+				updateState="this.props.updateState"/>
+		</t>
+	</t>
+</templates>

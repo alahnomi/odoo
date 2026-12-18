@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_studio.CalendarDialog">
+        <t t-if="this.getOptions.length > 0">
+            <Dialog title="'Add Calendar'" size="'md'">
+                    <div class="cyllo-calendar-form">
+                        <div class="cyllo-form-row">
+                            <label class="cyllo-form-label">Start Date Field:</label>
+                            <Dropdown>
+                                <button class="btn dropdown-toggle"><t t-out="this.state.startDateField.value"/></button>
+                                <t t-set-slot="content">
+                                <t t-foreach="this.getOptions" t-as="key" t-key="key">
+                                        <DropdownItem onSelected="(value) => this.updateDateField('start', key)">
+                                            <span t-att-value="key[0]"><t t-out="key[1]"/></span>
+                                            <br/>
+                                        </DropdownItem>
+                                    </t>
+                                </t>
+                            </Dropdown>
+                        </div>
+                        <div class="cyllo-form-row cyllo-no-margin">
+                            <label class="cyllo-form-label">Stop Date Field:</label>
+                            <Dropdown>
+                                <button class="btn dropdown-toggle"><t t-out="this.state.stopDateField.value"/></button>
+                                <t t-set-slot="content">
+                                <t t-foreach="this.getOptions" t-as="key" t-key="key">
+                                        <DropdownItem onSelected="(value) => this.updateDateField('stop', key)">
+                                            <span t-att-value="key[0]"><t t-out="key[1]"/></span>
+                                            <br/>
+                                        </DropdownItem>
+                                    </t>
+                                </t>
+                            </Dropdown>
+                        </div>
+                    </div>
+                <t t-set-slot="footer">
+                    <button class="btn btn-primary"
+                            t-on-click="this.onConfirm">Confirm</button>
+                    <button class="btn btn-secondary"
+                            t-on-click="this.onDiscard">Discard</button>
+                </t>
+            </Dialog>
+        </t>
+    </t>
+</templates>

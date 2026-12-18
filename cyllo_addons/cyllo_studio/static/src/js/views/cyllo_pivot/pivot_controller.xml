@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="cyllo_studio.PivotView.Buttons" t-inherit="web.PivotView.Buttons" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[@aria-label='Pivot settings']" position="replace">
+            <div class="btn-group" role="toolbar" aria-label="Pivot settings">
+                <t t-set="noDataDisplayed" t-value="!this.model.hasData() || !this.model.metaData.activeMeasures.length"/>
+                <button class="btn btn-secondary fa fa-exchange o_pivot_flip_button" t-on-click="this.onFlipButtonClicked" data-tooltip="Flip axis" aria-label="Flip axis" t-att-disabled="noDataDisplayed"/>
+                <button class="btn btn-secondary fa fa-arrows o_pivot_expand_button" t-on-click="this.onExpandButtonClicked" data-tooltip="Expand all" aria-label="Expand all" t-att-disabled="noDataDisplayed"/>
+                <button class="btn btn-secondary fa fa-download o_pivot_download" t-on-click="this.onDownloadButtonClicked" data-tooltip="Download xlsx" aria-label="Download xlsx" t-att-disabled="noDataDisplayed"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

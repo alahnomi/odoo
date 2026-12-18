@@ -1,0 +1,431 @@
+// Ribbons section of the Studio properties panel, plus the editor-only states
+// painted onto ribbons drawn on the canvas.
+//
+// The panel half is deliberately flat: it is not a card or a boxed sub panel,
+// it is the next row of the View tab. It therefore borrows the aside bar's own
+// variables (--input-background-color / --input-border-color / --text-color,
+// declared in aside_bar.css) instead of Bootstrap's light defaults, and reuses
+// .cy-switch / .cy-slider from overall_view.css so its toggle is the same
+// control as "Can Create" and friends.
+//
+// Accent is Cyllo's #9ea700 throughout.
+
+$cy-ribbon-accent: #9ea700;
+$cy-ribbon-surface: var(--input-background-color, #373627);
+$cy-ribbon-border: var(--input-border-color, #4b4934);
+$cy-ribbon-text: var(--text-color, #e2e2e2);
+$cy-ribbon-muted: #bcbba7;
+$cy-ribbon-chip-bg: #46442d;
+
+.cy-ribbons-panel {
+    // Lines up with KanbanOverall's .m-3 and FormOverall's container padding so
+    // the section reads as a continuation of the rows above it.
+    margin: 0 1rem;
+    color: $cy-ribbon-text;
+
+    .cy-ribbons-header {
+        // .cy-toggle-row supplies the flex layout and spacing; only the caret
+        // and the count badge are ours.
+        gap: 6px;
+        cursor: pointer;
+        user-select: none;
+
+        .cy-ribbons-caret {
+            font-size: 16px;
+            color: $cy-ribbon-muted;
+        }
+
+        .cy-ribbons-title {
+            flex-grow: 1;
+        }
+
+        .cy-ribbons-count {
+            background: rgba(158, 167, 0, 0.2);
+            color: $cy-ribbon-accent;
+            border-radius: 10px;
+            padding: 0 7px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    }
+
+    .cy-ribbons-body {
+        padding-bottom: 4px;
+    }
+
+    .cy-ribbons-empty {
+        color: $cy-ribbon-muted;
+        font-size: 12px;
+        padding: 6px 2px;
+    }
+}
+
+.cy-ribbon-row {
+    background: $cy-ribbon-surface;
+    border: 1px solid $cy-ribbon-border;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    color: $cy-ribbon-text;
+
+    &.cy-ribbon-row-selected {
+        border-color: $cy-ribbon-accent;
+    }
+
+    &.cy-ribbon-row-ghost {
+        opacity: 0.4;
+    }
+
+    .cy-ribbon-row-main {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 8px;
+        cursor: pointer;
+    }
+
+    .cy-ribbon-drag {
+        cursor: grab;
+        color: $cy-ribbon-muted;
+    }
+
+    .cy-ribbon-swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        flex: 0 0 auto;
+    }
+
+    .cy-ribbon-label {
+        color: inherit;
+        font-weight: 500;
+        flex: 0 1 auto;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .cy-ribbon-chip {
+        margin-left: auto;
+        max-width: 45%;
+        font-size: 11px;
+        font-family: monospace;
+        color: $cy-ribbon-muted;
+        background: $cy-ribbon-chip-bg;
+        border-radius: 4px;
+        padding: 1px 6px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &.cy-ribbon-chip-always {
+            font-family: inherit;
+            font-style: italic;
+            background: transparent;
+            color: #8d8c7c;
+        }
+    }
+
+    .cy-ribbon-warn {
+        color: #e8a33d;
+    }
+
+    .cy-ribbon-eye {
+        color: $cy-ribbon-muted;
+        cursor: pointer;
+
+        &:hover {
+            color: $cy-ribbon-accent;
+        }
+
+        // The ribbon currently previewed on its own.
+        &.cy-ribbon-eye-solo {
+            color: $cy-ribbon-accent;
+        }
+    }
+
+    // Hidden on the canvas because another ribbon is being previewed alone.
+    &.cy-ribbon-row-muted .cy-ribbon-row-main {
+        opacity: 0.55;
+    }
+
+    &.cy-ribbon-row-readonly {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 8px;
+        background: transparent;
+        color: $cy-ribbon-muted;
+    }
+}
+
+.cy-ribbon-editor {
+    border-top: 1px solid $cy-ribbon-border;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .cy-ribbon-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+
+        > span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: $cy-ribbon-muted;
+        }
+    }
+
+    // Matches .kanban-input--box, the aside bar's own text input look.
+    .cy-ribbon-input {
+        background-color: #2b2a1e;
+        border: 1px solid $cy-ribbon-border;
+        border-radius: 8px;
+        padding: 4px 8px;
+        font-size: 13px;
+        color: $cy-ribbon-text;
+        width: 100%;
+
+        &:focus {
+            outline: none;
+            border-color: $cy-ribbon-accent;
+        }
+    }
+
+    .cy-ribbon-colors {
+        display: flex;
+        gap: 6px;
+    }
+
+    .cy-ribbon-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        border: 2px solid transparent;
+
+        &.cy-ribbon-color-active {
+            border-color: $cy-ribbon-accent;
+        }
+    }
+
+    .cy-ribbon-condition {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        code {
+            flex-grow: 1;
+            min-width: 0;
+            font-size: 11px;
+            color: #d98a8a;
+            background: $cy-ribbon-chip-bg;
+            border-radius: 4px;
+            padding: 3px 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    .cy-ribbon-actions {
+        display: flex;
+        gap: 6px;
+        justify-content: flex-end;
+    }
+}
+
+// Shared button look for the section: transparent on the dark panel, same
+// shape as .cy-drag_edit-btn / .cy-reset-view-btn.
+.cy-ribbon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: $cy-ribbon-surface;
+    border: 1px solid $cy-ribbon-border;
+    border-radius: 8px;
+    color: $cy-ribbon-text;
+    font-size: 12px;
+    padding: 4px 10px;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+    i {
+        color: inherit;
+    }
+
+    &:hover {
+        border-color: $cy-ribbon-accent;
+        color: $cy-ribbon-accent;
+    }
+
+    &.cy-ribbon-btn-link {
+        background: transparent;
+        border-color: transparent;
+        color: $cy-ribbon-muted;
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+
+        &:hover {
+            border-color: $cy-ribbon-border;
+            color: $cy-ribbon-text;
+        }
+
+        &.cy-ribbon-btn-link:hover {
+            border-color: transparent;
+            color: $cy-ribbon-muted;
+        }
+    }
+
+    &.cy-ribbon-btn-danger {
+        color: #e57373;
+        border-color: rgba(229, 115, 115, 0.5);
+
+        &:hover {
+            background: #e53935;
+            border-color: #e53935;
+            color: #ffffff;
+        }
+    }
+}
+
+.cy-ribbon-add {
+    width: 100%;
+    background: transparent;
+    border-style: dashed;
+    color: $cy-ribbon-muted;
+}
+
+.cy-ribbons-readonly {
+    margin-top: 10px;
+
+    .cy-ribbons-readonly-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: $cy-ribbon-muted;
+        margin-bottom: 4px;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Canvas states (editor only - none of these classes are ever written to the
+// arch; the compilers add them while Studio is open). These sit on the record
+// itself, not in the panel, so they stay on the light palette.
+// ---------------------------------------------------------------------------
+
+// A ribbon whose condition hides it on the record being previewed is drawn
+// exactly like a live one - no dimming, no dashed outline.
+//
+// It used to be "ghosted" (0.45 opacity + a dashed outline + a caption). That
+// read as a rendering fault rather than as state, and the caption needed
+// `position: relative` on the wrapper, which quietly broke placement: core's
+// `.ribbon` is `position: absolute; top: 0; right: 0`, so turning the wrapper
+// into a containing block moved the band off the sheet/card corner and onto a
+// zero-height element sitting in normal flow. Only conditioned ribbons were
+// affected, which is why one ribbon on a view looked right and another did not.
+//
+// A ribbon's condition belongs in the panel row, which spells it out in full.
+// Do not reintroduce a positioned wrapper here.
+
+.cy-ribbon-selected {
+    outline: 2px dashed $cy-ribbon-accent !important;
+    outline-offset: 1px;
+}
+
+// Toggled from the panel's eye icon. Visibility rather than display so the
+// ribbon keeps its slot and the others do not jump around.
+.cy-ribbon-hidden-preview {
+    visibility: hidden;
+}
+
+// Only one ribbon is on the canvas at a time (the panel picks which), so there
+// is nothing left to fan out: the ones stepping aside keep their slot and just
+// stop being drawn.
+
+/* ============================================================
+   DEFAULT PANEL THEME (mockup) — ribbons panel
+   The row/button surfaces already read the aside tokens (now
+   defaulting to the mockup palette); only the hard-coded chips
+   and muted text need their own default here, mirroring the
+   (untouched) light-studio-mode toggle block below.
+   ============================================================ */
+
+.cy-ribbons-panel .cy-ribbons-empty,
+.cy-ribbons-panel .cy-ribbons-caret,
+.cy-ribbon-row .cy-ribbon-drag,
+.cy-ribbon-row .cy-ribbon-eye,
+.cy-ribbons-readonly .cy-ribbons-readonly-title {
+    color: #8a8a78;
+}
+
+.cy-ribbon-row .cy-ribbon-chip {
+    background: #f3f5d5;
+    color: #7d8500;
+}
+
+.cy-ribbon-row .cy-ribbon-chip.cy-ribbon-chip-always {
+    background: transparent;
+    color: #8a8a78;
+}
+
+.cy-ribbon-row .cy-ribbon-warn {
+    color: #b7791f;
+}
+
+.cy-ribbon-editor .cy-ribbon-input {
+    background-color: #f6f6ee;
+}
+
+.cy-ribbon-editor .cy-ribbon-condition code {
+    background: #f3f5d5;
+    color: #b04c40;
+}
+
+.cy-ribbon-btn {
+    background: #f6f6ee;
+}
+
+/* ============================================================
+   LIGHT STUDIO MODE — ribbons panel (additive only,
+   untouched — kept as an opt-in toggle; default now matches it)
+   ============================================================ */
+
+body.light-studio-mode .cy-ribbons-panel .cy-ribbons-empty,
+body.light-studio-mode .cy-ribbons-panel .cy-ribbons-caret,
+body.light-studio-mode .cy-ribbon-row .cy-ribbon-drag,
+body.light-studio-mode .cy-ribbon-row .cy-ribbon-eye,
+body.light-studio-mode .cy-ribbons-readonly .cy-ribbons-readonly-title {
+    color: #8a8a78;
+}
+
+body.light-studio-mode .cy-ribbon-row .cy-ribbon-chip {
+    background: #f3f5d5;
+    color: #7d8500;
+}
+
+body.light-studio-mode .cy-ribbon-row .cy-ribbon-chip.cy-ribbon-chip-always {
+    background: transparent;
+    color: #8a8a78;
+}
+
+body.light-studio-mode .cy-ribbon-row .cy-ribbon-warn {
+    color: #b7791f;
+}
+
+body.light-studio-mode .cy-ribbon-editor .cy-ribbon-input {
+    background-color: #f6f6ee;
+}
+
+body.light-studio-mode .cy-ribbon-editor .cy-ribbon-condition code {
+    background: #f3f5d5;
+    color: #b04c40;
+}
+
+body.light-studio-mode .cy-ribbon-btn {
+    background: #f6f6ee;
+}

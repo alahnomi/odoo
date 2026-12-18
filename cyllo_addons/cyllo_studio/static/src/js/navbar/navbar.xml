@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+	<t t-name="cyllo_studio.CylloNavBar">
+		<header class="cy-NavHeader mb-2" t-ref="this.root">
+			<div class="cy-navbar d-flex">
+				<div class="d-flex align-items-center gap-3 cy-studio-title-group" style="min-width: 0;">
+					<t t-if="!this.state.studioEditableList">
+						<span t-if="this.state.bcActive and this.state.bcPrev" class="cy-current-model cy-bc-trail">
+							<a href="#" class="cy-bc-prev" t-on-click="this.breadcrumbBack" t-out="this.state.bcPrev"/>
+							<i class="ri-arrow-right-s-line cy-bc-sep"/>
+							<span class="cy-bc-field" t-out="this.state.bcField"/>
+						</span>
+						<!-- Configuration sub-views (Reports / Email Templates) are real
+						     actions, so the control panel's own breadcrumb already shows
+						     "business view / page" there and restores the exact previous
+						     controller when clicked. `cy-bc-config` lets navbar.css hide this
+						     duplicate without touching the x2many trail above, which has no
+						     core equivalent (that drill is an in-place subview, not an action). -->
+						<span t-elif="this.state.configBcActive and this.state.configBcPrev" class="cy-current-model cy-bc-trail cy-bc-config">
+							<a href="#" class="cy-bc-prev" t-on-click="this.configBreadcrumbBack" t-out="this.state.configBcPrev"/>
+							<i class="ri-arrow-right-s-line cy-bc-sep"/>
+							<span class="cy-bc-field" t-out="this.state.configBcField"/>
+						</span>
+					</t>
+				</div>
+				<!-- Keep the component mounted here (so its menu handlers and
+				     refs stay scoped to the Studio shell) but render the view
+				     switcher and toolbar actions in the dark top bar. The portal
+				     target is declared before this component in studio_wrapper.xml,
+				     so Owl can resolve it on mount. -->
+				<Portal target="'#cy_studio_topbar_controls'">
+					<div class="cy-studio-topbar-controls d-flex align-items-center" t-ref="this.controlsRoot">
+						<div class="cy-studio-views ms-2">
+							<ViewSelectionDropDown t-props="this.viewSelectionProps"/>
+						</div>
+						<div class="d-flex align-items-center cy-nav-menu pe-2">
+							<t t-if="!this.state.studioEditableList">
+
+								<div t-if="this.state.isPreviewMode" style="
+									border: 1px solid #9ea700;
+									border-radius: 6px;
+									display: flex;
+									align-items: center;
+									gap: 8px;
+									min-width: 90px;
+									padding: 4px 10px;
+								">
+									<i class="ri-tv-2-line" style="color: #9ea700;"/>
+									<span style="color: white; font-size: 14px;">Preview</span>
+								</div>
+								<button t-if="this.props.editButton and !this.state.isSearchView and !this.state.configBcActive" class="btn btn-primary cy-viewEdits" t-on-click="()=>this.handleEdit()">
+									<i class="ri-pencil-line"/>
+									<span class="cy-nav-btn-label">Edit View</span>
+								</button>
+								<!-- The Launchpad options are portalled here (see
+								     launchpad_edit.xml) so they sit beside Configuration
+								     instead of floating over the app grid. -->
+								<div class="cy-nav-launchpad-background" id="cy_launchpad_background_options_target"/>
+								<div class="cy-nav-Menu-button" t-att-class="this.state.configOpen ? 'is-open' : ''">
+									<button class="btn btn-secondary" t-on-click="this.toggleConfig">
+										<i class="ri-settings-3-line"/>
+										<span class="cy-nav-btn-label">Configuration</span>
+										<i class="ri-arrow-down-s-line"/>
+									</button>
+									<div class="cy-miscellaneous_card" t-att-class="this.state.configOpen ? 'show' : ''">
+										<div class="menubar">
+											<t t-foreach="this.configItems" t-as="item" t-key="item_index">
+												<div t-if="!item.adminOnly or this.state.isSystemAdmin"
+													 t-att-class="'menu-item' + (item.isBeta ? ' cy-studio-beta' : '')"
+													 t-on-click="() => item.onClick(this)">
+													<div class="icon">
+														<i t-att-class="item.icon"></i>
+													</div>
+													<div class="text">
+														<h3>
+															<a href="#" t-out="item.title"></a>
+														</h3>
+														<p t-out="item.description"></p>
+													</div>
+													<span class="cy-arrow">
+														<i class="ri-arrow-right-s-line"></i>
+													</span>
+													<div t-if="item.isBeta" class="cy-studio-ribbon">
+														<div class="inner-text">Coming Soon</div>
+													</div>
+												</div>
+											</t>
+										</div>
+									</div>
+								</div>
+							</t>
+							<button t-att-disabled="!this.state.canUndo" class="btn btn-secondary" t-on-click="this.undoChange">
+								<i class="ri-arrow-go-back-line"/>
+							</button>
+							<button t-att-disabled="!this.state.canRedo" class="btn btn-secondary" t-on-click="this.redoChange">
+								<i class="ri-arrow-go-forward-line"/>
+							</button>
+							<!-- Exit moved to the Studio top bar (studio_wrapper.xml); it calls
+							     handleClose() here through the STUDIO_EXIT bus event. -->
+						</div>
+					</div>
+				</Portal>
+			</div>
+		</header>
+	</t>
+</templates>

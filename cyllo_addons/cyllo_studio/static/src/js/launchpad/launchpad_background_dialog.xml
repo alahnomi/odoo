@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_studio.LaunchpadBackgroundDialog" owl="1">
+        <Dialog size="'md'" title="'Change Background'">
+            <div class="cy_launchpad_background_dialog">
+                <p class="cy_launchpad_background_dialog_hint">
+                    Choose the default dotted background, or upload an image.
+                </p>
+                <div t-att-class="this.previewClass" t-att-style="this.previewStyle"/>
+                <div class="cy_launchpad_background_dialog_actions">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            t-att-disabled="this.state.busy"
+                            t-on-click="this.useDefault">
+                        Use Default Background
+                    </button>
+                    <FileInput acceptedFileExtensions="'image/png,image/jpeg,image/webp'"
+                               onUpload.bind="this.onUpload"
+                               resModel="'res.company'"
+                               resId="this.companyId"
+                               hidden="this.state.busy">
+                        <button type="button"
+                                class="btn btn-primary"
+                                t-att-disabled="this.state.busy">
+                            Upload Image
+                        </button>
+                    </FileInput>
+                </div>
+                <p class="cy_launchpad_background_dialog_meta">
+                    PNG, JPEG or WebP. Maximum 5 MB.
+                </p>
+                <p t-if="this.state.error" class="text-danger small mb-0" t-out="this.state.error"/>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">
+                    Close
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

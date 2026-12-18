@@ -1,0 +1,510 @@
+.cy-app-name {
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menuListFixed .cy-app-name {
+    opacity: 0;
+    transition: none;
+}
+
+/* Geometry (position/size) is owned by the shell rule in navbar.css — the rail is
+   pinned into the left column while its markup lives in the top-bar component. */
+.cy-left-sidebar {
+    background-color: #26261A;
+    overflow-y: auto;
+    padding-left: 0px;
+    padding-right: 0px;
+    border-radius: 12px;
+    scrollbar-width: none;
+}
+
+.cy-left-sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.menuListFixed .cy-left-sidebar li:last-child {
+    margin-bottom: 32px !important;
+}
+
+.cy-sidebar-nav {
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    color: #BCBBA7;
+    font-weight: 400;
+}
+
+div:not(.menuListFixed) .cy-left-sidebar li.nav-item.mb-2 .cy-left-menuLi1 {
+    i {
+        font-size: unset;
+    }
+}
+
+div:not(.menuListFixed) .cy-left-sidebar li.nav-item.mb-2:has(a:focus-visible),
+div:not(.menuListFixed) .cy-left-sidebar li.nav-item.mb-2:hover {
+    background-color: #373627;
+    outline: none;
+
+    a {
+        color: #fff !important;
+        outline: none;
+    }
+}
+
+.cy-sidebar-nav .cy-image {
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.menuListFixed .cy-sidebar-nav .cy-image {
+    margin-left: 8px;
+}
+
+/* Mockup: 42px icon tiles, radius 12 */
+.menuListFixed .cy-left-sidebar .cy-sidebar-nav .cy-image,
+.menuListFixed .cy-left-sidebar .cy-sidebar-nav .cy-svg-container,
+.menuListFixed .cy-left-sidebar .cy-sidebar-nav > .cy-icons {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px !important;
+}
+
+/* Current module: the v17 sidebar marks it with a dark tile + lime outline,
+   instead of filling the whole tile with lime. */
+/* The tile must be the link itself: sizing the icon container inside the
+   padded nav-link makes it flex-shrink into a narrow rectangle. */
+body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_menu > .cy-sidebar-nav {
+    width: 50px !important;
+    height: 50px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    background-color: #373627;
+    border-radius: 8px !important;
+    outline: 2px solid #9EA700;
+    outline-offset: -1px;
+    box-shadow: none;
+}
+
+.menuListFixed .cy-left-sidebar li:hover .cy-image,
+.menuListFixed .cy-left-sidebar li:hover a>i,
+.menuListFixed .cy-left-sidebar li:hover .cy-svg-container {
+    border-radius: 8px !important;
+    background-color: #373627;
+    animation: cy-icon-rotate 0.3s ease-in-out 2;
+}
+
+@keyframes cy-icon-rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(5deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* Phase 2: this is the horizontal menu strip inside the Studio top bar, so it is
+   transparent (the top bar paints the surface) and must not clip its dropdowns. */
+.cy-submenu-box {
+    background-color: transparent;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: visible;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    scrollbar-width: none;
+}
+
+.cy-submenu-lists {
+    width: 100%;
+}
+
+.cy_dashboard_back-btn {
+    z-index: 2;
+    color: #BCBBA7;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 0.8rem;
+    top: 0;
+    font-size: 26px;
+    padding: 0.5rem 1.5rem;
+    justify-content: center;
+    width: 70px;
+    padding-top: 16px;
+}
+
+.cy-cyllo_back {
+    background-color: #9EA700;
+    color: #fff;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease-in-out;
+}
+
+.cy-submenu-logo {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #373627;
+    width: 100%;
+    min-height: 70px;
+}
+
+.cy-submenu-logo img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cy-sidebar-heading {
+    color: #d3d3d3;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    margin-top: 2rem;
+    background-color: #26261a;
+}
+
+.cy-sidebar-heading:hover {
+    color: #d3d3d3;
+}
+
+.cy-sidebar-heading:focus {
+    color: #d3d3d3 !important;
+}
+
+.cy-submenu-sidebar-nav {
+    font-size: 14px;
+    font-family: "Inter", sans-serif;
+    color: #BCBBA7;
+    font-weight: 400;
+    padding: 12px 94px 12px 30px;
+}
+
+.cy-submenu-sidebar-nav:hover {
+    color: #9EA700;
+}
+
+.cy-submenu-box .cy-sidebar-nav {
+    height: 40px;
+    width: auto !important;
+}
+
+.cy-accordian.collapsed i {
+    transition: transform 0.5s ease-in-out, background-color 0.5s ease-in-out;
+    transform: rotate(0deg);
+}
+
+.cy-accordian:not(.collapsed) i {
+    transform: rotate(180deg);
+    transition: transform 0.5s ease-in-out, background-color 0.5s ease-in-out;
+}
+
+.cy-submenu-box .cy-accordian:has(+ .show) {
+    background-color: #343322 !important;
+    font-weight: 500;
+    color: white;
+    transition: background-color 0.1s ease-in-out, font-weight 0.1s ease-in-out;
+}
+
+.cy-submenu-box .show {
+    background-color: #343322 !important;
+    transition: background-color 0.1s ease-in-out, font-weight 0.1s ease-in-out;
+}
+
+.cy-left-sidebar .cy-svg-container svg {
+    width: 35px;
+    height: 30px;
+    padding: 1px;
+}
+
+.menuListFixed .cy-left-sidebar .cy-svg-container svg {
+    width: 30px;
+    height: 30px;
+}
+
+.cy-sidebar-nav:has(img) {
+    padding: 0.5rem 1.5rem;
+}
+
+.menuListFixed .cy-left-sidebar .nav-link {
+    justify-content: center;
+    padding-left: 1rem;
+}
+
+.menuListFixed .cy-left-sidebar .nav-link>* {
+    padding: 8px;
+}
+
+.cy-submenu-box .nav-link {
+    padding: 0.5rem 0.6rem;
+}
+
+.cy-left-sidebar .nav-link {
+    padding-left: 1rem;
+}
+
+.cy-submenu-box li:not(.cy_active_menu):hover,
+.cy-submenu-box .cy-accordian:hover {
+    background-color: #3c3b29 !important;
+
+    a {
+        color: #BCBBA7 !important;
+    }
+}
+
+.cy-submenu-box .cy_active_menu {
+    a {
+        color: #a3be1e !important;
+    }
+
+    color: #a3be1e !important;
+    background: rgba(158, 167, 0, 0.2) !important;
+    box-shadow: inset 3px 0 0 0 #9ea700;
+}
+
+.o_rtl .cy-submenu-box .cy_active_menu {
+    box-shadow: inset -3px 0 0 0 #9ea700;
+}
+
+.menuListFixed .cy-left-sidebar .nav-item {
+    margin-bottom: 16px !important;
+    width: 70px;
+}
+
+.menuListFixed .cy-left-sidebar .nav-link {
+    width: 70px;
+}
+
+.menuListFixed .cy-left-sidebar {
+    min-width: 70px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.cy-submenu-box>ul>li>ul>li {
+    padding-left: 7% !important;
+}
+
+.cy-submenu-box>ul>li>ul>a {
+    padding-left: calc(0.6rem + 7%) !important;
+}
+
+.cy-submenu-box>ul>li>ul>ul>li {
+    padding-left: 14% !important;
+}
+
+.cy-collapse-menu {
+    z-index: 100;
+    font-size: 1.728rem;
+    color: #A9A78E;
+    background: #26261A;
+    left: 100%;
+    border-radius: 0 10px 10px 0;
+    top: 1%;
+}
+
+.o_action_manager.menuListFixed.cy_menu-collapsed> :nth-child(2) {
+    margin-left: 70px !important;
+}
+
+body:has(.cy_menu-collapsed) .o_main_navbar {
+    width: calc(100% - 70px) !important;
+}
+
+.cy-back-icon {
+    width: 25px;
+}
+
+.oi-group {
+    color: #FFF;
+}
+.cy-sidebar-nav .cy-icons {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    width: 40px;
+}
+
+/* Font-based app icons (e.g. the default ri-time-line used by Studio-created
+   modules) must match the 30px SVG app icons in the left icon column. */
+.cy-left-sidebar .nav-link > .cy-icons {
+    font-size: 30px;
+}
+
+/* ============================================================
+   LIGHT STUDIO MODE — rail + menu panel (additive only)
+   ============================================================ */
+
+body.light-studio-mode .cy-left-sidebar {
+    background-color: #fbfbf4;
+    box-shadow: inset -1px 0 0 #eceae0;
+}
+
+body.light-studio-mode .menuListFixed .cy-left-sidebar .cy-sidebar-nav .cy-image,
+body.light-studio-mode .menuListFixed .cy-left-sidebar .cy-sidebar-nav .cy-svg-container,
+body.light-studio-mode .menuListFixed .cy-left-sidebar .cy-sidebar-nav > .cy-icons {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px !important;
+    background-color: transparent;
+    color: #707060;
+}
+
+body.light-studio-mode .menuListFixed .cy-left-sidebar li:hover .cy-image,
+body.light-studio-mode .menuListFixed .cy-left-sidebar li:hover .cy-svg-container,
+body.light-studio-mode .menuListFixed .cy-left-sidebar li:hover > .cy-sidebar-nav > .cy-icons {
+    background-color: #f3f5d5;
+    color: #7d8500;
+    border-radius: 12px !important;
+}
+
+body.light-studio-mode .menuListFixed .cy_active_main_menu .cy-image,
+body.light-studio-mode .menuListFixed .cy_active_main_menu .cy-svg-container,
+body.light-studio-mode .menuListFixed .cy_active_main_menu > .cy-sidebar-nav > .cy-icons {
+    outline: none !important;
+    background-color: var(--ls-olive, #9ea700) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 6px rgba(27, 28, 17, 0.14);
+    filter: none !important;
+}
+
+body.light-studio-mode .menuListFixed .cy_active_main_menu .cy-svg-container svg,
+body.light-studio-mode .menuListFixed .cy_active_main_menu > .cy-sidebar-nav > .cy-icons {
+    color: #fff !important;
+}
+
+body.light-studio-mode .cy-submenu-box .cy_active_menu {
+    background: #f3f5d5 !important;
+    color: #7d8500 !important;
+    box-shadow: inset 3px 0 0 0 var(--ls-olive, #9ea700);
+    border-radius: 0 8px 8px 0;
+}
+
+body.light-studio-mode.o_rtl .cy-submenu-box .cy_active_menu {
+    border-radius: 8px 0 0 8px;
+    box-shadow: inset -3px 0 0 0 var(--ls-olive, #9ea700);
+}
+
+body.light-studio-mode .cy-submenu-box .cy_active_menu a,
+body.light-studio-mode .cy-submenu-box .cy_active_menu .cy-menu_name,
+body.light-studio-mode .cy-submenu-box .cy_active_menu .cy-sidebar-nav,
+body.light-studio-mode .cy-submenu-box .cy_active_menu span {
+    color: #7d8500 !important;
+}
+
+body.light-studio-mode .cy-submenu-box li:not(.cy_active_menu):hover,
+body.light-studio-mode .cy-submenu-box .cy-accordian:hover {
+    background-color: #f3f5d5 !important;
+}
+
+body.light-studio-mode .cy-submenu-box .cy-accordian:has(+ .show),
+body.light-studio-mode .cy-submenu-box .show {
+    background-color: rgba(158, 167, 0, 0.08) !important;
+}
+
+body.light-studio-mode .cy-submenu-box .cy-sidebar-heading {
+    color: #2a2a1f !important;
+    background-color: #f4f4ec !important;
+}
+
+body.light-studio-mode .cy-menu_cust,
+body.light-studio-mode .cy-drag-move-cust {
+    color: #a4a492 !important;
+}
+
+body.light-studio-mode .cy-new-app-btn {
+    color: #707060;
+}
+
+body.light-studio-mode .cy-new-app-btn:hover {
+    color: #7d8500;
+}
+
+body.light-studio-mode .cy-submenu-box .deactivated {
+    opacity: 0.55;
+}
+
+body.light-studio-mode .cy-left-sidebar li.nav-item.mb-2:hover {
+    background-color: #f3f5d5 !important;
+}
+
+body.light-studio-mode .cy-left-sidebar li.nav-item.mb-2:hover a {
+    color: #7d8500 !important;
+}
+
+body.light-studio-mode .menuListFixed .cy-new-app-icon {
+    background: transparent !important;
+    border: 1px dashed #cfcfbe !important;
+    border-radius: 12px !important;
+    color: #7d8500 !important;
+}
+
+body.light-studio-mode .menuListFixed .cy-new-app-icon:hover {
+    background: #f3f5d5 !important;
+    border-color: #9ea700 !important;
+}
+
+body.light-studio-mode .cy-left-sidebar .cy-sidebar-nav {
+    color: #3c3c2d;
+}
+
+body.light-studio-mode .cy-left-sidebar li:hover .cy-sidebar-nav {
+    color: #7d8500;
+}
+
+body.light-studio-mode .cy-left-sidebar .cy_active_main_menu .cy-sidebar-nav {
+    color: #ffffff !important;
+}
+
+body.light-studio-mode .cy_dashboard_back-btn {
+    background: #fbfbf4 !important;
+}

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="cyllo_studio.FieldProperties">
+        <t></t>
+        <div class="overall_container_list cy-from-type-field" t-ref="this.ref">
+            <div class="accordion cy-form-overall-view-field-button" id="accordionExample">
+                <div class="overall_container_list cy-from-type-field">
+                    <div>
+                        <div class="mb-2">
+                            <label for="" class="cy-navbar_label">Field Name
+                            </label>
+                            <input class="cy-input cy-input-field-align cy-studio-input-placeholder"
+                                reqired="true" type="text" id="label" name="label"
+                                placeholder="Eg: Name" autocomplete="off" t-model.proxy="this.state.string"
+                                t-on-keyup="(ev) => this.props.edit != true ? this.onCellKeydown(ev, this.state.string) : ''"
+                                t-on-change="() => this.autoSave()" />
+                        </div>
+                        <div class="mb-2">
+                            <label for="" class="cy-navbar_label">Technical
+                                Name
+                            </label>
+                            <input class="cy-input" readonly="true" type="text" id="technical_name"
+                                placeholder="x_studio_" name="technical_name" t-model.proxy="this.state.name" />
+                        </div>
+                        <div class="mb-2">
+                            <label for="" class="cy-navbar_label">Field Type</label>
+                            <div class="cy-studio-custom-dropdown">
+                                <CylloStudioDropdown
+                                    onChange="(value) => this.handleFieldTypeChange(value)"
+                                    defaultValue="this.state.selectedFieldType || this.state.fieldType[0]"
+                                    options="this.fieldType" searchable="true" disabled="this.props.edit" />
+                            </div>
+                        </div>
+                        <div class="mb-2"
+                            t-if="this.state.selectedFieldType == 'selection' and !this.state.widget and this.props.edit != true">
+                            <label for="" class="cy-navbar_label">Values</label>
+                            <div>
+                                <t t-foreach="this.state.selectionValues" t-as="value"
+                                    t-key="value_index">
+                                    <SelectionFieldValue value="value" index="value_index"
+                                        checkSelectionValues="this.checkSelectionValues.bind(this)"
+                                        changeValue="this.changeSelectionValue.bind(this)"
+                                        deleteValue="this.deleteSelectionValue.bind(this)" />
+                                </t>
+                            </div>
+                            <button class="btn btn-primary mb-2 px-4" t-on-click="this.addSelectionValue">
+                                Add
+                            </button>
+                        </div>
+                        <div
+                            t-if="['many2one', 'many2many'].includes(this.state.selectedFieldType) and this.props.edit != true"
+                            class="mb-2">
+                            <label for="" class="cy-navbar_label">Related Model</label>
+                            <div class="cy-studio-custom-dropdown">
+                                <CylloStudioDropdown defaultValue="this.state.related_model"
+                                    options="this.RelatedModel(this.state.models)"
+                                    onChange="(value) => this.handleRelatedModelChange(value)"
+                                    searchable="true" />
+                            </div>
+                        </div>
+                        <div t-if="this.state.selectedFieldType == 'one2many' and this.props.edit != true"
+                            class="mb-2">
+                            <label for="" class="cy-navbar_label">Related Model Field</label>
+                            <div class="cy-studio-custom-dropdown">
+                                <CylloStudioDropdown
+                                    options="this.RelatedModelField(this.state.related_model_field)"
+                                    onChange="(value) => this.handleRelatedModelFieldChange(value)"
+                                    defaultValue="this.state.relatedModelField" searchable="true" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion" id="accordionExample">
+                <div class="overall_container_list">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button cy-heading cy-studio_accordion collapsed"
+                            type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo"
+                            aria-expanded="false" aria-controls="collapseTwo">
+                            Details
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse hide mt-3"
+                        aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                        <div>
+                            <div class="mb-2">
+                                <label for="" class="cy-navbar_label">Widget</label>
+                                <div class="cy-studio-custom-dropdown">
+                                    <CylloStudioDropdown defaultValue="this.state.widget"
+                                        options="this.newFieldWidgets"
+                                        onChange="(value) => this.handleFieldWidgetChange(value)"
+                                        searchable="true" />
+                                </div>
+                            </div>
+                            <div class="cy-widget_sub ">
+                                <div id="dynamic-container" />
+                            </div>
+                        </div>
+                        <div class="mb-2"
+                            t-if="!['many2one','many2many','one2many','binary'].includes(this.state.selectedFieldType)">
+                            <label class="cy-navbar_label">Default</label>
+
+                            <div class="cy-studio-custom-dropdown">
+
+                                <t t-if="this.state.selectedFieldType == 'selection'">
+                                    <CylloStudioDropdown
+                                        onChange="(value) => this.handleDefaultValueChange(value)"
+                                        defaultValue="this.state.default_value"
+                                        options="this.defaultValueSelectionOptions"
+                                        searchable="true" />
+                                </t>
+                                <t t-else="">
+                                    <input type="text" class="cy-input" id="default_value"
+                                        name="default_value" t-model.proxy="this.state.default_value"
+                                        t-on-change="() => this.autoSave()"
+                                        placeholder="" />
+                                </t>
+
+                                <t t-if="['date','datetime'].includes(this.state.selectedFieldType)">
+                                    <span class="cy-calendar-icon" t-on-click="this.openCalendarPopover"
+                                        style="position:absolute; right:10px; top:8px; cursor:pointer; z-index:10;">
+                                        <i class="fa fa-calendar"/>
+                                    </span>
+                                </t>
+
+                            </div>
+                        </div>
+                        <div class="mb-2" t-if="!this.props.edit">
+                            <label for="" class="cy-navbar_label">Related Field</label>
+                            <input class="cy-input" type="text" readonly="true"
+                                t-on-click="this.openFieldSelector"
+                                t-att-value="this.state.relatedField || ''" />
+                        </div>
+                        <div class="mb-2 "
+                            t-if="['many2one', 'one2many', 'many2many'].includes(this.state.selectedFieldType)">
+                            <div class="mb-2">
+                                <label for="" class="cy-navbar_label">Context
+                                </label>
+                                <input class="cy-input" type="text" id="context" name="context"
+                                    autocomplete="off" t-model.proxy="this.state.context"
+                                    t-on-change="() => this.autoSave()" />
+                            </div>
+                            <div class="mb-2">
+                                <label for="" class="cy-navbar_label">Domain
+                                </label>
+                                <input class="cy-input" type="text" id="domain" name="domain"
+                                    t-on-click="this.fieldsDomain" t-model.proxy="this.state.domain" />
+                            </div>
+                        </div>
+                        <div class="mb-2"
+                            t-if="this.state.selectedFieldType =='selection' and this.state.widget">
+                            <div class="mb-2 cy-option-visible cy-option-side_menu">
+                                <label for="" class="cy-navbar_label">Option Visible</label>
+                                <div class="cy-studio-custom-dropdown">
+                                    <MultiSelectDropDown t-props="this.multiSelectDropDown" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-2 ">
+                            <label for="" class="cy-navbar_label">Help</label>
+                            <input type="text" id="help" name="help" t-model.proxy="this.state.help"
+                                class="cy-input" autocomplete="off"
+                                t-on-change="() => this.autoSave()" />
+                        </div>
+                        <div class="mb-2">
+                            <label for="" class="cy-navbar_label">Placeholder
+                            </label>
+                            <input class="cy-input" type="text" id="placeholder" name="placeholder"
+                                t-att-value="this.getPlaceholderDisplay()"
+                                t-on-input="this.handlePlaceholderInput"
+                                t-on-focus="() => this.state.isPlaceholderFocused = true"
+                                t-on-blur="() => { this.state.isPlaceholderFocused = false; this.autoSave(); }"
+                                autocomplete="off" />
+                        </div>
+                        <div class="mb-2">
+                            <label for="" class="cy-navbar_label">Dynamic Placeholder
+                            </label>
+                            <div class="cy-studio-custom-dropdown">
+                                <CylloStudioDropdown defaultValue="this.state.dynamic_placeholder"
+                                    options="this.getDynamicPlaceholderOptions()"
+                                    onChange="(value) => this.handleDynamicPlaceholderChange(value)"
+                                    searchable="true" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div t-if="this.props.viewType === 'list'" class="cy-prop-toggle-row">
+                    <span class="cy-toggle-label">Optional</span>
+                    <label class="cy-switch">
+                        <input type="checkbox" t-on-click="this.onOptionalClick"
+                            t-att-checked="this.state.optional == 'hide' ? 'checked' : null"/>
+                        <span class="cy-slider"/>
+                    </label>
+                </div>
+                <div t-if="this.props.viewType === 'list'" class="cy-prop-toggle-row">
+                    <span class="cy-toggle-label">Column Invisible</span>
+                    <label class="cy-switch">
+                        <input type="checkbox" t-on-click="this.handleColumnInvisibleChange"
+                            t-att-checked="[0,'0','false', 'undefined', undefined].includes(this.state.column_invisible) ? null : 'checked'"/>
+                        <span class="cy-slider"/>
+                    </label>
+                </div>
+                <div t-if="this.state.show_compute_section" class="cy-prop-toggle-row">
+                    <span class="cy-toggle-label">Compute</span>
+                    <div class="cy-prop-toggle-right">
+                        <button class="cy-basedOn" data-attribute="computed" t-on-click="this.openComputeDialog">
+                            <span>Based on</span>
+                            <i class="fa fa-cog cy-setting-icon"/>
+                        </button>
+                        <label class="cy-switch">
+                            <input type="checkbox" t-on-click="(ev) => this.toggleIsComputed(ev)"
+                                t-att-checked="this.state.is_computed ? 'checked' : null"/>
+                            <span class="cy-slider"/>
+                        </label>
+                    </div>
+                </div>
+                <div class="cy-prop-toggle-row">
+                    <span class="cy-toggle-label">Invisible</span>
+                    <div class="cy-prop-toggle-right">
+                        <button class="cy-basedOn" data-attribute="invisible"
+                            t-on-click="(ev) => this.attrDomain(ev)">
+                            <span>Based on</span>
+                            <i class="fa fa-cog cy-setting-icon"/>
+                        </button>
+                        <label class="cy-switch">
+                            <input type="checkbox" t-on-click="this.handleInvisibleChange"
+                                t-att-checked="['false', 'undefined', undefined].includes(this.state.invisible) ? null : 'checked'"/>
+                            <span class="cy-slider"/>
+                        </label>
+                    </div>
+                </div>
+                <div class="cy-prop-toggle-row">
+                    <span class="cy-toggle-label">Readonly</span>
+                    <div class="cy-prop-toggle-right">
+                        <button class="cy-basedOn" data-attribute="readonly"
+                            t-on-click="(ev) => this.attrDomain(ev)">
+                            <span>Based on</span>
+                            <i class="fa fa-cog cy-setting-icon"/>
+                        </button>
+                        <label class="cy-switch">
+                            <input type="checkbox" t-on-click="this.handleReadonlyChange"
+                                t-att-checked="['false', 'undefined', undefined].includes(this.state.readonly) ? null : 'checked'"/>
+                            <span class="cy-slider"/>
+                        </label>
+                    </div>
+                </div>
+                <div class="cy-prop-toggle-row">
+                    <span class="cy-toggle-label">Required</span>
+                    <div class="cy-prop-toggle-right">
+                        <button class="cy-basedOn" data-attribute="required"
+                            t-on-click="(ev) => this.attrDomain(ev)">
+                            <span>Based on</span>
+                            <i class="fa fa-cog cy-setting-icon"/>
+                        </button>
+                        <label class="cy-switch">
+                            <input type="checkbox" t-on-click="this.handleRequiredChange"
+                                t-att-checked="['false', 'undefined', undefined].includes(this.state.required) ? null : 'checked'"/>
+                            <span class="cy-slider"/>
+                        </label>
+                    </div>
+                </div>
+                <div t-if="this.state.show_compute_section and ['many2one', 'many2many', 'one2many','html','binary'].includes(this.state.selectedFieldType) === false"
+                    class="cy-prop-toggle-row">
+                    <span class="cy-toggle-label">Constraints</span>
+                    <div class="cy-prop-toggle-right">
+                        <button class="cy-basedOn" t-on-click="(ev) => this.openConstraintDialog()">
+                            <span>Based on</span>
+                            <i class="fa fa-cog cy-setting-icon"/>
+                        </button>
+                        <label class="cy-switch">
+                            <input type="checkbox" t-on-click="(ev)=>this.handleConstrainsChange(ev)"
+                                t-att-checked="this.state.constraintEnabled ? 'checked' : false"/>
+                            <span class="cy-slider"/>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div t-if="this.sqlConstraints and this.sqlConstraints.length > 0" class="px-2 mt-3 mb-4">
+                <label class="cy-navbar_label">Constraints</label>
+                <ul class="mb-0" style="list-style: none; padding-left: 0;">
+                    <t t-foreach="this.sqlConstraints" t-as="constraint" t-key="constraint.key">
+                        <li
+                            style="padding: 8px; border-radius: 8px; position: relative; padding-right: 45px;"
+                            class="cy-input cy-input-field-align">
+                            <div style="display: block;">
+                                <small
+                                    style="color: #ffffff; word-wrap: break-word; overflow-wrap: break-word; display: block;">
+                                    <code t-out="constraint.definition" class="cy-navbar_label" />
+                                </small>
+                            </div>
+                            <button class="btn btn-sm text-danger"
+                                t-on-click="(ev) => this.removeConstraint(this.sqlConstraints.indexOf(constraint))"
+                                style="padding: 4px 8px; position: absolute; top: 50%; right: 8px; transform: translateY(-50%); flex-shrink: 0;">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </li>
+                    </t>
+                </ul>
+            </div>
+            <div class="d-flex btn_div w-100 my-3 gap-2">
+                <!-- Create mode: explicit Save + Cancel (new field needs name + type first).
+                     Edit mode: changes auto-apply on each edit, so only Remove is shown. -->
+                <button t-if="this.props.create" class="btn btn-primary w-100"
+                    t-on-click="this.createField">Save</button>
+                <button t-if="this.props.create" class="btn btn-secondary w-100" t-on-click="this.cancelField">
+                    Cancel</button>
+                <button t-else="" class="btn btn-danger w-100"
+                    t-on-click="this.deleteField">Remove</button>
+            </div>
+        </div>
+    </t>
+</templates>

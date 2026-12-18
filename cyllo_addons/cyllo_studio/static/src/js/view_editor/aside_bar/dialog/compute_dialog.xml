@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_studio.ComputeDialog">
+    <Dialog title="'Compute Field'">
+        <div class="modal-body">
+            <label class="cy-navbar_label text-dark">Dependencies</label>
+            <div class="d-flex gap-2 mb-3">
+                <input class="cy-input w-100"
+                       t-model.proxy="this.state.deps"
+                       placeholder=""
+                       t-on-click="this.openDependenciesPopover"/>
+
+<!--                <button class="btn btn-light"-->
+<!--                        t-on-click="this.clearDeps">-->
+<!--                    clear-->
+<!--                </button>-->
+            </div>
+            <label class="cy-navbar_label text-dark">Compute</label>
+            <div class="cy-compute-editor" >
+    <CodeEditor
+            value="this.state.code"
+            theme="'monokai'"
+            mode="'python'"
+            onChange="(val) => this.onComputeCodeChange(val)"/>
+            </div>
+
+            <div t-if="this.state.error" class="alert alert-warning mt-2 mb-0" role="alert">
+                <strong>Invalid compute code</strong>
+                <pre class="mb-0 mt-1" style="white-space: pre-wrap; font-size: 0.9em;"><t t-out="this.state.error"/></pre>
+            </div>
+
+            <div class="cy-compute-help mt-3">
+    <h3 class="cy-help-title">How to define a computed field</h3>
+
+    <p>
+        Computed fields are defined using <strong>Dependencies</strong> and
+        <strong>Compute</strong>.
+    </p>
+
+    <p>
+        The <strong>Dependencies</strong> field lists the fields that this computed
+        field depends on (comma-separated).
+        Example: <code>name, size</code>
+        It can also access relational fields:
+        <code>partner_id.company_id.name</code>
+    </p>
+
+    <p>
+        The <strong>Compute</strong> field contains Python code that assigns a value
+        to the field for each record:
+    </p>
+
+    <pre class="cy-code-example">
+for record in self:
+    record['size'] = len(record.name)
+    </pre>
+
+    <p>Available predefined variables:</p>
+    <ul>
+        <li><code>self</code> (the recordset)</li>
+        <li><code>datetime</code> (Python module)</li>
+        <li><code>dateutil</code> (Python module)</li>
+        <li><code>time</code> (Python module)</li>
+    </ul>
+
+    <p>
+        You can also access environment features via
+        <code>self.env</code>, etc.
+    </p>
+</div>
+
+        </div>
+        <t t-set-slot="footer">
+            <button class="btn btn-primary" t-on-click="this.confirm" t-att-disabled="this.state.checking">Confirm</button>
+            <button class="btn btn-secondary" t-on-click="this.onCancel">Cancel</button>
+        </t>
+    </Dialog>
+    </t>
+</templates>

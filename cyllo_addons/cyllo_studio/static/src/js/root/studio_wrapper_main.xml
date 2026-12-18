@@ -1,0 +1,11 @@
+<templates id="template" xml:space="preserve">
+    <t t-name="cyllo_studio.StudioWrapperMain">
+        <div class="d-flex flex-column p-2 h-100">
+            <!-- CylloNavBar is no longer mounted here: it renders as the first row of
+                 the white content card inside StudioWrapper (studio_wrapper.xml), while
+                 the Studio top bar holds the menus and Exit. -->
+            <ActionContainer t-props="this.viewProps"/>
+            <MainComponentsContainer/>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_approval_rule_tree" model="ir.ui.view">
+        <field name="name">approval.rule.tree</field>
+        <field name="model">approval.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="active" column_invisible="1"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="rule_type"/>
+                <field name="state_field_name" optional="hide"/>
+                <field name="user_id"/>
+                <field name="group_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_approval_rule_form" model="ir.ui.view">
+        <field name="name">approval.rule.form</field>
+        <field name="model">approval.rule</field>
+        <field name="arch" type="xml">
+            <form string="Approval Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="model_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="rule_type"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="user_id" required="not group_id"/>
+                            <field name="group_id" required="not user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- TRIGGER CONDITIONS TAB -->
+                        <page string="Trigger Conditions">
+                            <group>
+                                <!-- STATE CHANGE FIELDS -->
+                                <group string="State Change Configuration"
+                                       invisible="rule_type != 'state'">
+                                    <field name="state_field_id"
+                                           required="rule_type == 'state'"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="state_field_name" invisible="1"/>
+                                    <field name="state_field_type" invisible="1"/>
+                                    <field name="state_field_relation" invisible="1"/>
+                                    <field name="state_values_m2o_ids" invisible="1"/>
+
+                                    <!-- Selection State -->
+                                    <field name="state_to_selection_id"
+                                           invisible="state_field_type != 'selection'"
+                                           required="rule_type == 'state' and state_field_type == 'selection'"
+                                           options="{'no_create': True, 'no_open': True}"/>
+
+                                    <!-- Many2one State (e.g., stage_id) -->
+                                    <field name="state_to_m2o_value_id"
+                                           invisible="state_field_type != 'many2one'"
+                                           required="rule_type == 'state' and state_field_type == 'many2one'"
+                                           options="{'no_create': True}"/>
+                                </group>
+
+                                <!-- BUTTON FIELDS -->
+                                <group string="Button Configuration"
+                                       invisible="rule_type != 'button'">
+                                    <label for="button_id"/>
+                                    <div class="o_row">
+                                        <field name="button_id"
+                                               options="{'no_create': True, 'no_open': True}"/>
+                                        <button name="action_sync_buttons"
+                                                type="object" class="fa fa-refresh"/>
+                                    </div>
+                                </group>
+
+                                <!-- SERVER ACTION FIELDS -->
+                                <group string="Server Action Configuration"
+                                       invisible="rule_type != 'server'">
+                                    <field name="server_action_id"
+                                           required="rule_type == 'server'"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+
+                                <!-- DOMAIN -->
+                                <group string="Additional Filters" col="1">
+                                    <field name="domain"
+                                           widget="domain"
+                                           options="{'model': 'model_name'}"
+                                           nolabel="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- NOTIFICATION SETTINGS TAB -->
+                        <page string="Notifications">
+                            <group>
+                                <group>
+                                    <field name="is_comment"/>
+                                    <field name="is_email"/>
+                                </group>
+                                <group invisible="not is_email">
+                                    <field name="is_email_request"
+                                           invisible="not is_email"/>
+                                    <field name="is_email_approve"
+                                           invisible="not is_email"/>
+                                    <field name="is_email_reject"
+                                           invisible="not is_email"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_approval_rule_search" model="ir.ui.view">
+        <field name="name">approval.rule.search</field>
+        <field name="model">approval.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="user_id"/>
+                <field name="group_id"/>
+                <separator/>
+                <filter string="Button Rules" name="filter_button"
+                        domain="[('rule_type', '=', 'button')]"/>
+                <filter string="State Rules" name="filter_state"
+                        domain="[('rule_type', '=', 'state')]"/>
+                <filter string="Server Action Rules" name="filter_server"
+                        domain="[('rule_type', '=', 'server')]"/>
+                <separator/>
+                <filter string="Archived" name="filter_archived"
+                        domain="[('active', '=', False)]"/>
+                <separator/>
+                <group>
+                    <filter string="Model" name="group_model"
+                            context="{'group_by': 'model_id'}"/>
+                    <filter string="Rule Type" name="group_type"
+                            context="{'group_by': 'rule_type'}"/>
+                    <filter string="Approver" name="group_user"
+                            context="{'group_by': 'user_id'}"/>
+                    <filter string="Company" name="group_company"
+                            context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_approval_rule" model="ir.actions.act_window">
+        <field name="name">Approval Rules</field>
+        <field name="res_model">approval.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Approval Rule
+            </p>
+            <p>
+                Define approval workflows for buttons, state changes, or server actions.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_approval_root" name="Approvals" sequence="10"
+              web_icon="cyllo_approval,static/description/cyllo_approval.svg"/>
+    <menuitem id="menu_approval_rules" name="Rules" parent="menu_approval_root"
+              action="action_approval_rule" sequence="10"/>
+</odoo>

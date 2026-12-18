@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ir_model_access_tree" model="ir.ui.view">
+        <field name="name">view.ir.model.access.tree</field>
+        <field name="model">ir.access</field>
+        <field name="arch"  type="xml">
+            <list string="Access Rights" editable="top" js_class="n_list"
+                  decoration-warning="not group_id and
+                                         (for_read or for_write or
+                                          for_create or for_unlink)">
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="group_id"/>
+                <field name="domain"/>
+                <field name="for_read"/>
+                <field name="for_write"/>
+                <field name="for_create"/>
+                <field name="for_unlink"/>
+            </list>
+        </field>
+    </record>
+</odoo>

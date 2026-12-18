@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Studio-only extension: adds the New App tile and the rename /
+         change-icon control on every real app tile except Home. The edit click
+         is stopped so the tile does not navigate while the dialog opens. -->
+    <t t-name="cyllo_studio.LaunchpadEdit" t-inherit="cyllo_web.Launchpad" t-inherit-mode="extension" owl="1">
+        <!-- The Launchpad options live inside the action, so they are visible
+             only on this screen. They are portalled into the Studio navbar
+             beside Configuration and use the same button treatment as the
+             navbar controls. -->
+        <xpath expr="//div[hasclass('cy_launchpad_grid')]" position="before">
+            <Portal target="'#cy_launchpad_background_options_target'">
+                <div t-if="this.isStudioAdmin" class="cy_launchpad_options">
+                    <button type="button" class="cy_launchpad_option"
+                            t-on-click="() => this.openBackgroundDialog()">
+                        Change Background
+                    </button>
+                    <button t-if="this.backgroundState.hasCustomBackground"
+                            type="button" class="cy_launchpad_option cy_launchpad_option_reset"
+                            t-on-click="() => this.resetBackground()">
+                        Reset Default Background
+                    </button>
+                </div>
+            </Portal>
+        </xpath>
+        <!-- New App belongs to the launchpad itself in Studio: it opens the
+             same FirstPage dialog as the rail's New App entry. -->
+        <xpath expr="//div[hasclass('cy_launchpad_grid')]/t" position="before">
+            <button type="button" class="cy_launchpad_app cy_launchpad_new_app"
+                    t-on-click="() => this.env.bus.trigger('STUDIO:NEW_APP')">
+                <span class="cy_launchpad_app_icon cy_launchpad_new_app_icon">
+                    <i class="ri-add-line cy_launchpad_new_app_plus"/>
+                </span>
+                <span class="cy_launchpad_app_name">New App</span>
+            </button>
+        </xpath>
+        <!-- Only real app tiles (inside the t-foreach) get the edit control;
+             the New App tile above must stay untouched. -->
+        <xpath expr="//div[hasclass('cy_launchpad_grid')]/t/button[hasclass('cy_launchpad_app')]/span[hasclass('cy_launchpad_app_icon')]" position="inside">
+            <i t-if="app.id !== this.homeAppId"
+               class="ri-edit-box-line cy_launchpad_app_edit"
+               t-att-title="'Edit ' + app.name"
+               t-on-click.stop="() => this.env.bus.trigger('STUDIO:EDIT_APP', app)"/>
+        </xpath>
+    </t>
+</templates>

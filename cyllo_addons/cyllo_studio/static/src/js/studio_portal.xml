@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_studio.StudioPortal">
+        <Portal t-if="this.target()" target="this.target()">
+            <t t-call-slot="default"/>
+        </Portal>
+    </t>
+</templates>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_studio.Field" t-inherit="web.Field">
+        <div position="replace">
+            <t t-if="!this.fieldComponentProps.viewMode">
+                <div t-if="this.props.record.data[this.props.name] || (this.env.config?.viewType == 'list' and this.props.record.data[this.props.name] == 0) || ['binary', 'boolean','selection'].some(type => this.field.supportedTypes?.includes(type)) || this.cyStudioReadonly" t-on-click="(e)=> this.env.config?.viewSubType != 'n_list' ? this.onItemClick(e) : ''" t-att-view_ref="this.props.view_ref" t-att-cy-xpath="this.props.fieldInfo.MainPath" t-att-name="this.props.name" t-att-class="this.classNames" t-attf-class="#{this.env.config?.viewSubType != 'n_list' ? 'cy-studio-readonly cy-studio-field-h overflow-auto' : 'overflow-auto'}" t-att-style="this.props.style" t-att-data-tooltip-template="this.tooltip and 'web.FieldTooltip'" t-att-data-tooltip-info="this.tooltip">
+                    <t t-component="this.field.component" t-props="this.fieldComponentProps"/>
+                </div>
+                <div t-elif="this.field.supportedTypes" t-on-click="(e)=> this.env.config?.viewSubType != 'n_list' ? this.onItemClick(e) : ''" t-att-view_ref="this.props.view_ref" t-att-cy-xpath="this.props.fieldInfo.MainPath" t-att-name="this.props.name" t-att-class="this.classNames" t-attf-class="#{this.env.config?.viewSubType != 'n_list' ? 'cy-studio-readonly cy-studio-field-h' : ''}" t-att-style="'background-color: #f2f2f2;' + (this.props.style || '')" t-att-data-tooltip-template="this.tooltip and 'web.FieldTooltip'" t-att-data-tooltip-info="this.tooltip">
+                    <span class="o_input">
+                        <t t-out="this.FieldPlaceholder.placeholder || this.props.fieldInfo.string || this.props.name"/>
+                    </span>
+                </div>
+            </t>
+            <div t-else="" class="position-relative cy-overlay-parent" t-att-cy-xpath="this.props.fieldInfo.MainPath">
+                <div t-att-name="this.props.name" class="pe-none position-relative" t-att-class="this.classNames" t-att-style="this.props.style" t-att-data-tooltip-template="this.tooltip and 'web.FieldTooltip'" t-att-data-tooltip-info="this.tooltip">
+                    <t t-component="this.field.component" t-props="this.fieldComponentProps"/>
+                    <div class="cy-studio-overlay opacity-0 opacity-50-hover">
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-primary" t-on-click="this.onItemClick">Edit Field Properties</button>
+                            <button class="btn btn-primary text-capitalize ms-1" t-on-click="this.onViewModeClick">Edit <t t-out="this.props.fieldInfo.viewMode"/> View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

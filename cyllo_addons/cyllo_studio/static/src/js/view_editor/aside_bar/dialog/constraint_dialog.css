@@ -1,0 +1,6 @@
+/* Hovering an inactive constraint tab fills it with the primary green.
+   Keep the label white instead of Bootstrap's dark contrast color. */
+.cy-constraint-tabs .btn {
+    --btn-hover-color: #fff;
+    --btn-active-color: #fff;
+}

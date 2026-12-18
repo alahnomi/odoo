@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_studio.CylloKanbanRenderer">
+        <div class="o_kanban_renderer o_renderer d-flex o_kanban_ungrouped align-content-start flex-wrap justify-content-start"
+             t-ref="this.rootRef">
+            <t t-set="groupOrRecord" t-value="this.getGroupsOrRecords()"/>
+            <t t-set="isRecord" t-value="groupOrRecord and (groupOrRecord.group or groupOrRecord.record)"/>
+            <t t-if="groupOrRecord and groupOrRecord.group">
+                <t t-set="group" t-value="groupOrRecord.group"/>
+                <t t-set="isGroupProcessing" t-value="this.isProcessing(group.id)"/>
+                <t t-set="record" t-value="group.list.records[0]"/>
+                <t t-set="isRecord" t-value="!!record"/>
+                <t t-if="record">
+                        <CylloKanbanRecord
+                            archInfo="this.props.archInfo"
+                            Compiler="this.props.Compiler"
+                            canResequence="!isGroupProcessing and !this.isProcessing(record.id) and this.canResequenceRecords"
+                            forceGlobalClick="this.props.forceGlobalClick"
+                            group="group"
+                            list="this.props.list"
+                            deleteRecord="this.props.deleteRecord"
+                            openRecord="this.props.openRecord"
+                            readonly="this.props.readonly"
+                            record="record"
+                            progressBarState="this.props.progressBarState"
+                        />
+
+                </t>
+            </t>
+            <t t-elif="groupOrRecord and groupOrRecord.record">
+                <CylloKanbanRecord
+                        archInfo="this.props.archInfo"
+                        Compiler="this.props.Compiler"
+                        canResequence="!this.isProcessing(groupOrRecord.record.id) and this.canResequenceRecords"
+                        forceGlobalClick="this.props.forceGlobalClick"
+                        list="this.props.list"
+                        deleteRecord="this.props.deleteRecord"
+                        openRecord="this.props.openRecord"
+                        readonly="this.props.readonly"
+                        record="groupOrRecord.record"
+                />
+                <div class="o_kanban_record o_kanban_ghost flex-grow-1 flex-md-shrink-1 flex-shrink-0 my-0"></div>
+                <div class="o_kanban_record o_kanban_ghost flex-grow-1 flex-md-shrink-1 flex-shrink-0 my-0"></div>
+                <div class="o_kanban_record o_kanban_ghost flex-grow-1 flex-md-shrink-1 flex-shrink-0 my-0"></div>
+            </t>
+            <t t-if="!isRecord">
+                <h5 class="position-absolute top-50 start-50 translate-middle text-muted">At least one record is needed to edit the Kanban card.</h5>
+            </t>
+            <t t-else="">
+                <KanbanComponents  fields="this.props.list.fields" rendererRef="this.rootRef" x2many="this.x2many"/>
+            </t>
+
+        </div>
+
+    </t>
+</templates>

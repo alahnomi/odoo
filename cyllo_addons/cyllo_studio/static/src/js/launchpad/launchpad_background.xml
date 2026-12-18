@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Always loaded: the company background must remain visible after the
+         user exits Studio, where the Studio-only Launchpad extension is not
+         part of the asset bundle. -->
+    <t t-name="cyllo_studio.LaunchpadBackground" t-inherit="cyllo_web.Launchpad" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('cy_launchpad')]" position="attributes">
+            <attribute name="t-att-class">{ 'cy_launchpad_has_background': this.backgroundState.imageUrl }</attribute>
+            <attribute name="t-att-style">this.backgroundStyle</attribute>
+        </xpath>
+    </t>
+</templates>

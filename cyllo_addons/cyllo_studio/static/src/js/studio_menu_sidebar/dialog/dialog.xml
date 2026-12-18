@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+	<t t-name="cyllo_studio.MenuCreationDialog" owl="1">
+		<Dialog size="'lg'" title="this.props.title">
+			<div class="cy-studio-new-menu">
+			<div class="container cy-childEle">
+                <div class="row">
+					<div class="col" style="border-right: 1px solid #0000001f;">
+						<div class="form-group">
+							<label for="name">Name</label>
+                            <input type="text" id="MenuName" class="o_input MenuName menu-name"
+                                   placeholder="Product..."
+                                   autocomplete="off"
+                                   required="required"/>
+					    </div>
+                        <div class="form-group">
+						  <label for="parent">Parent</label>
+                            <div class="MenuName down-arrow">
+							<RecordSelector resId="this.state.ParentMenu" resModel="'ir.ui.menu'"
+                                            update="(ParentMenu)=> this.state.ParentMenu = ParentMenu"/>
+							</div>
+						</div>
+                        <div class="form-group menu-group">
+							<label for="group">Group</label>
+                            <div class="MenuName down-arrow">
+								<MultiRecordSelector resIds="this.state.group_ids"
+                                                     resModel="'res.groups'"
+                                                     update="(group_ids)=> this.state.group_ids = group_ids"/>
+							</div>
+						</div>
+					</div>
+                        <!--					need to work in style class  -->
+                    <div class="col">
+						<div class="action-container">
+							<label for="Action">Action Type</label>
+                            <CylloStudioDropdown
+                                    options="this.actionTypeOptions"
+                                    defaultValue="this.state.types || ''"
+                                    onChange="(value) => this.state.types = value"
+                                    width="'100%'"/>
+						</div>
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-sm-3 col-form-label text-nowrap">Menu Status</label>
+                            <div class="col-sm-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input"
+                                           t-model.proxy="this.state.ActiveMenu"
+                                           type="checkbox"
+                                           role="switch"
+                                           id="flexSwitchCheckDefault"
+                                           t-att-disabled="this.props.ParentMenu.xmlid == 'cyllo_dashboard.menu_cyllo_dashboard_root'"
+                                           data-bs-toggle="tooltip"
+                                           t-att-data-bs-title="this.state.ActiveMenu ? 'Deactivate Menu' : 'Activate Menu'"/>
+                                    <label class="form-check-label" for="flexSwitchCheckDefault">
+                                        <t t-out="this.state.ActiveMenu ? 'Active' : 'Deactive'"/>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div t-if="this.state.types == 'new_model'" class="mt-3">
+							<div>
+								<label>Model Name</label>
+                                <input type="text" class="o_input MenuName " id="model_name"
+                                       placeholder="eg. property.management"
+                                       t-model.proxy="this.state.model_name"
+                                       t-on-input="this.onInputModelName"
+                                       autocomplete="off"/>
+							</div>
+                            <div class="mt-3">
+								<label>Description</label>
+                                <input type="text" class="o_input MenuName "
+                                       t-model.proxy="this.state.description"
+                                       id="name_desc"
+                                       placeholder="eg. The module helps to manage property"
+
+                                       t-on-input="this.onInputDescription"/>
+							</div>
+						</div>
+                        <div t-if="this.state.types == 'existing_model'" class="menu-record-selector">
+							<label>Existing Model</label>
+                            <RecordSelector placeholder=" 'eg. Sale Order'"
+                                            resId="this.state.resId"
+                                            resModel="'ir.model'"
+                                            update="(resId)=> this.onUpdate(resId,this)"
+                                            domain="[['transient', '=', false]]"/>
+						</div>
+					</div>
+				</div>
+			</div>
+                <t t-set-slot="footer">
+				<button class="btn btn-primary"
+                        t-on-click="(ev) => this.OnclickConfirmDialogue(ev)">Confirm</button>
+			</t>
+			</div>
+		</Dialog>
+	</t>
+    <t t-name="cyllo_studio.MenuConfigurationDialog" owl="1">
+		<Dialog size="'lg'" title="this.props.title">
+			<div class="cy-studio-update-menu-dialog">
+				<t t-if="this.state.isParent == 'sibling'">
+					<div class="d-flex mx-3 justify-content-between">
+						<p class="cy-studio-modal_subtitle">
+							Update the Menu Details
+						</p>
+                        <div class="form-check form-switch mt-2">
+                            <input class="form-check-input"
+                                   t-model.proxy="this.state.ActiveMenu"
+                                   type="checkbox"
+                                   role="switch"
+                                   id="flexSwitchCheckDefault"
+                                   t-att-disabled="this.props.ParentMenu.xmlid == 'cyllo_dashboard.menu_cyllo_dashboard_root'"
+                                   data-bs-toggle="tooltip"
+                                   t-att-data-bs-title="this.state.ActiveMenu ? 'Deactivate Menu' : 'Activate Menu'"/>
+                            <label class="form-check-label" for="flexSwitchCheckDefault">
+                                <t t-out="this.state.ActiveMenu ? 'Active Submenu' : 'Deactive Submenu'"/>
+                            </label>
+						</div>
+					</div>
+                    <div class="d-flex cy-childEle">
+						<div class="cy-field__box">
+							<div class="d-flex align-items-center gap-2">
+								<i class="ri-code-box-fill cy-content-header-icon"/>
+                                <h3 class="cy-content_header">Menu</h3>
+							</div>
+
+                            <div class="form-group">
+								<label for="name">Name</label>
+                                <input type="text" id="MenuName" class="o_input MenuName"
+                                       t-att-value="this.props.menuName"/>
+							</div>
+                            <div class="form-group">
+								<label for="parent">Parent</label>
+                                <div class="MenuName down-arrow">
+									<RecordSelector resId="this.state.ParentMenu.id"
+                                                    resModel="'ir.ui.menu'"
+                                                    update="(ParentMenu)=> this.state.ParentMenu.id = ParentMenu"
+                                                    domain="[['parent_id', 'in', this.state.Parents], ['parent_id.child_id', '!=', false]]"
+                                    />
+								</div>
+							</div>
+                            <label>Action</label>
+                            <div class="form-group gap-2 d-flex">
+								<CylloStudioDropdown
+                                        options="this.actionTypeOptions"
+                                        defaultValue="this.state.ActionType || ''"
+                                        onChange="(value) => this._onActionTypeChange(value)"
+                                        width="'50%'"/>
+                                <div t-if="this.props.Menu.actionModel" class="MenuName down-arrow"
+                                     style="width: 50% !important;">
+									<RecordSelector resId="this.state.actionID"
+                                                    resModel="'ir.actions.actions'"
+                                                    update="(actionID)=> this.state.actionID = actionID"
+                                                    domain="[['type', '=', this.props.Menu.actionModel]]"/>
+								</div>
+							</div>
+                            <div class="form-group">
+								<label for="group">Group</label>
+                                <div class="MenuName down-arrow">
+									<MultiRecordSelector resIds="this.state.group_ids"
+                                                         resModel="'res.groups'"
+                                                         update="(group_ids)=> this.state.group_ids = group_ids"/>
+								</div>
+							</div>
+						</div>
+                        <div class="cy-field__box border-start border-end-0">
+							<div class="d-flex align-items-center gap-2">
+								<h3 class="cy-content_header">Siblings</h3>
+							</div>
+                            <div t-if="this.state.isParent == 'sibling'" class="form-group cy-siblings-group">
+								<div class="cy-siblings-list" t-ref="this.menuRef">
+									<t t-foreach="this.state.ParentMenu?.childrenTree || []" t-as="c"
+                                       t-key="c.id">
+										<div class="cy-drag-input_container mb-2"
+                                             t-att-data-index="c_index">
+											<button class="btn btn-secondary handle-drag cy-drag_edit-btn"
+                                                    type="button">
+												<i class="ri-drag-move-line handle-drag"/>
+											</button>
+                                            <div class="w-100  cy-draginput--box p-1">
+												<span class="cy-content-text SiblingMenu"
+                                                      t-att-value="c.id"
+                                                      t-out="c.name"/>
+											</div>
+										</div>
+									</t>
+                                    <t t-if="this.state.ParentChange">
+										<div class="input-group bg-secondary mb-2"
+                                             t-att-data-index="c_index">
+											<button class="btn btn-secondary handle-drag"
+                                                    type="button"
+                                                    style="border-radius:0 !important;">
+												<i class="ri-drag-move-line handle-drag"/>
+											</button>
+                                            <span class="form-control SiblingMenu"
+                                                  t-att-value="this.props.Menu.id"
+                                                  t-out="this.props.Menu.name"/>
+										</div>
+									</t>
+								</div>
+							</div>
+						</div>
+					</div>
+				</t>
+                <t t-elif="this.state.isParent == 'children'">
+                    <div class="container cy-childEle">
+                        <!-- Header -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold">Update Menu Items</h5>
+                            <div class="form-group d-flex align-items-center gap-2">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input"
+                                           t-model.proxy="this.state.ActiveMenu"
+                                           type="checkbox"
+                                           role="switch"
+                                           id="flexSwitchCheckDefault"
+                                           t-att-disabled="this.props.ParentMenu.xmlid == 'cyllo_dashboard.menu_cyllo_dashboard_root'"
+                                           data-bs-toggle="tooltip"
+                                           t-att-data-bs-title="this.state.ActiveMenu ? 'Deactivate Menu' : 'Activate Menu'"/>
+                                    <label class="form-check-label" for="flexSwitchCheckDefault">
+                                        <t t-out="this.state.ActiveMenu ? 'Active Menu' : 'Deactive Menu'"/>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Form Inputs -->
+                        <div class="row">
+                            <!-- Left side -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label for="name">Name</label>
+                                    <input type="text" id="MenuName" class="o_input MenuName"
+                                           t-model.proxy="this.state.menuName"/>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label for="group">Group</label>
+                                    <div class="MenuName down-arrow">
+                                        <MultiRecordSelector resIds="this.state.group_ids"
+                                                             resModel="'res.groups'"
+                                                             update="(group_ids)=> this.state.group_ids = group_ids"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right side -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label>Action</label>
+                                    <CylloStudioDropdown
+                                            options="this.actionTypeOptions"
+                                            defaultValue="this.state.ActionType || ''"
+                                            onChange="(value) => this._onActionTypeChange(value)"
+                                            width="'100%'"/>
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="action_name">Action Name</label>
+                                    <div class="MenuName down-arrow">
+                                    <RecordSelector resId="this.state.actionID"
+                                                    resModel="'ir.actions.actions'"
+                                                    update="(actionID)=> this.state.actionID = actionID"
+                                                    domain="[['type', '=', this.props.Menu.actionModel]]"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Children Section -->
+                        <div class="form-group mt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label>Children</label>
+                                <button class="btn btn-primary" type="button"
+                                        t-on-click="(e) => this.addChild(e, this.props.Menu)">
+                                    <i class="ri-add-line"></i>
+                                    Add Child
+                                </button>
+                            </div>
+                            <div class="children-list childrenList" id="childrenList">
+                                <div t-ref="this.selectionValuesRef">
+                                    <t t-if="this.props.Menu.childrenTree"
+                                       t-foreach="this.props.Menu.childrenTree"
+                                       t-as="c"
+                                       t-key="c.id">
+                                        <div class="childMenus d-flex align-items-center justify-content-between border rounded">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="ri-drag-move-line handle-drag"/>
+                                                <span class="form-control-plaintext SiblingMenu fw-semibold"
+                                                      t-att-value="c.id"
+                                                      t-out="c.name"/>
+                                            </div>
+                                            <button class="btn btn-link text-danger p-1"
+                                                    type="button"
+                                                    t-on-click="() => this.deleteMenu(c.id)"
+                                                    title="Delete">
+                                            <i class="ri-delete-bin-line"/>
+                                        </button>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <t t-set-slot="footer">
+                        <div class="d-flex justify-content-end w-100">
+					<button class="btn btn-primary"
+                            t-on-click="(ev) => this.OnclickConfirmDialogue(ev)"
+                            style="">Confirm</button>
+                        </div>
+				</t>
+			</div>
+		</Dialog>
+	</t>
+
+    <t t-name="cyllo_studio.ParentMenuConfigurationDialog" owl="1">
+		<Dialog size="'md'" title="this.props.title" bodyClass="'position-static'">
+			<div class="container " style="position:static;">
+				<div class="row">
+					<div class="col-6">
+                        <div class="form-group">
+							<label for="name">Name</label>
+                            <input type="text" id="MenuName" class="o_input MenuName"
+                                   t-att-value="this.props.menuName"
+                                   style="width:300px;"/>
+						</div>
+				    </div>
+                    <div class="col-6">
+					   <div class="form-group" style="margin-left: 145px;">
+                           <form class="cyst1 modal_right_form">
+						       <div class="form-group">
+                                   <img class="custom-file-upload-parentmenu btn"
+                                        t-if="this.state.imageUrl"
+                                        t-att-src="this.state.imageUrl"
+                                        id="icon-img"
+                                        style="width: 90px !important;border:none;margin-top:0%;height:57px;">
+                                   </img>
+                                   <img class="custom-file-upload btn"
+                                        style="width: 90px !important;border:none;margin-top:0%;height:57px"
+                                        t-elif="this.previewImageSrc"
+                                        t-att-src="this.previewImageSrc"
+                                        alt="Image"
+                                        id="icon-img"/>
+                                   <div t-elif="this.previewFontIcon"
+                                        class="custom-file-upload btn"
+                                        style="width: 90px !important;border:none;margin-top:0%;height:57px;">
+                                       <i class="cy-view-icon" t-att-class="this.previewFontIcon"
+                                          style="font-size:25px;"/>
+                                   </div>
+                                   <div t-else=""
+                                        class="custom-file-upload btn d-flex align-items-center justify-content-center"
+                                        style="width: 90px !important;border:none;margin-top:0%;height:57px;">
+                                       <i class="cy-view-icon ri-apps-line" style="font-size:25px;"/>
+                                   </div>
+                               </div>
+                               <div class="cyst2 modal fade" id="exampleModalToggle"
+                                    aria-hidden="true"
+                                    aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+								   <div class="modal-dialog modal-dialog-centered">
+									   <div class="modal-content">
+									       <button type="button" class="close"
+                                                   data-bs-dismiss="modal"
+                                                   aria-label="Close">×</button>
+                                           <div class="modal-header">
+											  <h1 class="modal-title fs-5"
+                                                  id="exampleModalToggleLabel"/>
+                                               <ul class="d-flex align-items-start gap-3 flex-wrap cy-selection_icon-list py-2">
+												  <li t-foreach="this.IconClass" t-as="icons"
+                                                      t-key="icons_index">
+													  <div class="cy-icon_box-item"
+                                                           t-on-click="()=> this.selectIcon(icons)">
+														  <i class="cy-icons" t-att-class="icons"
+                                                             data-bs-dismiss="modal"/>
+													  </div>
+												  </li>
+											  </ul>
+										   </div>
+									   </div>
+							       </div>
+					           </div>
+                               <div class="btn_group_menu justify-content-center ms-0 gap-2"
+                                    id="edit-form-group">
+							      <label type="button"
+                                         id="iconButton"
+                                         class="icon-group btn btn-secondary"
+                                         t-att-aria-expanded="this.state.iconToggle"
+                                         aria-controls="iconBox"
+                                         title="Choose an icon from the library"
+                                         aria-label="Choose an icon from the library"
+                                         t-on-click="this.handleIconVisible"
+                                         role="button"
+                                         style="display: flex; align-items: center; justify-content: center;">
+                                          <i class="ri-apps-2-line cy-icon-group-glyph"/>
+                                          <span class="visually-hidden">Choose an icon from the library</span>
+						          </label>
+                                   <label for="file-input" class="icon-group btn btn-secondary"
+                                          title="Upload a custom image"
+                                          aria-label="Upload a custom image"
+                                          style="display: flex;
+                                                    align-items: center; justify-content: center;">
+                                        <i class="ri-upload-2-line cy-icon-group-glyph"/>
+                                        <span class="visually-hidden">Upload a custom image</span>
+                                        <input type="file"
+                                               id="file-input"
+                                               accept="image/*"
+                                               style="display: none;"
+                                               t-on-change="this.AppIconUpload"
+                                               t-ref="this.inputRefButton"/>
+							      </label>
+						       </div>
+                               <div t-ref="this.iconBoxRef"
+                                    id="iconBox"
+                                    class="modal-content cy-sheet_icon-selectBox position-absolute overflow-auto z-index-1 menu-dialogue-icons"
+                                    style="min-height: 35vh;width: 280px;height:0%;box-shadow: 0px 0px 9px 8px rgba(0, 0, 0, 0.05); padding:0px;left:60%"
+                                    t-att-class="this.state.iconToggle ? '':'d-none'">
+                                    <div class="modal-body pt-0">
+										<ul class="d-flex align-items-start gap-3 flex-wrap cy-selection_icon-list py-2 list-unstyled">
+											<li t-foreach="this.IconClass" t-as="icon"
+                                                t-key="icon_index">
+												<div class="cy-icon_x`box-item cursor-pointer opacity-75-hover p-1"
+                                                     t-on-click="()=> this.selectIcon(icon)">
+													<i class="cy-icons fa fa-fw"
+                                                       t-att-class="icon"/>
+												</div>
+											</li>
+										</ul>
+									</div>
+								</div>
+						   </form>
+					   </div>
+				   </div>
+                    <div class="row">
+						<div class="form-group">
+							<label for="group">Group</label>
+                            <div class="cy-record-selector MenuName down-arrow">
+								<MultiRecordSelector resIds="this.state.group_ids"
+                                                     resModel="'res.groups'"
+                                                     update="(group_ids)=> this.state.group_ids = group_ids"/>
+							</div>
+				        </div>
+			        </div>
+                    <div class="mb-3 row align-items-center mt-2">
+                            <label class="col-sm-2 col-form-label text-nowrap">Menu Status</label>
+                        <div class="col">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input"
+                                       t-model.proxy="this.state.ActiveMenu"
+                                       type="checkbox"
+                                       role="switch"
+                                       id="flexSwitchCheckDefault"
+                                       t-att-disabled="this.props.ParentMenu.xmlid == 'cyllo_dashboard.menu_cyllo_dashboard_root'"
+                                       data-bs-toggle="tooltip"
+                                       t-att-data-bs-title="this.state.ActiveMenu ? 'Deactivate Menu' : 'Activate Menu'"/>
+                                <label class="form-check-label" for="flexSwitchCheckDefault">
+                                    <t t-out="this.state.ActiveMenu ? 'Active' : 'Deactive'"/>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <t t-set-slot="footer">
+					    <button class="btn btn-primary"
+                             t-on-click="(ev) => this.OnclickConfirmDialogueParentMenu(ev)">Confirm</button>
+				    </t>
+				</div>
+			</div>
+		</Dialog>
+	</t>
+    <t t-name="cyllo_studio.MenuEditDialog" owl="1">
+        <Dialog size="'md'" title="this.props.title">
+            <div class="cy-menu-edit">
+                <p class="cy-menu-edit-hint">Drag to reorder or move a menu under another menu (max 3 levels). Changes are only saved when you click Confirm.</p>
+                <div class="menu-tree" t-ref="this.treeRef">
+                    <div class="menu-tree-list" data-parent-id="root" data-depth="1">
+                        <MenuEditNode t-foreach="this.state.tree" t-as="node" t-key="node.id"
+                                      t-props="{node: node, depth: 1, onEdit: (n) => this.openEdit(n), onDelete: (n) => this.deleteNode(n)}"/>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <div class="d-flex justify-content-between w-100">
+                    <button class="btn btn-secondary" t-on-click="this.addMenu">
+                        <i class="ri-add-line"/> New Menu
+                    </button>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-secondary" t-on-click="this.discard">Discard</button>
+                        <button class="btn btn-primary" t-att-disabled="this.state.saving" t-on-click="this.confirm">Confirm</button>
+                    </div>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="cyllo_studio.MenuEditNode" owl="1">
+        <div class="menu-tree-node" t-att-data-menu-id="this.props.node.id">
+            <div class="menu-tree-row" t-att-class="'menu-tree-row-lvl' + this.props.depth">
+                <i class="ri-drag-move-line menu-tree-drag" title="Drag to reorder / re-parent"/>
+                <i t-if="this.props.node.webIcon" t-att-class="this.props.node.webIcon + ' cy-menu-edit-icon'"/>
+                <span class="menu-tree-name" t-out="this.props.node.name"/>
+                <span t-if="this.props.node.isNew" class="badge text-bg-success">New</span>
+                <span class="ms-auto d-flex gap-1">
+                    <button class="btn btn-sm btn-link p-1" t-on-click.stop="() => this.props.onEdit(this.props.node)" title="Edit">
+                        <i class="ri-pencil-line"/>
+                    </button>
+                    <button class="btn btn-sm btn-link text-danger p-1" t-on-click.stop="() => this.props.onDelete(this.props.node)" title="Delete">
+                        <i class="ri-delete-bin-line"/>
+                    </button>
+                </span>
+            </div>
+            <div class="menu-tree-list" t-att-data-parent-id="this.props.node.id" t-att-data-depth="this.props.depth + 1">
+                <MenuEditNode t-foreach="this.props.node.children" t-as="child" t-key="child.id"
+                              t-props="{node: child, depth: this.props.depth + 1, onEdit: this.props.onEdit, onDelete: this.props.onDelete}"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="cyllo_studio.MenuEditRowDialog" owl="1">
+        <Dialog size="'md'" title="this.props.title">
+            <div class="cy-menu-edit-row">
+                <div class="form-group mb-3">
+                    <label for="cyMenuEditName">Name</label>
+                    <input type="text" id="cyMenuEditName" class="o_input" t-model.proxy="this.state.name" placeholder="Menu name"/>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="cyMenuEditParent">Parent</label>
+                    <select id="cyMenuEditParent" class="form-select o_input" t-model.proxy="this.state.parentValue">
+                        <option t-foreach="this.props.parents" t-as="p" t-key="p.value" t-att-value="p.value" t-out="p.label"/>
+                    </select>
+                </div>
+                <div class="form-group mb-3">
+                    <label>Icon</label>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i t-if="this.state.webIcon" t-att-class="this.state.webIcon + ' cy-menu-edit-icon-lg'"/>
+                        <input type="text" class="o_input" t-model.proxy="this.state.webIcon" placeholder="ri-time-line"/>
+                    </div>
+                    <div class="cy-menu-edit-icons">
+                        <button t-foreach="this.IconClass" t-as="cls" t-key="cls_index" type="button"
+                                class="btn btn-sm btn-light cy-menu-edit-icon-btn"
+                                t-att-class="cls === this.state.webIcon ? 'btn btn-sm btn-primary cy-menu-edit-icon-btn' : 'btn btn-sm btn-light cy-menu-edit-icon-btn'"
+                                t-on-click="() => this.selectIcon(cls)" t-att-title="cls">
+                            <i t-att-class="cls"/>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <div class="d-flex justify-content-end gap-2 w-100">
+                    <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+                    <button class="btn btn-primary" t-on-click="this.save">Confirm</button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+</templates>

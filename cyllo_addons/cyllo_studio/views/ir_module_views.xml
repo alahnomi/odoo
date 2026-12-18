@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ir_module_module_kanban_studio" model="ir.ui.view">
+        <field name="name">ir.module.module.kanban.studio</field>
+        <field name="model">ir.module.module</field>
+        <!-- cyllo_base no longer overrides the Apps kanban (the slim 19 rebranding
+             module dropped views/ir_module_views.xml), so inherit core's view
+             directly. base.module_view_kanban still carries both anchors used
+             below: the <footer> and button_immediate_install inside t-name="card". -->
+        <field name="inherit_id" ref="base.module_view_kanban"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="is_studio_app"/>
+            </field>
+
+            <xpath expr="//button[@name='button_immediate_install']" position="attributes">
+                <attribute name="invisible">state != 'uninstalled' or is_studio_app</attribute>
+            </xpath>
+
+            <xpath expr="//footer" position="inside">
+                <button type="object" name="button_uninstall_wizard" class="btn btn-secondary btn-sm" invisible="not is_studio_app or state != 'installed'" groups="base.group_system">Uninstall</button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="module_view_kanban_menu_studio" model="ir.ui.view">
+        <field name="name">ir.module.module.kanban.menu.studio</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//a[@name='button_immediate_upgrade']" position="attributes">
+                <attribute name="invisible">is_studio_app</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

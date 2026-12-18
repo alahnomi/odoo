@@ -1,0 +1,14 @@
+<templates xml:space="preserve">
+    <!-- Standalone systray item, registered in the "systray" registry by
+         systray_icon.js. It used to be a t-inherit extension of cyllo_web's
+         "Systray" template, which no longer exists (a missing EXTENSION parent
+         is only a console.error, not a crash, so the button just vanished). -->
+    <t t-name="cyllo_studio.StudioSystrayItem">
+        <div t-if="this.state.hasAccess" class="cy_studio_systray_icon d-flex align-items-center">
+            <button type="button" class="cy_studio_systray_btn btn" t-on-click="this._onClick"
+                    data-tooltip="Go to Studio" aria-label="Go to Studio">
+                <i id="cyllo_studio" class="ri-tools-fill" role="img"/>
+            </button>
+        </div>
+    </t>
+</templates>

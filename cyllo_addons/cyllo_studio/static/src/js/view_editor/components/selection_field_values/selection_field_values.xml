@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="cyllo_studio.SelectionFieldValues" owl="1">
+        <div class="my-2">
+            <div t-ref="this.selectionValuesRef">
+                <t t-foreach="this.state.selectionValues" t-as="value"
+                   t-key="value_index">
+                    <SelectionFieldValue value="value" index="value_index"
+                                         checkSelectionValues.bind="this.checkSelectionValues"
+                                         changeValue.bind="this.changeSelectionValue"
+                                         deleteValue.bind="this.deleteSelectionValue"/>
+                </t>
+            </div>
+            <button class="btn btn-primary mb-2 px-4"
+                    t-on-click="this.addSelectionValue">Add
+            </button>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="CylloStudioDropdown">
+        <div class="custom-dropdown o-autocomplete" t-ref="this.dropdown"
+             t-att-style="'width: ' + this.props.width">
+            <div t-on-click.stop="this.toggleDropdown" class="d-flex">
+                <t t-if="this.props.searchable">
+                    <input
+                            t-if="this.props.searchable"
+                            type="text"
+                            class="o-autocomplete--input o_input"
+                            t-model.proxy="this.state.searchTerm"
+                            t-att-placeholder="this.displayValue"
+                            t-on-input="this.onInput"
+                            t-att-readonly="!this.state.isOpen"
+                            t-ref="this.inputRef"
+                            t-att-disabled="this.props.disabled"
+                    />
+                </t>
+                <t t-else="" t-on-click.stop="this.toggleDropdown">
+                    <input type="text" style="color: #000000;" class="o-autocomplete--input o_input input_drop" required="true" t-att-placeholder="this.displayValue" readonly=""/>
+                </t>
+                <i t-att-class="(this.state.isOpen ? 'fa fa-chevron-up' : 'fa fa-chevron-down') + (this.props.disabled ? ' cy-dropdown-icon--disabled' : '')" class="cy-dropdown-icon"/>
+            </div>
+            <t t-if="this.state.isOpen  and !this.props.disabled">
+                <ul class="o-autocomplete--dropdown-menu ui-widget show"
+                    t-att-style="'width: ' + this.props.width"
+                    t-att-class="this.ulDropdownClass"
+                    t-ref="this.recordListRef">
+                    <li t-foreach="this.filteredOptions" t-as="option" t-key="option.value"
+                        t-att-class="'o_m2o_dropdown_option'"
+                        t-on-click.stop="() => this.selectOption(option)"
+                        class="o-autocomplete--dropdown-item ui-menu-item d-block "
+                    >
+                        <a
+                                class="dropdown-item ui-menu-item-wrapper text-truncate"
+                                t-att-class="{ 'ui-state-active': this.checkActive(option) }"
+                        >
+                            <span>
+                                <t t-out="option.label"/>
+                            </span>
+                        </a>
+                    </li>
+                    <li t-if="this.filteredOptions.length === 0" class="no-results">No results found</li>
+                </ul>
+            </t>
+
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_studio.CylloCalendarController" t-inherit="web.CalendarController" t-inherit-mode="primary">
+       <xpath expr="//Layout" position="attributes">
+          <attribute name="model">this.props.resModel</attribute>
+       </xpath>
+        <t t-set-slot="control-panel-additional-actions" position="replace"/>
+        <t t-set-slot="control-panel-buttons" position="replace"/>
+        <t t-set-slot="control-panel-actions" position="replace"/>
+        <t t-set-slot="control-panel-navigation-additional" position="replace"/>
+        <xpath expr="//div[hasclass('o_calendar_container')]" position="attributes">
+          <attribute name="class" add="pe-none" separator=" "/>
+       </xpath>
+    </t>
+
+    <!--
+        o_calendar_sidebar_container and o_calendar_sidebar used to sit in
+        web.CalendarController. Odoo 19 moved both into their own component,
+        CalendarSidePanel (web/views/calendar/calendar_side_panel), so the two
+        xpaths that used to live above no longer matched anything and OWL threw
+        "cannot be located in element tree" the moment a calendar was opened in
+        Studio.
+
+        They are still needed: the controller above puts pe-none on the whole
+        o_calendar_container, and this pair re-enables pointer events on the
+        side panel's scroll container while keeping its CONTENTS (date picker,
+        filters) inert, so the panel can be scrolled but not operated while
+        editing the view.
+    -->
+    <t t-name="cyllo_studio.CylloCalendarSidePanel" t-inherit="web.CalendarSidePanel" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_calendar_sidepanel_container')]" position="attributes">
+          <attribute name="class" add="pe-auto" separator=" "/>
+       </xpath>
+        <xpath expr="//div[hasclass('o_calendar_sidepanel')]" position="attributes">
+          <attribute name="class" add="pe-none" separator=" "/>
+       </xpath>
+    </t>
+</templates>

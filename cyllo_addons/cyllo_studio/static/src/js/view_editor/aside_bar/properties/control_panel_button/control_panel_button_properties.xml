@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="cyllo_studio.ControlPanelButtonProperties" owl="1">
+        <div class="cy-cp-button-properties">
+            <!-- What was clicked, shown the way it looks in the canvas. -->
+            <div class="cy-cp-preview">
+                <i t-if="this.props.icon" t-att-class="this.props.icon"/>
+                <span class="cy-cp-preview-label" t-out="this.props.label"/>
+            </div>
+
+            <div class="cy-cog-section">Properties</div>
+
+            <div class="cy-cog-row">
+                <span class="cy-cog-row-label">Label</span>
+                <span class="cy-cp-value" t-out="this.props.label"/>
+            </div>
+            <div class="cy-cog-row" t-if="this.props.icon">
+                <span class="cy-cog-row-label">Icon</span>
+                <span class="cy-cp-value cy-cp-value-code" t-out="this.props.icon"/>
+            </div>
+            <div class="cy-cog-row">
+                <span class="cy-cog-row-label">Comes from</span>
+                <span class="cy-cp-value" t-out="this.props.origin"/>
+            </div>
+
+            <t t-if="this.isEditable">
+                <div class="cy-cog-section">Visibility</div>
+                <div class="cy-cog-row">
+                    <span class="cy-cog-row-label">
+                        Shown in this view
+                        <small class="cy-cog-entry-hint">
+                            saved as <t t-out="this.props.archAttribute"/> on the view
+                        </small>
+                    </span>
+                    <label class="cy-switch">
+                        <input type="checkbox" t-att-checked="this.state.visible"
+                               t-att-disabled="this.state.saving"
+                               t-on-change="this.toggleVisible"/>
+                        <span class="cy-slider"/>
+                    </label>
+                </div>
+            </t>
+
+            <p class="cy-studio-origin-note" t-if="!this.isEditable">
+                <i class="ri-information-line"/>
+                <span>
+                    This button is added by code in <b t-out="this.props.origin"/>,
+                    not by the view, so its label, icon and visibility are
+                    defined there and cannot be saved from Studio.
+                </span>
+            </p>
+            <p class="cy-studio-origin-note" t-else="">
+                <i class="ri-information-line"/>
+                <span>
+                    The label and icon come from code in <b t-out="this.props.origin"/>.
+                    Only the switch above is a view change Studio can save.
+                </span>
+            </p>
+        </div>
+    </t>
+</templates>

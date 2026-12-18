@@ -1,0 +1,43 @@
+/* Studio sits with the "fixed" systray items -- outside cyllo_web's
+   .tray_pill, just before the company switcher -- so it has to bring its own
+   chrome instead of inheriting the pill's .tray_entry rules. Sizing mirrors
+   $tray-entry-size (26px) from cyllo_web/webclient/systray/systray_menu.scss
+   so it lines up with the icons in the pill next to it. */
+.cy_studio_systray_icon {
+    margin-right: 8px;
+}
+
+.cy_studio_systray_btn {
+    height: 26px;
+    width: 26px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 7px;
+    color: inherit;
+    background: transparent;
+    transition: background-color 0.15s;
+}
+
+.cy_studio_systray_btn i {
+    font-size: 18px;
+    line-height: normal;
+}
+
+.cy_studio_systray_btn:hover,
+.cy_studio_systray_btn:focus-visible {
+    background-color: var(--cy-tray-chip-bg);
+    color: inherit;
+}
+
+.cy_studio_systray_btn:active {
+    background-color: var(--cy-tray-chip-active-bg);
+}
+
+.disabled-studio {
+    opacity: 0.4;
+    pointer-events: none;
+    cursor: not-allowed;
+}

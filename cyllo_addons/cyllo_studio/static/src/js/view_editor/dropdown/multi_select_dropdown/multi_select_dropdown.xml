@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="cyllo_studio.MultiSelectDropDown">
+        <div class="custom-dropdown o-autocomplete" t-ref="this.dropdownRef">
+            <div class="d-flex align-items-center o-autocomplete--input o_input input_drop cy-multiselect-trigger"
+                 style="cursor:text; flex-wrap:wrap; gap:4px; min-height:23.5px; padding: 2px 0px;">
+                <TagsList tags="this.tags"/>
+                <input
+                    type="text"
+                    class="cy-multiselect-search"
+                    t-ref="this.inputRef"
+                    t-model.proxy="this.state.searchTerm"
+                    t-on-input="this.onInput"
+                    t-on-click.stop="this.openDropdown"
+                    placeholder="Search..."
+                    autocomplete="off"
+                    style="flex:1; min-width:60px; border:none; outline:none; background:transparent; color:inherit; font-size:13px;"
+                />
+                <i t-on-click.stop="this.toggleDropdown"
+                   t-att-class="this.state.isOpen ? 'fa fa-chevron-up' : 'fa fa-chevron-down'"
+                   class="cy-dropdown-icon ms-auto" style="align-self:center; cursor:pointer;"/>
+            </div>
+            <t t-if="this.state.isOpen">
+                <ul class="o-autocomplete--dropdown-menu ui-widget show" t-ref="this.recordListRef">
+                    <t t-foreach="this.filteredKeys" t-as="key" t-key="key">
+                        <li class="o-autocomplete--dropdown-item ui-menu-item d-block"
+                            t-on-click.stop="() => this.onSelected(key)">
+                            <a class="dropdown-item ui-menu-item-wrapper text-truncate">
+                                <span t-out="this.state.allValues[key]"/>
+                            </a>
+                        </li>
+                    </t>
+                    <li t-if="this.filteredKeys.length === 0" class="no-results">No results found</li>
+                </ul>
+            </t>
+        </div>
+    </t>
+</templates>

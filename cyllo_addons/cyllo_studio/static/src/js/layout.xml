@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="studio.CylloLayout">
+        <t t-if="this.state.isSearchView" t-component="this.searchView"/>
+        <!-- 19: Layout no longer exposes `display` on the component; it is a PROP
+             with a {} default (web/search/layout.js:21-25) and core's own template
+             reads props.display. The bare `display` here resolved in 17 and is
+             undefined in 19, which threw
+             "Cannot read properties of undefined (reading 'controlPanel')"
+             while rendering this template. -->
+        <t t-component="this.components.ControlPanel" slots="this.controlPanelSlots" t-if="this.props.display.controlPanel"
+           display="this.props.display.controlPanel" isSearchView="this.state.isSearchView"/>
+        <div t-ref="this.contentRef" class="o_content"
+             t-attf-class="{{this.props.className}} {{ this.state.isSearchView ? 'd-none' : '' }}">
+            <t t-call-slot="default" contentRef="this.contentRef"/>
+        </div>
+    </t>
+
+</templates>

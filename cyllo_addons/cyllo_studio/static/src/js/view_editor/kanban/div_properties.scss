@@ -1,0 +1,155 @@
+.div_properties {
+    margin: 9px 12px 0px 17px;
+}
+
+.cy-btn_save {
+    background-color: #9ea700;
+    color: #fff;
+    border: 1px solid #9ea700;
+    padding: 8px 20px;
+    border-radius: 3px;
+    box-shadow: none;
+}
+
+.cy-cancel_btn {
+    padding: 8px 20px;
+    border-radius: 3px;
+    border: 1px solid #BCBBA7;
+    color: #BCBBA7;
+    font-weight: 500;
+    background-color: transparent;
+}
+
+.cy-studio-div-flex {
+    background-color: #25281a !important;
+    border: 1px solid #474a3a !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+
+    .cy-studio-div_in_flex {
+        background-color: #32352a !important;
+    }
+
+    .cy-studio-flex_text {
+        color: #BCBBA7 !important;
+    }
+}
+
+.cy-studio-div-flex-hover:hover {
+    transition: all 0.3s ease;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
+
+    .cy-studio-flex_text {
+        color: #BCBBA7 !important;
+    }
+
+    .cy-studio-div_in_flex {
+        background-color: #32352a !important;
+    }
+}
+
+.cy-studio-div-flex-selected {
+    border: 1px solid #9EA700 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 15px rgba(158, 167, 0, 0.2);
+
+    .cy-studio-flex_text {
+        color: #BCBBA7 !important;
+    }
+
+    .cy-studio-div_in_flex {
+        background-color: #32352a !important;
+    }
+}
+
+/* ============================================================
+   DEFAULT PANEL THEME (mockup) — div properties previews
+   Mirrors the values below in the (untouched) light-studio-mode
+   toggle block, as the mockup's panel look is now the default.
+   ============================================================ */
+
+.div_properties.overall_container {
+    background-color: transparent;
+    color: #2a2a1f;
+}
+
+.div_properties .checkbox-can-create .can_create_label {
+    color: #2a2a1f;
+}
+
+.div_properties .checkbox-can-create .can_create_label span:last-child {
+    color: #2a2a1f;
+}
+
+.div_properties .cy-studio-div-flex,
+.div_properties .cy-studio-div-flex-hover {
+    background-color: #f6f6ee !important;
+    border-color: #e6e6da !important;
+    box-shadow: 0 1px 3px rgba(27, 28, 17, 0.06);
+}
+
+.div_properties .cy-studio-div_in_flex {
+    background-color: #ffffff !important;
+}
+
+.div_properties .cy-studio-flex_text {
+    color: #2a2a1f !important;
+}
+
+.div_properties .cy-studio-div-flex-selected {
+    border-color: #9ea700 !important;
+    box-shadow: 0 0 0 2px rgba(163, 190, 30, 0.2);
+}
+
+.div_properties .cy-studio-div-flex-selected .cy-studio-flex_text {
+    color: #2a2a1f !important;
+}
+
+.div_properties .cy-studio-div-flex-selected .cy-studio-div_in_flex {
+    background-color: #ffffff !important;
+}
+
+/* ============================================================
+   LIGHT STUDIO MODE — div properties previews (additive only,
+   untouched — kept as an opt-in toggle; default now matches it)
+   ============================================================ */
+
+body.light-studio-mode .div_properties.overall_container {
+    background-color: transparent;
+    color: #2a2a1f;
+}
+
+body.light-studio-mode .div_properties .checkbox-can-create .can_create_label {
+    color: #2a2a1f;
+}
+
+body.light-studio-mode .div_properties .checkbox-can-create .can_create_label span:last-child {
+    color: #2a2a1f;
+}
+
+body.light-studio-mode .div_properties .cy-studio-div-flex,
+body.light-studio-mode .div_properties .cy-studio-div-flex-hover {
+    background-color: #f6f6ee !important;
+    border-color: #e6e6da !important;
+    box-shadow: 0 1px 3px rgba(27, 28, 17, 0.06);
+}
+
+body.light-studio-mode .div_properties .cy-studio-div_in_flex {
+    background-color: #ffffff !important;
+}
+
+body.light-studio-mode .div_properties .cy-studio-flex_text {
+    color: #2a2a1f !important;
+}
+
+body.light-studio-mode .div_properties .cy-studio-div-flex-selected {
+    border-color: #9ea700 !important;
+    box-shadow: 0 0 0 2px rgba(163, 190, 30, 0.2);
+}
+
+body.light-studio-mode .div_properties .cy-studio-div-flex-selected .cy-studio-flex_text {
+    color: #2a2a1f !important;
+}
+
+body.light-studio-mode .div_properties .cy-studio-div-flex-selected .cy-studio-div_in_flex {
+    background-color: #ffffff !important;
+}

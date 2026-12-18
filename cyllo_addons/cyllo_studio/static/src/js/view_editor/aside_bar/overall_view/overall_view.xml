@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="cyllo_studio.OverallView">
+        <t t-if="this.props.viewType == 'form'">
+            <FormOverall t-props="this.overallFormProps"/>
+        </t>
+        <t t-if="this.props.viewType == 'pivot'">
+            <PivotOverall t-props="this.overallPivotProps"/>
+        </t>
+        <t t-if="this.props.viewType == 'list'">
+            <ListOverall t-props="this.overallListProps"/>
+        </t>
+        <t t-if="this.props.viewType == 'kanban'">
+            <KanbanOverall t-props="this.overallKanbanProps"/>
+        </t>
+        <t t-if="this.props.viewType == 'calendar'">
+            <CalendarOverall t-props="this.overallCalendarProps"/>
+        </t>
+        <t t-if="this.props.viewType == 'graph'">
+            <GraphOverall t-props="this.overallGraphProps"/>
+        </t>
+        <!-- Ribbons: one shared section for form and kanban. -->
+        <t t-if="this.props.viewType == 'form' or this.props.viewType == 'kanban'">
+            <RibbonsPanel t-props="this.ribbonsPanelProps"/>
+        </t>
+        <!-- Common Reset to Default for every view type. The form's own
+             restore/preview block (FormOverall) stays; only its duplicate
+             reset button was removed in favour of this one. -->
+        <div class="cy-reset-view-wrapper">
+            <button class="btn cy-reset-view-btn w-100" t-on-click="this.resetView">
+                <i class="ri-loop-left-line me-1"/>
+                Reset to Default
+            </button>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_approval_rule_user,access_approval_rule_user,model_approval_rule,group_approval_user,r,
+access_approval_rule_manager,access_approval_rule_manager,model_approval_rule,group_approval_manager,crud,
+access_approval_request_user,access_approval_request_user,model_approval_request,group_approval_user,ru,"['|', '|', ('requested_by', '=', user.id), ('approver_id', '=', user.id), ('rule_id.group_id', 'in', user.all_group_ids.ids)]"
+access_approval_request_manager,access_approval_request_manager,model_approval_request,group_approval_manager,crud,
+access_approval_request_wizard_user,access_approval_request_wizard_user,model_approval_request_wizard,group_approval_user,crud,
+access_approval_transfer_wizard_user,access_approval_transfer_wizard_user,model_approval_transfer_wizard,group_approval_user,crud,
+access_approval_state_value_user,access_approval_state_value_user,model_approval_state_value,group_approval_user,r,
+access_approval_state_value_manager,access_approval_state_value_manager,model_approval_state_value,group_approval_manager,crud,
+access_approval_ir_buttons_user,access_approval_ir_buttons_user,cyllo_ui_component.model_ir_buttons,group_approval_user,r,
+rule_approval_request_company,Approval Request: Multi-Company,model_approval_request,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+approval_rule_company,Approval Rule: Multi-Company,model_approval_rule,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

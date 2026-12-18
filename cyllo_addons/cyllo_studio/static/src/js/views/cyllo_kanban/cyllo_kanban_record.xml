@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cyllo_studio.KanbanRecord" t-inherit="web.KanbanRecord" t-inherit-mode="primary">
+        <!-- Rebased on core 19's KanbanRecord. Three things changed there:
+             the root element is an <article>, not a <div>, so the old
+             expr="//div" could not be located at all; the card template constant
+             was renamed KANBAN_BOX_ATTRIBUTE to KANBAN_CARD_ATTRIBUTE; and the
+             root now carries the click/touch handlers plus a selection tooltip
+             and the record menu. Core's markup is reproduced verbatim here with
+             only this module's two additions: the studio zoom transform and the
+             drag-to-trash badge. -->
+        <xpath expr="//article" position="replace">
+            <article id="cyKanbanRecord"
+                role="link"
+                t-attf-style="transform:scale({{this.state.scale}}) !important; transform-origin: top left !important; "
+                t-att-class="this.getRecordClasses()"
+                t-att-data-id="this.props.record.id"
+                t-att-tabindex="this.props.record.model.useSampleModel ? -1 : 0"
+                t-custom-click="this.onGlobalClick"
+                t-on-touchstart="this.onTouchStart"
+                t-on-touchmove="this.onTouchMoveOrCancel"
+                t-on-touchcancel="this.onTouchMoveOrCancel"
+                t-on-touchend="this.onTouchEnd"
+                t-ref="this.rootRef">
+                <span t-if="this.props.selectionAvailable" class="o_record_selection_tooltip d-none position-absolute p-2 rounded-3 start-50 top-50">Click to select</span>
+                <t t-call="{{ this.templates[this.constructor.CARD_ATTRIBUTE] }}" t-call-context="this.renderingContext"/>
+                <t t-call="{{ this.constructor.menuTemplate }}"/>
+                <span t-ref="this.trashRef"
+                    class="cy-kanban-trash position-absolute top-0 start-0 w-100 translate-middle-y d-flex align-items-center justify-content-center rounded-pill text-danger opacity-0">
+                    <i class="ri-delete-bin-6-fill"/>
+                </span>
+            </article>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,200 @@
+.CalenderOverall {
+    input {
+        color: #dedede !important;
+    }
+
+    .calenderDropdown {
+        .cy-studio-custom-dropdown .d-flex {
+            width: auto !important;
+            margin: 0.25rem;
+            height: 20px;
+            background-color: #373627 !important;
+            border: none !important;
+
+            i {
+                color: black !important
+            }
+        }
+
+        .cy-drop-down {
+            border: 1px solid #474a3a !important;
+        }
+
+        .cy-drop-down button {
+            background-color: unset;
+            color: white;
+            width: 100%;
+            display: inherit;
+
+        }
+
+        .badge.rounded-pill {
+            height: 30px;
+        }
+
+        .cy-studio-custom-dropdown i {
+            margin-top: 3px;
+            color: #BCBBA7 !important;
+            margin-right: 3px;
+        }
+
+        .dropdown-menu {
+            top: 116% !important;
+            left: -2% !important;
+            width: 104%;
+            position: absolute !important;
+            background-color: #2e2e2e;
+            color: #c7c4b5;
+            border: 1px solid #2e2e2e;
+
+        }
+
+        .cy-input .o-dropdown {
+            width: 100%;
+
+        }
+
+        .dropdown-toggle::after {
+            margin-left: 90%;
+        }
+    }
+
+    .cy-input .dropdown ul {
+        left: 0 !important;
+        right: 2px;
+        background-color: #2e2e2e;
+        border: 1px solid #2e2e2e;
+    }
+
+    .cy-input .dropdown ul li a {
+        padding: 3px 10px !important;
+        color: #BCBBA7;
+    }
+
+    .cy-input .dropdown ul li .ui-state-active {
+        color: #BCBBA7 !important;
+    }
+
+    .event-limit-input:focus {
+        border: 1px solid #474a3a !important;
+        box-shadow: none;
+        background-color: #32352a !important;
+    }
+
+    .accordion .overall_container_list {
+        padding: 8px 16px !important;
+    }
+}
+
+/* ============================================================
+   DEFAULT PANEL THEME (mockup) — calendar properties panel
+   Mirrors the values below in the (untouched) light-studio-mode
+   toggle block, as the mockup's panel look is now the default.
+   ============================================================ */
+
+.CalenderOverall input {
+    color: #2a2a1f !important;
+}
+
+.CalenderOverall .calenderDropdown .cy-studio-custom-dropdown .d-flex {
+    background-color: #f6f6ee !important;
+    border: 1px solid #e6e6da !important;
+}
+
+.CalenderOverall .calenderDropdown .cy-studio-custom-dropdown .d-flex i {
+    color: #707060 !important;
+}
+
+.CalenderOverall .calenderDropdown .cy-drop-down {
+    border-color: #e6e6da !important;
+}
+
+.CalenderOverall .calenderDropdown .cy-drop-down button {
+    color: #2a2a1f;
+}
+
+.CalenderOverall .calenderDropdown .cy-studio-custom-dropdown i {
+    color: #707060 !important;
+}
+
+.CalenderOverall .calenderDropdown .dropdown-menu {
+    background-color: #ffffff;
+    color: #2a2a1f;
+    border-color: #e6e6da;
+    box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+}
+
+.CalenderOverall .cy-input .dropdown ul {
+    background-color: #ffffff;
+    border-color: #e6e6da;
+}
+
+.CalenderOverall .cy-input .dropdown ul li a {
+    color: #2a2a1f;
+}
+
+.CalenderOverall .cy-input .dropdown ul li .ui-state-active {
+    color: #7d8500 !important;
+}
+
+.CalenderOverall .event-limit-input:focus {
+    border-color: #9ea700 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 2px rgba(163, 190, 30, 0.2);
+}
+
+/* ============================================================
+   LIGHT STUDIO MODE — calendar properties panel (additive only,
+   untouched — kept as an opt-in toggle; default now matches it)
+   ============================================================ */
+
+body.light-studio-mode .CalenderOverall input {
+    color: #2a2a1f !important;
+}
+
+body.light-studio-mode .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown .d-flex {
+    background-color: #f6f6ee !important;
+    border: 1px solid #e6e6da !important;
+}
+
+body.light-studio-mode .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown .d-flex i {
+    color: #707060 !important;
+}
+
+body.light-studio-mode .CalenderOverall .calenderDropdown .cy-drop-down {
+    border-color: #e6e6da !important;
+}
+
+body.light-studio-mode .CalenderOverall .calenderDropdown .cy-drop-down button {
+    color: #2a2a1f;
+}
+
+body.light-studio-mode .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown i {
+    color: #707060 !important;
+}
+
+body.light-studio-mode .CalenderOverall .calenderDropdown .dropdown-menu {
+    background-color: #ffffff;
+    color: #2a2a1f;
+    border-color: #e6e6da;
+    box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+}
+
+body.light-studio-mode .CalenderOverall .cy-input .dropdown ul {
+    background-color: #ffffff;
+    border-color: #e6e6da;
+}
+
+body.light-studio-mode .CalenderOverall .cy-input .dropdown ul li a {
+    color: #2a2a1f;
+}
+
+body.light-studio-mode .CalenderOverall .cy-input .dropdown ul li .ui-state-active {
+    color: #7d8500 !important;
+}
+
+body.light-studio-mode .CalenderOverall .event-limit-input:focus {
+    border-color: #9ea700 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 0 2px rgba(163, 190, 30, 0.2);
+}

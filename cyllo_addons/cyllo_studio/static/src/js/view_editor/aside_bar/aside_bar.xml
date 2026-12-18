@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="cyllo_studio.AsideBar">
+        <div class="cy-side-menu view_overall_light" t-ref="this.sideMenuRef"
+            t-att-class="(this.state.entering ? 'cy-entering' : '')">
+            <!-- Inner wrapper: fixed 320px, slides/fades. Outer drives layout reflow. -->
+            <div class="cy-side-menu-inner">
+                <div class="cy-tab-header">
+                    <div class="cy-tab-pill">
+                        <div t-if="!(this.props.ButtonDetails and this.props.ButtonDetails.newButton)"
+                            class="cy-window-view">
+                            <button t-on-click="(ev)=> this.props.handleView(ev)"
+                                t-att-disabled="this.props.ButtonDetails and this.props.ButtonDetails.newButton"
+                                class="cy-nav__link"
+                                t-att-class="this.state.type === 'View' ? 'active' : ''">View</button>
+                        </div>
+                        <div t-if="this.propsType">
+                            <button class="cy-nav__link" t-att-class="this.propsType ? 'active' : ''">
+                                <t t-if="this.props.ButtonDetails and this.props.ButtonDetails.newButton">Add</t>
+                                <t t-else="">Properties</t>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="cy-close-pill" t-on-click="() => this.closeSidebar()">
+                        <i class="ri-close-line"></i>
+                    </div>
+                </div>
+                <div t-if="this.propsType and this.showTypeDropdown" class="dropdown-checkbox-container"
+                    style="margin: 16px 16px 0">
+                    <label class="cy-navbar_label customCheckbox-label" for="onStyle">Type
+                    </label>
+                    <div class="cy-studio-custom-dropdown">
+                        <CylloStudioDropdown onChange="(value) => this.FieldTypeChange(value)"
+                            options="this.fieldType" defaultValue="this.defaultFieldType" />
+                    </div>
+                </div>
+                <t t-if="this.state.type === 'Properties'">
+                    <FieldProperties t-props="this.fieldPropertiesProps" />
+                </t>
+                <t t-if="this.state.type === 'View'">
+                    <OverallView t-props="this.OverallProps" />
+                </t>
+                <t t-if="this.state.type === 'ButtonProperties'">
+                    <ButtonProperties t-props="this.ButtonPropertiesProps"/>
+                </t>
+                <t t-if="this.state.type === 'KanbanFieldProperties'">
+                    <KanbanFieldProperties t-props="this.KanbanFieldPropertiesProps" />
+                </t>
+                <t t-if="this.state.type === 'button'">
+                    <ButtonProperties t-props="this.KanbanComponentProps" />
+                </t>
+                <t
+                    t-if="this.state.type === 'text' and this.props.viewDetails.viewType === 'form' and !this.props.kanbanComponent">
+                    <TextProperties t-props="this.SiblingTextProps" />
+                </t>
+                <t t-elif="this.state.type === 'text'">
+                    <TextProperties t-props="this.KanbanSpanProps" />
+                </t>
+                <t t-if="this.state.type === 'notebook_details'">
+                    <PageProperties t-props="this.noteBookPropertiesProps" />
+                </t>
+                <t t-if="this.state.type === 'SmartButtonProperties'">
+                    <SmartButtonProperties t-props="this.SmartButtonPropertiesProps" />
+                </t>
+                <t t-if="this.props.type === 'ExistingFieldProperties'">
+                    <ExistingFieldProperties t-props="this.ExistingFieldPropertiesProps" />
+                </t>
+                <t t-if="this.state.type === 'ControlPanelButtonProperties'">
+                    <ControlPanelButtonProperties t-props="this.ControlPanelButtonPropertiesProps"/>
+                </t>
+                <t t-if="this.state.type === 'CogMenuProperties'">
+                    <CogMenuProperties t-props="this.CogMenuPropertiesProps"/>
+                </t>
+                <t t-if="this.props.type === 'KanbanDivProperties'">
+                    <DivProperties t-props="this.KanbanDivPropertiesProps" />
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

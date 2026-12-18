@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="studio.CylloGraphView">
+        <div t-att-class="this.props.className" t-ref="this.rootRef">
+            <Layout className="this.model.useSampleModel ? 'o_view_sample_data' : ''" display="this.props.display">
+                <t t-if="this.model.data">
+                    <t t-if="!this.model.hasData() or this.model.useSampleModel and this.props.info.noContentHelp">
+                        <ActionHelper noContentHelp="this.props.info.noContentHelp" showRibbon="this.model.useSampleModel"/>
+                    </t>
+                    <t t-component="this.props.Renderer" model="this.model" buttonTemplate="this.props.buttonTemplate" />
+                </t>
+                <t t-else="" t-call="web.NoContentHelper"
+                   title.translate="Invalid data"
+                   description.translate="Pie chart cannot mix positive and negative numbers. Try to change your domain to only display positive results"/>
+            </Layout>
+        </div>
+    </t>
+
+    <t t-name="studio.GraphView.Buttons" owl="1">
+
+    </t>
+</templates>

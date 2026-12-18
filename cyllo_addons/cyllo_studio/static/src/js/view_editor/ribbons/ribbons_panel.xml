@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <!--
+        Ribbons section of the Studio properties panel. Shared by form and
+        kanban: only the endpoints behind it differ, and those are chosen
+        server-side from viewType.
+
+        It is deliberately not a boxed sub panel: the header is a plain
+        toggle row so it reads as the next item in the View tab, and the
+        rows below it reuse the aside bar's dark input styling.
+    -->
+    <t t-name="cyllo_studio.RibbonsPanel">
+        <div class="cy-ribbons-panel">
+            <div class="cy-ribbons-header cy-toggle-row"
+                 t-on-click="() => this.state.open = !this.state.open">
+                <i t-attf-class="ri-arrow-#{this.state.open ? 'down' : 'right'}-s-line cy-ribbons-caret"/>
+                <span class="cy-toggle-label cy-ribbons-title">Ribbons</span>
+                <span t-if="this.activeRibbons.length" class="cy-ribbons-count"
+                      t-out="this.activeRibbons.length"/>
+                <label class="cy-switch" t-on-click.stop="">
+                    <input type="checkbox" t-att-checked="this.enabled"
+                           t-on-change="() => this.toggleRibbons()"/>
+                    <span class="cy-slider"/>
+                </label>
+            </div>
+
+            <div t-if="this.state.open" class="cy-ribbons-body">
+                <div t-if="this.state.loading" class="cy-ribbons-empty">Loading…</div>
+
+                <t t-else="">
+                    <div t-if="!this.activeRibbons.length" class="cy-ribbons-empty">
+                        No ribbon on this view yet. Turn the switch on to add one.
+                    </div>
+
+                    <!-- Editable rows. Reorder handle is the grip only. -->
+                    <div class="cy-ribbons-rows" t-ref="this.rowsRef">
+                        <t t-foreach="this.activeRibbons" t-as="ribbon" t-key="ribbon.id || ribbon_index">
+                            <div class="cy-ribbon-row"
+                                 t-att-data-ribbon-row="ribbon.id"
+                                 t-att-class="{
+                                     'cy-ribbon-row-selected': ribbon.id === this.state.selectedId,
+                                     'cy-ribbon-row-muted': this.isPreviewHidden(ribbon),
+                                 }">
+                                <div class="cy-ribbon-row-main"
+                                     t-on-click="() => this.selectRibbon(ribbon.id)">
+                                    <i class="ri-draggable cy-ribbon-drag" title="Reorder"/>
+                                    <span t-attf-class="cy-ribbon-swatch #{ribbon.color}"/>
+                                    <span class="cy-ribbon-label" t-out="ribbon.string"/>
+                                    <span t-attf-class="cy-ribbon-chip #{ribbon.invisible ? '' : 'cy-ribbon-chip-always'}"
+                                          t-out="this.conditionLabel(ribbon)"/>
+                                    <i t-if="this.hasWarning(ribbon)"
+                                       class="ri-error-warning-line cy-ribbon-warn"
+                                       title="This ribbon can be on screen at the same time as another one; they are both top-right and would overlap."/>
+                                    <i t-attf-class="cy-ribbon-eye #{this.isSoloed(ribbon) ? 'cy-ribbon-eye-solo ri-eye-line' : (this.isPreviewHidden(ribbon) ? 'ri-eye-off-line' : 'ri-eye-line')}"
+                                       t-att-title="this.isSoloed(ribbon) ? 'Currently shown on the canvas' : 'Show this ribbon on the canvas instead (editor only)'"
+                                       t-on-click.stop="() => this.togglePreview(ribbon)"/>
+                                </div>
+
+                                <!-- Expanded editor for the selected ribbon. -->
+                                <div t-if="ribbon.id === this.state.selectedId" class="cy-ribbon-editor">
+                                    <label class="cy-ribbon-field">
+                                        <span>Label</span>
+                                        <input type="text" class="cy-ribbon-input"
+                                               t-att-value="ribbon.string"
+                                               t-on-input="(ev) => this.onLabelChange(ribbon, ev)"/>
+                                    </label>
+
+                                    <div class="cy-ribbon-field">
+                                        <span>Color</span>
+                                        <div class="cy-ribbon-colors">
+                                            <t t-foreach="Object.keys(this.colors)" t-as="color" t-key="color">
+                                                <span t-attf-class="cy-ribbon-color #{color} #{ribbon.color === color ? 'cy-ribbon-color-active' : ''}"
+                                                      t-att-title="this.colors[color]"
+                                                      t-on-click="() => this.onColorChange(ribbon, color)"/>
+                                            </t>
+                                        </div>
+                                    </div>
+
+                                    <div class="cy-ribbon-field">
+                                        <span>Visible if</span>
+                                        <div class="cy-ribbon-condition">
+                                            <code t-out="this.conditionLabel(ribbon)"/>
+                                            <button class="cy-ribbon-btn"
+                                                    t-on-click="() => this.editCondition(ribbon)">
+                                                <i class="ri-filter-3-line me-1"/>Edit
+                                            </button>
+                                            <button t-if="ribbon.invisible" class="cy-ribbon-btn cy-ribbon-btn-link"
+                                                    t-att-disabled="this.canClearCondition(ribbon) ? undefined : 'disabled'"
+                                                    t-att-title="this.canClearCondition(ribbon) ? 'Show this ribbon on every record' : 'Another ribbon is already shown on every record, and they would sit on top of each other'"
+                                                    t-on-click="() => this.clearCondition(ribbon)">Clear</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="cy-ribbon-actions">
+                                        <button class="cy-ribbon-btn"
+                                                t-on-click="() => this.duplicateRibbon(ribbon)">
+                                            <i class="ri-file-copy-line me-1"/>Duplicate
+                                        </button>
+                                        <button class="cy-ribbon-btn cy-ribbon-btn-danger"
+                                                t-on-click="() => this.deleteRibbon(ribbon)">
+                                            <i class="ri-delete-bin-line me-1"/>Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <button class="cy-ribbon-btn cy-ribbon-add"
+                            t-on-click="() => this.addRibbon()">
+                        <i class="ri-add-line me-1"/>Add ribbon
+                    </button>
+
+                    <!-- Ribbons contributed by the base view or another module. -->
+                    <div t-if="this.readonlyRibbons.length" class="cy-ribbons-readonly">
+                        <div class="cy-ribbons-readonly-title">From other views</div>
+                        <t t-foreach="this.readonlyRibbons" t-as="ribbon" t-key="ribbon_index">
+                            <div class="cy-ribbon-row cy-ribbon-row-readonly">
+                                <span t-attf-class="cy-ribbon-swatch #{ribbon.color}"/>
+                                <span class="cy-ribbon-label" t-out="ribbon.string"/>
+                                <span class="cy-ribbon-chip" t-out="this.conditionLabel(ribbon)"/>
+                                <i class="ri-lock-line" title="Defined outside Studio: read only"/>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

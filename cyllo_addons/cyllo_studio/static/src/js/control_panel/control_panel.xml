@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+	<t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+		<!-- Editing the search view replaces the whole panel, so hide it then. -->
+		<xpath expr="//div[hasclass('o_control_panel')]" position="attributes">
+			<attribute name="t-att-style">this.studioIsSearchView ? 'display: none !important;' : ''</attribute>
+		</xpath>
+
+		<!-- Clicks are intercepted in the capture phase so a control panel button
+		     SELECTS itself in Studio instead of running (no record created, no
+		     upload dialog, no split view). -->
+		<xpath expr="//div[hasclass('o_control_panel_breadcrumbs')]" position="attributes">
+			<attribute name="t-on-click.capture">this.onStudioControlPanelClick</attribute>
+		</xpath>
+
+		<xpath expr="//div[hasclass('o_control_panel_main_buttons')]" position="before">
+			<t t-if="(this.env?.searchModel?.resModel == 'ir.access' || this.env?.searchModel?.resModel == 'ir.rule' || this.env?.searchModel?.resModel == 'ir.actions.report' || this.env?.searchModel?.resModel == 'mail.template') and !this.studioIsSearchView"
+			   t-call-slot="control-panel-cy-form-cogs"/>
+			<!-- The real create button is hidden on these two Studio pages (they
+			     have no generic create flow), so each provides its own New. -->
+			<button t-if="this.env.config.viewType === 'kanban' and this.env?.searchModel?.resModel === 'mail.template' and !this.studioIsSearchView"
+			        class="btn btn-primary text-white cy-cp-new-record" t-on-click="this.handleCreateNewEmailTemplate">
+				<i class="ri-add-line me-1"/>New
+			</button>
+			<button t-if="this.env.config.viewType === 'kanban' and this.env?.searchModel?.resModel === 'ir.actions.report' and !this.studioIsSearchView"
+			        class="btn btn-primary text-white cy-cp-new-record" t-on-click="this.handleCreateNewReport">
+				<i class="ri-add-line me-1"/>New
+			</button>
+		</xpath>
+
+		<!-- "Add button" for the control panel area. It hands over to the very
+		     same flow the form header "+" uses (BUTTON_DETAILS / newButton),
+		     so the Add panel, the arch write and the undo stack are shared. -->
+		<xpath expr="//div[hasclass('o_control_panel_main_buttons')]" position="inside">
+			<button t-if="this.studioCanAddButton" type="button"
+			        class="btn btn-link cy-cp-add-button"
+			        title="Add a button to this view"
+			        t-on-click.stop.prevent="this.addStudioControlPanelButton">
+				<i class="ri-add-line"/>
+				<span>Button</span>
+			</button>
+		</xpath>
+
+		<!-- The Studio shell owns the view switcher (top bar) and the pager is
+		     only meaningful outside the search editor. -->
+		<xpath expr="//div[hasclass('o_cp_pager')]" position="attributes">
+			<attribute name="t-if">this.shouldShowPager</attribute>
+		</xpath>
+
+		<!-- Studio puts the form button box in this slot; it must not depend on
+		     the layout's optional `layoutActions` display flag. -->
+		<xpath expr="//t[@t-call-slot='control-panel-actions']" position="attributes">
+			<attribute name="t-if"></attribute>
+		</xpath>
+
+		<!-- Kanban scale / preview row, rendered under the panel. -->
+		<xpath expr="//div[hasclass('o_control_panel')]" position="after">
+			<div t-if="this.env.config.viewType === 'kanban' and !this.env.searchModel.context.kanban_preview_mode and !this.studioIsSearchView and this.env?.searchModel?.resModel !== 'ir.actions.report' and this.env?.searchModel?.resModel !== 'mail.template'"
+			     class="p-3 d-flex">
+				<!-- 19 Dropdown: props are {slots:{default,content}} only. The TOGGLER is the
+				     plain first child and must be a real html element (a <t> renders none),
+				     the menu moved into t-set-slot="this.content", and class/togglerClass/
+				     showCaret/skipTogglerTabbing were removed; they belong on the toggler
+				     now (showCaret == Bootstrap's dropdown-toggle class). -->
+				<Dropdown>
+					<button class="btn btn-secondary mx-2 dropdown-toggle">
+						<span t-out="this.state.scale"/>
+					</button>
+					<t t-set-slot="content">
+						<t t-foreach="[50, 100, 150, 200, 250, 300]" t-as="scaleValue" t-key="scaleValue_index">
+							<DropdownItem
+							        onSelected="()=> this.state.scale=scaleValue+'%'"
+							        class="this.state.scale == scaleValue+'%' ? 'selected' : ''">
+								<span t-out="scaleValue+'%'" style="color:black !important;"/>
+							</DropdownItem>
+						</t>
+					</t>
+				</Dropdown>
+				<button class="btn btn-primary mx-2" t-on-click="this.handleKanbanPreview"><i class="ri-eye-fill me-1"/>Preview</button>
+			</div>
+		</xpath>
+	</t>
+</templates>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="cyllo_studio.StudioMenuSideBar" t-inherit="cyllo_studio.MenuSideBarNew" owl="1">
+        <xpath expr="//div[hasclass('cy-submenu-logo')]" position="inside">
+            <span class="cy-submenu-logo-studio">Studio</span>
+        </xpath>
+        <!-- "Edit Menu" lives at the right end of the menu strip (where the
+             inline "Add Menu" entry used to be) and opens the staged tree
+             dialog. The strip itself stays non-editable. -->
+        <xpath expr="//div[hasclass('cy-submenu-box')]/ul[hasclass('cy-submenu-lists')]" position="inside">
+            <a t-if="!this.state.isApp and !this.state.isHomeExpanded" class="addMenu cy-edit-menu-strip" title="Edit Menu" t-on-click.stop="this.openEditMenu">
+                <div class="d-flex align-items-center">
+                    <i class="ri-pencil-line"/>
+                    <span>  Edit Menu</span>
+                </div>
+            </a>
+        </xpath>
+    </t>
+</templates>

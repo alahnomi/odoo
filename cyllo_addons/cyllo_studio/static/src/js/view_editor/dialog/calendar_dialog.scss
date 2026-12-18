@@ -1,0 +1,151 @@
+// Main container styles
+.cyllo-calendar-form {
+  padding: 16px 20px;
+
+  // Form row styling
+  .cyllo-form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+
+    &.cyllo-no-margin {
+      margin-bottom: 0;
+    }
+  }
+
+  // Label styling
+  .cyllo-form-label {
+    flex: 0 0 160px;
+    font-weight: 500;
+    color: #333;
+    padding-right: 8px;
+  }
+
+  // Dropdown styling
+  .o-dropdown {
+    flex: 1;
+    max-width: 300px;
+    width: 100%;
+
+    // Dropdown toggle button
+    .dropdown-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 8px 12px;
+      background-color: #fff;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #495057;
+      text-align: left;
+
+      &:hover, &:focus {
+        border-color: #9ea700;
+        outline: 0;
+        box-shadow: 0 0 0 0.1rem rgba(0, 123, 255, 0.25);
+      }
+
+      &::after {
+        display: inline-block;
+        width: 0;
+        height: 0;
+        margin-left: 8px;
+        vertical-align: middle;
+        content: "";
+        border-top: 4px solid;
+        border-right: 4px solid transparent;
+        border-left: 4px solid transparent;
+      }
+    }
+
+    // Dropdown menu
+    .o-dropdown--menu {
+      width: 100%;
+      max-width: 300px;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+      padding: 4px 0;
+
+      // Dropdown items
+      .dropdown-item {
+        padding: 6px 12px;
+        font-size: 14px;
+        color: #212529;
+        cursor: pointer;
+
+        span {
+          display: block;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        &:hover, &:focus {
+          background-color: #f8f9fa;
+          color: #16181b;
+          text-decoration: none;
+        }
+
+        &:active {
+          background-color: #e9ecef;
+        }
+      }
+    }
+  }
+}
+
+// Dialog styling — scoped so non-Studio dialogs keep their default theme.
+body:has(.cy-studio) .modal-dialog {
+  .modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e6e6da;
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+  }
+
+  .modal-footer {
+    justify-content: flex-end;
+    padding: 14px 20px;
+    border-top: 1px solid #e6e6da;
+    background: #fcfcf8;
+
+    // Dialog footer buttons
+    .btn {
+      margin: 0;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+
+      &.btn-primary {
+        background-color: #9EA700;
+        border-color: #9EA700;
+        color: #fff;
+
+        &:hover {
+          background-color: #7d8500;
+          border-color: #7d8500;
+        }
+      }
+
+      &.btn-secondary {
+        background-color: #f6f6ee;
+        border-color: #e6e6da;
+        color: #50503f;
+
+        &:hover {
+          background-color: #e9e9dc;
+          border-color: #d9d9ca;
+        }
+      }
+    }
+  }
+}

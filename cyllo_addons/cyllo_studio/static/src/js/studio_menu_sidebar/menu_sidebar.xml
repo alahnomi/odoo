@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="cyllo_studio.MenuSideBarNew" owl="1">
+        <!-- The rail is gone. The component keeps a single root because
+             menu_sidebar.js / studio_menu_sidebar.js query #main_menu*,
+             #menu*, .cy_active_menu and .cy-submenu-lists from it. The brand
+             and back-to-Launchpad control are portalled into the dark top bar;
+             the menu strip itself stays in the white Studio toolbar. -->
+        <nav class="d-flex cy-left-sidebar-nav" t-ref="this.cyLeftSidebar">
+            <Portal target="'#cy_studio_brand_target'">
+                <div class="cy-studio-brand d-flex align-items-center">
+                    <div class="cy-submenu-logo">
+                        <img src="/cyllo_base/static/src/img/Logo.svg"
+                             style="height:38px;"/>
+                    </div>
+                </div>
+            </Portal>
+            <button class="cy-studio-home-app d-flex align-items-center" t-on-click.prevent="this.onClickHome" title="Home Menu">
+                <i class="ri-arrow-left-s-line"/>
+                <span class="cy-app-chip" t-out="this.appChipLabel"/>
+            </button>
+            <div class="cy-submenu-box">
+                <ul class="nav cy-submenu-lists d-flex flex-row align-items-center"
+                    id="accordionSidebar">
+                    <t t-foreach="this.state.menus" t-as="menu"
+                       t-key="menu_index">
+                        <t t-if="!menu.avoidClick &amp;&amp; !this.dropCheck(menu)">
+                            <a class="nav-link d-flex align-items-center gap-2  cy-sidebar-nav"
+                               href="#"
+                               t-attf-id="main_menu{{menu.id}}"
+                               t-on-click="() => {this.onClickMenu(menu.id, false); this.resetSelectMenu(menu.id);}"><t t-out="menu.name"/></a>
+                        </t>
+                        <t t-if="this.dropCheck(menu)">
+                            <li class="nav-item">
+                                <t t-call="cyllo_studio.Accordian"
+                                   menuChildren="menu.childrenTree"
+                                   icon="false"
+                                   name="menu.name"
+                                   menuId="menu.id"
+                                   actionID="menu.actionID"
+                                   pin="true"
+                                   children_ids="menu.children || []"/>
+                            </li>
+                        </t>
+                    </t>
+                </ul>
+            </div>
+        </nav>
+    </t>
+    <t t-name="cyllo_studio.Accordian" owl="1">
+        <a class="nav-link d-flex align-items-center gap-2 cy-sidebar-nav position-relative w-100 justify-content-between cy-accordian collapsed"
+           type="button"
+           data-bs-toggle="collapse"
+           t-attf-class="{{menuId == 'recent_apps' ? 'menuId w-100 mb-1' : 'menuId'}}"
+           t-att-data-bs-target="'#app'+menuId"
+           t-attf-data-id="{{actionID}}">
+            <i class="cy-icons" t-att-class="icon" t-if="icon"
+               t-att-title="name"/>
+            <t>
+                <t t-out="name"/>
+                <i class="ri-arrow-down-s-line"/>
+            </t>
+        </a>
+        <t t-set="parentId"
+           t-value="parentId ? '#app'+parentId : '#accordionSidebar'"/>
+        <ul t-att-id="'app'+menuId"
+            t-on-contextmenu="this.openContextMenu"
+            t-att-data-bs-parent="parentId"
+            class="accordion-collapse collapse accordion-bg nav flex-column"
+            style="padding-left: 0px;">
+            <t t-if="menuChildren">
+                <t t-foreach="menuChildren" t-as="ch_menu"
+                   t-key="ch_menu_index">
+                    <t t-if="ch_menu.childrenTree &amp;&amp; ch_menu.childrenTree.length">
+                        <t t-call="cyllo_studio.Accordian"
+                           menuChildren="ch_menu.childrenTree"
+                           icon="false"
+                           name="ch_menu.name"
+                           parentId="menuId"
+                           menuId="ch_menu.id"
+                           actionID="ch_menu.actionID"
+                           pin="true"
+                           children_ids="ch_menu.children || []"/>
+                    </t>
+                    <t t-else="">
+                        <li class="nav-item"
+                            t-on-click.prevent="() => this.accordianMenuClick(ch_menu)"
+                            t-attf-id="menu{{ch_menu.id}}"
+                            t-att-class="this.state.currentSelectedMenu == ch_menu.id ? 'cy_active_menu': ''">
+                            <a class="nav-link d-flex align-items-center gap-2 cy-sidebar-nav w-100">
+                                <t t-out="ch_menu.name"/>
+                                <t t-if="pin">
+                                    <t t-if="this.state.pinnedMenu.map(res => res['app_id']).includes(ch_menu.id)">
+                                        <i class="ri-pushpin-line"/>
+                                    </t>
+                                </t>
+                                <div class="context-menu position-absolute">
+                                    <ul>
+                                        <t t-set="isShortcutAdded"
+                                           t-value="this.state.isAddedToShortcut.map(
+                                           item => item.window_action_id &amp;&amp; item.window_action_id[0] === ch_menu.actionID ||
+                                           item.client_action_id &amp;&amp; item.client_action_id[0] === ch_menu.actionID ||
+                                           item.menu_id &amp;&amp; item.menu_id[0] === ch_menu.id
+                                           &amp;&amp; item.create_uid &amp;&amp; item.create_uid[0] === this.session.uid).includes(true)"/>
+                                        <li t-if="isShortcutAdded"
+                                            t-on-click.stop="() => this.RemoveFromShortcut(ch_menu)">
+                                            <a class="cy-context-menu-a"
+                                               data-bs-toggle="tooltip"
+                                               title="Remove from shortcuts">Remove from shortcut</a>
+                                        </li>
+                                        <li t-if="!isShortcutAdded"
+                                            t-on-click.stop="() => this.AddToShortcuts(ch_menu)">
+                                            <a class="cy-context-menu-a"
+                                               data-bs-toggle="tooltip"
+                                               title="Add to shortcuts">Add to shortcuts</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </a>
+                        </li>
+                    </t>
+                </t>
+            </t>
+        </ul>
+    </t>
+</templates>

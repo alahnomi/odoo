@@ -1,0 +1,337 @@
+// Studio editing affordances for the control panel: the selectable buttons,
+// the "Add button" chip, and the two Properties panels behind them.
+//
+// Palette is the Studio light chrome already used by the aside bar:
+//   text #2a2a1f · muted #8a8a78 · line #e6e6da · surface #f6f6ee · olive #9ea700
+
+// ── Canvas: control panel buttons as editor objects ──────────────
+.cy-studio .o_control_panel_main_buttons .btn,
+.cy-studio .o_cp_action_menus {
+    cursor: pointer;
+    border-radius: 6px;
+    transition: box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.cy-studio .o_control_panel_main_buttons .btn:hover,
+.cy-studio .o_cp_action_menus:hover {
+    // A tinted halo reads as "editable" without the dashed-border noise an
+    // outline adds around every single button in the row.
+    box-shadow: 0 0 0 2px rgba(158, 167, 0, 0.22);
+}
+
+.cy-studio .cy-cp-selected,
+.cy-studio .cy-cp-selected:hover {
+    box-shadow: 0 0 0 2px #9ea700;
+}
+
+// The gear is a bare icon, so give the selected state a surface to sit on --
+// a ring on its own makes it read as brackets around the dots.
+.cy-studio .o_cp_action_menus {
+    padding: 2px 4px;
+}
+
+.cy-studio .o_cp_action_menus.cy-cp-selected {
+    background: rgba(158, 167, 0, 0.12);
+}
+
+.cy-studio .cy-cp-add-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #7d8500;
+    text-decoration: none;
+    background: transparent;
+    border: 1px dashed #cfcfbe;
+    border-radius: 6px;
+}
+
+.cy-studio .cy-cp-add-button:hover {
+    background: #f3f5d5;
+    border-color: #9ea700;
+    color: #5f6600;
+    box-shadow: none;
+}
+
+// The Studio shell owns the view switcher (top bar) and embedded actions are
+// not editable, so core's copies are hidden rather than removed from the
+// template: an xpath against them would be one more thing to keep in sync.
+.cy-studio .o_control_panel .o_cp_switch_buttons,
+.cy-studio .o_control_panel [name="embedded_actions"],
+.cy-studio .o_control_panel .o_embedded_actions {
+    display: none !important;
+}
+
+// ── Shared panel bits ────────────────────────────────────────────
+.cy-cp-button-properties,
+.cy-cog-properties {
+    padding: 4px 16px 20px;
+}
+
+// Section label inside a panel. `.cy-heading` is the panel's own 16px title;
+// reusing it for sub-sections made three competing titles on one panel.
+.cy-cog-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #8a8a78;
+
+    &::after {
+        content: "";
+        flex: 1 1 auto;
+        height: 1px;
+        background: #e6e6da;
+    }
+
+    &:first-child {
+        margin-top: 4px;
+    }
+}
+
+.cy-cog-field-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #8a8a78;
+}
+
+.cy-cog-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 34px;
+    padding: 4px 0;
+}
+
+.cy-cog-row-label {
+    font-size: 13px;
+    color: #2a2a1f;
+}
+
+.cy-cog-row-stacked {
+    margin-top: 8px;
+}
+
+.cy-cog-entry-hint {
+    display: block;
+    margin-top: 1px;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #a4a492;
+}
+
+.cy-studio-origin-note {
+    display: flex;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #7a7a68;
+    background: #f6f6ee;
+    border: 1px solid #ededE2;
+    border-left: 2px solid #cfcfbe;
+    border-radius: 4px;
+}
+
+// ── Control panel button panel ───────────────────────────────────
+// The clicked button, echoed at the top of the panel so it is obvious which
+// of the control panel buttons is being edited.
+.cy-cp-preview {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: #f6f6ee;
+    border: 1px solid #e6e6da;
+    border-radius: 8px;
+
+    i {
+        font-size: 15px;
+        color: #7d8500;
+    }
+}
+
+.cy-cp-preview-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2a2a1f;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cy-cp-value {
+    max-width: 55%;
+    font-size: 12px;
+    color: #8a8a78;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cy-cp-value-code {
+    font-family: monospace;
+    font-size: 11px;
+}
+
+// ── Gear menu panel ──────────────────────────────────────────────
+.cy-cog-loading {
+    padding: 24px 0;
+    font-size: 12px;
+    color: #a4a492;
+    text-align: center;
+}
+
+.cy-cog-entry {
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #e6e6da;
+    border-radius: 8px;
+    transition: border-color 0.12s ease;
+
+    &:hover {
+        border-color: #d7d7c8;
+    }
+}
+
+.cy-cog-entry-hidden {
+    // Hidden entries stay listed, dimmed, with a Restore button.
+    background: #faf9f2;
+    border-style: dashed;
+
+    .cy-cog-entry-name {
+        color: #8a8a78;
+    }
+
+    .cy-cog-groups,
+    .cy-cog-row {
+        opacity: 0.6;
+    }
+}
+
+.cy-cog-entry-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cy-cog-entry-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2a2a1f;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cy-cog-entry-badge {
+    flex: 0 0 auto;
+    padding: 1px 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #8a7a35;
+    background: #f5f0d5;
+    border-radius: 10px;
+}
+
+.cy-cog-restore,
+.cy-cog-add-trigger,
+.cy-cog-btn-ghost,
+.cy-cog-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cy-cog-restore {
+    width: 100%;
+    margin-top: 8px;
+    color: #5f6600;
+    background: #f3f5d5;
+    border: 1px solid #e3e7b8;
+
+    &:hover {
+        background: #eaf0c0;
+    }
+}
+
+.cy-cog-add-trigger {
+    width: 100%;
+    color: #7d8500;
+    background: transparent;
+    border: 1px dashed #cfcfbe;
+
+    &:hover {
+        background: #f3f5d5;
+        border-color: #9ea700;
+    }
+}
+
+.cy-cog-add-form {
+    padding: 12px;
+    background: #faf9f2;
+    border: 1px solid #e6e6da;
+    border-radius: 8px;
+
+    textarea.cy-input {
+        min-height: 72px;
+        font-family: monospace;
+        font-size: 12px;
+    }
+}
+
+.cy-cog-add-actions {
+    display: flex;
+    gap: 8px;
+
+    > * {
+        flex: 1 1 0;
+    }
+}
+
+.cy-cog-btn-ghost {
+    color: #50503f;
+    background: #ffffff;
+    border: 1px solid #e6e6da;
+
+    &:hover {
+        background: #f6f6ee;
+    }
+}
+
+.cy-cog-btn-primary {
+    color: #ffffff;
+    background: #9ea700;
+    border: 1px solid #9ea700;
+
+    &:hover {
+        background: #8b9300;
+    }
+}
