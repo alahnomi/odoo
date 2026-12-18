@@ -1,0 +1,87 @@
+// Dark mode for the Cyllo gantt (vis-timeline) view
+.cy_gantt_container {
+    background-color: var(--cy-surface);
+
+    .cy_gantt_date_container {
+        border-bottom-color: var(--border-color);
+
+        .cy_gantt_current_date {
+            color: var(--cy-text);
+        }
+
+        .cy_gantt_week_badge {
+            background-color: var(--cy-surface-chip) !important;
+            color: var(--cy-text-secondary) !important;
+        }
+    }
+
+    .vis-timeline,
+    .vis-panel.vis-center,
+    .vis-panel.vis-left,
+    .vis-panel.vis-right,
+    .vis-panel.vis-top,
+    .vis-panel.vis-bottom {
+        border-color: var(--border-color) !important;
+        background-color: transparent;
+    }
+
+    // grid lines and axis
+    .vis-time-axis {
+        .vis-grid.vis-minor,
+        .vis-grid.vis-major {
+            border-color: var(--border-color);
+        }
+
+        .vis-text {
+            color: var(--cy-text-muted);
+
+            &.vis-major {
+                color: var(--cy-text-secondary);
+            }
+        }
+    }
+
+    .vis-panel .vis-shadow {
+        box-shadow: none;
+    }
+
+    // group labels (employee names)
+    .vis-labelset .vis-label {
+        color: var(--cy-text);
+        border-color: var(--border-color);
+
+        .vis-inner {
+            color: var(--cy-text);
+        }
+    }
+
+    .vis-foreground .vis-group {
+        border-color: var(--border-color);
+    }
+
+    // today / weekend shading
+    .vis-today {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--cy-text) !important;
+    }
+
+    .vis-saturday,
+    .vis-sunday {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .vis-current-time {
+        background-color: var(--cy-accent);
+    }
+
+    .vis-item.vis-selected {
+        box-shadow: 0 0 0 2px var(--cy-accent);
+    }
+}
+
+.vis-tooltip {
+    background-color: var(--cy-surface-muted);
+    color: var(--cy-text);
+    border-color: var(--border-color);
+    box-shadow: var(--cy-shadow);
+}

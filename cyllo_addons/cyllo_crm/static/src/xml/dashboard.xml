@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="crm_dashboard.crm_dashboard_template">
+        <div t-att-class="'cy_crm_dashboard' + (this.state.isSampleData ? ' sample-data-mode' : '')">
+            <!-- UI block while a chart export (html2canvas + jsPDF) runs -->
+            <div t-if="this.state.isExporting" class="cy-export-blocker" role="status" aria-busy="true">
+                <div class="cy-export-blocker-content">
+                    <i class="oi oi-spin oi-2x" data-icon="progress_activity"/>
+                    <span>Preparing download…</span>
+                </div>
+            </div>
+            <!-- Header Section -->
+            <div
+                class="dashboard-header cy_pj_dashboard background-image-banner control-panel">
+                <div class="header-content">
+                    <div class="heading">
+                        <span class="dashboard-header-title">Dashboard</span>
+                        <p class="dashboard-header-subtitle">Get a clear view of your sales, activities, and team performance</p>
+                    </div>
+                </div>
+                <div class="dashboard-filters-section">
+                    <div class="cy-header-actions">
+                        <button class="btn cy-view-report-btn"
+                            type="button"
+                            t-on-click="this.onViewReportsClick"
+                            data-tooltip="Open CRM Analysis Report">
+                            <i class="ri-file-chart-line"></i> View Report
+                        </button>
+                        <button id="cydialogBtn"
+                            class="btn btn-secondary themed-bg dropdown-toggle cy-dash-filter-btn cy-churn-filter-btn"
+                            type="button"
+                            t-on-click="this.onToggleFilters"
+                            data-tooltip="Apply Filters">
+                            <i class="ri-filter-line"></i> Filter
+                        </button>
+                    </div>
+                    <div class="filters-content" t-if="this.state.showFilters">
+                        <!-- Main filter row - all filters in one row -->
+                        <div class="filter-row">
+                            <!-- Date Range Filter (checkbox dropdown) -->
+                            <div class="filter-item">
+                                <label class="filter-label">
+                                    <i class="oi oi-filled" data-icon="calendar_today"/>
+                                    Date Range
+                                </label>
+                                <div class="cy-dropdown">
+                                    <button type="button"
+                                            class="form-select cy-dropdown-toggle"
+                                            t-att-class="this.state.filterDraft.dateRange !== 'this_month' ? 'cy-select-filled' : ''"
+                                            t-on-click.stop="() => this.toggleFilterDropdown('dates')">
+                                        <span t-out="this.getDateRangeLabel()"/>
+                                    </button>
+                                    <div class="cy-dropdown-menu"
+                                         t-if="this.state.openDropdown === 'dates'">
+                                        <div class="cy-dropdown-option"
+                                             t-foreach="this.dateRangeOptions"
+                                             t-as="opt" t-key="opt.value"
+                                             t-att-class="this.state.filterDraft.dateRange == opt.value ? 'cy-option-selected' : ''"
+                                             t-on-click.stop="() => this.onDraftDateRangeOption(opt.value)">
+                                            <input type="checkbox"
+                                                   t-att-checked="this.state.filterDraft.dateRange == opt.value"/>
+                                            <span class="cy-option-label"
+                                                  t-out="opt.label"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sales Team Filter (checkbox dropdown) -->
+                            <div class="filter-item">
+                                <label class="filter-label">
+                                    <i class="oi oi-filled" data-icon="group"/>
+                                    Sales Team
+                                </label>
+                                <div class="cy-dropdown">
+                                    <button type="button"
+                                            class="form-select cy-dropdown-toggle"
+                                            t-att-class="this.state.filterDraft.salesTeams.length ? 'cy-select-filled' : ''"
+                                            t-on-click.stop="() => this.toggleFilterDropdown('teams')">
+                                        <span t-out="this.getSalesTeamsNames() or 'All Teams'"/>
+                                    </button>
+                                    <div class="cy-dropdown-menu"
+                                         t-if="this.state.openDropdown === 'teams'">
+                                        <div class="cy-dropdown-option"
+                                             t-on-click.stop="() => this.onDraftSalesTeamOption('')">
+                                            <input type="checkbox"
+                                                   t-att-checked="!this.state.filterDraft.salesTeams.length"/>
+                                            <span class="cy-option-label">All Teams</span>
+                                        </div>
+                                        <div class="cy-dropdown-option"
+                                             t-foreach="this.state.salesTeams"
+                                             t-as="team" t-key="team.id"
+                                             t-att-class="this.state.filterDraft.salesTeams.includes(team.id) ? 'cy-option-selected' : ''"
+                                             t-on-click.stop="() => this.onDraftSalesTeamOption(team.id)">
+                                            <input type="checkbox"
+                                                   t-att-checked="this.state.filterDraft.salesTeams.includes(team.id)"/>
+                                            <span class="cy-option-label"
+                                                  t-out="team.name"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sales Persons Filter (checkbox dropdown) -->
+                            <div class="filter-item"
+                                 t-if="!this.state.hideSalespersonFilter">
+                                <label class="filter-label">
+                                    <i class="oi oi-filled" data-icon="person"/>
+                                    Sales Persons
+                                </label>
+                                <div class="cy-dropdown">
+                                    <button type="button"
+                                            class="form-select cy-dropdown-toggle"
+                                            t-att-class="this.state.filterDraft.salesPersons.length ? 'cy-select-filled' : ''"
+                                            t-on-click.stop="() => this.toggleFilterDropdown('persons')">
+                                        <span t-out="this.getSalesPersonsNames() or 'All sales persons'"/>
+                                    </button>
+                                    <div class="cy-dropdown-menu"
+                                         t-if="this.state.openDropdown === 'persons'">
+                                        <div class="cy-dropdown-option"
+                                             t-on-click.stop="() => this.onDraftSalespersonOption('')">
+                                            <input type="checkbox"
+                                                   t-att-checked="!this.state.filterDraft.salesPersons.length"/>
+                                            <span class="cy-option-label">All sales persons</span>
+                                        </div>
+                                        <div class="cy-dropdown-option"
+                                             t-foreach="this.state.salespersons"
+                                             t-as="person" t-key="person.id"
+                                             t-att-class="this.state.filterDraft.salesPersons.includes(person.id) ? 'cy-option-selected' : ''"
+                                             t-on-click.stop="() => this.onDraftSalespersonOption(person.id)">
+                                            <input type="checkbox"
+                                                   t-att-checked="this.state.filterDraft.salesPersons.includes(person.id)"/>
+                                            <span class="cy-option-label"
+                                                  t-out="person.name"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom Date Range (appears when custom is selected) -->
+                        <div class="custom-date-section"
+                             t-if="this.state.filterDraft.dateRange === 'custom'">
+                            <div class="date-inputs">
+                                <div class="date-input-group">
+                                    <label class="date-label">From Date</label>
+                                    <input type="date" class=" date-input"
+                                           t-model.proxy="this.state.filterDraft.dateFrom"
+                                           t-att-max="this.state.filterDraft.dateTo"/>
+                                </div>
+                                <div class="date-separator">
+                                    <i class="oi" data-icon="arrow_forward"/>
+                                </div>
+                                <div class="date-input-group">
+                                    <label class="date-label">To Date</label>
+                                    <input type="date" class="date-input"
+                                           t-model.proxy="this.state.filterDraft.dateTo"
+                                           t-att-min="this.state.filterDraft.dateFrom"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Filters Display -->
+                        <div class="active-filters-section"
+                             t-if="this.hasActiveFilters()">
+                            <div class="active-filters-header">
+                                <span class="active-filters-label">
+                                    <i class="oi" data-icon="label"/>
+                                    Active Filters
+                                </span>
+                            </div>
+                            <div class="filter-tags">
+                                <span class="filter-tag"
+                                      t-if="this.state.filterDraft.dateRange !== 'this_month'">
+                                    <span class="tag-content"
+                                          t-out="this.getDateRangeLabel()"/>
+                                    <i class="oi tag-remove" data-icon="close"
+                                       t-on-click="this.clearDateFilter"/>
+                                </span>
+                                <span class="filter-tag"
+                                      t-if="this.state.filterDraft.salesTeams.length">
+                                    <span class="tag-content"
+                                          t-out="'Team: ' + this.getSalesTeamsNames()"/>
+                                    <i class="oi tag-remove" data-icon="close"
+                                       t-on-click="this.clearSalesTeamFilter"/>
+                                </span>
+                                <span class="filter-tag"
+                                      t-if="!this.state.hideSalespersonFilter and this.state.filterDraft.salesPersons.length">
+                                    <span class="tag-content"
+                                          t-out="'Person: ' + this.getSalesPersonsNames()"/>
+                                    <i class="oi tag-remove" data-icon="close"
+                                       t-on-click="this.clearSalespersonFilter"/>
+                                </span>
+                                <span class="filter-tag" t-if="this.state.filters.stage">
+                                    <span class="tag-content"
+                                          t-out="'Stage: ' + this.getStageName()"/>
+                                    <i class="oi tag-remove" data-icon="close"
+                                       t-on-click="this.clearStageFilter"/>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Popover footer: Clear Filter / Apply -->
+                        <div class="filter-footer">
+                            <button class="cy-filter-clear"
+                                    type="button"
+                                    t-on-click="this.onResetFilters">
+                                Clear Filter
+                            </button>
+                            <button class="cy-filter-apply"
+                                    type="button"
+                                    t-on-click="this.onApplyFilters">
+                                Apply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard body: only rendered after the first data load, so
+                 cards never flash empty-then-filled. Nothing shows until then. -->
+            <div class="cy-dashboard-content" t-if="this.state.hasLoaded">
+            <div class="o_view_nocontent cy-nocontent-wrap" t-if="this.state.isSampleData">
+                <div class="o_nocontent_help">
+                    <p class="o_view_nocontent_smiling_face">
+                        No data found. Showing sample data.
+                    </p>
+                    <p>
+                        Create a new lead, the first step of a new opportunity!<br/>
+                        You can also widen the date range or clear the filters
+                        to include more records.
+                    </p>
+                </div>
+            </div>
+
+                <!-- Key Metrics Cards -->
+            <div class="metrics-grid">
+                <t t-foreach="this.state.metrics" t-as="metric" t-key="metric_index">
+                    <div class="metric-card cy-kpi-card"
+                        t-att-data-metric-type="metric.type"
+                        t-on-click="() => this.onMetricClick(metric, this.action)">
+                        <div class="metric-content">
+                            <div class="metric-info">
+                                <p class="metric-label" t-out="metric.label"/>
+                                <div class="metric-value-row">
+                                    <span class="metric-value" t-out="metric.formatted_value"/>
+                                    <span class="metric-unit" t-if="metric.unit" t-out="metric.unit"/>
+                                </div>
+                                <p class="metric-change"
+                                   t-att-class="metric.change >= 0 ? 'positive-change' : 'negative-change'">
+                                    <t t-if="metric.change >= 0">
+                                        <i class="ri-arrow-right-up-line"/>
+                                        <t t-out="'+' + metric.change"/>% from last period
+                                    </t>
+                                    <t t-else="">
+                                        <i class="ri-arrow-right-down-line"/>
+                                        <t t-out="metric.change"/>% from last period
+                                    </t>
+                                </p>
+                            </div>
+                            <div class="metric-icon">
+                                <i t-att-class="metric.icon"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <!-- Row 3: Sales Pipeline + Top Performers + Updates -->
+            <div class="performance-grid">
+                <!-- Pipeline Chart -->
+                <div class="chart-card cy-kpi-card cy-pipeline-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Sales Pipeline</h3>
+                        <div class="chart-actions">
+                            <button class="btn btn-sm btn-secondary"
+                                    t-att-disabled="this.state.isExporting"
+                                    t-on-click="()=>this.exportData('sale')"
+                                    data-chart="pipeline">
+                                <i class="oi" data-icon="download"/>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="cy-pipeline-track">
+                        <div class="chart-container">
+                            <canvas t-ref="this.pipelineChartRef"/>
+                        </div>
+                        <div class="chart-legend pipeline-legend">
+                            <t t-foreach="this.state.pipeline" t-as="stage"
+                               t-key="stage_index">
+                                <div class="legend-item">
+                                     <span class="legend-color"
+                                              t-att-style="'background-color: ' + stage.color"/>
+                                    <div class="legend-line">
+
+                                        <span class="legend-text"
+                                              t-out="stage.stage"/>
+                                        <span class="legend-value"
+                                          t-out="stage.value + '%'"/>
+                                    </div>
+
+                                </div>
+                            </t>
+                        </div>
+                        <div class="cy-pipeline-counts"
+                             t-if="this.state.pipeline and this.state.pipeline.length and this.state.pipeline[0].count !== undefined">
+                            <t t-foreach="this.state.pipeline" t-as="stage"
+                               t-key="stage_index">
+                                <span class="pipeline-count">
+                                    <span class="pipeline-count-num"
+                                          t-out="stage.count"/>
+                                    <span class="pipeline-count-label"
+                                          t-out="stage.count === 1 ? 'deal' : 'deals'"/>
+                                </span>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Performers -->
+                <div class="performers-card cy-kpi-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Top Performers</h3>
+                        <div class="chart-actions">
+                            <button class="btn btn-sm btn-secondary"
+                                    t-att-disabled="this.state.isExporting"
+                                    t-on-click="()=>this.exportData('performers')"
+                                    data-chart="performers">
+                                <i class="oi" data-icon="download"/>
+                            </button>
+                        </div>
+                    </div>
+                    <t t-if="this.state.topPerformers and this.state.topPerformers.length > 0">
+                        <div class="performers-list">
+                        <t t-foreach="this.state.topPerformers" t-as="performer"
+                           t-key="performer_index">
+                            <div class="performer-item">
+                                <div class="performer-info">
+                                    <img class="performer-avatar-img"
+                                         t-if="performer.avatar and performer.user_id"
+                                         t-att-src="'/web/image/res.users/' + performer.user_id + '/image_128'"
+                                         alt="performer.name"/>
+                                    <div class="performer-avatar"
+                                         t-if="!performer.avatar or !performer.user_id"
+                                         t-out="performer.initials"/>
+                                    <div class="performer-details">
+                                        <p class="performer-name"
+                                           t-out="performer.name"/>
+                                        <p class="performer-deals"
+                                           t-out="performer.deals + (performer.deals === 1 ? ' deal' : ' deals')"/>
+                                    </div>
+                                </div>
+                                <div class="performer-right">
+                                    <span class="performer-amount"
+                                          t-out="performer.formatted_amount"/>
+                                    <span class="performer-rank">
+                                        Top <t t-out="performer_index + 1"/>
+                                    </span>
+                                </div>
+                            </div>
+                            </t>
+                    </div>
+
+    </t>
+    <t t-else="">
+        <div class="no-data-message cy-empty-state">
+            <div class="cy-empty-content">
+                <i class="oi oi-filled cy-empty-icon" data-icon="trophy"/>
+                <h4 class="cy-empty-title">No Sales Yet</h4>
+                <p class="cy-empty-text">Nothing here yet! Top performers will
+                    appear once deals are won.
+                </p>
+            </div>
+        </div>
+    </t>
+                </div>
+
+                <!-- Updates (row 3 — third card) -->
+                <div class="notifications-section cy-kpi-card cy-updates-card">
+                    <div class="notifications-header">
+                        <div class="notifications-title-group">
+                            <span class="notifications-title">
+                                Updates
+                            </span>
+                        </div>
+                        <!-- Clear Records -->
+                        <button class="btn btn-secondary"
+                                t-on-click="this.onClearNotifications"
+                                t-if="this.state.leadNotifications and this.state.leadNotifications.length">
+                            <i class="ri-delete-bin-line"/>
+                            Clear 
+                        </button>
+                    </div>
+
+                    <div class="notifications-content">
+                        <!-- No notifications message -->
+                        <div class="no-notifications"
+                             t-if="!this.state.leadNotifications or !this.state.leadNotifications.length">
+                            <div class="no-notifications-content">
+                                <i class="oi oi-filled no-notifications-icon" data-icon="notifications_off"/>
+                                <h4 class="no-notifications-title">No New
+                                    Notifications
+                                </h4>
+                                <p class="no-notifications-text">You're all
+                                    caught up! Check back later for new lead
+                                    updates.
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Notifications List (all rows, scrollable) -->
+                        <div class="notifications-list"
+                             t-if="this.state.leadNotifications and this.state.leadNotifications.length">
+                            <t t-foreach="this.state.leadNotifications"
+                               t-as="notification" t-key="notification.id">
+                                <div class="notification-item cy-update-row"
+                                     t-att-class="this.getNotificationClass(notification)"
+                                     t-on-click="this.onNotificationClick"
+                                     t-att-data-id="notification.id">
+
+                                    <!-- Type icon chip -->
+                                    <div class="notification-icon-chip">
+                                        <i t-att-class="this.getNotificationIcon(notification.type)"/>
+                                    </div>
+
+                                    <!-- Title + description -->
+                                    <div class="notification-content">
+                                        <p class="notification-title"
+                                           t-out="notification.title"/>
+                                        <p class="notification-desc"
+                                           t-out="notification.message"/>
+                                    </div>
+
+                                    <!-- Time -->
+                                    <span class="notification-time"
+                                          t-if="notification.create_date">
+                                        <i class="ri-time-line"/>
+                                        <t t-out="this.formatNotificationTime(notification.create_date)"/>
+                                    </span>
+
+                                    <!-- Notification Actions -->
+                                    <div class="notification-actions">
+                                        <!-- View Lead Button -->
+                                        <button class="btn cy-btn-view-lead"
+                                                t-on-click.stop="this.onViewLead"
+                                                t-att-data-lead-id="notification.lead_id"
+                                                t-if="notification.lead_id">
+                                            View Lead
+                                        </button>
+
+                                        <!-- Dismiss Button -->
+                                        <button class="btn btn-secondary"
+                                                t-on-click.stop="this.onDismissNotification"
+                                                t-att-data-id="notification.id">
+                                            Dismiss
+                                        </button>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="charts-grid" t-ref="this.crmDashboardChartGrids">
+                <!-- Revenue Chart -->
+                <div class="chart-card cy-kpi-card cy-trend-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue &amp; Leads Trend</h3>
+                        <div class="chart-actions">
+                            <button class="btn btn-sm btn-secondary"
+                                    t-att-disabled="this.state.isExporting"
+                                    t-on-click="()=>this.exportData('lead')"
+                                    data-chart="revenue">
+                                <i class="oi" data-icon="download"/>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- HTML series legend below the title -->
+                    <div class="chart-legend cy-series-legend">
+                        <div class="legend-item">
+                            <span class="legend-color lead-dot"></span>
+                            <span class="legend-text">Lead</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color revenue-dot"></span>
+                            <span class="legend-text">Revenue</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dash"></span>
+                            <span class="legend-text">Previous year</span>
+                        </div>
+                    </div>
+                    <div class="chart-container"
+                         t-att-class="{'cy-empty-container': this.state.trendEmpty}">
+                        <canvas t-ref="this.revenueChartRef"/>
+                        <div class="cy-chart-empty" t-if="this.state.trendEmpty">
+                            <i class="oi" data-icon="show_chart"/>
+                            <span>No data available</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Activities (row 2 — beside Revenue &amp; Leads Trend) -->
+                <div class="activities-card cy-kpi-card cy-activities-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Activities Overview</h3>
+                        <div class="chart-actions">
+                            <button class="btn btn-sm btn-secondary"
+                                    t-att-disabled="this.state.isExporting"
+                                    t-on-click="()=>this.exportData('activity')"
+                                    data-chart="activities">
+                                <i class="oi" data-icon="download"/>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- HTML series legend below the title -->
+                    <div class="chart-legend cy-series-legend"
+                         t-if="this.state.activityLegend and this.state.activityLegend.length">
+                        <t t-foreach="this.state.activityLegend" t-as="item"
+                           t-key="item_index">
+                            <div class="legend-item">
+                                <span class="legend-color"
+                                      t-att-style="'background-color: ' + item.color"/>
+                                <span class="legend-text" t-out="item.name"/>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="chart-container"
+                         t-att-class="{'cy-empty-container': this.state.activitiesEmpty}">
+                        <canvas t-ref="this.activitiesChartRef"/>
+                        <div class="cy-chart-empty" t-if="this.state.activitiesEmpty">
+                            <i class="oi" data-icon="checklist"/>
+                            <span>No data available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </t>
+</templates>

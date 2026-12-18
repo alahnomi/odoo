@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_mrp_wip" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.cyllo.wip.manufacturing</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='default_accounts']" position="inside">
+                <setting id="cyllo_mrp_wip_accounting"
+                         string="Manufacturing WIP"
+                         help="Journal and accounts used when posting work in progress entries of manufacturing orders."
+                         company_dependent="1">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="wip_journal_id" class="col-lg-5 o_light_label"/>
+                            <field name="wip_journal_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="account_production_wip_account_id" class="col-lg-5 o_light_label"/>
+                            <field name="account_production_wip_account_id"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="account_production_wip_overhead_account_id" class="col-lg-5 o_light_label"/>
+                            <field name="account_production_wip_overhead_account_id"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

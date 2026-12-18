@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HR Dashboard -->
+    <record id="hr_dashboard_open" model="ir.actions.client">
+        <field name="name">HR Dashboard</field>
+        <field name="tag">hr_dashboard</field>
+        <field name="target">main</field>
+        <field name="path">hr</field>
+    </record>
+
+    <!-- NOTE: the "Dashboard" menu for this action is defined in
+         cyllo_payroll_management (menu_hr_dashboard_root, parented under
+         hr.menu_hr_root) because the dashboard is enabled/installed along
+         with payroll. Do not define a second menu here, or the dashboard
+         would appear twice for HR managers. -->
+</odoo>

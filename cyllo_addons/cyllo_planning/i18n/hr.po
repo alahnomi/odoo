@@ -1,0 +1,3291 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_planning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:25+0000\n"
+"PO-Revision-Date: 2026-12-09 16:56+0530\n"
+"Last-Translator: \n"
+"Language-Team: Croatian\n"
+"MIME-Version: 1.0\n"
+"Language: hr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2;\n"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/product_template.py:0
+msgid ""
+"'Create plans for services' can only be enabled when Product Type is "
+"Service."
+msgstr "'Izradi planove za usluge' može se omogućiti samo kada je vrsta proizvoda Usluga."
+
+#. module: cyllo_planning
+#: model:ir.actions.report,print_report_name:cyllo_planning.report_field_service_form_print_pdf
+#: model:ir.actions.report,print_report_name:cyllo_planning.report_field_service_request_pdf
+msgid ""
+"'Service_Request_%s' % (object.name or\n"
+"            'Request')\n"
+"        "
+msgstr "'Service_Request_%s' % (object.name or 'Request')"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<i class=\"fa fa-check\"/>\n"
+"                                        Mark As Done"
+msgstr "<i class=\"fa fa-check\"/>Označi kao dovršeno"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_kanban
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_kanban
+msgid "<i class=\"fa fa-location-arrow me-1\"/>Navigate"
+msgstr "<i class=\"fa fa-location-arrow me-1\"/>Navigacija"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<i class=\"fa fa-play\"/>\n"
+"                                        Start Service"
+msgstr "<i class=\"fa fa-play\"/>Započni uslugu"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<i class=\"fa fa-print\"/>\n"
+"                                        View Details"
+msgstr "<i class=\"fa fa-print\"/>Prikaži pojedinosti"
+
+#. module: cyllo_planning
+#: model:mail.template,body_html:cyllo_planning.mail_template_field_service_request_creation
+msgid ""
+"<p>Dear <t t-out=\"object.partner_id.name or 'Customer'\"/>\n"
+"            </p>\n"
+"            <p>Thank you for contacting us. We appreciate your interest in our products/services.\n"
+"                Our team is currently reviewing your inquiry and will respond to your email as soon as possible.\n"
+"                If you have any further questions or concerns in the meantime, please do not hesitate to let us know. We are here to help.\n"
+"                </p>\n"
+"            <p>Thank you for your patience.</p>\n"
+"            <p>Best regards.</p>\n"
+"        "
+msgstr "<p>Poštovani <t t-out=\"object.partner_id.name or 'Kupac'\"/></p><p>Zahvaljujemo što ste nas kontaktirali. Cijenimo vaš interes za naše proizvode/usluge. Naš tim trenutačno pregledava vaš upit i odgovorit će na vašu e-poštu u najkraćem mogućem roku. Ako u međuvremenu imate dodatnih pitanja ili nedoumica, slobodno nam se obratite. Tu smo da vam pomognemo.</p><p>Hvala vam na strpljenju.</p><p>Srdačan pozdrav.</p>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "<small class=\"text-muted\">Your contact</small>"
+msgstr "<small class=\"text-muted\">Vaša kontakt osoba</small>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<small>\n"
+"                                <b>Requested Date</b>\n"
+"                            </small>"
+msgstr "<small><b>Traženi datum</b></small>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_field_service_table
+msgid ""
+"<span class=\"badge state_badge text-bg-danger\">\n"
+"                                                Cancelled\n"
+"                                            </span>"
+msgstr "<span class=\"badge state_badge text-bg-danger\">Otkazano</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "<span class=\"col-auto ms-2\">days before</span>"
+msgstr "<span class=\"col-auto ms-2\">days before</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span class=\"text-muted small\">Lat:</span>"
+msgstr "<span class=\"text-muted small\">Lat:</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span class=\"text-muted small\">Lon:</span>"
+msgstr "<span class=\"text-muted small\">Lon:</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<span class=\"text-nowrap\">\n"
+"                                                        Total Paid Amount\n"
+"                                                    </span>"
+msgstr "<span class=\"text-nowrap\">Total Paid Amount</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<span>\n"
+"                                        ,\n"
+"                                    </span>"
+msgstr "<span>,</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "<span>Checklist</span>"
+msgstr "<span>Kontrolni popis</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_menu_fs_request
+msgid "<span>Field Service Request</span>"
+msgstr "<span>Zahtjev za terensku uslugu</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span>Invoices</span>"
+msgstr "<span>Računi</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span>Navigate</span>"
+msgstr "<span>Navigacija</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span>Sale Order</span>"
+msgstr "<span>Prodajni nalog</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span>Service Request</span>"
+msgstr "<span>Zahtjev za uslugu</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "<span>Workers</span>"
+msgstr "<span>Radnici</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Amount for Completed\n"
+"                                                        Service\n"
+"                                                    </strong>"
+msgstr "<strong>Amount for Completed Service</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Balance Amount\n"
+"                                                    </strong>"
+msgstr "<strong>Balance Amount</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Category</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Category</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Company</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Company</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Customer:</strong>\n"
+"                                <br/>"
+msgstr "<strong>Customer:</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Date Deadline</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Date Deadline</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Description:</strong>\n"
+"                                <br/>"
+msgstr "<strong>Description:</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "<strong>End Date:</strong>"
+msgstr "<strong>End Date:</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Partner Name</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Partner Name</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "<strong>Partner:</strong>"
+msgstr "<strong>Partner:</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Priority</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Priority</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Request Deadline Date:</strong>\n"
+"                                <br/>"
+msgstr "<strong>Request Deadline Date:</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Request Submit Date:</strong>\n"
+"                                <br/>"
+msgstr "<strong>Request Submit Date:</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Requested Date</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Traženi datum</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Sale Order:</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Prodajni nalog:</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Sale Order</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Prodajni nalog</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Skill Category:</strong>\n"
+"                                <br/>"
+msgstr "<strong>Skill Category:</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Skill Required:</strong>\n"
+"                                <br/>"
+msgstr "<strong>Skill Required:</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "<strong>Start Date:</strong>"
+msgstr "<strong>Start Date:</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "<strong>State:</strong>"
+msgstr "<strong>State:</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>State:</strong>\n"
+"                                <br/>"
+msgstr "<strong>State:</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Submitted Date</strong>\n"
+"                                    <br/>"
+msgstr "<strong>Submitted Date</strong><br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>User</strong>\n"
+"                                    <br/>"
+msgstr "<strong>User</strong><br/>"
+
+#. module: cyllo_planning
+#: model:mail.template,body_html:cyllo_planning.mail_template_field_service_request_deadline
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748;border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td align=\"center\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;  margin-bottom: 20px;\">\n"
+"                            <tbody>\n"
+"                                <!-- CONTENT -->\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                            <tr>\n"
+"                                                <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                    <div>\n"
+"                                                        Dear\n"
+"                                                        <t t-out=\"ctx.get('name')\"/>\n"
+"                                                        ,\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        This is a friendly reminder that your service request (Reference: <t t-out=\"object.name\"/>) is nearing its deadline. The service is scheduled to be completed by <t t-out=\"object.date_deadline.date()\"/>,\n"
+"                                                        Please ensure that all necessary preparations are in place to facilitate a smooth and timely resolution.\n"
+"                                                    </div>\n"
+"                                                </td>\n"
+"                                            </tr>\n"
+"                                        </table>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </tbody>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748;border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td align=\"center\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;  margin-bottom: 20px;\">\n"
+"                            <tbody>\n"
+"                                <!-- CONTENT -->\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                            <tr>\n"
+"                                                <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                    <div>\n"
+"                                                        Dear\n"
+"                                                        <t t-out=\"ctx.get('name')\"/>\n"
+"                                                        ,\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        This is a friendly reminder that your service request (Reference: <t t-out=\"object.name\"/>) is nearing its deadline. The service is scheduled to be completed by <t t-out=\"object.date_deadline.date()\"/>,\n"
+"                                                        Please ensure that all necessary preparations are in place to facilitate a smooth and timely resolution.\n"
+"                                                    </div>\n"
+"                                                </td>\n"
+"                                            </tr>\n"
+"                                        </table>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </tbody>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        "
+
+#. module: cyllo_planning
+#: model:mail.template,body_html:cyllo_planning.mail_template_field_service_request
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748;border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td align=\"center\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;  margin-bottom: 20px;\">\n"
+"                            <tbody>\n"
+"                                <!-- CONTENT -->\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                            <tr>\n"
+"                                                <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                    <div>\n"
+"                                                        Dear\n"
+"                                                        <t t-out=\"ctx.get('name')\"/>\n"
+"                                                        ,\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Your have been assigned to service request\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Request No :\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Priority:\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"dict(object._fields['priority'].selection).get(object.priority)\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Category :\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.skill_category_id.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        <span t-if=\"object.description\">Description : <t t-out=\"object.description\"/></span>\n"
+"                                                        <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                            <a t-att-href=\"object.get_portal_url()\" style=\"display: inline-block; padding: 10px; text-decoration: none; font-size: 12px; background-color: #875A7B; color: #fff; border-radius: 5px;\">\n"
+"                                                                <strong>\n"
+"                                                                    View Request\n"
+"                                                                </strong>\n"
+"                                                            </a>\n"
+"                                                        </div>\n"
+"                                                    </div>\n"
+"                                                </td>\n"
+"                                            </tr>\n"
+"                                        </table>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </tbody>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748;border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td align=\"center\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;  margin-bottom: 20px;\">\n"
+"                            <tbody>\n"
+"                                <!-- CONTENT -->\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                            <tr>\n"
+"                                                <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                    <div>\n"
+"                                                        Dear\n"
+"                                                        <t t-out=\"ctx.get('name')\"/>\n"
+"                                                        ,\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Your have been assigned to service request\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Request No :\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Priority:\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"dict(object._fields['priority'].selection).get(object.priority)\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Category :\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.skill_category_id.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        <span t-if=\"object.description\">Opis : <t t-out=\"object.description\"/></span>\n"
+"                                                        <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                            <a t-att-href=\"object.get_portal_url()\" style=\"display: inline-block; padding: 10px; text-decoration: none; font-size: 12px; background-color: #875A7B; color: #fff; border-radius: 5px;\">\n"
+"                                                                <strong>\n"
+"                                                                    View Request\n"
+"                                                                </strong>\n"
+"                                                            </a>\n"
+"                                                        </div>\n"
+"                                                    </div>\n"
+"                                                </td>\n"
+"                                            </tr>\n"
+"                                        </table>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </tbody>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        "
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__access_warning
+msgid "Access warning"
+msgstr "Upozorenje o pristupu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_needaction
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_needaction
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_needaction
+msgid "Action Needed"
+msgstr "Potrebna je radnja"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__active
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__active
+msgid "Active"
+msgstr "Aktivno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_ids
+msgid "Activities"
+msgstr "Aktivnosti"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Activity Exception Decoration"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_state
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_state
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_state
+msgid "Activity State"
+msgstr "Activity State"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Activity Type Icon"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Add"
+msgstr "Dodaj"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_employee_suggestion_tree
+msgid "Add Employee"
+msgstr "Dodaj zaposlenika"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Add Property"
+msgstr "Dodaj svojstvo"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Add Property Field"
+msgstr "Dodaj polje svojstva"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Add details"
+msgstr "Dodaj pojedinosti"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Add details..."
+msgstr "Dodaj pojedinosti..."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Add the fields technicians will fill out for this worksheet."
+msgstr "Dodajte polja koja će tehničari ispunjavati u ovom radnom listu."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_employee_suggestion_tree
+msgid "Add to Workers"
+msgstr "Dodaj radnicima"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__added_to_workers
+msgid "Added To Workers"
+msgstr "Dodano radnicima"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_employee_suggestion_tree
+msgid "Added to Workers"
+msgstr "Dodano radnicima"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Address / Location Notes"
+msgstr "Napomene o adresi/lokaciji"
+
+#. module: cyllo_planning
+#: model:res.groups,name:cyllo_planning.group_cyllo_field_service_manager
+msgid "Administrator"
+msgstr "Administrator"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+msgid "All"
+msgstr "Sve"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_all_requests
+#: model:ir.ui.menu,name:cyllo_planning.menu_all_requests
+msgid "All Requests"
+msgstr "Svi zahtjevi"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Allocation Information"
+msgstr "Informacije o raspodjeli"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_allocation_type
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__allocation_type_id
+#: model:ir.ui.menu,name:cyllo_planning.menu_allocation_type
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_allocation_type_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_allocation_type_tree
+msgid "Allocation Type"
+msgstr "Vrsta raspodjele"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Allocation type"
+msgstr "Vrsta raspodjele"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_allocation_type__description
+msgid "Allocation type description"
+msgstr "Opis vrste raspodjele"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid ""
+"An assigned field service request cannot be changed back to the Previous "
+"state."
+msgstr "Dodijeljeni zahtjev za terensku uslugu ne može se vratiti u prethodno stanje."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_search
+msgid "Archived"
+msgstr "Arhivirano"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Assign To Workers"
+msgstr "Dodijeli radnicima"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Assign Workers"
+msgstr "Dodijeli radnike"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Assign an employee..."
+msgstr "Dodijeli zaposlenika..."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__assigned
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__assigned
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__assigned
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+msgid "Assigned"
+msgstr "Dodijeljeno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__date_assigned
+msgid "Assigned On"
+msgstr "Dodijeljeno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__field_service_request_ids
+msgid "Assigned or ongoing services of the employee"
+msgstr "Dodijeljene usluge zaposlenika ili usluge u tijeku"
+
+#. module: cyllo_planning
+#: model:mail.template,subject:cyllo_planning.mail_template_field_service_request
+msgid "Assigned to {{ object.name }}"
+msgstr "Dodijeljeno korisniku {{ object.name }}"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__field_service_request_ids
+msgid "Assigned/Ongoing Services"
+msgstr "Dodijeljene usluge/usluge u tijeku"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_attachment_count
+msgid "Attachment Count"
+msgstr "Broj privitaka"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Attachments"
+msgstr "Privici"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__create_user_avatar
+msgid "Author"
+msgstr "Autor"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__availability_status
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee__availability_status
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee_public__availability_status
+msgid "Availability Status"
+msgstr "Status dostupnosti"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee__availability_status__available
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee_public__availability_status__available
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_search_field_service_employee_suggestion_search
+msgid "Available"
+msgstr "Dostupno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__required
+msgid "Boolean to specify whether this checklist compulsory  or not"
+msgstr "Booleova vrijednost koja određuje je li ovaj kontrolni popis obvezan"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category_line__required
+msgid "Boolean to specify whether this checklist compulsory or not"
+msgstr "Booleova vrijednost koja određuje je li ovaj kontrolni popis obvezan"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__added_to_workers
+msgid "Boolean which represent the visibility of button"
+msgstr "Booleova vrijednost koja određuje vidljivost gumba"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid "Browser geolocation is not supported."
+msgstr "Geolokacija preglednika nije podržana."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_report_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Cancel"
+msgstr "Odustani"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__cancel
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__cancel
+msgid "Cancelled"
+msgstr "Otkazano"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Cannot assign workers."
+msgstr "Nije moguće dodijeliti radnike."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid "Cannot complete shift."
+msgstr "Nije moguće dovršiti smjenu."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Cannot mark as done."
+msgstr "Nije moguće označiti kao dovršeno."
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_category
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__skill_category_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__skill_category_id
+#: model:ir.ui.menu,name:cyllo_planning.menu_category
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_hr_skill_tree
+msgid "Category"
+msgstr "Kategorija"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_field_service_table
+msgid "Category:"
+msgstr "Kategorija:"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Center map on your current GPS position"
+msgstr "Centriraj kartu na trenutačnu GPS lokaciju"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Checkbox"
+msgstr "Potvrdni okvir"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Checked"
+msgstr "Označeno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__service_checklist_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Checklist"
+msgstr "Kontrolni popis"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__sale_order_ids
+msgid "Choose Sale Orders"
+msgstr "Odaberi prodajne naloge"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_allocation_type__color
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__color
+msgid "Choose color for allocation"
+msgstr "Odaberite boju za raspodjelu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__partner_ids
+msgid "Choose customer"
+msgstr "Odaberi kupca"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__sale_order_id
+msgid "Choose sale order or quotation related to the field service"
+msgstr "Odaberite prodajni nalog ili ponudu povezanu s terenskom uslugom"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Clear Signature"
+msgstr "Izbriši potpis"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid ""
+"Click anywhere on the map or drag the red pin to set exact GPS coordinates."
+msgstr "Kliknite bilo gdje na karti ili povucite crvenu oznaku kako biste postavili točne GPS koordinate."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Close"
+msgstr "Zatvori"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__color
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__color
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__color
+msgid "Color"
+msgstr "Boja"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Communication history"
+msgstr "Povijest komunikacije"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__company_id
+msgid "Company"
+msgstr "Društvo"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__company_id
+msgid "Company name"
+msgstr "Naziv tvrtke"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_worksheet_template__company_id
+msgid ""
+"Company this worksheet template belongs to. Leave empty to share across all "
+"companies."
+msgstr "Tvrtka kojoj pripada ovaj predložak radnog lista. Ostavite prazno za dijeljenje sa svim tvrtkama."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__company_id
+msgid "Company wise"
+msgstr "Prema tvrtki"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Complete"
+msgstr "Dovrši"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_checklist__status__completed
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__completed
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__completed
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__completed
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Completed"
+msgstr "Dovršeno"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_res_config_settings
+msgid "Config Settings"
+msgstr "Postavke"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_configuration_categ
+msgid "Configuration"
+msgstr "Konfiguracija"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Confirm Location"
+msgstr "Potvrdi lokaciju"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid "Coordinates updated. Address lookup is unavailable offline."
+msgstr "Koordinate su ažurirane. Pretraživanje adrese nije dostupno izvan mreže."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__field_service_request_id
+msgid "Corresponding service request of this suggestion"
+msgstr "Odgovarajući zahtjev za uslugu ovog prijedloga"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid ""
+"Could not reach map search service. Click directly on the map to drop a pin."
+msgstr "Nije moguće povezati se s uslugom pretraživanja karte. Kliknite izravno na kartu da biste postavili oznaku."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid ""
+"Could not resolve coordinates for '%s'. You can enter Latitude and Longitude"
+" manually."
+msgstr "Nije moguće pronaći koordinate za '%s'. Geografsku širinu i dužinu možete unijeti ručno."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "Create Date"
+msgstr "Datum izrade"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Create Invoice"
+msgstr "Izradi račun"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_customers
+msgid "Create New Customer"
+msgstr "Izradi novog kupca"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_category
+msgid "Create New Field Service Category"
+msgstr "Izradi novu kategoriju terenske usluge"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_all_requests
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_my_requests
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_overdue_requests
+msgid "Create New Field Service Request"
+msgstr "Izradi novi zahtjev za terensku uslugu"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_skills
+msgid "Create New Skills"
+msgstr "Izradi nove vještine"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+msgid "Create Request"
+msgstr "Izradi zahtjev"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_plan_role
+msgid "Create a Planning Role"
+msgstr "Izradi ulogu planiranja"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_product__create_plan
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_template__create_plan
+msgid "Create plans for services"
+msgstr "Izradi planove za usluge"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_allocation_type
+msgid "Create your Allocation Type"
+msgstr "Stvorite vrstu raspodjele"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_planning_allocation
+msgid "Create your Planning Allocation"
+msgstr "Stvorite svoju raspodjelu planiranja"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_worksheet_template
+msgid "Create your first worksheet template"
+msgstr "Izradite svoj prvi predložak radnog lista"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__user_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__user_id
+msgid "Created By"
+msgstr "Stvorio"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__create_uid
+msgid "Created by"
+msgstr "Stvorio"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__create_date
+msgid "Created on"
+msgstr "Stvoren na"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__currency_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__currency_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__company_id
+msgid "Current company"
+msgstr "Trenutačna tvrtka"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__state
+msgid "Current stage of the planning shift"
+msgstr "Trenutačna faza smjene u planiranju"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__user_id
+msgid "Current user"
+msgstr "Trenutačni korisnik"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__partner_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__partner_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Customer"
+msgstr "Kupac"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Customer Location Updated"
+msgstr "Lokacija kupca ažurirana"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__access_url
+msgid "Customer Portal URL"
+msgstr "URL korisničkog portala"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_location_mixin__location
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__location
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__location
+msgid "Customer service address, coordinates (lat, lon), or site directions."
+msgstr "Adresa kupca, koordinate (širina, dužina) ili upute za dolazak na lokaciju."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__filter__customer_wise
+msgid "Customer wise"
+msgstr "Prema kupcu"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_customers
+#: model:ir.ui.menu,name:cyllo_planning.menu_customers
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "Customers"
+msgstr "Kupci"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Date"
+msgstr "Datum"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Date & Time"
+msgstr "Datum i vrijeme"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__confirmation_date
+msgid "Date in which the request confirmed"
+msgstr "Datum potvrde zahtjeva"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__date_deadline
+msgid "Date in which the request have to be completed"
+msgstr "Datum do kojeg zahtjev mora biti dovršen"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__date_assigned
+msgid "Date in which the request is assigned"
+msgstr "Datum dodjele zahtjeva"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__submit_date
+msgid "Date in which the request submitted "
+msgstr "Datum slanja zahtjeva"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__date_deadline
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Deadline"
+msgstr "Krajnji rok"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "Deadline Date"
+msgstr "Datum krajnjeg roka"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__deadline_reminder
+msgid "Deadline Reminder"
+msgstr "Podsjetnik na rok"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Decimal"
+msgstr "Decimalni broj"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_product_product__plan_role_id
+#: model:ir.model.fields,help:cyllo_planning.field_product_template__plan_role_id
+msgid ""
+"Default Planning Role assigned to shifts automatically created from Sales "
+"Orders."
+msgstr "Zadana uloga planiranja dodijeljena smjenama koje se automatski stvaraju iz prodajnih naloga."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_worksheet_template
+msgid ""
+"Define custom instructions and check-off fields for technicians performing "
+"field service work."
+msgstr "Definirajte prilagođene upute i polja za označavanje za tehničare koji obavljaju terenske usluge."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_plan_role
+msgid ""
+"Define roles and assign eligible employees (resources) for planning "
+"allocations."
+msgstr "Definirajte uloge i dodijelite odgovarajuće zaposlenike (resurse) rasporedima planiranja."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_kanban
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_kanban
+msgid "Delete"
+msgstr "Izbriši"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Delete Property"
+msgstr "Izbriši svojstvo"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Department"
+msgstr "Odjel"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__description
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__description
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__description
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__description
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Description"
+msgstr "Opis"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__description
+msgid "Description about the category"
+msgstr "Opis kategorije"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__description
+msgid "Description about the service request"
+msgstr "Opis zahtjeva za uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_location_mixin__navigation_url
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__navigation_url
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__navigation_url
+msgid "Direct map directions URL to help the assigned resource navigate."
+msgstr "Izravni URL uputa na karti koji pomaže dodijeljenom resursu pri navigaciji."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Discard"
+msgstr "Odbaci"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_template__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_field_service_report_field_service_request_form__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_field_service_report_field_service_request_xlsx__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_planning_report_field_service_request_form__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_planning_report_field_service_request_xlsx__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__display_name
+msgid "Display Name"
+msgstr "Prikaz ime"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__draft
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__draft
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__draft
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+msgid "Draft"
+msgstr "Nacrt"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Drag to reorder property"
+msgstr "Povucite za promjenu redoslijeda svojstva"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Drag to reorder section"
+msgstr "Povucite za promjenu redoslijeda odjeljka"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__duration
+msgid "Duration"
+msgstr "Trajanje"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_kanban
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_kanban
+msgid "Edit"
+msgstr "Uredi"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Edit Property"
+msgstr "Uredi svojstvo"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Edit Property Field"
+msgstr "Uredi polje svojstva"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Edit Section"
+msgstr "Uredi odjeljak"
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.demo_product_electrical_inspection_product_template
+msgid "Electrical Inspection"
+msgstr "Električni pregled"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__role_employee_ids
+msgid "Eligible employees based on the selected role"
+msgstr "Zaposlenici koji ispunjavaju uvjete na temelju odabrane uloge"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_hr_employee
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__employee_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__employee_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__employee_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Employee"
+msgstr "Zaposlenik"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_worker__employee_id
+msgid "Employee name"
+msgstr "Ime zaposlenika"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_worker__mobile_number
+msgid "Employee phone number"
+msgstr "Telefonski broj zaposlenika"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_field_service_table
+msgid "Employee:"
+msgstr "Zaposlenik:"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__service_employee_suggestion_ids
+#: model:ir.ui.menu,name:cyllo_planning.menu_employees
+msgid "Employees"
+msgstr "Zaposlenici"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_role__resource_ids
+msgid "Employees who can be assigned to this role"
+msgstr "Zaposlenici koji se mogu dodijeliti ovoj ulozi"
+
+#. module: cyllo_planning
+#: model:res.groups,name:cyllo_planning.group_planning_field_service
+msgid "Enable Field Service Features"
+msgstr "Omogući značajke terenske usluge"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Enable Field Service features inside Planning."
+msgstr "Omogućite značajke terenske usluge unutar aplikacije Planiranje."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid ""
+"Enable Field Service requests, customers, checklists, worksheets, and "
+"integrations inside Planning."
+msgstr "Omogućite zahtjeve za terensku uslugu, kupce, kontrolne popise, radne listove i integracije unutar aplikacije Planiranje."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__group_planning_field_service
+msgid ""
+"Enable Field Service workflows, customer scheduling, checklists, worksheets,"
+" and integrations inside Planning."
+msgstr "Omogućite tijekove rada terenske usluge, raspoređivanje kupaca, kontrolne popise, radne listove i integracije unutar aplikacije Planiranje."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid ""
+"Enable this field to bring the features of fleet module to field service"
+msgstr "Omogućite ovo polje kako biste značajke modula voznog parka uključili u terensku uslugu"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid ""
+"Enable this field to bring the features of maintenance module to field "
+"service"
+msgstr "Omogućite ovo polje kako biste značajke modula održavanja uključili u terensku uslugu"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid ""
+"Enable this field to bring the features of project module to field service"
+msgstr "Omogućite ovo polje kako biste značajke modula projekata uključili u terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__module_cyllo_field_service_project
+msgid "Enable to get features in Project"
+msgstr "Omogućite dobivanje značajki u projektu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__module_cyllo_field_service_fleet
+msgid "Enable to get features in fleet"
+msgstr "Omogućite za korištenje značajki voznog parka"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__module_cyllo_field_service_equipment
+msgid "Enable to get features in maintenance"
+msgstr "Omogućite za korištenje značajki održavanja"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__module_cyllo_field_service_equipment
+msgid "Equipments in Field Service"
+msgstr "Oprema u terenskoj usluzi"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__group_planning_field_service
+#: model:ir.module.category,name:cyllo_planning.ir_module_category_field_service
+#: model:ir.ui.menu,name:cyllo_planning.menu_operations_categ
+#: model:product.template,name:cyllo_planning.product_product_field_service_product_template
+#: model:res.groups.privilege,name:cyllo_planning.res_groups_privilege_field_service
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_menu_fs_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_graph
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Field Service"
+msgstr "Terenska usluga"
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.product_product_field_service_timesheet_product_template
+msgid "Field Service (Timesheet )"
+msgstr "Terenska usluga (evidencija radnog vremena)"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_checklist
+msgid "Field Service Checklist"
+msgstr "Kontrolni popis terenske usluge"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_employee_suggestion
+msgid "Field Service Employee Suggestion"
+msgstr "Prijedlog zaposlenika za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.actions.report,name:cyllo_planning.report_field_service_form_print_pdf
+msgid "Field Service Form Print"
+msgstr "Ispis obrasca terenske usluge"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Field Service Information"
+msgstr "Informacije o terenskoj usluzi"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_location_mixin
+msgid "Field Service Location Mixin"
+msgstr "Dodatak za lokaciju terenske usluge"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_report
+msgid "Field Service Report"
+msgstr "Izvješće o terenskoj usluzi"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/wizards/field_service_report.py:0
+msgid "Field Service Report - %s To %s"
+msgstr "Izvješće o terenskoj usluzi - %s do %s"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_reports
+msgid "Field Service Reports"
+msgstr "Izvješća o terenskoj usluzi"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+#: model:ir.model,name:cyllo_planning.model_field_service_request
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__field_service_request_id
+#: model:mail.template,name:cyllo_planning.mail_template_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_field_service
+msgid "Field Service Request"
+msgstr "Zahtjev za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:mail.template,name:cyllo_planning.mail_template_field_service_request_deadline
+msgid "Field Service Request Deadline"
+msgstr "Rok zahtjeva za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:mail.template,name:cyllo_planning.mail_template_field_service_request_creation
+msgid "Field Service Request Notification"
+msgstr "Obavijest o zahtjevu za terensku uslugu"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/wizards/field_service_report.py:0
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_reports
+#: model:ir.actions.report,name:cyllo_planning.report_field_service_request_pdf
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_report_form
+msgid "Field Service Request Report"
+msgstr "Izvješće o zahtjevu za terensku uslugu"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_calendar
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_pivot
+msgid "Field Service Requests"
+msgstr "Zahtjevi za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_skill_category
+msgid "Field Service Skill Category"
+msgstr "Kategorija vještina za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_skill_category_line
+msgid "Field Service Skill Category Line"
+msgstr "Stavka kategorije vještina za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_worker
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee__field_service_worker_ids
+msgid "Field Service Worker"
+msgstr "Radnik terenske usluge"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_report_cyllo_planning_report_field_service_request_form
+msgid "Field service request form report"
+msgstr "Izvješće obrasca zahtjeva za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_report_cyllo_field_service_report_field_service_request_form
+msgid "Field service request form report (legacy alias)"
+msgstr "Izvješće obrasca zahtjeva za terensku uslugu (zastarjeli alias)"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_report_cyllo_planning_report_field_service_request_xlsx
+msgid "Field service request report"
+msgstr "Izvješće zahtjeva za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_report_cyllo_field_service_report_field_service_request_xlsx
+msgid "Field service request report (legacy alias)"
+msgstr "Izvješće zahtjeva za terensku uslugu (zastarjeli alias)"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__field_service_request_id
+msgid "Field service request synced with this planning allocation"
+msgstr "Zahtjev za terensku uslugu sinkroniziran s ovim rasporedom planiranja"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category_line__skill_category_id
+msgid "Field service skill category"
+msgstr "Kategorija vještina za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__partner_ids
+msgid "Field to choose customer for report"
+msgstr "Polje za odabir kupca za izvješće"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__filter
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__group_by
+msgid "Field to choose filter of report"
+msgstr "Polje za odabir filtra izvješća"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__sale_order_ids
+msgid "Field to choose sale orders for report"
+msgstr "Polje za odabir prodajnih naloga za izvješće"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__from_date
+msgid "Field to choose start date of report"
+msgstr "Polje za odabir početnog datuma izvješća"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__to_date
+msgid "Field to end date filter of report"
+msgstr "Polje filtra završnog datuma izvješća"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__filter
+msgid "Filter"
+msgstr "Filtar"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__module_cyllo_field_service_fleet
+msgid "Fleet in Field Service"
+msgstr "Vozni park u terenskoj usluzi"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Folded by default"
+msgstr "Zadano sažeto"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_field_service
+msgid "Follow or view your field service requests"
+msgstr "Pratite ili pregledajte svoje zahtjeve za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_follower_ids
+msgid "Followers"
+msgstr "Pratitelji"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pratitelji (partneri)"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__activity_type_icon
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__activity_type_icon
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikona Font Awesome, npr. fa-tasks"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__start_datetime
+msgid "From"
+msgstr "Iz"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__from_date
+msgid "From Date"
+msgstr "Od datuma"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "GPS Coordinates"
+msgstr "GPS koordinate"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_location_mixin__location_latitude
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__location_latitude
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__location_latitude
+msgid "Geographic latitude of the customer service location."
+msgstr "Geografska širina lokacije usluge kupca."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_location_mixin__location_longitude
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__location_longitude
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__location_longitude
+msgid "Geographic longitude of the customer service location."
+msgstr "Geografska dužina lokacije usluge kupca."
+
+#. module: cyllo_planning
+#: model:res.groups,comment:cyllo_planning.group_planning_field_service
+msgid ""
+"Grants access to Field Service features inside Planning when enabled in "
+"Settings."
+msgstr "Omogućuje pristup značajkama terenske usluge unutar aplikacije Planiranje kada su omogućene u postavkama."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__group_by
+msgid "Group By"
+msgstr "Grupiraj prema"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "HTML"
+msgstr "HTML"
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.demo_product_hvac_maintenance_product_template
+msgid "HVAC Maintenance"
+msgstr "Održavanje sustava grijanja, ventilacije i klimatizacije"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__has_message
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__has_message
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__has_message
+msgid "Has Message"
+msgstr "Ima poruku"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__has_planning_services
+msgid "Has Planning Services"
+msgstr "Ima usluge planiranja"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__priority__c
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__priority__c
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "High"
+msgstr "Visoko"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_menu_fs_request
+msgid "Home"
+msgstr "Početna"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_template__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_field_service_report_field_service_request_form__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_field_service_report_field_service_request_xlsx__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_planning_report_field_service_request_form__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_planning_report_field_service_request_xlsx__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__id
+msgid "ID"
+msgstr "Iskaznica"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_exception_icon
+msgid "Icon"
+msgstr "Ikona"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikona koja označava iznimnu aktivnost."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_needaction
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_needaction
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Ako je označeno, nove poruke zahtijevaju vašu pozornost."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_has_error
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_has_error
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_has_error
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Ako je označeno, neke poruke imaju pogrešku pri isporuci."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__ready_to_invoice
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__ready_to_invoice
+msgid "If the request ready to invoice it will be true"
+msgstr "Vrijednost je istinita ako je zahtjev spreman za fakturiranje"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__in_progress
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__in_progress
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__in_progress
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "In Progress"
+msgstr "U tijeku"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Integer"
+msgstr "Cijeli broj"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Integrations"
+msgstr "Integracije"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__move_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__move_ids
+msgid "Invoices"
+msgstr "Računi"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_assigned
+msgid "Is Assigned"
+msgstr "Dodijeljeno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__is_field_service_enabled
+msgid "Is Field Service Enabled"
+msgstr "Terenska usluga omogućena"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_is_follower
+msgid "Is Follower"
+msgstr "Pratitelj"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_invoiced
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__is_invoiced
+msgid "Is Invoiced"
+msgstr "Fakturirano"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_manager
+msgid "Is Manager"
+msgstr "Voditelj"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_mark_as_done
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__is_mark_as_done
+msgid "Is Mark As Done"
+msgstr "Označeno kao dovršeno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_overdue
+msgid "Is Overdue"
+msgstr "Istekao rok"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__write_uid
+msgid "Last Updated by"
+msgstr "Zadnji put ažurirao"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__write_date
+msgid "Last Updated on"
+msgstr "Zadnji put ažurirano o"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__location_latitude
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__location_latitude
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__location_latitude
+msgid "Latitude"
+msgstr "Geografska širina"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid ""
+"Latitude must be between -90 and 90, and Longitude between -180 and 180."
+msgstr "Geografska širina mora biti između -90 i 90, a geografska dužina između -180 i 180."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Locating..."
+msgstr "Određivanje lokacije..."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__location
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__location
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__location
+msgid "Location"
+msgstr "Lokacija"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Location Not Found"
+msgstr "Lokacija nije pronađena"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__location_longitude
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__location_longitude
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__location_longitude
+msgid "Longitude"
+msgstr "Geografska dužina"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__priority__a
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__priority__a
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Low"
+msgstr "Nisko"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Many2many"
+msgstr "Many2many"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Many2one"
+msgstr "Many2one"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Mark As Done"
+msgstr "Označi kao dovršeno"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_master_data_categ
+msgid "Master Data"
+msgstr "Matični podaci"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__priority__b
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__priority__b
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Medium"
+msgstr "Srednje"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_has_error
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_has_error
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_has_error
+msgid "Message Delivery error"
+msgstr "Pogreška pri isporuci poruke"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_ids
+msgid "Messages"
+msgstr "Poruke"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Missing Skill Category"
+msgstr "Nedostaje kategorija vještina"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__mobile_number
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Mobile"
+msgstr "Mobilni telefon"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Monetary"
+msgstr "Novčani iznos"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Multiline Text"
+msgstr "Višeredni tekst"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Rok moje aktivnosti"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "My Location"
+msgstr "Moja lokacija"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_my_requests
+#: model:ir.ui.menu,name:cyllo_planning.menu_my_requests
+msgid "My Requests"
+msgstr "Moji zahtjevi"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "My Shifts"
+msgstr "Moje smjene"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "My requests"
+msgstr "Moji zahtjevi"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__name
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__name
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__name
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__name
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_form
+msgid "Name"
+msgstr "Ime"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Name of Worker"
+msgstr "Ime radnika"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__name
+msgid "Name of category"
+msgstr "Naziv kategorije"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category_line__product_id
+msgid "Name of checklist"
+msgstr "Naziv kontrolnog popisa"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__employee_id
+msgid "Name of employee"
+msgstr "Ime zaposlenika"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_worksheet_template__name
+msgid "Name of the worksheet template."
+msgstr "Naziv predloška radnog lista."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__navigation_url
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__navigation_url
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__navigation_url
+msgid "Navigation URL"
+msgstr "URL za navigaciju"
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.demo_product_network_setup_product_template
+msgid "Network Setup"
+msgstr "Postavljanje mreže"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "New"
+msgstr "Novo"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "New Property"
+msgstr "Novo svojstvo"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "New Quotation"
+msgstr "Nova ponuda"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Rok sljedeće aktivnosti"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_summary
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_summary
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sažetak sljedeće aktivnosti"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_type_id
+msgid "Next Activity Type"
+msgstr "Vrsta sljedeće aktivnosti"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "No Workers where assigned to perform this service"
+msgstr "Nijedan radnik nije dodijeljen za obavljanje ove usluge"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid "No matching location found. Try clicking directly on the map."
+msgstr "Nije pronađena odgovarajuća lokacija. Pokušajte kliknuti izravno na kartu."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__none
+msgid "None"
+msgstr "Ništa"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee__availability_status__not_available
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee_public__availability_status__not_available
+msgid "Not Available"
+msgstr "Nije dostupno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__name
+msgid "Number"
+msgstr "Broj"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Broj radnji"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_has_error_counter
+msgid "Number of errors"
+msgstr "Broj pogrešaka"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__num_invoices
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__num_invoices
+msgid "Number of invoices"
+msgstr "Broj računa"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__num_invoices
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__num_invoices
+msgid "Number of invoices of the request"
+msgstr "Broj računa za zahtjev"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Broj poruka koje zahtijevaju radnju"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Broj poruka s pogreškom pri isporuci"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid ""
+"Only the assigned employee or managers are allowed to start this shift."
+msgstr "Ovu smjenu mogu započeti samo dodijeljeni zaposlenik ili voditelji."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Only the workers or managers allowed to start the service"
+msgstr "Samo radnici ili voditelji mogu započeti uslugu"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Open Shifts"
+msgstr "Otvorene smjene"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Open by default"
+msgstr "Zadano otvoreno"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Other Information"
+msgstr "Ostale informacije"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_overdue_requests
+#: model:ir.ui.menu,name:cyllo_planning.menu_overdue_requests
+msgid "Overdue Requests"
+msgstr "Zahtjevi kojima je istekao rok"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__parent_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_search
+msgid "Parent Category"
+msgstr "Nadređena kategorija"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__parent_id
+msgid "Parent category"
+msgstr "Nadređena kategorija"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "Partner"
+msgstr "Partner"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_checklist__status__pending
+msgid "Pending"
+msgstr "Na čekanju"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Phone Number"
+msgstr "Telefonski broj"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid "Pick Customer Location"
+msgstr "Odaberi lokaciju kupca"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Pick location on map"
+msgstr "Odaberite lokaciju na karti"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Pick on Map"
+msgstr "Odaberi na karti"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Pick on map or enter address / site instructions..."
+msgstr "Odaberite na karti ili unesite adresu/upute za lokaciju..."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_order_form_inherit_cyllo_planning
+msgid "Plan"
+msgstr "Plan"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__plan_allocation_ids
+msgid "Planned Shifts"
+msgstr "Planirane smjene"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_cyllo_planning_root
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Planning"
+msgstr "Planiranje"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_planning_allocation
+#: model:ir.model,name:cyllo_planning.model_plan_allocation
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__allocation_id
+#: model:ir.ui.menu,name:cyllo_planning.menu_planning_allocation
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_calendar
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_gantt
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_tree
+msgid "Planning Allocation"
+msgstr "Raspodjela planiranja"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_allocation_type
+msgid "Planning Allocation Type"
+msgstr "Vrsta raspodjele planiranja"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/sale_order.py:0
+msgid "Planning Allocations"
+msgstr "Rasporedi planiranja"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_plan_role
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_role_form
+msgid "Planning Role"
+msgstr "Uloga planiranja"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_role_tree
+msgid "Planning Roles"
+msgstr "Uloge planiranja"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__allocation_id
+msgid "Planning Shift"
+msgstr "Smjena planiranja"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__description
+msgid "Planning allocation description"
+msgstr "Opis raspodjele planiranja"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__allocation_id
+msgid "Planning allocation linked to this field service request"
+msgstr "Raspored planiranja povezan s ovim zahtjevom za terensku uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__allocation_id
+msgid "Planning shift linked to this checklist"
+msgstr "Smjena planiranja povezana s ovim kontrolnim popisom"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__plan_allocation_count
+msgid "Plans"
+msgstr "Planovi"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Please Add Skill Category."
+msgstr "Dodajte kategoriju vještina."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Please add a customer address or coordinates before navigating."
+msgstr "Prije navigacije dodajte adresu kupca ili koordinate."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid "Please assign an employee before starting this shift."
+msgstr "Dodijelite zaposlenika prije početka ove smjene."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Please choose a deadline that is later than the assigned date."
+msgstr "Odaberite rok koji je nakon datuma dodjele."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/fieldServicePublicWidget.js:0
+msgid "Please complete the required steps."
+msgstr "Dovršite obvezne korake."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Please enter a location or select a customer with an address first."
+msgstr "Najprije unesite lokaciju ili odaberite kupca s adresom."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid "Please select a Customer before creating a quotation."
+msgstr "Odaberite kupca prije izrade ponude."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/product_template.py:0
+msgid "Please select a Role when 'Create plans for services' is enabled."
+msgstr "Odaberite ulogu kada je omogućena opcija 'Izradi planove za usluge'."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Please select the workers."
+msgstr "Odaberite radnike."
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.demo_product_plumbing_repair_product_template
+msgid "Plumbing Repair"
+msgstr "Popravak vodovodnih instalacija"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__access_url
+msgid "Portal Access URL"
+msgstr "URL pristupa portalu"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_report_form
+msgid "Print PDF"
+msgstr "Ispiši PDF"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_report_form
+msgid "Print Xlsx"
+msgstr "Ispiši XLSX"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__priority
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__priority
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__priority
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Priority"
+msgstr "Prioritet"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__priority
+msgid "Priority of the service request"
+msgstr "Prioritet zahtjeva za uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_product_template
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__product_id
+msgid "Product"
+msgstr "Proizvod"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__module_cyllo_field_service_project
+msgid "Project in Field Service"
+msgstr "Projekt u terenskoj usluzi"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Properties Definition"
+msgstr "Definicija svojstava"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Property %s"
+msgstr "Svojstvo %s"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/wizards/field_service_report.py:0
+msgid "Provide valid dates"
+msgstr "Unesite valjane datume"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Javni zaposlenik"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Quotation"
+msgstr "Ponuda"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__rating_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__rating_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__rating_ids
+msgid "Ratings"
+msgstr "Ocjene"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__ready_to_invoice
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__ready_to_invoice
+msgid "Ready To Invoice"
+msgstr "Spremno za fakturiranje"
+
+#. module: cyllo_planning
+#: model:mail.template,subject:cyllo_planning.mail_template_field_service_request_creation
+msgid "Reception of Field Service Request"
+msgstr "Zaprimanje zahtjeva za terensku uslugu"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Reminder"
+msgstr "Podsjetnik"
+
+#. module: cyllo_planning
+#: model:mail.template,subject:cyllo_planning.mail_template_field_service_request_deadline
+msgid "Reminder: Service Request Deadline Approaching"
+msgstr "Podsjetnik: približava se rok zahtjeva za uslugu"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_reporting_categ
+msgid "Reporting"
+msgstr "Izvještavanje"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Request -"
+msgstr "Zahtjev -"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__required
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__required
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Required"
+msgstr "Obvezno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__time_required
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__time_required
+msgid "Required Time"
+msgstr "Potrebno vrijeme"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee__availability_status__reserved
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee_public__availability_status__reserved
+msgid "Reserved"
+msgstr "Rezervirano"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Reset to Draft"
+msgstr "Vrati u nacrt"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Resolved"
+msgstr "Riješeno"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__resource_ids
+msgid "Resources"
+msgstr "Resursi"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_user_id
+msgid "Responsible User"
+msgstr "Odgovorni korisnik"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__role_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_product__plan_role_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_template__plan_role_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Role"
+msgstr "Uloga"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__role_employee_ids
+msgid "Role Employee"
+msgstr "Zaposlenik uloge"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_role__name
+msgid "Role name"
+msgstr "Naziv uloge"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_plan_role
+#: model:ir.ui.menu,name:cyllo_planning.menu_plan_role
+msgid "Roles"
+msgstr "Uloge"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "SIGNATURE"
+msgstr "POTPIS"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Pogreška pri isporuci SMS-a"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__sale_order_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_tree
+msgid "Sale Order"
+msgstr "Prodajni nalog"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__sale_order_id
+msgid "Sale Order Item"
+msgstr "Stavka prodajnog naloga"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__filter__sale_order_wise
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__sale_order_id
+msgid "Sale Order Wise"
+msgstr "Prema prodajnom nalogu"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_sale_order
+msgid "Sales Order"
+msgstr "Prodajni nalog"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__sale_line_id
+msgid "Sales Order Item"
+msgstr "Stavka prodajnog naloga"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__sale_line_id
+msgid "Sales Order line that generated this planning allocation."
+msgstr "Stavka prodajnog naloga koja je generirala ovaj raspored planiranja."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Save"
+msgstr "Spremi"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Save GPS coordinates to customer"
+msgstr "Spremi GPS koordinate kupcu"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Save to Customer"
+msgstr "Spremi kupcu"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Saved coordinates to %s."
+msgstr "Koordinate su spremljene za %s."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Search"
+msgstr "Pretraživanje"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_role_search
+msgid "Search Roles"
+msgstr "Pretraži uloge"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Search street, city, landmark, or paste coordinates..."
+msgstr "Pretražite ulicu, grad, znamenitost ili zalijepite koordinate..."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__access_token
+msgid "Security Token"
+msgstr "Sigurnosni token"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Select a customer first."
+msgstr "Najprije odaberite kupca."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Selected address or site instructions"
+msgstr "Odabrana adresa ili upute za lokaciju"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Selection"
+msgstr "Odabir"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__deadline_reminder
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Send a reminder a few days before the deadline."
+msgstr "Pošaljite podsjetnik nekoliko dana prije roka."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Send message"
+msgstr "Pošalji poruku"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Separator"
+msgstr "Razdjelnik"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__sequence
+msgid "Sequence"
+msgstr "Redoslijed"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__name
+msgid "Sequence number of current request"
+msgstr "Redni broj trenutačnog zahtjeva"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__service_checklist_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Service Checklist"
+msgstr "Kontrolni popis usluge"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__service_checklist_ids
+msgid "Service Checklists"
+msgstr "Kontrolni popisi usluge"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__service_cost
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__service_cost
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Service Cost"
+msgstr "Trošak usluge"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Service Description"
+msgstr "Opis usluge"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Service Information"
+msgstr "Informacije o usluzi"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__field_service_request_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__field_service_request_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__field_service_request_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_tree
+msgid "Service Request"
+msgstr "Zahtjev za uslugu"
+
+#. module: cyllo_planning
+#: model:ir.actions.server,name:cyllo_planning.ir_cron_field_service_reminder_ir_actions_server
+msgid "Service Request: Deadline Reminder"
+msgstr "Zahtjev za uslugu: podsjetnik na rok"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__confirmation_date
+msgid "Service Started On"
+msgstr "Usluga započeta"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Service Workers"
+msgstr "Radnici na usluzi"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__product_id
+msgid "Service product"
+msgstr "Uslužni proizvod"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__field_service_request_id
+msgid "Service request"
+msgstr "Zahtjev za uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_worker__field_service_request_id
+msgid "Service request checklist related"
+msgstr "Povezani kontrolni popis zahtjeva za uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__service_checklist_ids
+msgid "Service request checklists"
+msgstr "Kontrolni popisi zahtjeva za uslugu"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Set non-zero Latitude and Longitude before saving to the customer."
+msgstr "Prije spremanja kupcu postavite geografsku širinu i dužinu različitu od nule."
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_settings
+#: model:ir.ui.menu,name:cyllo_planning.menu_settings
+msgid "Settings"
+msgstr "Postavke"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Signature"
+msgstr "Potpis"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__skill_category_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "Skill Category"
+msgstr "Kategorija vještina"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__skill_category_id
+msgid "Skill Category wise"
+msgstr "Prema kategoriji vještina"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__skill_category_id
+msgid "Skill categories to represent skills needed to complete the request "
+msgstr "Kategorije vještina koje predstavljaju vještine potrebne za dovršetak zahtjeva"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__hr_skill_ids
+msgid "Skill required to complete the task"
+msgstr "Vještina potrebna za dovršetak zadatka"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_skills
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__skill_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__hr_skill_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__hr_skill_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__hr_skill_ids
+#: model:ir.ui.menu,name:cyllo_planning.menu_skills
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_search
+msgid "Skills"
+msgstr "Vještine"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__hr_skill_ids
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__hr_skill_ids
+msgid "Skills in the category"
+msgstr "Vještine u kategoriji"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__skill_ids
+msgid "Skills the employee mastered"
+msgstr "Vještine kojima zaposlenik vlada"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "Sl.no"
+msgstr "R. br."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__state
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Stage"
+msgstr "Faza"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Start"
+msgstr "Započni"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Start Service"
+msgstr "Započni uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__state
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__state
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "State"
+msgstr "Status"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__filter__state_wise
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__state
+msgid "State wise"
+msgstr "Prema statusu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__status
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Status"
+msgstr "Status"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__activity_state
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__activity_state
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__state
+msgid "Status of current request"
+msgstr "Status trenutačnog zahtjeva"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__status
+msgid "Status represent the task completed or not"
+msgstr "Status označava je li zadatak dovršen"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Submit"
+msgstr "Pošalji"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid ""
+"Submit your field\n"
+"                        service requests through our portal for prompt and\n"
+"                        efficient assistance.<br/>Our\n"
+"                        team will review your request and respond swiftly to\n"
+"                        ensure your service needs are met."
+msgstr ""
+"Submit your field\n"
+"                        service requests through our portal for prompt and\n"
+"                        efficient assistance.<br/>Our\n"
+"                        team will review your request and respond swiftly to\n"
+"                        ensure your service needs are met."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__submit
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__submit
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__submit
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Submitted"
+msgstr "Poslano"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__submit_date
+msgid "Submitted Date"
+msgstr "Datum slanja"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Suggest Employees"
+msgstr "Predloži zaposlenike"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__service_employee_suggestion_ids
+msgid "Suggestion of employees"
+msgstr "Prijedlog zaposlenika"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Tags"
+msgstr "Oznake"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__service_checklist_ids
+msgid "Tasks to complete the request"
+msgstr "Zadaci za dovršetak zahtjeva"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__worksheet_template_id
+msgid "Template defining custom instructions and fields for technicians."
+msgstr "Predložak koji definira prilagođene upute i polja za tehničare."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__worksheet_template_id
+msgid ""
+"Template defining custom instructions and fields for this field service "
+"request."
+msgstr "Predložak koji definira prilagođene upute i polja za ovaj zahtjev za terensku uslugu."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Text"
+msgstr "Tekst"
+
+#. module: cyllo_planning
+#: model:ir.model.constraint,message:cyllo_planning.constraint_field_service_request_check_date_assigned
+msgid "The Deadline date cannot be earlier than the Assigning date."
+msgstr "Datum roka ne može biti prije datuma dodjele."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "The linked Sale Order (%s) is already invoiced for this service."
+msgstr "Povezani prodajni nalog (%s) već je fakturiran za ovu uslugu."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__partner_id
+msgid "The name of the customer who is making the request."
+msgstr "Ime kupca koji podnosi zahtjev."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "There are no employees who possess this skill"
+msgstr "Nema zaposlenika koji posjeduju ovu vještinu"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid "There are still pending checklist items that require completion"
+msgstr "Još postoje stavke kontrolnog popisa na čekanju koje treba dovršiti"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_category
+msgid "These categories are used while creating field service request."
+msgstr "Ove se kategorije koriste pri izradi zahtjeva za terensku uslugu."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "This service request has already been invoiced."
+msgstr "Ovaj zahtjev za uslugu već je fakturiran."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__time_required
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category_line__time_required
+msgid "Time required to complete the task"
+msgstr "Vrijeme potrebno za dovršetak zadatka"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__end_datetime
+msgid "To"
+msgstr "Do"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__to_date
+msgid "To Date"
+msgstr "Do datuma"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_checklist.py:0
+msgid "To mark job as done, assign workers and start service"
+msgstr "Da biste označili posao dovršenim, dodijelite radnike i započnite uslugu"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_sale_order__has_planning_services
+msgid ""
+"True when at least one order line uses a Service product configured for "
+"planning."
+msgstr "Točno kada barem jedna stavka naloga koristi uslužni proizvod konfiguriran za planiranje."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Vrsta iznimne aktivnosti na zapisu."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Type to find a customer..."
+msgstr "Upišite za pronalazak kupca..."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid ""
+"Unable to access current GPS location. Please allow location permission or "
+"click on the map."
+msgstr "Nije moguće pristupiti trenutačnoj GPS lokaciji. Dopustite pristup lokaciji ili kliknite na kartu."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "Unassigned"
+msgstr "Nedodijeljeno"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Unchecked"
+msgstr "Nije označeno"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_planning_allocation
+msgid ""
+"Use Planning Allocations to schedule shifts and manage field service tasks."
+msgstr "Koristite rasporede planiranja za raspoređivanje smjena i upravljanje zadacima terenske usluge."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_allocation_type
+msgid "Use these created Allocation Type while raising Service requests."
+msgstr "Koristite izrađene vrste rasporeda prilikom podnošenja zahtjeva za uslugu."
+"Upotrijebite ove stvorene vrste raspodjele tijekom podizanja zahtjeva za "
+"uslugu."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__user_id
+#: model:res.groups,name:cyllo_planning.group_cyllo_field_service_user
+msgid "User"
+msgstr "Korisnik"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/fieldServicePublicWidget.js:0
+msgid "User Error"
+msgstr "Korisnička pogreška"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_field_service_table
+msgid "User:"
+msgstr "Korisnik:"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__priority__d
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__priority__d
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Very High"
+msgstr "Vrlo visoko"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "View Details"
+msgstr "Prikaži pojedinosti"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__website_message_ids
+msgid "Website Messages"
+msgstr "Poruke s web-stranice"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__website_message_ids
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__website_message_ids
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__website_message_ids
+msgid "Website communication history"
+msgstr "Povijest komunikacije na web-stranici"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_product_product__create_plan
+#: model:ir.model.fields,help:cyllo_planning.field_product_template__create_plan
+msgid ""
+"When enabled on a Service product, confirming a Sales Order automatically "
+"creates unassigned shifts (and synced Field Service requests) for this line."
+msgstr "When enabled on a Service product, confirming a Sales Order automatically creates unassigned shifts (and synced Field Service requests) for this line."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__employee_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Worker"
+msgstr "Radnik"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__field_service_worker_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Workers"
+msgstr "Radnici"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__field_service_worker_ids
+msgid "Workers selected for the task"
+msgstr "Radnici selected for the task"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Worksheet"
+msgstr "Radni list"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__worksheet_properties_definition
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_form
+msgid "Worksheet Fields"
+msgstr "Polja radnog lista"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__worksheet_properties
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__worksheet_properties
+msgid "Worksheet Properties"
+msgstr "Svojstva radnog lista"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_worksheet_template
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__worksheet_template_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__worksheet_template_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_form
+msgid "Worksheet Template"
+msgstr "Predložak radnog lista"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_worksheet_template
+#: model:ir.ui.menu,name:cyllo_planning.menu_worksheet_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_list
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_search
+msgid "Worksheet Templates"
+msgstr "Predlošci radnog lista"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_all_requests
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_my_requests
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_overdue_requests
+msgid "You can create/view Service Request from here."
+msgstr "Ovdje možete izraditi/pregledati zahtjeve za uslugu."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_customers
+msgid "You can create/view customers from here."
+msgstr "Ovdje možete izraditi/pregledati kupce."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_skills
+msgid "You can create/view skills from here."
+msgstr "Ovdje možete izraditi/pregledati vještine."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "You can delete requests in draft state only."
+msgstr "Možete izbrisati samo zahtjeve u statusu nacrta."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_role_form
+msgid "e.g. Field Technician"
+msgstr "npr. Terenski tehničar"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_form
+msgid "e.g. HVAC Installation Inspection"
+msgstr "npr. Pregled instalacije sustava grijanja, ventilacije i klimatizacije"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_allocation_type_form
+msgid "e.g. Problem Solver"
+msgstr "npr.Rješavanje problema"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__state
+msgid "field to specify state of report"
+msgstr "polje za određivanje statusa izvješća"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/sale_order.py:0
+msgid "id"
+msgstr "ID"

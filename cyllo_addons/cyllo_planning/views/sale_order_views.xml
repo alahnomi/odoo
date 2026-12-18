@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_cyllo_planning" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.cyllo.planning</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <button name="action_view_invoice" position="before">
+                <field name="has_planning_services" invisible="1"/>
+                <button name="action_view_plan_allocations"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="event_available"
+                        invisible="state != 'sale' or (not has_planning_services and plan_allocation_count == 0)">
+                    <field name="plan_allocation_count" widget="statinfo" string="Plan"/>
+                </button>
+            </button>
+        </field>
+    </record>
+</odoo>

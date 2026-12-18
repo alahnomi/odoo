@@ -217,16 +217,24 @@ export class GanttRenderer extends Component {
             this.relatedRecords = [];
             return;
         }
-        const imageFields = await this.orm.search("ir.model.fields", [
-            ["name", "=", "image_128"],
-            ["model_id.model", "=", this.relatedModel],
-        ]);
-        const fields = ["name", ...(imageFields.length ? ["image_128"] : [])];
+        // fields_get is readable by every user (ir.model.fields is not)
+        const fieldsInfo = await this.orm.call(
+            this.relatedModel,
+            "fields_get",
+            [["image_128"]],
+            { attributes: ["type"] }
+        );
+        // Binary fields are no longer returned as base64 by searchRead, so
+        // build an image URL instead (write_date busts the browser cache).
+        const hasImage = Boolean(fieldsInfo.image_128);
+        const fields = ["name", ...(hasImage ? ["write_date"] : [])];
         const result = await this.orm.searchRead(this.relatedModel, [], fields);
-        this.relatedRecords = result.map(({ name, id, image_128 }) => ({
+        this.relatedRecords = result.map(({ name, id, write_date }) => ({
             id,
             name,
-            image: image_128 || null,
+            image: hasImage
+                ? `/web/image/${this.relatedModel}/${id}/image_128?unique=${encodeURIComponent(write_date || "")}`
+                : null,
         }));
     }
 
@@ -617,6 +625,12 @@ export class GanttRenderer extends Component {
                 };
             }
         }
+        if (group && !group.image) {
+            // groups built from task values carry no image: reuse the one
+            // loaded for the related record
+            group.image =
+                this.relatedRecords.find((item) => item.id === group.id)?.image ?? null;
+        }
         if (!group) {
             return;
         }
@@ -813,10 +827,10 @@ export class GanttRenderer extends Component {
         const newDomain = [];
         for (const item of domain || []) {
             if (Array.isArray(item)) {
-                if (
-                    item[0] !== this.defaultGroup &&
-                    !(newDomain.at(-1) === "|" || newDomain.at(-2) === "|")
-                ) {
+                if (item[0] !== this.defaultGroup) {
+                    // a condition on something else than the grouped record
+                    // (e.g. the state): it cannot be applied on the related
+                    // model, and dropping it would leave a dangling "|"/"&"
                     return false;
                 }
                 if (item[0] === this.defaultGroup) {

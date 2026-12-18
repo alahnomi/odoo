@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_plan_allocation_user,access.plan.allocation.user,plan.allocation,hr.group_hr_user,r,
+access_plan_allocation_manager,access.plan.allocation.manager,plan.allocation,hr.group_hr_manager,crud,
+access_allocation_type_user,access.allocation.type.user,allocation.type,hr.group_hr_user,r,
+access_allocation_type_manager,access.allocation.type.manager,allocation.type,hr.group_hr_manager,crud,
+access_plan_role_user,access.plan.role.user,plan.role,hr.group_hr_user,r,
+access_plan_role_manager,access.plan.role.manager,plan.role,hr.group_hr_manager,crud,
+rule_allocation_type_multi_company,Allocation Type multi company,allocation.type,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_plan_role_multi_company,Plan Role multi company,plan.role,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_plan_allocation_multi_company,Plan Allocation multi company,plan.allocation,,crud,"[('company_id', 'in', company_ids + [False])]"

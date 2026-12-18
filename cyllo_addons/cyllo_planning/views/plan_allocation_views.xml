@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree view for plan allocation -->
+    <record id="view_plan_allocation_tree" model="ir.ui.view">
+        <field name="name">view.plan.allocation.tree</field>
+        <field name="model">plan.allocation</field>
+        <field name="arch" type="xml">
+            <list string="Planning Allocation" multi_edit="1">
+                <field name="name" optional="show"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="duration" widget="float_time"/>
+                <field name="role_id" optional="show"/>
+                <field name="employee_id"/>
+                <field name="allocation_type_id" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state in ('assigned', 'in_progress')"
+                       decoration-success="state in ('submit', 'completed')"
+                       decoration-danger="state == 'cancel'"/>
+                <field name="user_id" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view for plan allocation -->
+    <record id="view_plan_allocation_form" model="ir.ui.view">
+        <field name="name">view.plan.allocation.form</field>
+        <field name="model">plan.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Planning Allocation">
+                <header>
+                    <button name="action_start" string="Start"
+                            type="object" class="oe_highlight"
+                            invisible="not id or state not in ('draft', 'submit', 'assigned')"/>
+                    <button name="action_complete" string="Complete"
+                            type="object" class="oe_highlight"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_draft" string="Reset to Draft"
+                            type="object"
+                            invisible="state not in ('submit', 'cancel')"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object"
+                            invisible="not id or state not in ('draft', 'submit', 'assigned', 'in_progress')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submit,assigned,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order"
+                                type="object" class="oe_stat_button"
+                                icon="article"
+                                invisible="not sale_order_id">
+                            <span>Sale Order</span>
+                        </button>
+                    </div>
+                    <div class="oe_title oe_inline">
+                        <h1>
+                            <group>
+                                <field name="start_datetime"/>
+                                <field name="end_datetime"/>
+                            </group>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="allocation_info" string="Allocation Information">
+                            <field name="name" invisible="1"/>
+                            <field name="role_employee_ids" invisible="1"/>
+                            <field name="role_id"
+                                   domain="[('resource_ids', 'in', [employee_id])] if employee_id else []"/>
+                            <field name="employee_id" domain="[('id', 'in', role_employee_ids)]"
+                                   placeholder="Assign an employee..." required="1"/>
+                            <field name="duration" widget="float_time" readonly="1"/>
+                            <field name="allocation_type_id"/>
+                            <field name="sale_order_id" invisible="not sale_order_id"/>
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="description" string="Description">
+                            <field name="description" placeholder="Add details..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban view for plan allocation -->
+    <record id="view_plan_allocation_kanban" model="ir.ui.view">
+        <field name="name">view.plan.allocation.kanban</field>
+        <field name="model">plan.allocation</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="employee_id"/>
+                <field name="role_id"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <templates>
+                    <t t-name="menu">
+                        <t t-if="widget.editable">
+                            <a role="menuitem" type="edit" class="dropdown-item">Edit</a>
+                        </t>
+                        <t t-if="widget.deletable">
+                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                        </t>
+                    </t>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div t-if="record.role_id.raw_value">
+                                        <field name="role_id"/>
+                                    </div>
+                                    <div>
+                                        <field name="start_datetime"/> - <field name="end_datetime"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Calendar view for plan allocation -->
+    <record id="view_plan_allocation_calendar" model="ir.ui.view">
+        <field name="name">view.plan.allocation.calendar</field>
+        <field name="model">plan.allocation</field>
+        <field name="arch" type="xml">
+            <calendar string="Planning Allocation"
+                      form_view_id="%(cyllo_planning.view_plan_allocation_form)d"
+                      event_open_popup="true"
+                      date_start="start_datetime"
+                      date_stop="end_datetime"
+                      quick_create="0"
+                      color="color"
+                      mode="week">
+                <field name="name"/>
+                <field name="employee_id" filters="1"/>
+                <field name="role_id" filters="1"/>
+                <field name="user_id" filters="1"/>
+                <field name="allocation_type_id" filters="1"/>
+                <field name="state" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Gantt view for plan allocation -->
+    <record id="view_plan_allocation_gantt" model="ir.ui.view">
+        <field name="name">view.plan.allocation.gantt</field>
+        <field name="model">plan.allocation</field>
+        <field name="arch" type="xml">
+            <gantt string="Planning Allocation"
+                   js_class="planning_gantt"
+                   start_date="start_datetime"
+                   end_date="end_datetime"
+                   color="color"
+                   show_all="True"
+                   group_by="employee_id">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="color"/>
+                <field name="employee_id"/>
+                <field name="role_id"/>
+                <field name="state"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- Search view for plan allocation -->
+    <record id="view_plan_allocation_search" model="ir.ui.view">
+        <field name="name">view.plan.allocation.search</field>
+        <field name="model">plan.allocation</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <field name="name"/>
+                <field name="employee_id" filter_domain="[('employee_id','ilike',self)]" string="Employee"/>
+                <field name="role_id" filter_domain="[('role_id','ilike',self)]" string="Role"/>
+                <field name="allocation_type_id" filter_domain="[('allocation_type_id','ilike',self)]"
+                       string="Allocation type"/>
+                <filter string="My Shifts" name="my_shifts"
+                        domain="[('employee_id.user_id', '=', uid)]"/>
+                <filter string="Open Shifts" name="open_shifts"
+                        domain="[('employee_id', '=', False)]"/>
+                <filter string="In Progress" name="in_progress"
+                        domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Completed" name="completed"
+                        domain="[('state', '=', 'completed')]"/>
+                <group>
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Role" name="group_role" context="{'group_by': 'role_id'}"/>
+                    <filter string="Stage" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action view for plan allocation -->
+    <record id="action_view_planning_allocation" model="ir.actions.act_window">
+        <field name="name">Planning Allocation</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">plan.allocation</field>
+        <field name="view_mode">gantt,calendar,kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your Planning Allocation
+            </p>
+            <p>
+                Use Planning Allocations to schedule shifts and manage resources.
+            </p>
+        </field>
+    </record>
+
+    <!-- Root menu for Planning -->
+    <menuitem id="menu_cyllo_planning_root" name="Planning"
+              web_icon="cyllo_planning,static/description/cyllo_planning.svg"
+              sequence="3"/>
+    <!-- Menu for plan allocation -->
+    <menuitem id="menu_planning_allocation" name="Planning Allocation"
+              parent="cyllo_planning.menu_cyllo_planning_root"
+              action="action_view_planning_allocation"
+              sequence="1"/>
+</odoo>

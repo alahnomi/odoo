@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Planning configuration settings -->
+    <record id="view_res_config_settings_form" model="ir.ui.view">
+        <field name="name">view.res.config.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="70"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Planning" string="Planning"
+                     name="cyllo_planning"
+                     logo="/cyllo_planning/static/description/planning.svg"
+                     groups="hr.group_hr_manager">
+                    <block title="Field Service"
+                           name="cyllo_planning_field_service_features">
+                        <setting id="planning_field_service_enable"
+                                 help="Install Field Service to enable service requests, customers, checklists, worksheets, and integrations inside Planning."
+                                 title="Enable Field Service features inside Planning.">
+                            <field name="module_cyllo_field_service"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_view_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'cyllo_planning', 'bin_size': False}</field>
+    </record>
+</odoo>

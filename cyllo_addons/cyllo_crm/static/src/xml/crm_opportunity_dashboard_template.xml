@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template for rendering the crm opportunity dashboard. -->
+<templates>
+    <t t-name="cyllo_crm.crm_Opportunity_dashboard" owl="1">
+        <!-- Dashboard -->
+        <div class="o_stock_move_dashboard container-fluid py-3 border-bottom bg-white"
+             t-att-class="{'d-none': !state.isDashboardVisible}">
+
+            <!-- Row 1: Opportunities -->
+            <div class="d-flex align-items-stretch mb-2">
+                <div class="d-flex flex-grow-1 gap-1">
+                    <a href="#" class="cy-crm-dash-btn btn btn-primary"
+                                   t-on-click="(ev) => this.setSearchContext(ev, 'total_opportunities')" filter_name="reset_filter">
+                        <div class="cy-crm-dash-count" t-out="crmOpportunityData['total_opportunities']"/>
+                        <div class="cy-crm-dash-label">All Opportunities</div>
+                                </a>
+                    <a href="#" class="cy-crm-dash-btn btn btn-primary"
+                                   t-on-click="(ev) => this.setSearchContext(ev, 'idle')" filter_name="activities_idle">
+                        <div class="cy-crm-dash-count" t-out="crmOpportunityData['idle']"/>
+                        <div class="cy-crm-dash-label">Idle Opportunities</div>
+                                </a>
+                    <a href="#" class="cy-crm-dash-btn btn btn-primary"
+                                   t-on-click="(ev) => this.setSearchContext(ev, 'no_activity')" filter_name="no_activity">
+                        <div class="cy-crm-dash-count" t-out="crmOpportunityData['no_activity']"/>
+                        <div class="cy-crm-dash-label">No Activity</div>
+                                </a>
+                    <a href="#" class="cy-crm-dash-btn btn btn-primary"
+                                   t-on-click="(ev) => this.setSearchContext(ev, 'overdue')" filter_name="activities_overdue">
+                        <div class="cy-crm-dash-count" t-out="crmOpportunityData['overdue']"/>
+                        <div class="cy-crm-dash-label">Overdue</div>
+                                </a>
+                    <a href="#" class="cy-crm-dash-btn btn btn-primary"
+                                   t-on-click="(ev) => this.setSearchContext(ev, 'due_today')" filter_name="activities_today">
+                        <div class="cy-crm-dash-count" t-out="crmOpportunityData['due_today']"/>
+                        <div class="cy-crm-dash-label">Due Today</div>
+                                </a>
+                    <a href="#" class="cy-crm-dash-btn btn btn-primary"
+                                   t-on-click="(ev) => this.setSearchContext(ev, 'activity_today')" filter_name="activities_upcoming_all">
+                        <div class="cy-crm-dash-count" t-out="crmOpportunityData['activity_today']"/>
+                        <div class="cy-crm-dash-label">Ongoing Activities</div>
+                                </a>
+                            </div>
+                        </div>
+        </div>
+    </t>
+</templates>

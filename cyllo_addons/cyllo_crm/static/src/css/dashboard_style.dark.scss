@@ -1,0 +1,254 @@
+/* CRM dashboard — dark theme.
+   Loaded only through cyllo_web.assets_backend_dark, after the light
+   dashboard_style.scss, so these values win the cascade. */
+:root {
+    --cy-page-bg: #0c0d09;
+    --cy-page-bg-sample: #0c0d09;
+    --cy-sample-card-bg: #1c1e17;
+    /* Same overlays as the light theme, tinted with the dark page bg: with a
+       light fill the (light) no-content text would sit on a white wash. */
+    --cy-nocontent-bg: rgba(12, 13, 9, 0.82);
+    --cy-export-blocker-bg: rgba(12, 13, 9, 0.65);
+
+    --cy-bg: #11120e;
+    --cy-card-bg: #11120e;
+    --cy-card-border: #2c2e26;
+    --cy-border-hover: #3a3d32;
+    --cy-card-shadow: rgba(0, 0, 0, 0.35);
+    --cy-card-shadow-hover: rgba(0, 0, 0, 0.5);
+
+    --cy-chart-track: #1c1e17;
+    --cy-pipeline-track: #1c1e17;
+
+    --cy-text: #e8eaed;
+    --cy-muted: #9aa0ab;
+    --cy-tick: #9aa0ab;
+    --cy-tick-lead: #d3c91f;
+    --cy-legend-text: #c9cdd4;
+
+    /* Keep the olive brand, brightened where it is used as text/line. */
+    --cy-cyllo: #9ea700;
+    --cy-cyllo-hover: #8c9400;
+    --cy-accent: #c3cc1a;
+    --cy-accent-deep: #d7e06a;
+    --cy-accent-darker: #dce58a;
+    --cy-accent-light: #b9c94f;
+    --cy-accent-pale: #7d8a23;
+    --cy-accent-soft: #24261b;
+    --cy-accent-fill: rgba(195, 204, 26, 0.18);
+
+    --cy-line-muted: #6f7565;
+    --cy-line-dark: #c3cc1a;
+    --cy-line-lead: #e0d84a;
+    --cy-gray-soft: #8f95a1;
+    --cy-gray-light: #b6bbc4;
+
+    --cy-grid-line: #2c2e26;
+
+    --cy-positive: #7fc25a;
+    --cy-positive-soft: rgba(127, 194, 90, 0.14);
+    --cy-negative: #ff8f8f;
+    --cy-negative-soft: rgba(255, 107, 107, 0.14);
+
+    --cy-row: #171a12;
+    --cy-row-hover: #24261b;
+    --cy-rank-pill-bg: #2a2e1c;
+}
+
+.cy_crm_dashboard.sample-data-mode .metric-card,
+.cy_crm_dashboard.sample-data-mode .chart-card,
+.cy_crm_dashboard.sample-data-mode .activities-card,
+.cy_crm_dashboard.sample-data-mode .performers-card,
+.cy_crm_dashboard.sample-data-mode .notifications-section,
+.cy_crm_dashboard.sample-data-mode .actions-card {
+    border-color: var(--cy-card-border);
+}
+
+/* Header */
+.cy_crm_dashboard .dashboard-title {
+    color: var(--cy-text);
+}
+
+.cy_crm_dashboard .dashboard-subtitle {
+    color: var(--cy-muted);
+}
+
+/* Actions card */
+.cy_crm_dashboard .actions-card {
+    background: var(--cy-card-bg);
+    border-color: var(--cy-card-border);
+}
+
+/* Filters */
+.cy_crm_dashboard .filters-header {
+    border-color: var(--cy-card-border);
+    background: linear-gradient(135deg, var(--cy-card-bg) 0%, var(--cy-page-bg) 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.cy_crm_dashboard .filters-title {
+    color: var(--cy-text);
+}
+
+.cy_crm_dashboard .filters-content,
+.cy_crm_dashboard .cy-dropdown-menu {
+    background: var(--cy-card-bg);
+    border-color: var(--cy-card-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.cy_crm_dashboard .filters-content .form-select,
+.cy_crm_dashboard .filters-content .form-control {
+    color: var(--cy-text);
+    background-color: var(--cy-card-bg);
+    border-color: var(--cy-card-border);
+}
+
+.cy_crm_dashboard .filters-content .form-select:hover,
+.cy_crm_dashboard .filters-content .form-control:hover {
+    background-color: var(--cy-card-bg);
+    border-color: var(--cy-accent);
+}
+
+.cy_crm_dashboard .filters-content .form-select:focus,
+.cy_crm_dashboard .filters-content .form-control:focus {
+    color: var(--cy-text);
+    border-color: var(--cy-accent);
+    box-shadow: 0 0 0 3px rgba(195, 204, 26, 0.2);
+}
+
+.cy_crm_dashboard .filters-content .custom-date-section {
+    background: var(--cy-card-bg);
+    border-color: var(--cy-card-border);
+}
+
+.cy_crm_dashboard .date-label {
+    color: var(--cy-muted);
+}
+
+.cy_crm_dashboard .date-input {
+    background-color: var(--cy-card-bg);
+    border-color: var(--cy-border-hover);
+    color: var(--cy-text);
+}
+
+.cy_crm_dashboard .date-input:focus {
+    border-color: var(--cy-accent);
+    box-shadow: 0 0 0 3px rgba(195, 204, 26, 0.2);
+}
+
+.cy_crm_dashboard .date-separator {
+    color: var(--cy-muted);
+}
+
+.cy_crm_dashboard .filter-tag:hover {
+    background: var(--cy-border-hover);
+}
+
+.cy_crm_dashboard .tag-remove:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.cy_crm_dashboard .filters-content .cy-filter-clear {
+    color: #ff8f8f;
+}
+
+.cy_crm_dashboard .filters-content .cy-filter-clear:hover,
+.cy_crm_dashboard .filters-content .cy-filter-clear:focus {
+    color: #ffb3b3;
+}
+
+.cy_crm_dashboard .filters-content .cy-filter-apply {
+    color: var(--cy-accent);
+}
+
+.cy_crm_dashboard .filters-content .cy-filter-apply:hover,
+.cy_crm_dashboard .filters-content .cy-filter-apply:focus {
+    color: var(--cy-accent-deep);
+}
+
+/* Legacy notifications block */
+.cy_crm_dashboard .notifications-section {
+    background-color: var(--cy-card-bg);
+    border-color: var(--cy-card-border);
+}
+
+.cy_crm_dashboard .notifications-title {
+    color: var(--cy-text);
+}
+
+.cy_crm_dashboard .notification-item {
+    border-color: var(--cy-card-border);
+}
+
+.cy_crm_dashboard .notification-item:hover {
+    background-color: var(--cy-row-hover);
+    border-left-color: var(--cy-accent);
+}
+
+.cy_crm_dashboard .notification-icon {
+    color: var(--cy-muted);
+    background: var(--cy-card-border);
+}
+
+.cy_crm_dashboard .notification-title {
+    color: var(--cy-text);
+}
+
+.cy_crm_dashboard .notification-meta {
+    color: var(--cy-muted);
+}
+
+.cy_crm_dashboard .notification-body {
+    color: var(--cy-legend-text);
+}
+
+.cy_crm_dashboard .notification-action-btn {
+    background-color: var(--cy-card-bg);
+    border-color: var(--cy-border-hover);
+    color: var(--cy-text);
+}
+
+.cy_crm_dashboard .notification-action-btn:hover {
+    background-color: var(--cy-accent);
+    border-color: var(--cy-accent);
+    color: var(--cy-page-bg);
+}
+
+/* Notification buttons */
+.cy_crm_dashboard .btn-mark-read,
+.cy_crm_dashboard .btn-refresh,
+.cy_crm_dashboard .btn-mark-all-read {
+    background-color: var(--cy-card-bg);
+    border-color: var(--cy-card-border);
+    color: var(--cy-text);
+}
+
+.cy_crm_dashboard .btn-mark-read:hover,
+.cy_crm_dashboard .btn-refresh:hover,
+.cy_crm_dashboard .btn-mark-all-read:hover {
+    background-color: var(--cy-row-hover);
+    border-color: var(--cy-border-hover);
+}
+
+.cy_crm_dashboard .btn-dismiss {
+    background-color: var(--cy-card-bg);
+    border-color: rgba(255, 107, 107, 0.35);
+    color: var(--cy-negative);
+}
+
+.cy_crm_dashboard .btn-dismiss:hover {
+    background-color: rgba(255, 107, 107, 0.18);
+    border-color: var(--cy-negative);
+    color: var(--cy-negative);
+}
+
+.cy_crm_dashboard .notification-unread-indicator {
+    background-color: var(--cy-gray-soft);
+}
+
+/* Updates / notifications card (current markup) */
+.cy_crm_dashboard .cy-updates-card .notification-icon-chip {
+    background: var(--cy-card-border);
+    color: var(--cy-line-lead);
+}

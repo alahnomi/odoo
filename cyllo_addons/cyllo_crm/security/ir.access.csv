@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_crm_compare_fields,access_crm_compare_fields,crm.compare.fields,base.group_user,crud,
+access_crm_compare_record,access_crm_compare_record,crm.compare.record,base.group_user,crud,
+access_dissimilar_fields,access_dissimilar_fields,dissimilar.fields,base.group_user,crud,
+access_crm_lead_notification,access_crm_lead_notification,crm.lead.notification,base.group_user,crud,
+access_crm_subscription_report,access_crm_subscription_report,crm.subscription.report,base.group_user,crud,
+access_crm_stage_exit_criteria,access_crm_stage_exit_criteria,crm.stage.exit.criteria,base.group_user,crud,
+access_crm_stage_exit_criteria_line,access_crm_stage_exit_criteria_line,crm.stage.exit.criteria.line,base.group_user,crud,
+access_crm_stage_activity,access_crm_stage_activity,crm.stage.activity,base.group_user,crud,

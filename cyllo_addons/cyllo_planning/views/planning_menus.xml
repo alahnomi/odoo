@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Configuration Menu under Planning -->
+    <menuitem id="menu_configuration_categ" name="Configuration"
+              parent="cyllo_planning.menu_cyllo_planning_root"
+              sequence="6"/>
+    <!-- Menu to display Settings -->
+    <menuitem id="menu_settings" name="Settings"
+              parent="cyllo_planning.menu_configuration_categ"
+              action="action_view_settings"
+              groups="hr.group_hr_manager"
+              sequence="0"/>
+    <!-- Menu to display Roles -->
+    <menuitem id="menu_plan_role" name="Roles"
+              parent="cyllo_planning.menu_configuration_categ"
+              action="action_view_plan_role"
+              sequence="1"/>
+</odoo>

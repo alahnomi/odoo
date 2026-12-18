@@ -1,0 +1,8 @@
+.o_form_project_tasks {
+    .o_form_sheet:has(.o_widget_web_ribbon) {
+        // Keep the priority stars and the status button clear of the corner ribbon
+        .o_state_container {
+            margin-right: 8rem;
+        }
+    }
+}

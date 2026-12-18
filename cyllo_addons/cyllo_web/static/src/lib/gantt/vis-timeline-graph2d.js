@@ -34765,7 +34765,7 @@
                 } else {
                     content = data && data.content;
                 }
-                const imageURL = data && data.image ? 'data:image/jpeg;base64,' + data.image : `https://ui-avatars.com/api/?name=${content}&background=random`
+                const imageURL = data && data.image ? (/^(\/|https?:|data:)/.test(data.image) ? data.image : 'data:image/jpeg;base64,' + data.image) : `https://ui-avatars.com/api/?name=${content}&background=random`
                 if (data) {
                     if (content instanceof Element) {
                         while (this.dom.inner.firstChild) {

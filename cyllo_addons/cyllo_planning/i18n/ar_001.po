@@ -1,0 +1,3384 @@
+# Translation of Cyllo Server.
+# This file contains the translation of the following modules:
+# 	* cyllo_planning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cyllo Server 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 10:34+0000\n"
+"PO-Revision-Date: 2026-12-09 10:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/product_template.py:0
+msgid ""
+"'Create plans for services' can only be enabled when Product Type is "
+"Service."
+msgstr ""
+"لا يمكن تفعيل 'إنشاء خطط للخدمات' إلا عندما يكون نوع المنتج خدمة."
+
+#. module: cyllo_planning
+#: model:ir.actions.report,print_report_name:cyllo_planning.report_field_service_form_print_pdf
+#: model:ir.actions.report,print_report_name:cyllo_planning.report_field_service_request_pdf
+msgid ""
+"'Service_Request_%s' % (object.name or\n"
+"            'Request')\n"
+"        "
+msgstr ""
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<i class=\"fa fa-check\"/>\n"
+"                                        Mark As Done"
+msgstr ""
+"<i class=\"fa fa-check\"/>\n"
+"                                        تحديد كمكتمل"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_kanban
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_kanban
+msgid "<i class=\"fa fa-location-arrow me-1\"/>Navigate"
+msgstr "<i class=\"fa fa-location-arrow me-1\"/>التنقل"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<i class=\"fa fa-play\"/>\n"
+"                                        Start Service"
+msgstr ""
+"<i class=\"fa fa-play\"/>\n"
+"                                        بدء الخدمة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<i class=\"fa fa-print\"/>\n"
+"                                        View Details"
+msgstr ""
+"<i class=\"fa fa-print\"/>\n"
+"                                        عرض التفاصيل"
+
+#. module: cyllo_planning
+#: model:mail.template,body_html:cyllo_planning.mail_template_field_service_request_creation
+msgid ""
+"<p>Dear <t t-out=\"object.partner_id.name or 'Customer'\"/>\n"
+"            </p>\n"
+"            <p>Thank you for contacting us. We appreciate your interest in our products/services.\n"
+"                Our team is currently reviewing your inquiry and will respond to your email as soon as possible.\n"
+"                If you have any further questions or concerns in the meantime, please do not hesitate to let us know. We are here to help.\n"
+"                </p>\n"
+"            <p>Thank you for your patience.</p>\n"
+"            <p>Best regards.</p>\n"
+"        "
+msgstr ""
+"<p>عزيزي/عزيزتي <t t-out=\"object.partner_id.name or 'Customer'\"/>\n"
+"            </p>\n"
+"            <p>شكرًا لتواصلك معنا. نقدّر اهتمامك بمنتجاتنا/خدماتنا.\n"
+"                يقوم فريقنا حاليًا بمراجعة استفسارك وسيرد على بريدك الإلكتروني في أقرب وقت ممكن.\n"
+"                إذا كان لديك أي أسئلة أو استفسارات أخرى في هذه الأثناء، فلا تتردد في إخبارنا. نحن هنا للمساعدة.\n"
+"                </p>\n"
+"            <p>شكرًا لك على صبرك.</p>\n"
+"            <p>مع أطيب التحيات.</p>\n"
+"        "
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "<small class=\"text-muted\">Your contact</small>"
+msgstr "<small class=\"text-muted\">جهة الاتصال الخاصة بك</small>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<small>\n"
+"                                <b>Requested Date</b>\n"
+"                            </small>"
+msgstr ""
+"<small>\n"
+"                                <b>تاريخ الطلب</b>\n"
+"                            </small>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_field_service_table
+msgid ""
+"<span class=\"badge state_badge text-bg-danger\">\n"
+"                                                Cancelled\n"
+"                                            </span>"
+msgstr ""
+"<span class=\"badge state_badge text-bg-danger\">\n"
+"                                                ملغي\n"
+"                                            </span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "<span class=\"col-auto ms-2\">days before</span>"
+msgstr "<span class=\"col-auto ms-2\">أيام قبل</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span class=\"text-muted small\">Lat:</span>"
+msgstr "<span class=\"text-muted small\">خط العرض:</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span class=\"text-muted small\">Lon:</span>"
+msgstr "<span class=\"text-muted small\">خط الطول:</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<span class=\"text-nowrap\">\n"
+"                                                        Total Paid Amount\n"
+"                                                    </span>"
+msgstr ""
+"<span class=\"text-nowrap\">\n"
+"                                                        إجمالي المبلغ المدفوع\n"
+"                                                    </span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<span>\n"
+"                                        ,\n"
+"                                    </span>"
+msgstr ""
+"<span>\n"
+"                                        ،\n"
+"                                    </span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "<span>Checklist</span>"
+msgstr "<span>قائمة التحقق</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_menu_fs_request
+msgid "<span>Field Service Request</span>"
+msgstr "<span>طلب خدمة ميدانية</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span>Invoices</span>"
+msgstr "<span>الفواتير</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span>Navigate</span>"
+msgstr "<span>التنقل</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span>Sale Order</span>"
+msgstr "<span>أمر البيع</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "<span>Service Request</span>"
+msgstr "<span>طلب الخدمة</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "<span>Workers</span>"
+msgstr "<span>العمال</span>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Amount for Completed\n"
+"                                                        Service\n"
+"                                                    </strong>"
+msgstr ""
+"<strong>مبلغ الخدمة\n"
+"                                                        المكتملة\n"
+"                                                    </strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Balance Amount\n"
+"                                                    </strong>"
+msgstr ""
+"<strong>المبلغ المتبقي\n"
+"                                                    </strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Category</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>الفئة</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Company</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>الشركة</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Customer:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>العميل:</strong>\n"
+"                                <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Date Deadline</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>الموعد النهائي</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Description:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>الوصف:</strong>\n"
+"                                <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "<strong>End Date:</strong>"
+msgstr "<strong>تاريخ الانتهاء:</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Partner Name</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>اسم الشريك</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "<strong>Partner:</strong>"
+msgstr "<strong>الشريك:</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Priority</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>الأولوية</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Request Deadline Date:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>تاريخ الموعد النهائي للطلب:</strong>\n"
+"                                <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Request Submit Date:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>تاريخ تقديم الطلب:</strong>\n"
+"                                <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Requested Date</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>تاريخ الطلب</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Sale Order:</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>أمر البيع:</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Sale Order</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>أمر البيع</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Skill Category:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>فئة المهارة:</strong>\n"
+"                                <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>Skill Required:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>المهارة المطلوبة:</strong>\n"
+"                                <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "<strong>Start Date:</strong>"
+msgstr "<strong>تاريخ البدء:</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "<strong>State:</strong>"
+msgstr "<strong>الحالة:</strong>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid ""
+"<strong>State:</strong>\n"
+"                                <br/>"
+msgstr ""
+"<strong>الحالة:</strong>\n"
+"                                <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>Submitted Date</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>تاريخ التقديم</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid ""
+"<strong>User</strong>\n"
+"                                    <br/>"
+msgstr ""
+"<strong>المستخدم</strong>\n"
+"                                    <br/>"
+
+#. module: cyllo_planning
+#: model:mail.template,body_html:cyllo_planning.mail_template_field_service_request_deadline
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748;border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td align=\"center\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;  margin-bottom: 20px;\">\n"
+"                            <tbody>\n"
+"                                <!-- CONTENT -->\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                            <tr>\n"
+"                                                <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                    <div>\n"
+"                                                        Dear\n"
+"                                                        <t t-out=\"ctx.get('name')\"/>\n"
+"                                                        ,\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        This is a friendly reminder that your service request (Reference: <t t-out=\"object.name\"/>) is nearing its deadline. The service is scheduled to be completed by <t t-out=\"object.date_deadline.date()\"/>,\n"
+"                                                        Please ensure that all necessary preparations are in place to facilitate a smooth and timely resolution.\n"
+"                                                    </div>\n"
+"                                                </td>\n"
+"                                            </tr>\n"
+"                                        </table>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </tbody>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748;border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td align=\"center\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;  margin-bottom: 20px;\">\n"
+"                            <tbody>\n"
+"                                <!-- CONTENT -->\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                            <tr>\n"
+"                                                <td valign=\"top\" style=\"font-size: 13px; direction: rtl; text-align: right;\">\n"
+"                                                    <div>\n"
+"                                                        عزيزي/عزيزتي\n"
+"                                                        <t t-out=\"ctx.get('name')\"/>\n"
+"                                                        ،\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        هذا تذكير ودّي بأن طلب الخدمة الخاص بك (المرجع: <t t-out=\"object.name\"/>) يقترب من موعده النهائي. من المقرر إكمال الخدمة بحلول <t t-out=\"object.date_deadline.date()\"/>،\n"
+"                                                        يرجى التأكد من جاهزية جميع الترتيبات اللازمة لضمان معالجة سلسة وفي الوقت المناسب.\n"
+"                                                    </div>\n"
+"                                                </td>\n"
+"                                            </tr>\n"
+"                                        </table>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </tbody>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        "
+
+#. module: cyllo_planning
+#: model:mail.template,body_html:cyllo_planning.mail_template_field_service_request
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748;border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td align=\"center\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;  margin-bottom: 20px;\">\n"
+"                            <tbody>\n"
+"                                <!-- CONTENT -->\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                            <tr>\n"
+"                                                <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                                    <div>\n"
+"                                                        Dear\n"
+"                                                        <t t-out=\"ctx.get('name')\"/>\n"
+"                                                        ,\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Your have been assigned to service request\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Request No :\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Priority:\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"dict(object._fields['priority'].selection).get(object.priority)\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        Category :\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.skill_category_id.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        <span t-if=\"object.description\">Description : <t t-out=\"object.description\"/></span>\n"
+"                                                        <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                            <a t-att-href=\"object.get_portal_url()\" style=\"display: inline-block; padding: 10px; text-decoration: none; font-size: 12px; background-color: #875A7B; color: #fff; border-radius: 5px;\">\n"
+"                                                                <strong>\n"
+"                                                                    View Request\n"
+"                                                                </strong>\n"
+"                                                            </a>\n"
+"                                                        </div>\n"
+"                                                    </div>\n"
+"                                                </td>\n"
+"                                            </tr>\n"
+"                                        </table>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </tbody>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748;border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td align=\"center\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;  margin-bottom: 20px;\">\n"
+"                            <tbody>\n"
+"                                <!-- CONTENT -->\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                                            <tr>\n"
+"                                                <td valign=\"top\" style=\"font-size: 13px; direction: rtl; text-align: right;\">\n"
+"                                                    <div>\n"
+"                                                        عزيزي/عزيزتي\n"
+"                                                        <t t-out=\"ctx.get('name')\"/>\n"
+"                                                        ،\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        لقد تم تعيينك لطلب الخدمة\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        رقم الطلب :\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        الأولوية:\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"dict(object._fields['priority'].selection).get(object.priority)\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        الفئة :\n"
+"                                                        <span>\n"
+"                                                            <t t-out=\"object.skill_category_id.name\"/>\n"
+"                                                        </span>\n"
+"                                                        <br/>\n"
+"                                                        <br/>\n"
+"                                                        <span t-if=\"object.description\">الوصف : <t t-out=\"object.description\"/></span>\n"
+"                                                        <div style=\"margin: 16px 0px 16px 0px; text-align: center;\">\n"
+"                                                            <a t-att-href=\"object.get_portal_url()\" style=\"display: inline-block; padding: 10px; text-decoration: none; font-size: 12px; background-color: #875A7B; color: #fff; border-radius: 5px;\">\n"
+"                                                                <strong>\n"
+"                                                                    عرض الطلب\n"
+"                                                                </strong>\n"
+"                                                            </a>\n"
+"                                                        </div>\n"
+"                                                    </div>\n"
+"                                                </td>\n"
+"                                            </tr>\n"
+"                                        </table>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </tbody>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        "
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__access_warning
+msgid "Access warning"
+msgstr "تحذير الوصول"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_needaction
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_needaction
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_needaction
+msgid "Action Needed"
+msgstr "الإجراء مطلوب"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__active
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_exception_decoration
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_state
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_state
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_type_icon
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Add"
+msgstr "إضافة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_employee_suggestion_tree
+msgid "Add Employee"
+msgstr "إضافة موظف"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Add Property"
+msgstr "إضافة خاصية"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Add Property Field"
+msgstr "إضافة حقل خاصية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Add details"
+msgstr "أضف التفاصيل"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Add details..."
+msgstr "أضف التفاصيل..."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Add the fields technicians will fill out for this worksheet."
+msgstr "أضف الحقول التي سيقوم الفنيون بتعبئتها لورقة العمل هذه."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_employee_suggestion_tree
+msgid "Add to Workers"
+msgstr "إضافة إلى العمال"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__added_to_workers
+msgid "Added To Workers"
+msgstr "تمت الإضافة إلى العمال"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_employee_suggestion_tree
+msgid "Added to Workers"
+msgstr "تمت الإضافة إلى العمال"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Address / Location Notes"
+msgstr "العنوان / ملاحظات الموقع"
+
+#. module: cyllo_planning
+#: model:res.groups,name:cyllo_planning.group_cyllo_field_service_manager
+msgid "Administrator"
+msgstr "مدير النظام"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+msgid "All"
+msgstr "الكل"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_all_requests
+#: model:ir.ui.menu,name:cyllo_planning.menu_all_requests
+msgid "All Requests"
+msgstr "جميع الطلبات"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Allocation Information"
+msgstr "معلومات التخصيص"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_allocation_type
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__allocation_type_id
+#: model:ir.ui.menu,name:cyllo_planning.menu_allocation_type
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_allocation_type_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_allocation_type_tree
+msgid "Allocation Type"
+msgstr "نوع التخصيص"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Allocation type"
+msgstr "نوع التخصيص"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_allocation_type__description
+msgid "Allocation type description"
+msgstr "وصف نوع التخصيص"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid ""
+"An assigned field service request cannot be changed back to the Previous "
+"state."
+msgstr ""
+"لا يمكن إعادة طلب الخدمة الميدانية المعيّن إلى الحالة السابقة."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Assign To Workers"
+msgstr "تعيين للعمال"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Assign Workers"
+msgstr "تعيين العمال"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Assign an employee..."
+msgstr "عيّن موظفًا..."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__assigned
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__assigned
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__assigned
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+msgid "Assigned"
+msgstr "معيّن"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__date_assigned
+msgid "Assigned On"
+msgstr "تاريخ التعيين"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__field_service_request_ids
+msgid "Assigned or ongoing services of the employee"
+msgstr "الخدمات المعيّنة أو الجارية للموظف"
+
+#. module: cyllo_planning
+#: model:mail.template,subject:cyllo_planning.mail_template_field_service_request
+msgid "Assigned to {{ object.name }}"
+msgstr "تم التعيين إلى {{ object.name }}"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__field_service_request_ids
+msgid "Assigned/Ongoing Services"
+msgstr "الخدمات المعيّنة/الجارية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_attachment_count
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Attachments"
+msgstr "المرفقات"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__create_user_avatar
+msgid "Author"
+msgstr "المؤلف"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__availability_status
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee__availability_status
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee_public__availability_status
+msgid "Availability Status"
+msgstr "حالة التوفر"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee__availability_status__available
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee_public__availability_status__available
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_search_field_service_employee_suggestion_search
+msgid "Available"
+msgstr "متاح"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__required
+msgid "Boolean to specify whether this checklist compulsory  or not"
+msgstr "قيمة منطقية لتحديد ما إذا كانت قائمة التحقق هذه إلزامية أم لا"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category_line__required
+msgid "Boolean to specify whether this checklist compulsory or not"
+msgstr "قيمة منطقية لتحديد ما إذا كانت قائمة التحقق هذه إلزامية أم لا"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__added_to_workers
+msgid "Boolean which represent the visibility of button"
+msgstr "قيمة منطقية تمثل ظهور الزر"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid "Browser geolocation is not supported."
+msgstr "تحديد الموقع الجغرافي غير مدعوم في المتصفح."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_report_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__cancel
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__cancel
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Cannot assign workers."
+msgstr "لا يمكن تعيين العمال."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid "Cannot complete shift."
+msgstr "لا يمكن إكمال الوردية."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Cannot mark as done."
+msgstr "لا يمكن التحديد كمكتمل."
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_category
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__skill_category_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__skill_category_id
+#: model:ir.ui.menu,name:cyllo_planning.menu_category
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_tree
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_hr_skill_tree
+msgid "Category"
+msgstr "الفئة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_field_service_table
+msgid "Category:"
+msgstr "الفئة:"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Center map on your current GPS position"
+msgstr "توسيط الخريطة على موقعك الحالي عبر GPS"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Checkbox"
+msgstr "خانة اختيار"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Checked"
+msgstr "محدد"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__service_checklist_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Checklist"
+msgstr "قائمة التحقق"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__sale_order_ids
+msgid "Choose Sale Orders"
+msgstr "اختر أوامر البيع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_allocation_type__color
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__color
+msgid "Choose color for allocation"
+msgstr "اختر لونًا للتخصيص"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__partner_ids
+msgid "Choose customer"
+msgstr "اختر العميل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__sale_order_id
+msgid "Choose sale order or quotation related to the field service"
+msgstr "اختر أمر البيع أو عرض السعر المتعلق بالخدمة الميدانية"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Clear Signature"
+msgstr "مسح التوقيع"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid ""
+"Click anywhere on the map or drag the red pin to set exact GPS coordinates."
+msgstr ""
+"انقر في أي مكان على الخريطة أو اسحب الدبوس الأحمر لتحديد إحداثيات GPS الدقيقة."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__color
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__color
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Communication history"
+msgstr "سجل التواصل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__company_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__company_id
+msgid "Company name"
+msgstr "اسم الشركة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_worksheet_template__company_id
+msgid ""
+"Company this worksheet template belongs to. Leave empty to share across all "
+"companies."
+msgstr ""
+"الشركة التي ينتمي إليها قالب ورقة العمل هذا. اتركه فارغًا للمشاركة بين جميع "
+"الشركات."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__company_id
+msgid "Company wise"
+msgstr "حسب الشركة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Complete"
+msgstr "إكمال"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_checklist__status__completed
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__completed
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__completed
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__completed
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Completed"
+msgstr "مكتمل"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_configuration_categ
+msgid "Configuration"
+msgstr "التهيئة"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Confirm Location"
+msgstr "تأكيد الموقع"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid "Coordinates updated. Address lookup is unavailable offline."
+msgstr "تم تحديث الإحداثيات. البحث عن العنوان غير متاح دون اتصال."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__field_service_request_id
+msgid "Corresponding service request of this suggestion"
+msgstr "طلب الخدمة المقابل لهذا الاقتراح"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid ""
+"Could not reach map search service. Click directly on the map to drop a pin."
+msgstr ""
+"تعذر الوصول إلى خدمة البحث في الخريطة. انقر مباشرة على الخريطة لإسقاط دبوس."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid ""
+"Could not resolve coordinates for '%s'. You can enter Latitude and Longitude"
+" manually."
+msgstr ""
+"تعذر تحديد إحداثيات '%s'. يمكنك إدخال خط العرض وخط الطول يدويًا."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "Create Date"
+msgstr "تاريخ الإنشاء"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Create Invoice"
+msgstr "إنشاء فاتورة"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_customers
+msgid "Create New Customer"
+msgstr "إنشاء عميل جديد"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_category
+msgid "Create New Field Service Category"
+msgstr "إنشاء فئة خدمة ميدانية جديدة"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_all_requests
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_my_requests
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_overdue_requests
+msgid "Create New Field Service Request"
+msgstr "إنشاء طلب خدمة ميدانية جديد"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_skills
+msgid "Create New Skills"
+msgstr "إنشاء مهارات جديدة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+msgid "Create Request"
+msgstr "إنشاء طلب"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_plan_role
+msgid "Create a Planning Role"
+msgstr "إنشاء دور تخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_product__create_plan
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_template__create_plan
+msgid "Create plans for services"
+msgstr "إنشاء خطط للخدمات"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_allocation_type
+msgid "Create your Allocation Type"
+msgstr "أنشئ نوع التخصيص الخاص بك"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_planning_allocation
+msgid "Create your Planning Allocation"
+msgstr "أنشئ تخصيص التخطيط الخاص بك"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_worksheet_template
+msgid "Create your first worksheet template"
+msgstr "أنشئ أول قالب لورقة العمل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__user_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__user_id
+msgid "Created By"
+msgstr "تم الإنشاء بواسطة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__create_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__create_uid
+msgid "Created by"
+msgstr "تم الإنشاء بواسطة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__create_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__currency_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__currency_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__company_id
+msgid "Current company"
+msgstr "الشركة الحالية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__state
+msgid "Current stage of the planning shift"
+msgstr "المرحلة الحالية لوردية التخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__user_id
+msgid "Current user"
+msgstr "المستخدم الحالي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__partner_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__partner_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Customer Location Updated"
+msgstr "تم تحديث موقع العميل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__access_url
+msgid "Customer Portal URL"
+msgstr "رابط بوابة العميل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_location_mixin__location
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__location
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__location
+msgid "Customer service address, coordinates (lat, lon), or site directions."
+msgstr "عنوان خدمة العميل أو الإحداثيات (خط العرض، خط الطول) أو اتجاهات الموقع."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__filter__customer_wise
+msgid "Customer wise"
+msgstr "حسب العميل"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_customers
+#: model:ir.ui.menu,name:cyllo_planning.menu_customers
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "Customers"
+msgstr "العملاء"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Date & Time"
+msgstr "التاريخ والوقت"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__confirmation_date
+msgid "Date in which the request confirmed"
+msgstr "تاريخ تأكيد الطلب"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__date_deadline
+msgid "Date in which the request have to be completed"
+msgstr "التاريخ الذي يجب إكمال الطلب فيه"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__date_assigned
+msgid "Date in which the request is assigned"
+msgstr "تاريخ تعيين الطلب"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__submit_date
+msgid "Date in which the request submitted "
+msgstr "تاريخ تقديم الطلب "
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__date_deadline
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Deadline"
+msgstr "الموعد النهائي"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "Deadline Date"
+msgstr "تاريخ الموعد النهائي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__deadline_reminder
+msgid "Deadline Reminder"
+msgstr "تذكير بالموعد النهائي"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Decimal"
+msgstr "عدد عشري"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_product_product__plan_role_id
+#: model:ir.model.fields,help:cyllo_planning.field_product_template__plan_role_id
+msgid ""
+"Default Planning Role assigned to shifts automatically created from Sales "
+"Orders."
+msgstr ""
+"دور التخطيط الافتراضي المعيّن للورديات التي يتم إنشاؤها تلقائيًا من أوامر "
+"البيع."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_worksheet_template
+msgid ""
+"Define custom instructions and check-off fields for technicians performing "
+"field service work."
+msgstr ""
+"حدد تعليمات مخصصة وحقول تحقق للفنيين الذين ينفذون أعمال الخدمة الميدانية."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_plan_role
+msgid ""
+"Define roles and assign eligible employees (resources) for planning "
+"allocations."
+msgstr ""
+"حدد الأدوار وعيّن الموظفين المؤهلين (الموارد) لتخصيصات التخطيط."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_kanban
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_kanban
+msgid "Delete"
+msgstr "حذف"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Delete Property"
+msgstr "حذف الخاصية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Department"
+msgstr "القسم"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__description
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__description
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__description
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__description
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__description
+msgid "Description about the category"
+msgstr "وصف الفئة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__description
+msgid "Description about the service request"
+msgstr "وصف طلب الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_location_mixin__navigation_url
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__navigation_url
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__navigation_url
+msgid "Direct map directions URL to help the assigned resource navigate."
+msgstr "رابط اتجاهات الخريطة المباشر لمساعدة المورد المعيّن على التنقل."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_template__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_field_service_report_field_service_request_form__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_field_service_report_field_service_request_xlsx__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_planning_report_field_service_request_form__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_planning_report_field_service_request_xlsx__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__display_name
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__draft
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__draft
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__draft
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Drag to reorder property"
+msgstr "اسحب لإعادة ترتيب الخاصية"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Drag to reorder section"
+msgstr "اسحب لإعادة ترتيب القسم"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__duration
+msgid "Duration"
+msgstr "المدة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_kanban
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_kanban
+msgid "Edit"
+msgstr "تعديل"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Edit Property"
+msgstr "تعديل الخاصية"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Edit Property Field"
+msgstr "تعديل حقل الخاصية"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Edit Section"
+msgstr "تعديل القسم"
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.demo_product_electrical_inspection_product_template
+msgid "Electrical Inspection"
+msgstr "الفحص الكهربائي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__role_employee_ids
+msgid "Eligible employees based on the selected role"
+msgstr "الموظفون المؤهلون بناءً على الدور المحدد"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_hr_employee
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__employee_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__employee_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__employee_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_worker__employee_id
+msgid "Employee name"
+msgstr "اسم الموظف"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_worker__mobile_number
+msgid "Employee phone number"
+msgstr "رقم هاتف الموظف"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_field_service_table
+msgid "Employee:"
+msgstr "الموظف:"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__service_employee_suggestion_ids
+#: model:ir.ui.menu,name:cyllo_planning.menu_employees
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_role__resource_ids
+msgid "Employees who can be assigned to this role"
+msgstr "الموظفون الذين يمكن تعيينهم لهذا الدور"
+
+#. module: cyllo_planning
+#: model:res.groups,name:cyllo_planning.group_planning_field_service
+msgid "Enable Field Service Features"
+msgstr "تفعيل ميزات الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Enable Field Service features inside Planning."
+msgstr "تفعيل ميزات الخدمة الميدانية داخل التخطيط."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid ""
+"Enable Field Service requests, customers, checklists, worksheets, and "
+"integrations inside Planning."
+msgstr ""
+"تفعيل طلبات الخدمة الميدانية والعملاء وقوائم التحقق وأوراق العمل والتكاملات "
+"داخل التخطيط."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__group_planning_field_service
+msgid ""
+"Enable Field Service workflows, customer scheduling, checklists, worksheets,"
+" and integrations inside Planning."
+msgstr ""
+"تفعيل سير عمل الخدمة الميدانية وجدولة العملاء وقوائم التحقق وأوراق العمل "
+"والتكاملات داخل التخطيط."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid ""
+"Enable this field to bring the features of fleet module to field service"
+msgstr ""
+"فعّل هذا الحقل لإتاحة ميزات تطبيق الأسطول في الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid ""
+"Enable this field to bring the features of maintenance module to field "
+"service"
+msgstr ""
+"فعّل هذا الحقل لإتاحة ميزات تطبيق الصيانة في الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid ""
+"Enable this field to bring the features of project module to field service"
+msgstr ""
+"فعّل هذا الحقل لإتاحة ميزات تطبيق المشاريع في الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__module_cyllo_field_service_project
+msgid "Enable to get features in Project"
+msgstr "تمكين للحصول على ميزات في المشاريع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__module_cyllo_field_service_fleet
+msgid "Enable to get features in fleet"
+msgstr "تمكين للحصول على ميزات في الأسطول"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__module_cyllo_field_service_equipment
+msgid "Enable to get features in maintenance"
+msgstr "تمكين للحصول على ميزات في الصيانة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__module_cyllo_field_service_equipment
+msgid "Equipments in Field Service"
+msgstr "المعدات في الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__group_planning_field_service
+#: model:ir.module.category,name:cyllo_planning.ir_module_category_field_service
+#: model:ir.ui.menu,name:cyllo_planning.menu_operations_categ
+#: model:product.template,name:cyllo_planning.product_product_field_service_product_template
+#: model:res.groups.privilege,name:cyllo_planning.res_groups_privilege_field_service
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_menu_fs_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_graph
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Field Service"
+msgstr "الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.product_product_field_service_timesheet_product_template
+msgid "Field Service (Timesheet )"
+msgstr "الخدمة الميدانية (سجل الوقت)"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_checklist
+msgid "Field Service Checklist"
+msgstr "قائمة تحقق الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_employee_suggestion
+msgid "Field Service Employee Suggestion"
+msgstr "اقتراح موظف للخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.actions.report,name:cyllo_planning.report_field_service_form_print_pdf
+msgid "Field Service Form Print"
+msgstr "طباعة نموذج الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Field Service Information"
+msgstr "معلومات الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_location_mixin
+msgid "Field Service Location Mixin"
+msgstr "مزيج موقع الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_report
+msgid "Field Service Report"
+msgstr "تقرير الخدمة الميدانية"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/wizards/field_service_report.py:0
+msgid "Field Service Report - %s To %s"
+msgstr "تقرير الخدمة الميدانية - %s إلى %s"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_reports
+msgid "Field Service Reports"
+msgstr "تقارير الخدمة الميدانية"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+#: model:ir.model,name:cyllo_planning.model_field_service_request
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__field_service_request_id
+#: model:mail.template,name:cyllo_planning.mail_template_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_field_service
+msgid "Field Service Request"
+msgstr "طلب خدمة ميدانية"
+
+#. module: cyllo_planning
+#: model:mail.template,name:cyllo_planning.mail_template_field_service_request_deadline
+msgid "Field Service Request Deadline"
+msgstr "الموعد النهائي لطلب الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:mail.template,name:cyllo_planning.mail_template_field_service_request_creation
+msgid "Field Service Request Notification"
+msgstr "إشعار طلب الخدمة الميدانية"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/wizards/field_service_report.py:0
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_reports
+#: model:ir.actions.report,name:cyllo_planning.report_field_service_request_pdf
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_report_form
+msgid "Field Service Request Report"
+msgstr "تقرير طلبات الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_calendar
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_pivot
+msgid "Field Service Requests"
+msgstr "طلبات الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_skill_category
+msgid "Field Service Skill Category"
+msgstr "فئة مهارات الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_skill_category_line
+msgid "Field Service Skill Category Line"
+msgstr "سطر فئة مهارات الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_field_service_worker
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee__field_service_worker_ids
+msgid "Field Service Worker"
+msgstr "عامل الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_report_cyllo_planning_report_field_service_request_form
+msgid "Field service request form report"
+msgstr "تقرير نموذج طلب الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_report_cyllo_field_service_report_field_service_request_form
+msgid "Field service request form report (legacy alias)"
+msgstr "تقرير نموذج طلب الخدمة الميدانية (اسم مستعار قديم)"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_report_cyllo_planning_report_field_service_request_xlsx
+msgid "Field service request report"
+msgstr "تقرير طلبات الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_report_cyllo_field_service_report_field_service_request_xlsx
+msgid "Field service request report (legacy alias)"
+msgstr "تقرير طلبات الخدمة الميدانية (اسم مستعار قديم)"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__field_service_request_id
+msgid "Field service request synced with this planning allocation"
+msgstr "طلب الخدمة الميدانية المتزامن مع تخصيص التخطيط هذا"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category_line__skill_category_id
+msgid "Field service skill category"
+msgstr "فئة مهارات الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__partner_ids
+msgid "Field to choose customer for report"
+msgstr "حقل لاختيار العميل للتقرير"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__filter
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__group_by
+msgid "Field to choose filter of report"
+msgstr "حقل لاختيار عامل تصفية التقرير"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__sale_order_ids
+msgid "Field to choose sale orders for report"
+msgstr "حقل لاختيار أوامر البيع للتقرير"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__from_date
+msgid "Field to choose start date of report"
+msgstr "حقل لاختيار تاريخ بدء التقرير"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__to_date
+msgid "Field to end date filter of report"
+msgstr "حقل لتحديد تاريخ انتهاء تصفية التقرير"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__filter
+msgid "Filter"
+msgstr "عامل التصفية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__module_cyllo_field_service_fleet
+msgid "Fleet in Field Service"
+msgstr "الأسطول في الخدمة الميدانية"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Folded by default"
+msgstr "مطوي افتراضيًا"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_field_service
+msgid "Follow or view your field service requests"
+msgstr "تابع طلبات الخدمة الميدانية الخاصة بك أو اعرضها"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_follower_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_partner_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__activity_type_icon
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__activity_type_icon
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__start_datetime
+msgid "From"
+msgstr "من"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__from_date
+msgid "From Date"
+msgstr "من تاريخ"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "GPS Coordinates"
+msgstr "إحداثيات GPS"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_location_mixin__location_latitude
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__location_latitude
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__location_latitude
+msgid "Geographic latitude of the customer service location."
+msgstr "خط العرض الجغرافي لموقع خدمة العميل."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_location_mixin__location_longitude
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__location_longitude
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__location_longitude
+msgid "Geographic longitude of the customer service location."
+msgstr "خط الطول الجغرافي لموقع خدمة العميل."
+
+#. module: cyllo_planning
+#: model:res.groups,comment:cyllo_planning.group_planning_field_service
+msgid ""
+"Grants access to Field Service features inside Planning when enabled in "
+"Settings."
+msgstr ""
+"يمنح حق الوصول إلى ميزات الخدمة الميدانية داخل التخطيط عند تفعيلها في "
+"الإعدادات."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__group_by
+msgid "Group By"
+msgstr "تجميع حسب"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "HTML"
+msgstr "HTML"
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.demo_product_hvac_maintenance_product_template
+msgid "HVAC Maintenance"
+msgstr "صيانة أنظمة التدفئة والتهوية وتكييف الهواء"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__has_message
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__has_message
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__has_planning_services
+msgid "Has Planning Services"
+msgstr "لديه خدمات تخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__priority__c
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__priority__c
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "High"
+msgstr "عالية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_my_home_menu_fs_request
+msgid "Home"
+msgstr "الرئيسية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_template__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_field_service_report_field_service_request_form__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_field_service_report_field_service_request_xlsx__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_planning_report_field_service_request_form__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_report_cyllo_planning_report_field_service_request_xlsx__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__id
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_exception_icon
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__activity_exception_icon
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة للإشارة إلى نشاط استثنائي."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_needaction
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_needaction
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_has_error
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_has_error
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_has_sms_error
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_has_error
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__ready_to_invoice
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__ready_to_invoice
+msgid "If the request ready to invoice it will be true"
+msgstr "ستكون القيمة صحيحة إذا كان الطلب جاهزًا للفوترة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__in_progress
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__in_progress
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__in_progress
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Integer"
+msgstr "عدد صحيح"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Integrations"
+msgstr "التكاملات"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__move_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__move_ids
+msgid "Invoices"
+msgstr "الفواتير"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_assigned
+msgid "Is Assigned"
+msgstr "معيّن"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__is_field_service_enabled
+msgid "Is Field Service Enabled"
+msgstr "الخدمة الميدانية مفعّلة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_is_follower
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_invoiced
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__is_invoiced
+msgid "Is Invoiced"
+msgstr "تمت فوترته"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_manager
+msgid "Is Manager"
+msgstr "هو مدير"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_mark_as_done
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__is_mark_as_done
+msgid "Is Mark As Done"
+msgstr "تم تحديده كمكتمل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__is_overdue
+msgid "Is Overdue"
+msgstr "متأخر"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__write_uid
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__write_date
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__location_latitude
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__location_latitude
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__location_latitude
+msgid "Latitude"
+msgstr "خط العرض"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid ""
+"Latitude must be between -90 and 90, and Longitude between -180 and 180."
+msgstr ""
+"يجب أن يكون خط العرض بين -90 و90، وخط الطول بين -180 و180."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Locating..."
+msgstr "جارٍ تحديد الموقع..."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__location
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__location
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__location
+msgid "Location"
+msgstr "الموقع"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Location Not Found"
+msgstr "لم يتم العثور على الموقع"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__location_longitude
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__location_longitude
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__location_longitude
+msgid "Longitude"
+msgstr "خط الطول"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__priority__a
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__priority__a
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Low"
+msgstr "منخفضة"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Many2many"
+msgstr "متعدد إلى متعدد"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Many2one"
+msgstr "متعدد إلى واحد"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Mark As Done"
+msgstr "تحديد كمكتمل"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_master_data_categ
+msgid "Master Data"
+msgstr "البيانات الرئيسية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__priority__b
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__priority__b
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Medium"
+msgstr "متوسطة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_has_error
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_has_error
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Missing Skill Category"
+msgstr "فئة المهارة مفقودة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__mobile_number
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Mobile"
+msgstr "الجوال"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Monetary"
+msgstr "نقدي"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Multiline Text"
+msgstr "نص متعدد الأسطر"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__my_activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "My Location"
+msgstr "موقعي"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_my_requests
+#: model:ir.ui.menu,name:cyllo_planning.menu_my_requests
+msgid "My Requests"
+msgstr "طلباتي"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "My Shifts"
+msgstr "ورديّاتي"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "My requests"
+msgstr "طلباتي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_allocation_type__name
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__name
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__name
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__name
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__name
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_form
+msgid "Name"
+msgstr "الاسم"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Name of Worker"
+msgstr "اسم العامل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__name
+msgid "Name of category"
+msgstr "اسم الفئة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category_line__product_id
+msgid "Name of checklist"
+msgstr "اسم قائمة التحقق"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__employee_id
+msgid "Name of employee"
+msgstr "اسم الموظف"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_worksheet_template__name
+msgid "Name of the worksheet template."
+msgstr "اسم قالب ورقة العمل."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_location_mixin__navigation_url
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__navigation_url
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__navigation_url
+msgid "Navigation URL"
+msgstr "رابط التنقل"
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.demo_product_network_setup_product_template
+msgid "Network Setup"
+msgstr "إعداد الشبكة"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "New Property"
+msgstr "خاصية جديدة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "New Quotation"
+msgstr "عرض سعر جديد"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_date_deadline
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_summary
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_summary
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_type_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "No Workers where assigned to perform this service"
+msgstr "لم يتم تعيين عمال لتنفيذ هذه الخدمة"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid "No matching location found. Try clicking directly on the map."
+msgstr "لم يتم العثور على موقع مطابق. حاول النقر مباشرة على الخريطة."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__none
+msgid "None"
+msgstr "لا شيء"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee__availability_status__not_available
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee_public__availability_status__not_available
+msgid "Not Available"
+msgstr "غير متاح"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__name
+msgid "Number"
+msgstr "الرقم"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_needaction_counter
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_has_error_counter
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__num_invoices
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__num_invoices
+msgid "Number of invoices"
+msgstr "عدد الفواتير"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__num_invoices
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__num_invoices
+msgid "Number of invoices of the request"
+msgstr "عدد فواتير الطلب"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_needaction_counter
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__message_has_error_counter
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي حدث خطأ في تسليمها"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid ""
+"Only the assigned employee or managers are allowed to start this shift."
+msgstr ""
+"يُسمح فقط للموظف المعيّن أو المديرين ببدء هذه الوردية."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Only the workers or managers allowed to start the service"
+msgstr "يُسمح فقط للعمال أو المديرين ببدء الخدمة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Open Shifts"
+msgstr "الورديات المفتوحة"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Open by default"
+msgstr "مفتوح افتراضيًا"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Other Information"
+msgstr "معلومات أخرى"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_overdue_requests
+#: model:ir.ui.menu,name:cyllo_planning.menu_overdue_requests
+msgid "Overdue Requests"
+msgstr "الطلبات المتأخرة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__parent_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_search
+msgid "Parent Category"
+msgstr "الفئة الأم"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__parent_id
+msgid "Parent category"
+msgstr "الفئة الأم"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_checklist__status__pending
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Phone Number"
+msgstr "رقم الهاتف"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid "Pick Customer Location"
+msgstr "اختيار موقع العميل"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Pick location on map"
+msgstr "اختيار الموقع على الخريطة"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Pick on Map"
+msgstr "اختيار على الخريطة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Pick on map or enter address / site instructions..."
+msgstr "اختر على الخريطة أو أدخل العنوان / تعليمات الموقع..."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_order_form_inherit_cyllo_planning
+msgid "Plan"
+msgstr "تخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__plan_allocation_ids
+msgid "Planned Shifts"
+msgstr "الورديات المخططة"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_cyllo_planning_root
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Planning"
+msgstr "التخطيط"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_planning_allocation
+#: model:ir.model,name:cyllo_planning.model_plan_allocation
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__allocation_id
+#: model:ir.ui.menu,name:cyllo_planning.menu_planning_allocation
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_calendar
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_gantt
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_tree
+msgid "Planning Allocation"
+msgstr "تخصيص التخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_allocation_type
+msgid "Planning Allocation Type"
+msgstr "نوع تخصيص التخطيط"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/sale_order.py:0
+msgid "Planning Allocations"
+msgstr "تخصيصات التخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_plan_role
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_role_form
+msgid "Planning Role"
+msgstr "دور التخطيط"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_role_tree
+msgid "Planning Roles"
+msgstr "أدوار التخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__allocation_id
+msgid "Planning Shift"
+msgstr "وردية التخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__description
+msgid "Planning allocation description"
+msgstr "وصف تخصيص التخطيط"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__allocation_id
+msgid "Planning allocation linked to this field service request"
+msgstr "تخصيص التخطيط المرتبط بطلب الخدمة الميدانية هذا"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__allocation_id
+msgid "Planning shift linked to this checklist"
+msgstr "وردية التخطيط المرتبطة بقائمة التحقق هذه"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_sale_order__plan_allocation_count
+msgid "Plans"
+msgstr "الخطط"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Please Add Skill Category."
+msgstr "الرجاء إضافة فئة المهارة."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Please add a customer address or coordinates before navigating."
+msgstr "الرجاء إضافة عنوان العميل أو الإحداثيات قبل التنقل."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid "Please assign an employee before starting this shift."
+msgstr "الرجاء تعيين موظف قبل بدء هذه الوردية."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Please choose a deadline that is later than the assigned date."
+msgstr "الرجاء اختيار موعد نهائي يأتي بعد تاريخ التعيين."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/fieldServicePublicWidget.js:0
+msgid "Please complete the required steps."
+msgstr "الرجاء إكمال الخطوات المطلوبة."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Please enter a location or select a customer with an address first."
+msgstr "الرجاء إدخال موقع أو اختيار عميل لديه عنوان أولاً."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid "Please select a Customer before creating a quotation."
+msgstr "الرجاء اختيار عميل قبل إنشاء عرض السعر."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/product_template.py:0
+msgid "Please select a Role when 'Create plans for services' is enabled."
+msgstr "الرجاء اختيار دور عند تفعيل 'إنشاء خطط للخدمات'."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Please select the workers."
+msgstr "الرجاء اختيار العمال."
+
+#. module: cyllo_planning
+#: model:product.template,name:cyllo_planning.demo_product_plumbing_repair_product_template
+msgid "Plumbing Repair"
+msgstr "إصلاح السباكة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__access_url
+msgid "Portal Access URL"
+msgstr "رابط الوصول إلى البوابة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_report_form
+msgid "Print PDF"
+msgstr "طباعة PDF"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_report_form
+msgid "Print Xlsx"
+msgstr "طباعة Xlsx"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__priority
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__priority
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__priority
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Priority"
+msgstr "الأولوية"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__priority
+msgid "Priority of the service request"
+msgstr "أولوية طلب الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_product_template
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_res_config_settings__module_cyllo_field_service_project
+msgid "Project in Field Service"
+msgstr "المشروع في الخدمة الميدانية"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Properties Definition"
+msgstr "تعريف الخصائص"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Property %s"
+msgstr "الخاصية %s"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/wizards/field_service_report.py:0
+msgid "Provide valid dates"
+msgstr "قدّم تواريخ صالحة"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_hr_employee_public
+msgid "Public Employee"
+msgstr "موظف في القطاع العام"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "Quotation"
+msgstr "عرض سعر"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__rating_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__rating_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__ready_to_invoice
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__ready_to_invoice
+msgid "Ready To Invoice"
+msgstr "جاهز للفوترة"
+
+#. module: cyllo_planning
+#: model:mail.template,subject:cyllo_planning.mail_template_field_service_request_creation
+msgid "Reception of Field Service Request"
+msgstr "استلام طلب الخدمة الميدانية"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Reminder"
+msgstr "تذكير"
+
+#. module: cyllo_planning
+#: model:mail.template,subject:cyllo_planning.mail_template_field_service_request_deadline
+msgid "Reminder: Service Request Deadline Approaching"
+msgstr "تذكير: اقتراب الموعد النهائي لطلب الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.ui.menu,name:cyllo_planning.menu_reporting_categ
+msgid "Reporting"
+msgstr "التقارير"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Request -"
+msgstr "الطلب -"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__required
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__required
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Required"
+msgstr "مطلوب"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__time_required
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__time_required
+msgid "Required Time"
+msgstr "الوقت المطلوب"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee__availability_status__reserved
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__hr_employee_public__availability_status__reserved
+msgid "Reserved"
+msgstr "محجوز"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Reset to Draft"
+msgstr "إعادة التعيين إلى مسودة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Resolved"
+msgstr "تم الحل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_role__resource_ids
+msgid "Resources"
+msgstr "الموارد"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__activity_user_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__role_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_product__plan_role_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_product_template__plan_role_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Role"
+msgstr "الدور"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__role_employee_ids
+msgid "Role Employee"
+msgstr "موظف الدور"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_role__name
+msgid "Role name"
+msgstr "اسم الدور"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_plan_role
+#: model:ir.ui.menu,name:cyllo_planning.menu_plan_role
+msgid "Roles"
+msgstr "الأدوار"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "SIGNATURE"
+msgstr "التوقيع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__message_has_sms_error
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية القصيرة"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__sale_order_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_tree
+msgid "Sale Order"
+msgstr "أمر البيع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__sale_order_id
+msgid "Sale Order Item"
+msgstr "بند أمر البيع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__filter__sale_order_wise
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__sale_order_id
+msgid "Sale Order Wise"
+msgstr "حسب أمر البيع"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__sale_line_id
+msgid "Sales Order Item"
+msgstr "بند أمر البيع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__sale_line_id
+msgid "Sales Order line that generated this planning allocation."
+msgstr "سطر أمر البيع الذي أنشأ تخصيص التخطيط هذا."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Save"
+msgstr "حفظ"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Save GPS coordinates to customer"
+msgstr "حفظ إحداثيات GPS للعميل"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Save to Customer"
+msgstr "حفظ للعميل"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Saved coordinates to %s."
+msgstr "تم حفظ الإحداثيات إلى %s."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Search"
+msgstr "بحث"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_role_search
+msgid "Search Roles"
+msgstr "البحث في الأدوار"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Search street, city, landmark, or paste coordinates..."
+msgstr "ابحث عن شارع أو مدينة أو معلم، أو الصق الإحداثيات..."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__access_token
+msgid "Security Token"
+msgstr "رمز الأمان"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Select a customer first."
+msgstr "اختر عميلاً أولاً."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/xml/location_map_picker.xml:0
+msgid "Selected address or site instructions"
+msgstr "العنوان المحدد أو تعليمات الموقع"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Selection"
+msgstr "اختيار"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_res_config_settings__deadline_reminder
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_res_config_settings_form
+msgid "Send a reminder a few days before the deadline."
+msgstr "إرسال تذكير قبل الموعد النهائي بعدة أيام."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Send message"
+msgstr "إرسال رسالة"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Separator"
+msgstr "فاصل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__name
+msgid "Sequence number of current request"
+msgstr "الرقم التسلسلي للطلب الحالي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__service_checklist_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Service Checklist"
+msgstr "قائمة تحقق الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__service_checklist_ids
+msgid "Service Checklists"
+msgstr "قوائم تحقق الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__service_cost
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__service_cost
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Service Cost"
+msgstr "تكلفة الخدمة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Service Description"
+msgstr "وصف الخدمة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Service Information"
+msgstr "معلومات الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__field_service_request_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__field_service_request_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__field_service_request_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_tree
+msgid "Service Request"
+msgstr "طلب الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.actions.server,name:cyllo_planning.ir_cron_field_service_reminder_ir_actions_server
+msgid "Service Request: Deadline Reminder"
+msgstr "طلب الخدمة: تذكير بالموعد النهائي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__confirmation_date
+msgid "Service Started On"
+msgstr "تاريخ بدء الخدمة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Service Workers"
+msgstr "عمال الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__product_id
+msgid "Service product"
+msgstr "منتج الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__field_service_request_id
+msgid "Service request"
+msgstr "طلب الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_worker__field_service_request_id
+msgid "Service request checklist related"
+msgstr "قائمة التحقق المرتبطة بطلب الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__service_checklist_ids
+msgid "Service request checklists"
+msgstr "قوائم تحقق طلب الخدمة"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_location_mixin.py:0
+msgid "Set non-zero Latitude and Longitude before saving to the customer."
+msgstr "حدد خط عرض وخط طول غير صفريين قبل الحفظ للعميل."
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_settings
+#: model:ir.ui.menu,name:cyllo_planning.menu_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+#: code:addons/cyllo_planning/static/src/xml/properties_definition_field.xml:0
+msgid "Signature"
+msgstr "التوقيع"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category_line__skill_category_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "Skill Category"
+msgstr "فئة المهارة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__skill_category_id
+msgid "Skill Category wise"
+msgstr "حسب فئة المهارة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__skill_category_id
+msgid "Skill categories to represent skills needed to complete the request "
+msgstr "فئات المهارات التي تمثل المهارات اللازمة لإكمال الطلب "
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__hr_skill_ids
+msgid "Skill required to complete the task"
+msgstr "المهارة المطلوبة لإكمال المهمة"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_view_skills
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_employee_suggestion__skill_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__hr_skill_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__hr_skill_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__hr_skill_ids
+#: model:ir.ui.menu,name:cyllo_planning.menu_skills
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_skill_category_search
+msgid "Skills"
+msgstr "المهارات"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__hr_skill_ids
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__hr_skill_ids
+msgid "Skills in the category"
+msgstr "المهارات في الفئة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_employee_suggestion__skill_ids
+msgid "Skills the employee mastered"
+msgstr "المهارات التي أتقنها الموظف"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+msgid "Sl.no"
+msgstr "الرقم"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__state
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_search
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Start"
+msgstr "بدء"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Start Service"
+msgstr "بدء الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__state
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__state
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "State"
+msgstr "الحالة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__filter__state_wise
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__group_by__state
+msgid "State wise"
+msgstr "حسب الحالة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_checklist__status
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.report_field_service_request_form
+msgid "Status"
+msgstr "الحالة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__activity_state
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__activity_state
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__state
+msgid "Status of current request"
+msgstr "حالة الطلب الحالي"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__status
+msgid "Status represent the task completed or not"
+msgstr "الحالة تمثل ما إذا كانت المهمة مكتملة أم لا"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.service_request_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Submit"
+msgstr "إرسال"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid ""
+"Submit your field\n"
+"                        service requests through our portal for prompt and\n"
+"                        efficient assistance.<br/>Our\n"
+"                        team will review your request and respond swiftly to\n"
+"                        ensure your service needs are met."
+msgstr ""
+"قدّم طلبات الخدمة الميدانية الخاصة بك\n"
+"                        عبر بوابتنا للحصول على مساعدة سريعة\n"
+"                        وفعّالة.<br/>سيقوم\n"
+"                        فريقنا بمراجعة طلبك والرد عليه بسرعة\n"
+"                        لضمان تلبية احتياجات خدمتك."
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_report__state__submit
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__state__submit
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__state__submit
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Submitted"
+msgstr "مقدَّم"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__submit_date
+msgid "Submitted Date"
+msgstr "تاريخ التقديم"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Suggest Employees"
+msgstr "اقتراح موظفين"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__service_employee_suggestion_ids
+msgid "Suggestion of employees"
+msgstr "اقتراح الموظفين"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Tags"
+msgstr "الوسوم"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__service_checklist_ids
+msgid "Tasks to complete the request"
+msgstr "المهام اللازمة لإكمال الطلب"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__worksheet_template_id
+msgid "Template defining custom instructions and fields for technicians."
+msgstr "قالب يحدد التعليمات والحقول المخصصة للفنيين."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__worksheet_template_id
+msgid ""
+"Template defining custom instructions and fields for this field service "
+"request."
+msgstr ""
+"قالب يحدد التعليمات والحقول المخصصة لطلب الخدمة الميدانية هذا."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Text"
+msgstr "نص"
+
+#. module: cyllo_planning
+#: model:ir.model.constraint,message:cyllo_planning.constraint_field_service_request_check_date_assigned
+msgid "The Deadline date cannot be earlier than the Assigning date."
+msgstr "لا يمكن أن يكون تاريخ الموعد النهائي قبل تاريخ التعيين."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "The linked Sale Order (%s) is already invoiced for this service."
+msgstr "أمر البيع المرتبط (%s) تمت فوترته بالفعل لهذه الخدمة."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__partner_id
+msgid "The name of the customer who is making the request."
+msgstr "اسم العميل الذي يقدّم الطلب."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "There are no employees who possess this skill"
+msgstr "لا يوجد موظفون يمتلكون هذه المهارة"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+#: code:addons/cyllo_planning/models/plan_allocation.py:0
+msgid "There are still pending checklist items that require completion"
+msgstr "لا تزال هناك عناصر معلقة في قائمة التحقق تتطلب الإكمال"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_category
+msgid "These categories are used while creating field service request."
+msgstr "تُستخدم هذه الفئات عند إنشاء طلب الخدمة الميدانية."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "This service request has already been invoiced."
+msgstr "تمت فوترة طلب الخدمة هذا بالفعل."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_checklist__time_required
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category_line__time_required
+msgid "Time required to complete the task"
+msgstr "الوقت اللازم لإكمال المهمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__end_datetime
+msgid "To"
+msgstr "إلى"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_report__to_date
+msgid "To Date"
+msgstr "إلى تاريخ"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_checklist.py:0
+msgid "To mark job as done, assign workers and start service"
+msgstr "لتحديد المهمة كمكتملة، قم بتعيين العمال وبدء الخدمة"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_sale_order__has_planning_services
+msgid ""
+"True when at least one order line uses a Service product configured for "
+"planning."
+msgstr ""
+"صحيح عندما يستخدم سطر طلب واحد على الأقل منتج خدمة مهيأ للتخطيط."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__activity_exception_decoration
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_allocation_form
+msgid "Type to find a customer..."
+msgstr "اكتب للبحث عن عميل..."
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/location_map_picker.js:0
+msgid ""
+"Unable to access current GPS location. Please allow location permission or "
+"click on the map."
+msgstr ""
+"تعذر الوصول إلى موقع GPS الحالي. الرجاء السماح بإذن الموقع أو النقر على "
+"الخريطة."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_search
+msgid "Unassigned"
+msgstr "غير معيّن"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/properties_definition_field.js:0
+msgid "Unchecked"
+msgstr "غير محدد"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_planning_allocation
+msgid ""
+"Use Planning Allocations to schedule shifts and manage field service tasks."
+msgstr ""
+"استخدم تخصيصات التخطيط لجدولة الورديات وإدارة مهام الخدمة الميدانية."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_allocation_type
+msgid "Use these created Allocation Type while raising Service requests."
+msgstr "استخدم أنواع التخصيص التي تم إنشاؤها عند إنشاء طلبات الخدمة."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__user_id
+#: model:res.groups,name:cyllo_planning.group_cyllo_field_service_user
+msgid "User"
+msgstr "المستخدم"
+
+#. module: cyllo_planning
+#. cyllo-javascript
+#: code:addons/cyllo_planning/static/src/js/fieldServicePublicWidget.js:0
+msgid "User Error"
+msgstr "خطأ في المستخدم"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.portal_field_service_table
+msgid "User:"
+msgstr "المستخدم:"
+
+#. module: cyllo_planning
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__field_service_request__priority__d
+#: model:ir.model.fields.selection,name:cyllo_planning.selection__plan_allocation__priority__d
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_form
+msgid "Very High"
+msgstr "عالية جدًا"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "View Details"
+msgstr "عرض التفاصيل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_skill_category__website_message_ids
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__website_message_ids
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_skill_category__website_message_ids
+#: model:ir.model.fields,help:cyllo_planning.field_plan_allocation__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_product_product__create_plan
+#: model:ir.model.fields,help:cyllo_planning.field_product_template__create_plan
+msgid ""
+"When enabled on a Service product, confirming a Sales Order automatically "
+"creates unassigned shifts (and synced Field Service requests) for this line."
+msgstr ""
+"عند تفعيله على منتج خدمة، يؤدي تأكيد أمر البيع إلى إنشاء ورديات غير معيّنة "
+"(وطلبات خدمة ميدانية متزامنة) لهذا السطر تلقائيًا."
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_worker__employee_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.fs_service_request_details
+msgid "Worker"
+msgstr "العامل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__field_service_worker_ids
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Workers"
+msgstr "العمال"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_request__field_service_worker_ids
+msgid "Workers selected for the task"
+msgstr "العمال المختارون للمهمة"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_field_service_request_form
+msgid "Worksheet"
+msgstr "ورقة العمل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_worksheet_template__worksheet_properties_definition
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_form
+msgid "Worksheet Fields"
+msgstr "حقول ورقة العمل"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__worksheet_properties
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__worksheet_properties
+msgid "Worksheet Properties"
+msgstr "خصائص ورقة العمل"
+
+#. module: cyllo_planning
+#: model:ir.model,name:cyllo_planning.model_worksheet_template
+#: model:ir.model.fields,field_description:cyllo_planning.field_field_service_request__worksheet_template_id
+#: model:ir.model.fields,field_description:cyllo_planning.field_plan_allocation__worksheet_template_id
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_form
+msgid "Worksheet Template"
+msgstr "قالب ورقة العمل"
+
+#. module: cyllo_planning
+#: model:ir.actions.act_window,name:cyllo_planning.action_worksheet_template
+#: model:ir.ui.menu,name:cyllo_planning.menu_worksheet_template
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_list
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_search
+msgid "Worksheet Templates"
+msgstr "قوالب أوراق العمل"
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_all_requests
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_my_requests
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_overdue_requests
+msgid "You can create/view Service Request from here."
+msgstr "يمكنك إنشاء/عرض طلبات الخدمة من هنا."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_customers
+msgid "You can create/view customers from here."
+msgstr "يمكنك إنشاء/عرض العملاء من هنا."
+
+#. module: cyllo_planning
+#: model_terms:ir.actions.act_window,help:cyllo_planning.action_view_skills
+msgid "You can create/view skills from here."
+msgstr "يمكنك إنشاء/عرض المهارات من هنا."
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/field_service_request.py:0
+msgid "You can delete requests in draft state only."
+msgstr "يمكنك حذف الطلبات في حالة المسودة فقط."
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_plan_role_form
+msgid "e.g. Field Technician"
+msgstr "مثال: فني ميداني"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.worksheet_template_view_form
+msgid "e.g. HVAC Installation Inspection"
+msgstr "مثال: فحص تركيب أنظمة التدفئة والتهوية وتكييف الهواء"
+
+#. module: cyllo_planning
+#: model_terms:ir.ui.view,arch_db:cyllo_planning.view_allocation_type_form
+msgid "e.g. Problem Solver"
+msgstr "مثال: حلّ المشكلات"
+
+#. module: cyllo_planning
+#: model:ir.model.fields,help:cyllo_planning.field_field_service_report__state
+msgid "field to specify state of report"
+msgstr "حقل لتحديد حالة التقرير"
+
+#. module: cyllo_planning
+#. cyllo-python
+#: code:addons/cyllo_planning/models/sale_order.py:0
+msgid "id"
+msgstr "المعرّف"

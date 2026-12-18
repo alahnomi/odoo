@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_planning" model="ir.ui.view">
+        <field name="name">product.template.form.view.inherit.cyllo.planning</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="sale.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="invoice_policy" position="after">
+                <field name="create_plan"
+                       invisible="type != 'service' or not sale_ok"/>
+                <field name="plan_role_id"
+                       invisible="not create_plan or type != 'service' or not sale_ok"
+                       required="create_plan and type == 'service' and sale_ok"/>
+            </field>
+        </field>
+    </record>
+</odoo>

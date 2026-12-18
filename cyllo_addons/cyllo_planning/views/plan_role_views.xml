@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List view for planning role -->
+    <record id="view_plan_role_tree" model="ir.ui.view">
+        <field name="name">view.plan.role.tree</field>
+        <field name="model">plan.role</field>
+        <field name="arch" type="xml">
+            <list string="Planning Roles">
+                <field name="name"/>
+                <field name="resource_ids" widget="many2many_tags"/>
+                <field name="company_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form view for planning role -->
+    <record id="view_plan_role_form" model="ir.ui.view">
+        <field name="name">view.plan.role.form</field>
+        <field name="model">plan.role</field>
+        <field name="arch" type="xml">
+            <form string="Planning Role">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Field Technician"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="resource_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view for planning role -->
+    <record id="view_plan_role_search" model="ir.ui.view">
+        <field name="name">view.plan.role.search</field>
+        <field name="model">plan.role</field>
+        <field name="arch" type="xml">
+            <search string="Search Roles">
+                <field name="name"/>
+                <field name="resource_ids"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action for planning role -->
+    <record id="action_view_plan_role" model="ir.actions.act_window">
+        <field name="name">Roles</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">plan.role</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Planning Role
+            </p>
+            <p>
+                Define roles and assign eligible employees (resources) for planning allocations.
+            </p>
+        </field>
+    </record>
+</odoo>
