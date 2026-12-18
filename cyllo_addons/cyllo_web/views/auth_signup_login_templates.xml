@@ -2,11 +2,11 @@
 <odoo>
     <template id="signup" inherit_id="auth_signup.signup" name="Signup">
         <xpath expr="//t[@t-call='web.login_layout']" position="replace">
-            <t t-call="web.frontend_layout">
-                <t t-set="html_data" t-value="{'style': 'height: 100%;'}" />
-                <t t-set="body_classname" t-value="'bg-100'" />
-                <t t-set="no_header" t-value="True" />
-                <t t-set="no_footer" t-value="True" />
+            <t t-call="web.frontend_layout"
+                html_data="{'style': 'height: 100%;'}"
+                body_classname.f="bg-100"
+                no_header="True"
+                no_footer="True">
                 <section class="cy_instance cy_instance_signup">
 
                     <div class="cy_instance_bg">
@@ -94,11 +94,11 @@
     </template>
     <template id="reset_password" inherit_id="auth_signup.reset_password" name="Reset password">
         <xpath expr="//t[@t-call='web.login_layout']" position="replace">
-            <t t-call="web.frontend_layout">
-                <t t-set="html_data" t-value="{'style': 'height: 100%;'}" />
-                <t t-set="body_classname" t-value="'bg-100'" />
-                <t t-set="no_header" t-value="True" />
-                <t t-set="no_footer" t-value="True" />
+            <t t-call="web.frontend_layout"
+                html_data="{'style': 'height: 100%;'}"
+                body_classname.f="bg-100"
+                no_header="True"
+                no_footer="True">
                 <section class="cy_instance cy_instance_reset_password">
 
                     <div class="cy_instance_bg">

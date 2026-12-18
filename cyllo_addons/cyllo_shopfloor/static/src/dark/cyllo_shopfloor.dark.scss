@@ -1,0 +1,88 @@
+// Shopfloor in dark mode: the navbar, the workcenter / manufacturing order /
+// work order cards and their bodies use hard-coded white backgrounds (#fff,
+// bg-white) that must follow the theme.
+.cy-sf-navbar {
+    background-color: var(--cy-surface) !important;
+    color: var(--cy-text);
+    border-bottom-color: var(--border-color);
+
+    h1 {
+        color: var(--cy-text) !important;
+    }
+
+    .btn-light {
+        background-color: var(--cy-active-bg) !important;
+        border-color: var(--border-color) !important;
+        color: var(--cy-text-soft) !important;
+    }
+}
+
+.o_shopfloor_screen {
+    .cy_shopfloor_bg {
+        background-color: var(--cy-surface-sunken) !important;
+    }
+
+    .card {
+        background-color: var(--cy-surface-muted) !important;
+        border-color: var(--border-color) !important;
+        color: var(--cy-text);
+        box-shadow: 0 1px 4px var(--cy-shadow) !important;
+
+        // White bodies / footers / work order lists inside the cards.
+        .bg-white,
+        .card-body.bg-white,
+        .card-footer.bg-white {
+            background-color: var(--cy-surface-muted) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        .list-group-item {
+            background-color: var(--cy-surface) !important;
+            border-color: var(--border-color) !important;
+            color: var(--cy-text);
+        }
+
+        .text-muted {
+            color: var(--cy-text-muted) !important;
+        }
+
+        .text-dark {
+            color: var(--cy-text) !important;
+        }
+
+        .btn-light {
+            background-color: var(--cy-active-bg) !important;
+            border-color: var(--border-color) !important;
+            color: var(--cy-text-soft) !important;
+        }
+
+        .border-white {
+            border-color: var(--cy-surface-muted) !important;
+        }
+    }
+
+    // "Active" counter button and the progress bar track.
+    .bg-secondary {
+        background-color: var(--cy-active-bg) !important;
+        color: var(--cy-text) !important;
+    }
+
+    .bg-secondary .text-black {
+        color: var(--cy-text) !important;
+    }
+
+    .cy-sf-progress {
+        background-color: var(--cy-active-bg);
+    }
+
+    // Blocked workcenter: dark red tint, thin red border.
+    .card.cy-sf-card-blocked {
+        background-color: rgba(220, 53, 69, 0.18) !important;
+        border-color: var(--bs-danger, #dc3545) !important;
+    }
+
+    .dropdown-menu {
+        background-color: var(--cy-surface-muted);
+        border-color: var(--border-color);
+    }
+}

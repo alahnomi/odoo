@@ -56,6 +56,9 @@
             'cyllo_shopfloor/static/src/xml/cyllo_shopfloor_template.xml',
             'cyllo_shopfloor/static/src/js/backend_listener.js',
         ],
+        'cyllo_web.assets_backend_dark': [
+            'cyllo_shopfloor/static/src/dark/cyllo_shopfloor.dark.scss',
+        ],
     },
     'license': 'LGPL-3',
     'installable': True,

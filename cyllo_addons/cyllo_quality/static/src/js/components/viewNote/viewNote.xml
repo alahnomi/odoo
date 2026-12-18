@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="viewNote">
+        <div>
+           <div t-out="this.collapsedValue"/>
+            <div class="view-qc-note" t-if="this.value.length > 20 and !this.state.isExpanded" t-on-click.stop="this.handleOnClickExpand">Read more...</div>
+        </div>
+    </t>
+</templates>

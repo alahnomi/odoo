@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+rule_cyllo_budget_management_budget_budget_public,Budget Management: Edit User Rule,budget.budget,account.group_account_invoice,crud,"[('responsible_id', '=', user.id)]"
+rule_cyllo_budget_management_budget_budget_all_public,View All Budget,budget.budget,account.group_account_manager,crud,
+rule_cyllo_budget_management_budget_budget_company,Budget Management: Multi-Company Rule,budget.budget,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_budget_lines,access.budget.lines,budget.lines,base.group_user,crud,
+rule_cyllo_budget_management_budget_lines_company,Budget Lines: Multi-Company Rule,budget.lines,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_budget_lines_configuration,access.budget.lines.configuration,budget.lines.configuration,base.group_user,crud,
+access_debt_management,access.debt.management,debt.management,base.group_user,crud,
+rule_cyllo_budget_management_debt_management_company,Debt Management: Multi-Company Rule,debt.management,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_debt_payback_wizard,access.debt.payback.wizard,debt.payback.wizard,base.group_user,crud,

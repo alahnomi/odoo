@@ -1,0 +1,66 @@
+// Repair floor in dark mode: the navbar, the state tabs and the cards
+.cy-rf-navbar {
+    background-color: var(--cy-surface) !important;
+    color: var(--cy-text);
+    border-bottom-color: var(--border-color);
+
+    h1 {
+        color: var(--cy-text) !important;
+    }
+}
+
+.o_repair_floor_app {
+    // State tabs bar.
+    > .bg-white.border-bottom {
+        background-color: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    .cy-sf-filter-tab {
+        border-color: var(--border-color) !important;
+    }
+
+    // Counter badges: white pills would glare on the dark tabs.
+    .cy-sf-filter-count.bg-secondary {
+        background-color: var(--cy-surface-chip) !important;
+        color: var(--cy-text) !important;
+    }
+
+    .o_rf_content {
+        background-color: var(--cy-bg, var(--cy-surface-sunken)) !important;
+    }
+
+    // Repair cards.
+    .card.bg-white {
+        background-color: var(--cy-surface-muted) !important;
+        color: var(--cy-text);
+        box-shadow: 0 1px 4px var(--cy-shadow) !important;
+
+        .text-dark {
+            color: var(--cy-text) !important;
+        }
+
+        .text-muted {
+            color: var(--cy-text-muted) !important;
+        }
+
+        .border-bottom {
+            border-color: var(--border-color) !important;
+        }
+
+        .btn-light {
+            background-color: var(--cy-active-bg);
+            border-color: transparent;
+            color: var(--cy-text-soft) !important;
+        }
+
+        .btn-secondary.text-dark {
+            color: var(--cy-text) !important;
+        }
+    }
+
+    .dropdown-menu {
+        background-color: var(--cy-surface-muted);
+        border-color: var(--border-color);
+    }
+}

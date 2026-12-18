@@ -1,0 +1,2 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_edit_repair_line_wizard,access.edit.repair.line.wizard,model_edit_repair_line_wizard,base.group_user,crud,

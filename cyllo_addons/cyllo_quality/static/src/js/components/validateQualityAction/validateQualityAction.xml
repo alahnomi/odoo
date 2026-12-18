@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ValidateQualityAction">
+         <Dialog footer="false" contentClass="'quality-action-container'" size="'md'">
+             <t t-set-slot="header">
+                 <h4 class="modal-title text-break" t-att-class="{ 'me-auto': this.props.fullscreen }">
+                    <t t-out="this.props.title"/>
+                </h4>
+                 <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                         t-on-click.stop="this.handleModalClose"/>
+             </t>
+             <div class="alert alert-warning m-2" role="alert" t-if="this.state.isBlocked">
+                 <i class="ri-error-warning-line me-2"/>
+                 This action is blocked by <b><t t-out="this.state.blockerName"/></b>. Please complete it first.
+             </div>
+             <div class="quality-action-body w-80">
+                <div class="quality-detail d-flex ms-2 justify-content-between align-items-center"
+                     style="margin-left: 10px;">
+                    <div class="qc-detail">
+                        <p class="text-muted mb-2">Quality Control Point: <b><t t-out="this.qualityCheck.quality_control_id[1]"/></b></p>
+                        <p class="text-muted mb-2">Quality Check: <b><t t-out="this.qualityCheck.reference"/></b></p>
+                    </div>
+                    <div class="qc-team-user">
+                        <p class="text-muted mb-2">Quality Team: <b><t t-out="this.qualityCheck.quality_team_id ? this.qualityCheck.quality_team_id[1] : ''"/></b></p>
+                        <p class="text-muted mb-2">Responsible User: <b><t t-out="this.qualityCheck.user_id ? this.qualityCheck.user_id[1] : ''"/></b></p>
+                    </div>
+                </div>
+                 <div t-ref="this.qcInstruction" class="action-instruction" t-if="this.qcAction.instruction">
+                    <h5 class="text-muted mb-2" style="margin-left: 10px;">Instructions for the Quality Check</h5>
+                     <div class="quality-check-instruction mb-3">
+                        <div class="form-group d-flex gap-2">
+                                <t t-out="this.getInstruction"/>
+                        </div>
+                    </div>
+                 </div>
+                 <div class="quality-type d-flex justify-content-between align-items-center" style="margin-left: 10px;">
+                     <div class="d-flex align-items-center gap-2 flex-wrap"
+                         t-if="this.qcAction.inspection_type_id[1] == 'Measure'">
+                         <label class="form-label mb-0 text-muted text-nowrap">Add Measurement<span class="text-danger">*</span></label>
+                         <input type="number" class="form-control check-value" style="max-width: 130px;" placeholder="Enter the value..." t-att-value="this.state.qcValue || ''" t-on-input="(ev) => this.state.qcValue = ev.target.value" required="required"/>
+                         <span class="text-muted text-nowrap" t-if="this.qcAction.unit_id" t-out="this.qcAction.unit_id[1]"/>
+                         <span class="text-muted text-nowrap"
+                              t-elif="this.qcAction.unit_value and this.qcAction.unit_value.unit"
+                              t-out="this.qcAction.unit_value.unit['name']"/>
+                         <span class="text-muted text-nowrap"
+                              t-if="this.qcAction.measure_start or this.qcAction.measure_end">
+                            [<t t-out="this.qcAction.measure_start"/>-<t t-out="this.qcAction.measure_end"/>]
+                        </span>
+                     </div>
+                     <div class="d-flex align-items-center gap-2 text-center"
+                          t-if="this.qcAction.inspection_type_id[1] == 'Take a picture'">
+                        <h6 class="text-muted mb-0 check-type">Add Image :</h6>
+                         <input type="file" class="image-uploader check-value" accept="image/*" t-on-change="this.onImageChange"/>
+
+                     </div>
+                 </div>
+                 <div class="add_notes mt-2" style="margin-left: 10px;" t-if="!this.state.addNote">
+                        <button class="btn btn-outline-primary me-2" t-on-click="this.addNote">
+                           <i class="ri-add-line"/>
+                            Add Note
+                        </button>
+                 </div>
+                 <div t-if="this.state.addNote">
+                    <textarea t-att-value="this.state.qualityCheckNote || ''" t-on-input="(ev) => this.state.qualityCheckNote = ev.target.value" class="form-control my-2" placeholder="Add your note"/>
+                 </div>
+             </div>
+             <div class="qc-footer">
+                <hr/>
+                  <div class="d-flex"
+                       t-if="['Pass/Fail', 'Take a picture', 'Instructions'].includes(this.qcAction.inspection_type_id[1])">
+                        <button class="btn btn-success me-2" t-on-click="this.passCheck" t-att-disabled="this.state.isBlocked">Pass</button>
+                     <button class="btn btn-danger me-2" t-on-click="this.failCheck" t-att-disabled="this.state.isBlocked">Fail</button>
+                  </div>
+                  <div t-if="this.qcAction.inspection_type_id[1] == 'Measure'">
+                      <button class="btn btn-primary mt-3 mb-3"
+                              t-on-click="this.validateQualityCheck" t-att-disabled="this.state.isBlocked">Validate Quality Check</button>
+                  </div>
+             </div>
+         </Dialog>
+    </t>
+</templates>

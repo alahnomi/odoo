@@ -1,0 +1,120 @@
+.cy-rf-navbar {
+    background-color: #fff !important;
+    color: var(--dark-gray, #505050);
+    font-size: 14px;
+    padding: 8px 16px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// Same heading size as the Shopfloor navbar.
+.cy-rf-navbar h1 {
+    font-size: 18px !important;
+    color: var(--text, #121212) !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+
+@media (max-width: 768px) {
+    .cy-rf-navbar {
+        height: auto;
+        min-height: 60px;
+    }
+
+    .cy-rf-navbar h1 {
+        font-size: 14px !important;
+        line-height: 1.2 !important;
+    }
+}
+
+.o_repair_floor_app {
+    min-height: 0;
+
+    .cy-rf-navbar {
+        flex: 0 0 auto;
+    }
+
+    // Keep the state tabs outside the records' vertical scroll area.
+    > .bg-white.border-bottom.shadow-sm.user-select-none {
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .o_rf_content {
+        min-height: 0;
+        flex: 1 1 0%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+
+    .cy-sf-filter-tab {
+        display: table-cell;
+        height: 56px;
+        vertical-align: middle;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .cy-sf-filter-label {
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+
+    .cy-sf-filter-count {
+        font-size: 0.85rem;
+        font-weight: bold;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @keyframes cy-sf-blink-anim {
+        0% { opacity: 1; }
+        50% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+
+    .cy-sf-blink {
+        animation: cy-sf-blink-anim 1.5s infinite;
+    }
+}
+[data-darkreader-scheme="dark"] {
+    .o_rf_content{
+        background-color: rgb(24, 26, 27) !important;
+    }
+    .cy-sf-filter-count{
+        background-color: #FFFFFF;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .o_repair_floor_app .bg-white.border-bottom.shadow-sm.user-select-none {
+        display: block !important;
+        width: 100%;
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+    }
+
+    .o_repair_floor_app .cy-sf-filter-tab {
+        padding: 10px 12px !important;
+        flex: 0 0 auto;
+        min-width: max-content;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+}

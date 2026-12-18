@@ -1,0 +1,2 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_repair_time_allocation_policy,repair.time.allocation.policy,model_repair_time_allocation_policy,base.group_user,crud,

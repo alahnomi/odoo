@@ -1,0 +1,24 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_quality_control_point_manager,access.quality.control.point.manager,model_quality_control_point,cyllo_quality.group_cyllo_quality_manager,crud,
+access_quality_control_point_user,access.quality.control.point.user,model_quality_control_point,cyllo_quality.group_cyllo_quality_user,r,
+access_quality_control_point_sales_user,quality.control.point.sales.user,model_quality_control_point,sales_team.group_sale_salesman,r,
+access_quality_team_manager,access.quality.team.manager,model_quality_team,cyllo_quality.group_cyllo_quality_manager,crud,
+access_quality_team_user,access.quality.team.user,model_quality_team,cyllo_quality.group_cyllo_quality_user,r,
+access_quality_check_manager,access.quality.check.manager,model_quality_check,cyllo_quality.group_cyllo_quality_manager,crud,
+access_quality_check_user,access.quality.check.user,model_quality_check,cyllo_quality.group_cyllo_quality_user,cru,
+access_quality_check_sales_user,quality.check.sales.user,model_quality_check,sales_team.group_sale_salesman,cru,
+access_quality_alert_manager,access.quality.alert.manager,model_quality_alert,cyllo_quality.group_cyllo_quality_manager,crud,
+access_quality_alert_user,access.quality.alert.user,model_quality_alert,cyllo_quality.group_cyllo_quality_user,cru,
+access_inspection_action_manager,access.inspection.action.manager,model_inspection_action,cyllo_quality.group_cyllo_quality_manager,crud,
+access_inspection_action_user,access.inspection.action.user,model_inspection_action,cyllo_quality.group_cyllo_quality_user,r,
+access_quality_inspection_user,access.quality.inspection.user,model_quality_inspection,base.group_user,crud,
+access_validate_quality_check_user,access.validate.quality.check.user,model_validate_quality_check,base.group_user,crud,
+access_quality_check_instruction_user,access.quality.check.instruction.user,model_quality_check_instruction,base.group_user,crud,
+access_quality_check_line_user,access.quality.check.line.user,model_quality_check_line,base.group_user,crud,
+access_inspection_type_user,access.inspection.type.user,model_inspection_type,base.group_user,crud,
+access_quality_alert_stage_user,access.quality.alert.stage.user,model_quality_alert_stage,base.group_user,crud,
+access_alert_warning_user,access.alert.warning.user,model_alert_warning,base.group_user,crud,
+rule_quality_control_point_company,Quality Control Point multi-company,model_quality_control_point,,crud,"[('company_id', 'in', company_ids)]"
+rule_quality_check_company,Quality Check multi-company,model_quality_check,,crud,"[('company_id', 'in', company_ids)]"
+rule_quality_alert_company,Quality Alert multi-company,model_quality_alert,,crud,"[('company_id', 'in', company_ids)]"
+rule_quality_team_company,Quality Team multi-company,model_quality_team,,crud,"[('company_id', 'in', company_ids)]"
