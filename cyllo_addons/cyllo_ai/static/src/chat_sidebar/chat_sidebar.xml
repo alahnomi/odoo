@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ChatSidebar" owl="1">
+        <div class="cy_ai_history_sidebar" t-ref="this.root" t-att-class="{'cy_ai_closing': this.state.closing}">
+            <div class="cy_ai_history_header">
+                <dotlottie-player
+                    src="/cyllo_ai/static/src/animations/cyllo_owl.json"
+                    background="transparent"
+                    speed="0"
+                    loop=""
+                    autoplay=""
+                    class="cy_ai_bot_avatar"
+                />
+                <button class="cy_ai_icon_btn" t-on-click="() => this.chatSideBarClose()" title="Close">
+                    <i class="ri-arrow-left-s-line" />
+                </button>
+            </div>
+            <div class="cy_ai_history_body">
+                <t t-if="this.state.loading">
+                    <div style="color:#6b7280;">Loading…</div>
+                </t>
+                <t t-elif="this.state.sessions.length === 0">
+                    <div style="color:#6b7280;">No chats yet</div>
+                </t>
+                <t t-else="">
+                    <div class="cy_ai_recent_chats_header">
+                        <span>Recent Chats</span>
+                    </div>
+                    <div class="cy_ai_session_list">
+                        <t t-foreach="this.state.sessions" t-as="s" t-key="s.session_id">
+                            <div class="cy_ai_session_item">
+                                <div class="cy_ai_history_list">
+                                    <div class="cy_ai_session_content" t-on-click="() => this.selectSession(s)">
+                                        <span class="cy_ai_session_title" t-out="s.title" />
+                                    </div>
+
+                                    <Dropdown position="'bottom-end'">
+                                        <div class="cy_ai_session_menu_button" title="More options">
+                                            <i class="ri-more-2-line" />
+                                        </div>
+                                        <t t-set-slot="content">
+                                            <DropdownItem class="'d-flex align-items-center gap-2'" onSelected="() => this.openRenameDialog(s)">
+                                                <i class="ri-edit-line" />
+                                                Edit
+                                            </DropdownItem>
+                                            <DropdownItem class="'d-flex align-items-center gap-2'" onSelected="(ev) => this.deleteSession(ev, s)">
+                                                <i class="ri-delete-bin-line" />
+                                                Delete
+                                            </DropdownItem>
+                                        </t>
+                                    </Dropdown>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

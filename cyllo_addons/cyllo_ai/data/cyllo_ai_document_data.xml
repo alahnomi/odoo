@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Document processing queue. Uploads trigger it immediately; the interval
+         is only a safety net that picks up anything left queued (e.g. after a
+         restart) and retries transient failures. -->
+    <record id="ir_cron_process_documents" model="ir.cron">
+        <field name="name">Cyllo AI: process uploaded documents</field>
+        <field name="model_id" ref="model_cyllo_ai_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_queue()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

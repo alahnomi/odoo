@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_ai.SkillDraftButton">
+        <button type="button" class="btn btn-primary"
+                t-att-disabled="this.state.busy or this.props.readonly" t-on-click="this.onClick">
+            <t t-if="this.state.busy"><i class="oi oi-spin me-1" data-icon="progress_activity"/>Generating…</t>
+            <t t-else=""><i class="ri-sparkling-2-line me-1"/>Generate</t>
+        </button>
+    </t>
+</templates>

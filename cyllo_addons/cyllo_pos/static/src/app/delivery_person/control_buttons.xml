@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <!-- Delivery person button next to Customer / Note -->
+        <xpath expr="//InternalNoteButton/.." position="after">
+            <button t-if="this.pos.config.delivery_management and !this.pos.config.module_pos_restaurant and (!this.props.showRemainingButtons || (this.ui.isSmall and this.props.showRemainingButtons))"
+                    class="btn btn-secondary btn-lg lh-lg text-truncate w-auto o_delivery_person_button"
+                    t-on-click="() => this.clickDeliveryPerson()">
+                <div t-if="this.currentOrder?.delivery_person_name" class="text-truncate text-action"
+                     t-out="this.currentOrder.delivery_person_name"/>
+                <t t-else="">Delivery Person</t>
+            </button>
+        </xpath>
+    </t>
+</templates>

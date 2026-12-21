@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Replace the Odoo awning shown while the POS loads with the Cyllo logo -->
+    <t t-name="cy_pos_loader" t-inherit="point_of_sale.Loader" t-inherit-mode="extension">
+        <xpath expr="//*[local-name()='svg']" position="replace">
+            <img class="pos-loader-logo cy-pos-loader-logo"
+                 src="/cyllo_base/static/src/img/Logo.svg" alt="Cyllo Logo"/>
+        </xpath>
+    </t>
+</templates>

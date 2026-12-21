@@ -46,8 +46,6 @@ class Binary(Binary):
             response = Stream.from_path(file_path('cyllo_web/static/src/img/cyllo_logo.svg')).get_response()
         else:
             try:
-                # ``logo_web`` is stored as an attachment (not as a column of
-                # res_company) since Odoo 20, like every other Binary field.
                 attachment = request.env(user=request.session.uid or api.SUPERUSER_ID, su=True)['ir.attachment']
                 if company_id := kw.get('company'):
                     company_ids = [int(company_id)]

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+
+    <t t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//article" position="inside">
+            <span t-if="!this.cyIsOutOfStock and this.cyLowStockText"
+                  class="cy_pos_low_stock_badge badge text-bg-warning position-absolute top-0 start-0 m-1">
+                <i class="oi me-1" data-icon="warning"/><t t-out="this.cyLowStockText"/>
+            </span>
+            <span t-if="this.cyIsOutOfStock"
+                  class="cy_pos_out_of_stock_badge badge text-bg-danger position-absolute top-0 start-0 m-1">
+                Out of Stock
+            </span>
+        </xpath>
+    </t>
+
+</templates>

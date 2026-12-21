@@ -9,8 +9,9 @@ cryptography==42.0.8 ; python_version >= '3.12'  # (Noble) min 41.0.7, pinning 4
 docutils==0.20.1 ; python_version >= '3.11'
 freezegun==1.2.1 ; python_version >= '3.11' and python_version < '3.13'
 freezegun==1.5.1 ; python_version >= '3.13'
-geocoder==1.38.1 ; python_version >='3.11'
+geocoder==1.38.1
 geoip2==2.9.0
+geopy==2.5.0
 gevent==24.2.1 ; sys_platform != 'win32' and python_version >= '3.12' and python_version < '3.13'  # (Noble)
 gevent==24.11.1 ; sys_platform != 'win32' and python_version >= '3.13'  # (Trixie)
 greenlet==3.0.3 ; sys_platform != 'win32' and python_version >= '3.12' and python_version < '3.13' # (Noble)
@@ -41,7 +42,9 @@ pyopenssl==24.1.0 ; python_version >= '3.12' # (Noble) min 23.2.0, pinned for co
 PyPDF2==2.12.1 ; python_version < '3.13' # (Noble and below)
 PyPDF==5.4.0 ; python_version >= '3.13' # (Trixie)
 pypiwin32 ; sys_platform == 'win32'
+pymupdf==1.24.13
 pyserial==3.5
+pytesseract==0.3.13
 python-dateutil==2.8.2 ; python_version >= '3.11'
 python-magic==0.4.27; sys_platform != 'win32' and python_version >= '3.12'  # (noble)
 python-ldap==3.4.4 ; sys_platform != 'win32' and python_version >= '3.12'  # (Noble) Mostly to have a wheel package

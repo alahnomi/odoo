@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_cyllo_ai_tool_list" model="ir.ui.view">
+        <field name="name">cyllo.ai.tool.list</field>
+        <field name="model">cyllo.ai.tool</field>
+        <field name="arch" type="xml">
+            <list string="Tools" create="0" decoration-muted="not is_available">
+                <field name="label"/>
+                <field name="name"/>
+                <field name="module" optional="hide"/>
+                <field name="tool_type" widget="badge"
+                       decoration-success="tool_type == 'read'"
+                       decoration-warning="tool_type == 'write'"/>
+                <field name="group_ids" widget="many2many_tags" optional="show"/>
+                <field name="skill_count" string="Skills"/>
+                <field name="agent_count" string="Agents"/>
+                <field name="is_available" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_tool_form" model="ir.ui.view">
+        <field name="name">cyllo.ai.tool.form</field>
+        <field name="model">cyllo.ai.tool</field>
+        <field name="arch" type="xml">
+            <form string="Tool" create="0" delete="0">
+                <sheet>
+                    <widget name="web_ribbon" title="Unavailable" bg_color="text-bg-danger"
+                            invisible="is_available"/>
+                    <div class="oe_title">
+                        <h1><field name="label"/></h1>
+                        <code><field name="name"/></code>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="module"/>
+                            <field name="required_access" invisible="not required_access"/>
+                            <field name="tool_type" widget="badge"
+                                   decoration-success="tool_type == 'read'"
+                                   decoration-warning="tool_type == 'write'"/>
+                            <field name="is_available" invisible="1"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="group_ids" widget="many2many_tags"
+                                   placeholder="Every Cyllo AI user"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning py-2" role="alert" invisible="tool_type != 'write'">
+                        Write / action tool — always shows the user a preview and
+                        waits for confirmation before changing or sending anything.
+                    </div>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Input Schema" name="schema">
+                            <field name="input_schema" widget="code" options="{'mode': 'javascript'}"/>
+                        </page>
+                        <page string="Used By" name="usage">
+                            <group>
+                                <field name="skill_ids" widget="many2many_tags" readonly="1"/>
+                                <field name="agent_ids" widget="many2many_tags" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_tool_search" model="ir.ui.view">
+        <field name="name">cyllo.ai.tool.search</field>
+        <field name="model">cyllo.ai.tool</field>
+        <field name="arch" type="xml">
+            <search string="Tools">
+                <field name="label"/>
+                <field name="name"/>
+                <field name="module"/>
+                <filter name="read" string="Read" domain="[('tool_type', '=', 'read')]"/>
+                <filter name="write" string="Write / Action" domain="[('tool_type', '=', 'write')]"/>
+                <separator/>
+                <filter name="archived" string="Disabled" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_module" string="Module" context="{'group_by': 'module'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'tool_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cyllo_ai_tool" model="ir.actions.act_window">
+        <field name="name">Tools</field>
+        <field name="res_model">cyllo.ai.tool</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_cyllo_ai_tool_search"/>
+        <field name="context">{'search_default_group_module': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No tools registered yet</p>
+            <p>Tools are registered automatically from the installed Cyllo AI modules.</p>
+        </field>
+    </record>
+</odoo>

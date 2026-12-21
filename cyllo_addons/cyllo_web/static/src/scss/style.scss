@@ -139,9 +139,7 @@
         scrollbar-color: auto !important;
     }
 }
-// File fields: Odoo 20 shows the selected file's name in placeholder colour,
-// so a chosen file looks like an empty field, and the name box stays narrow.
-// Show the name in the normal text colour and let it fill the row.
+
 .o_field_binary input.o_input.o_select_file_button {
     flex: 1 1 auto;
     min-width: 0;

@@ -1,0 +1,673 @@
+/* ============================================================================
+   Cyllo AI — assistant turn (chat_response.xml)
+
+   Response head → tool steps → answer bubble → attachments → confirm card →
+   footer → interrupted actions.
+   ========================================================================= */
+
+/* Markdown paragraphs are flattened inside a bubble (was a global `p` reset). */
+.cy_ai_chat_bubble p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.cy_ai_chat_message.cy_ai_response_message {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--cy-ai-space-2);
+}
+
+/* 4.1 Response head: avatar, live label, "worked" summary */
+.cy_ai_response_head {
+    display: flex;
+    align-items: center;
+    gap: var(--cy-ai-space-2);
+    min-height: 28px;
+}
+
+.cy_ai_bot_avatar {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background: var(--cy-ai-brand-deco-soft);
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.cy_ai_head_live {
+    color: var(--cy-ai-text-faint);
+    font-size: 12.5px;
+    animation: cy_ai_activity_pulse 1.4s ease-in-out infinite;
+}
+
+.cy_ai_head_summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cy-ai-space-1);
+    margin-left: -2px;
+    padding: 2px var(--cy-ai-space-2);
+    background: none;
+    border: none;
+    border-radius: var(--cy-ai-radius-xxs);
+    color: var(--cy-ai-text-faint);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover:not(:disabled) {
+        background: var(--cy-ai-surface-hover);
+        color: var(--cy-ai-text-muted);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--cy-ai-accent);
+        outline-offset: 2px;
+    }
+
+    &.cy_ai_head_static {
+        padding-left: 0;
+        cursor: default;
+    }
+
+    .cy_ai_head_caret {
+        font-size: 14px;
+        transition: transform 0.15s ease;
+
+        &.cy_ai_open {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+@keyframes cy_ai_activity_pulse {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* 4.2 Tool trajectory */
+.cy_ai_steps {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-left: var(--cy-ai-space-4);
+    padding: var(--cy-ai-space-2) 0 var(--cy-ai-space-2) var(--cy-ai-space-4);
+    border-left: 2px solid var(--cy-ai-border);
+}
+
+.cy_ai_step {
+    display: flex;
+    align-items: center;
+    gap: var(--cy-ai-space-2);
+    color: var(--cy-ai-text-muted);
+    font-size: 12.5px;
+}
+
+.cy_ai_step_ok {
+    color: var(--cy-ai-accent);
+}
+
+.cy_ai_step_bad {
+    color: var(--cy-ai-danger);
+}
+
+/* 4.3 Bubble wrapper and bot typography */
+.cy_ai_chat_bubble_wrapper {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 36px;
+}
+
+.cy_ai_response_message .cy_ai_chat_bubble.cy_ai_bot {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    color: var(--cy-ai-text);
+}
+
+.cy_ai_chat_bubble.cy_ai_bot {
+    > * + * {
+        margin-top: 0.7em;
+    }
+
+    ul,
+    ol {
+        padding-left: 1.3em;
+    }
+
+    li + li {
+        margin-top: 0.25em;
+    }
+
+    a {
+        color: var(--cy-ai-accent);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    strong {
+        color: var(--cy-ai-text-strong);
+        font-weight: 600;
+    }
+
+    pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        margin: 0.7em auto 0;
+        border-collapse: collapse;
+        color: var(--cy-ai-text);
+        font-size: 13px;
+        table-layout: auto;
+    }
+
+    th {
+        padding: var(--cy-ai-space-2) var(--cy-ai-space-3);
+        background: transparent;
+        border-bottom: 1px solid var(--cy-ai-border);
+        box-sizing: border-box;
+        color: var(--cy-ai-text-faint);
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: var(--cy-ai-space-2) var(--cy-ai-space-3);
+        border-bottom: 1px solid var(--cy-ai-border-soft);
+        box-sizing: border-box;
+        text-align: left;
+        white-space: normal;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+        margin-top: 1.1em;
+        color: var(--cy-ai-text-strong);
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    h1 {
+        font-size: 1.05rem;
+    }
+
+    h2 {
+        font-size: 1rem;
+    }
+
+    h3 {
+        font-size: 0.95rem;
+    }
+
+    h4,
+    h5 {
+        font-size: 0.9rem;
+    }
+}
+
+.cy_ai_table_scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+    .cy_ai_chat_bubble.cy_ai_bot table {
+        border: none;
+        font-size: 12px;
+    }
+}
+
+/* 4.4 Attachments inside the response wrapper */
+.cy_ai_chat_bubble_wrapper > .cy_ai_chat_chart,
+.cy_ai_chat_bubble_wrapper > .cy_ai_chat_widget,
+.cy_ai_chat_bubble_wrapper > .cy_ai_suggestions,
+.cy_ai_chat_bubble_wrapper > .cy_ai_chart_config {
+    margin-top: var(--cy-ai-space-4);
+}
+
+.cy_ai_chat_bubble_wrapper > .cy_ai_chart_config + .cy_ai_msg_footer,
+.cy_ai_chat_bubble_wrapper > .cy_ai_chat_chart + .cy_ai_msg_footer {
+    margin-top: var(--cy-ai-space-3);
+}
+
+/* 4.5 Chart suggestion cards */
+.cy_ai_suggestions {
+    margin: var(--cy-ai-space-2) 0 2px;
+}
+
+.cy_ai_card {
+    margin-bottom: 10px;
+    padding: var(--cy-ai-space-4);
+    background: var(--cy-ai-surface);
+    border: 1px solid var(--cy-ai-border);
+    border-radius: var(--cy-ai-radius-sm);
+
+    .cy_ai_card_title {
+        margin-bottom: 2px;
+        font-weight: 600;
+    }
+
+    .cy_ai_card_question {
+        margin-bottom: var(--cy-ai-space-3);
+        color: var(--cy-ai-text-faint);
+        font-size: 12px;
+        font-style: italic;
+    }
+
+    .cy_ai_card_chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--cy-ai-space-2);
+        margin-bottom: var(--cy-ai-space-3);
+    }
+
+    .cy_ai_chip {
+        padding: 2px var(--cy-ai-space-3);
+        background: var(--cy-ai-surface-sunken);
+        border: 1px solid var(--cy-ai-border);
+        border-radius: var(--cy-ai-radius-xs);
+        color: var(--cy-ai-text-muted);
+        font-size: 11px;
+    }
+
+    .cy_ai_chip.cy_ai_chip_measure {
+        background: var(--cy-ai-accent-tint);
+        border-color: var(--cy-ai-accent-line);
+        color: var(--cy-ai-accent);
+    }
+
+    .cy_ai_card_why {
+        margin-bottom: 10px;
+        color: var(--cy-ai-accent);
+        font-size: 11px;
+    }
+}
+
+.cy_ai_apply {
+    background: var(--cy-ai-accent);
+    border: none;
+    color: var(--cy-ai-on-accent);
+    font-weight: 500;
+
+    &:hover {
+        background: var(--cy-ai-accent-strong);
+        color: var(--cy-ai-on-accent);
+    }
+}
+
+/* 4.6 Charts */
+.cy_ai_view_chart {
+    margin: var(--cy-ai-space-2, 8px) 0;
+}
+
+.cy_ai_chart_config {
+    display: flex;
+
+    /* The inner card reuses the bot bubble look but is not prose: remove the
+       paragraph gap between the chart head row and the canvas. */
+    .cy_ai_chat_bubble.cy_ai_bot > * + * {
+        margin-top: 0;
+    }
+}
+
+.cy_ai_chart_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cy-ai-space-3);
+}
+
+.cy_ai_chart_title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--cy-ai-text-strong);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cy_ai_graph_icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: var(--cy-ai-radius-xxs);
+    color: var(--cy-ai-text-faint);
+    font-size: 18px;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--cy-ai-text);
+    }
+}
+
+.cy_ai_chart_type_popup {
+    position: absolute;
+    top: 45px;
+    right: 10px;
+    z-index: 99;
+    display: grid;
+    grid-template-columns: repeat(5, 40px);
+    padding: 10px;
+    background-color: var(--cy-ai-surface);
+    border-radius: 10px;
+    box-shadow: var(--cy-ai-shadow-popup);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+
+    &.cy_ai_visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+.cy_ai_chart_type_icon {
+    width: 30px;
+    height: 30px;
+    box-sizing: border-box;
+    padding: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &.cy_ai_selected {
+        box-shadow: 0 0 0 2px var(--cy-ai-accent-line);
+    }
+}
+
+.cy_ai_chart_close_btn {
+    background-color: var(--cy-ai-nudge-bg);
+    border: none;
+    color: var(--cy-ai-on-nudge);
+}
+
+/* Maximized graph overlay */
+.cy_ai_graph_popup {
+    position: fixed;
+    top: 50%;
+    left: 58%;
+    z-index: 9999;
+    width: 75%;
+    height: 90%;
+    background: var(--cy-ai-surface);
+    border-radius: 10px;
+    box-shadow: var(--cy-ai-shadow-overlay);
+    transform: translate(-50%, -50%);
+
+    .cy_ai_graph_popup_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--cy-ai-space-3) 10px;
+        background: var(--cy-ai-nudge-bg);
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        color: var(--cy-ai-on-nudge);
+    }
+
+    .cy_ai_graph_popup_body {
+        padding: var(--cy-ai-space-4);
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+    }
+}
+
+/* 4.7 Message footer: copy, play, unsaved badge, timing */
+.cy_ai_msg_footer {
+    display: flex;
+    align-items: center;
+    gap: var(--cy-ai-space-3);
+    margin-top: 10px;
+}
+
+.cy_ai_copy_icon,
+.cy_ai_play_icon {
+    padding: 5px;
+    color: var(--cy-ai-text-faint);
+    font-size: 16px;
+    line-height: normal;
+    cursor: pointer;
+    transition: color 0.15s ease;
+
+    &:hover {
+        background: var(--cy-ai-surface-hover);
+        border-radius: var(--cy-ai-radius-sm);
+        color: var(--cy-ai-accent);
+    }
+}
+
+.cy_ai_unsaved {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--cy-ai-danger);
+    font-size: 11px;
+    line-height: 1.3;
+    cursor: help;
+}
+
+.cy_ai_msg_meta {
+    padding-left: var(--cy-ai-space-3);
+    color: var(--cy-ai-text-faint);
+    font-size: 13px;
+    line-height: 1.3;
+    opacity: 0;
+    user-select: none;
+    transition: opacity 0.15s ease;
+}
+
+.cy_ai_chat_message.cy_ai_response_message:hover .cy_ai_msg_meta,
+.cy_ai_msg_footer:focus-within .cy_ai_msg_meta {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .cy_ai_msg_meta {
+        opacity: 1;
+    }
+}
+
+/* 4.8 Pending-write confirmation card */
+.cy_ai_confirm_card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cy-ai-space-4);
+    padding: var(--cy-ai-space-5);
+    background: var(--cy-ai-surface);
+    border: 1px solid var(--cy-ai-accent-line);
+    border-radius: var(--cy-ai-radius-md);
+}
+
+.cy_ai_confirm_head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cy-ai-space-3);
+}
+
+.cy_ai_confirm_icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--cy-ai-accent-tint);
+    border-radius: var(--cy-ai-radius-pill);
+    color: var(--cy-ai-accent);
+    font-size: 1.05rem;
+
+    &.cy_ai_confirm_icon_create {
+        background: var(--cy-ai-success-tint);
+        color: var(--cy-ai-success);
+    }
+
+    &.cy_ai_confirm_icon_delete {
+        background: var(--cy-ai-danger-tint);
+        color: var(--cy-ai-danger);
+    }
+}
+
+.cy_ai_confirm_headtext {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.cy_ai_confirm_eyebrow {
+    color: var(--cy-ai-text-faint);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.cy_ai_confirm_title {
+    color: var(--cy-ai-text-strong);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.cy_ai_confirm_verb {
+    color: var(--cy-ai-accent);
+    text-transform: capitalize;
+
+    &.cy_ai_confirm_verb_create {
+        color: var(--cy-ai-success);
+    }
+
+    &.cy_ai_confirm_verb_delete {
+        color: var(--cy-ai-danger);
+    }
+}
+
+.cy_ai_confirm_technical {
+    flex: none;
+    align-self: flex-start;
+    padding: 2px var(--cy-ai-space-2);
+    background: var(--cy-ai-surface-sunken);
+    border: 1px solid var(--cy-ai-border-soft);
+    border-radius: var(--cy-ai-radius-xxs);
+    color: var(--cy-ai-text-faint);
+    font-size: 0.72rem;
+}
+
+.cy_ai_confirm_match {
+    display: flex;
+    align-items: center;
+    gap: var(--cy-ai-space-2);
+    font-size: 0.82rem;
+}
+
+.cy_ai_confirm_rows {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--cy-ai-border-soft);
+}
+
+.cy_ai_confirm_row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--cy-ai-space-4);
+    padding: var(--cy-ai-space-2) 0;
+    border-bottom: 1px solid var(--cy-ai-border-soft);
+    font-size: 0.85rem;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    .cy_ai_confirm_key {
+        flex: none;
+    }
+
+    .cy_ai_confirm_val {
+        color: var(--cy-ai-text-strong);
+        font-weight: 500;
+        text-align: right;
+        word-break: break-word;
+    }
+}
+
+.cy_ai_confirm_actions {
+    display: flex;
+    gap: var(--cy-ai-space-2);
+}
+
+.cy_ai_confirm_done {
+    display: flex;
+    align-items: center;
+    gap: var(--cy-ai-space-1);
+    color: var(--cy-ai-text-faint);
+    font-size: 0.82rem;
+}
+
+/* 4.9 Interrupted execution action icons */
+.cy_ai_action_icons {
+    display: flex;
+    align-self: flex-start;
+    gap: var(--cy-ai-space-1);
+    margin-top: 2px;
+    margin-left: 9px;
+    font-size: 1.1rem;
+
+    i {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 25px;
+        padding: var(--cy-ai-space-1);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .cy_ai_proceed_icon {
+        color: var(--cy-ai-success);
+
+        &:hover {
+            background-color: var(--cy-ai-success);
+            color: var(--cy-ai-on-accent);
+        }
+    }
+
+    .cy_ai_edit_icon {
+        color: var(--cy-ai-accent);
+
+        &:hover {
+            background-color: var(--cy-ai-accent);
+            color: var(--cy-ai-on-accent);
+        }
+    }
+
+    .cy_ai_cancel_icon {
+        color: var(--cy-ai-danger);
+
+        &:hover {
+            background-color: var(--cy-ai-danger);
+            color: var(--cy-ai-on-accent);
+        }
+    }
+}
+
+.cy_ai_chat_bubble.cy_ai_bot .cy_ai_install_btn {
+    margin: 4px 0;
+}

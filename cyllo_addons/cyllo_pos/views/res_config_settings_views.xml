@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_pos_automation"
+            model="ir.ui.view">
+        <field name="name">
+            res.config.settings.view.form.pos.automation
+        </field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id"
+               ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//block[@id='pos_inventory_section']"
+                   position="after">
+
+                <block title="Stock Availability"
+                       id="pos_stock_availability_section">
+
+                    <setting id="cyllo_pos_block_out_of_stock"
+                             string="Out of Stock Warning"
+                             help="Mark the products that are out of stock and warn the cashier when an order asks for more than the available stock.">
+
+                        <field name="pos_block_out_of_stock"/>
+
+                    </setting>
+
+                    <setting id="cyllo_pos_low_stock_alert"
+                             string="Low Stock Alert"
+                             help="Show a warning badge on the products whose on hand quantity is below the quantity set here.">
+
+                        <field name="pos_low_stock_alert"/>
+
+                        <div class="content-group mt16"
+                             invisible="not pos_low_stock_alert">
+                            <div class="row mt8">
+                                <label for="pos_low_stock_quantity"
+                                       string="Low Stock Quantity" class="col-lg-4 o_light_label"/>
+                                <field name="pos_low_stock_quantity"/>
+                            </div>
+                        </div>
+
+                    </setting>
+
+                </block>
+
+                <block title="Delivery"
+                       id="pos_delivery_section"
+                       invisible="pos_module_pos_restaurant">
+
+                    <setting id="cyllo_pos_delivery_management"
+                             string="Delivery Management"
+                             help="Assign a delivery person to the orders and charge the delivery by the distance to the customer.">
+
+                        <field name="pos_delivery_management"/>
+
+                        <div class="content-group mt16"
+                             invisible="not pos_delivery_management">
+                            <div class="row mt8">
+                                <label for="pos_delivery_charge_per_km"
+                                       string="Charge per Km" class="col-lg-4 o_light_label"/>
+                                <field name="delivery_currency_id" invisible="1"/>
+                                <field name="pos_delivery_charge_per_km"/>
+                            </div>
+                        </div>
+
+                    </setting>
+
+                </block>
+
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

@@ -38,8 +38,6 @@ class DebtManagement(models.Model):
     _description = 'Debt Management System'
     _rec_name = 'name'
 
-    # Odoo 20 forces 'display_name' to be the built-in computed field, so
-    # the reference lives in 'name' (data moved by the 3.0.0 migration).
     name = fields.Char(
         help='display name of document request', default=lambda self: _('New'),
         copy=False)

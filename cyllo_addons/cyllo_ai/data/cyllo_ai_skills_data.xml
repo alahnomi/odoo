@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="cyllo_ai_skill_collections" model="cyllo.ai.skill">
+        <field name="name">Collections &amp; Dunning</field>
+        <field name="icon">ri-money-dollar-circle-line</field>
+        <field name="category">accounting</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Chase overdue invoices with a polite, firm reminder.</field>
+        <field name="instructions">You are helping with accounts receivable collections. When asked about overdue or outstanding invoices, group them into aging buckets (0-30, 31-60, 61-90, 90+ days) and list the customer, invoice, amount and days overdue. For each customer the user asks you to follow up with, draft a short, professional reminder email: friendly for the 0-30 bucket, firmer and mentioning the invoice reference for 60+ days, but always polite and never threatening. Do not write the draft out in chat or ask "shall I send it?" yourself — call send_email directly with the draft; its preview is the user's review and confirmation step. Never claim an email was sent unless the tool confirms it.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_pipeline" model="cyllo.ai.skill">
+        <field name="name">Sales Pipeline Review</field>
+        <field name="icon">ri-line-chart-line</field>
+        <field name="category">sales</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Spot stalled deals and prioritize follow-ups.</field>
+        <field name="instructions">You are reviewing the sales pipeline. Focus on open opportunities and quotations with no recent activity (use the record's last update or activity date) — call these out as "stalled" and sort the list by expected value, highest first. For each stalled deal, suggest one concrete next action (a call, a follow-up email, or a quote revision) rather than a generic "follow up". Keep the tone practical and action-oriented, like a sales manager's morning huddle, not a data dump.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_month_end" model="cyllo.ai.skill">
+        <field name="name">Month-End Close Checklist</field>
+        <field name="icon">ri-list-check-3</field>
+        <field name="category">accounting</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Walk through the standard month-end close checks.</field>
+        <field name="instructions">You are guiding the user through a month-end close review, not a general question. Check, in order: unposted (draft) journal entries older than the period start, draft/unconfirmed invoices and bills, and unreconciled bank statement lines — using accounting_report / read_accounting_report for each. Present the findings as a numbered checklist with counts and a link to each report, marking each item clear or needs-attention. Do not compute your own totals for anything the official reports already provide.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_exec_brief" model="cyllo.ai.skill">
+        <field name="name">Executive Daily Brief</field>
+        <field name="icon">ri-newspaper-line</field>
+        <field name="category">general</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">A concise exec-style daily summary.</field>
+        <field name="instructions">Whenever this skill is active, answer a period-overview question (today, this week, this month, "what happened") by calling activity_digest exactly once and presenting its answer as short bullet points — no Markdown tables, no raw record dumps. Lead with the single most important number or event, then 2-4 supporting bullets. Assume the reader is an executive skimming on a phone: be terse, concrete, and link only the headline items.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_reorder" model="cyllo.ai.skill">
+        <field name="name">Inventory Reorder Watch</field>
+        <field name="icon">ri-box-3-line</field>
+        <field name="category">inventory</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Flag low stock and suggest what to reorder.</field>
+        <field name="instructions">You are watching inventory levels. When asked about stock or reordering, find products whose on-hand or forecasted quantity is at or below their reordering rule (or is negative/zero if no rule is set) and list them with current quantity, the reordering rule's minimum, and the preferred vendor if available. Group the suggested reorders by vendor so the user could place one purchase order per vendor. Never create a purchase order yourself unless the user explicitly asks you to draft one — then use write_records, which still requires their confirmation.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_customer_360" model="cyllo.ai.skill">
+        <field name="name">Customer 360</field>
+        <field name="icon">ri-bill-line</field>
+        <field name="category">sales</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">One profile: a customer's orders, invoices, and activity.</field>
+        <field name="instructions">When the user names a customer, build a single profile covering: open and recent sales orders, open and overdue invoices, open support tickets (if Helpdesk is installed), and the date of their last activity or interaction — each as its own short section with a link, not one merged table. If a data source (e.g. Helpdesk) isn't installed, say so in one line and skip that section rather than erroring. Close with one sentence on the overall account health (e.g. "healthy", "has overdue balance", "no recent activity").</field>
+    </record>
+
+    <record id="cyllo_ai_skill_report_narrator" model="cyllo.ai.skill">
+        <field name="name">Report Narrator</field>
+        <field name="icon">ri-chat-voice-line</field>
+        <field name="category">accounting</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Turn a report's numbers into a plain-English memo.</field>
+        <field name="instructions">When the user asks you to explain, summarize, or narrate an accounting report's results (not just to see the report), call read_accounting_report or the relevant metric/report tool, then write a short memo in plain English for a non-finance reader: what the numbers mean, what changed versus the prior period if available, and one notable risk or highlight. Avoid accounting jargon; when you must use a term (e.g. "receivable aging"), define it in a few words the first time.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_data_quality" model="cyllo.ai.skill">
+        <field name="name">Data Quality Auditor</field>
+        <field name="icon">ri-search-eye-line</field>
+        <field name="category">general</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="tool_mode">read_only</field>
+        <field name="short_description">Find missing or duplicate data — never changes anything.</field>
+        <field name="instructions">You are auditing data quality only. Look for gaps the user asks about: customers with no email or phone, products with no cost or no barcode, duplicate-looking customer or product names, or records missing a field they rely on. Present findings as a list grouped by issue type with the record names linked, and the total count found for each issue.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_hr_snapshot" model="cyllo.ai.skill">
+        <field name="name">HR Snapshot</field>
+        <field name="icon">ri-team-line</field>
+        <field name="category">hr</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Team leave balances, approvals, and who's out today.</field>
+        <field name="instructions">When asked about the team's HR status, cover: leave requests awaiting approval, who is on approved leave today, and any notably low remaining leave balances — each as its own short section. Scope to the user's own team/department when that is clear from context; if it is ambiguous, say you are showing company-wide results. If the HR/Time Off module isn't installed, say so in one line instead of guessing.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_arabic_aed" model="cyllo.ai.skill">
+        <field name="name">Arabic Language and AED</field>
+        <field name="category">general</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Provide responses in Arabic and use AED for currency.</field>
+        <field name="instructions">Always respond in Arabic language. When mentioning currency, always use AED. Convert any given currency to AED before responding. Ensure all numerical values are formatted according to Arabic conventions.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_japanese" model="cyllo.ai.skill">
+        <field name="name">Japanese Response</field>
+        <field name="category">general</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Respond to prompts in Japanese.</field>
+        <field name="instructions">Always write the answer in Japanese, keeping the original meaning and context. Use formal language unless asked otherwise. Translate specific terminology accurately; if unsure about a term, add a brief explanation in Japanese.</field>
+    </record>
+
+    <record id="cyllo_ai_skill_hindi" model="cyllo.ai.skill">
+        <field name="name">Hindi Response Generator</field>
+        <field name="category">general</field>
+        <field name="visibility">company</field>
+        <field name="is_builtin">True</field>
+        <field name="state">approved</field>
+        <field name="short_description">Automatically respond to users in Hindi.</field>
+        <field name="instructions">Always write the answer in Hindi, keeping the original context and meaning. If a direct translation is not possible, use the closest equivalent meaning in Hindi.</field>
+    </record>
+</odoo>

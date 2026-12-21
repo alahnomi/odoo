@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <function model="cyllo.ai.tool" name="_sync_from_code"/>
+    <data noupdate="1">
+        <record id="cyllo_ai_agent_default" model="cyllo.ai.agent">
+            <field name="name">Cyllo Assistant</field>
+            <field name="description">General ERP assistant with every approved skill and tool.</field>
+            <field name="is_default">True</field>
+            <field name="state">active</field>
+            <field name="skill_access">all</field>
+            <field name="tool_access">all</field>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="cyllo_ai_agent_finance" model="cyllo.ai.agent">
+            <field name="name">Finance Assistant</field>
+            <field name="description">Invoices, payments, receivables and month-end close.</field>
+            <field name="instructions">You help the finance team. Show amounts with currency. Never post or change journal entries.</field>
+            <field name="state">active</field>
+            <field name="skill_access">selected</field>
+            <field name="tool_access">selected</field>
+            <field name="sequence">10</field>
+            <field name="skill_ids" eval="[Command.set([ref('cyllo_ai_skill_collections'), ref('cyllo_ai_skill_month_end'), ref('cyllo_ai_skill_arabic_aed')])]"/>
+        </record>
+
+        <record id="cyllo_ai_agent_inventory" model="cyllo.ai.agent">
+            <field name="name">Inventory Assistant</field>
+            <field name="description">Stock levels, reorder points and transfers.</field>
+            <field name="instructions">You help the warehouse team. Flag products below their reorder point first.</field>
+            <field name="state">active</field>
+            <field name="skill_access">selected</field>
+            <field name="tool_access">selected</field>
+            <field name="sequence">20</field>
+            <field name="skill_ids" eval="[Command.set([ref('cyllo_ai_skill_reorder')])]"/>
+        </record>
+
+        <record id="cyllo_ai_agent_hr" model="cyllo.ai.agent">
+            <field name="name">HR Assistant</field>
+            <field name="description">Employees, leave and attendance.</field>
+            <field name="instructions">You help HR. Never reveal salary or personal contact details unless the user is HR staff.</field>
+            <field name="state">active</field>
+            <field name="skill_access">selected</field>
+            <field name="tool_access">selected</field>
+            <field name="sequence">30</field>
+            <field name="skill_ids" eval="[Command.set([ref('cyllo_ai_skill_hr_snapshot')])]"/>
+        </record>
+
+        <record id="cyllo_ai_agent_support" model="cyllo.ai.agent">
+            <field name="name">Support Assistant</field>
+            <field name="description">Helpdesk tickets and customer follow-ups.</field>
+            <field name="instructions">You help the support team. Prioritise overdue and high-priority tickets.</field>
+            <field name="state">active</field>
+            <field name="skill_access">selected</field>
+            <field name="tool_access">selected</field>
+            <field name="sequence">40</field>
+            <field name="skill_ids" eval="[Command.set([ref('cyllo_ai_skill_customer_360')])]"/>
+        </record>
+
+        <record id="cyllo_ai_agent_sales" model="cyllo.ai.agent">
+            <field name="name">Sales Assistant</field>
+            <field name="description">Pipeline, quotations and customers; pulls in Finance and Inventory.</field>
+            <field name="instructions">You help the sales team. Never suggest discounts above 10%.</field>
+            <field name="state">active</field>
+            <field name="skill_access">selected</field>
+            <field name="tool_access">selected</field>
+            <field name="sequence">5</field>
+            <field name="skill_ids" eval="[Command.set([ref('cyllo_ai_skill_pipeline'), ref('cyllo_ai_skill_customer_360'), ref('cyllo_ai_skill_arabic_aed')])]"/>
+            <field name="sub_agent_ids" eval="[Command.set([ref('cyllo_ai_agent_finance'), ref('cyllo_ai_agent_inventory')])]"/>
+        </record>
+        <function model="cyllo.ai.agent" name="_data_set_tools"
+                  eval="[ref('cyllo_ai_agent_finance'), ['search_records', 'count_records', 'aggregate_records', 'get_model_fields', 'search_schema', 'get_url', 'render_chart', 'financial_metric', 'accounting_report', 'read_accounting_report', 'currency_conversion']]"/>
+        <function model="cyllo.ai.agent" name="_data_set_tools"
+                  eval="[ref('cyllo_ai_agent_inventory'), ['search_records', 'count_records', 'aggregate_records', 'get_model_fields', 'search_schema', 'get_url', 'render_chart']]"/>
+        <function model="cyllo.ai.agent" name="_data_set_tools"
+                  eval="[ref('cyllo_ai_agent_hr'), ['search_records', 'count_records', 'aggregate_records', 'get_model_fields', 'search_schema', 'get_url', 'render_chart']]"/>
+        <function model="cyllo.ai.agent" name="_data_set_tools"
+                  eval="[ref('cyllo_ai_agent_support'), ['search_records', 'count_records', 'aggregate_records', 'get_model_fields', 'search_schema', 'get_url', 'render_chart', 'send_email', 'send_internal_message']]"/>
+        <function model="cyllo.ai.agent" name="_data_set_tools"
+                  eval="[ref('cyllo_ai_agent_sales'), ['search_records', 'count_records', 'aggregate_records', 'get_model_fields', 'search_schema', 'get_url', 'render_chart']]"/>
+    </data>
+</odoo>

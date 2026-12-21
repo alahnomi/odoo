@@ -1,0 +1,55 @@
+// Product card badges (out of stock: red, low stock: amber, combo extra price).
+// The card stays clickable: badges never take the click.
+// Soft tinted pills: readable but quiet.
+$cy-badge-red-bg: #fde8ea;
+$cy-badge-red-text: #b3202f;
+$cy-badge-amber-bg: #fff3d6;
+$cy-badge-amber-text: #7a5200;
+
+.rightpane {
+    .product-list {
+        .product {
+            .cy_pos_out_of_stock_badge,
+            .cy_pos_low_stock_badge,
+            .price-extra {
+                z-index: 2;
+                pointer-events: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 2px;
+                padding: 2px 6px;
+                border-radius: 999px;
+                font-size: 0.65rem;
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: 0.02em;
+                white-space: nowrap;
+                box-shadow: none;
+            }
+
+            // Badges sit in the strip above the image (the card has top padding), never over it.
+            .cy_pos_out_of_stock_badge,
+            .cy_pos_low_stock_badge {
+                top: 4px !important;
+                left: 6px;
+                margin: 0 !important;
+            }
+
+            .cy_pos_out_of_stock_badge {
+                background-color: $cy-badge-red-bg !important;
+                color: $cy-badge-red-text !important;
+            }
+
+            .cy_pos_low_stock_badge {
+                background-color: $cy-badge-amber-bg !important;
+                color: $cy-badge-amber-text !important;
+
+                .oi {
+                    margin-right: 2px !important;
+                    font-size: 0.7rem;
+                }
+            }
+
+        }
+    }
+}

@@ -1,0 +1,34 @@
+/* ============================================================================
+   Cyllo AI — catch me up
+
+   The cog-menu entry (catch_me_up.xml) is a plain dropdown item. The chat
+   header's "Click to get a summary" nudge (chatbot.scss, .cy_ai_header_nudge)
+   uses this keyframe to invite the click briefly, then get out of the way.
+   ========================================================================= */
+
+@keyframes cy_ai_hint_fade {
+    0%, 80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+// List-view control panel button, next to Split View (same hover language).
+.cy_ai_cmu_list_button {
+    display: inline-flex;
+    align-items: center;
+    color: var(--cy-text, inherit);
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--cy-hover-bg-strong, rgba(0, 0, 0, 0.06));
+    }
+
+    &:focus-visible {
+        outline: 1px solid currentcolor;
+    }
+}

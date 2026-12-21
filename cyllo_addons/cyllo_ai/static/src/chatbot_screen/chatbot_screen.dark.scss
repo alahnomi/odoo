@@ -1,0 +1,10 @@
+/* ============================================================================
+   Cyllo AI — full-screen action, dark scheme
+
+   The screen keeps one step more hover contrast than the floating popup; the
+   rest of its palette comes from cyllo_ai_tokens.dark.scss.
+   ========================================================================= */
+
+.cy_ai_screen {
+    --cy-ai-surface-hover: #24261b;
+}

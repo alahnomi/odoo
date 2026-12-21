@@ -31,12 +31,7 @@ class SaleOrderLine(models.Model):
     )
 
     def _consider_in_catalog(self, parent_record, **kwargs):
-        """In a task's catalog, only that task's product lines count.
-
-        A task's catalog covers all of the task's product lines whatever their
-        section, as before: Odoo 20 limits the catalog to the current section,
-        so only the base product checks are applied in task mode.
-        """
+        """In a task's catalog, only that task's product lines count."""
         task_id = parent_record._get_catalog_task_id(**kwargs)
         if task_id:
             return bool(

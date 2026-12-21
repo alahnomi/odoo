@@ -44,11 +44,6 @@ class SaleOrder(models.Model):
         return (kwargs.get('project_task_id')
                 or self.env.context.get('default_project_task_product_id'))
 
-    # Odoo 20 moved the catalog logic to ``product.catalog.mixin``: which lines
-    # are shown/updated is decided per line by ``_consider_in_catalog`` (see
-    # sale.order.line) and new lines are built by
-    # ``_catalog_prepare_new_line_vals``. Deleting at zero quantity only for
-    # draft/sent orders is standard sale behaviour in 20.
     def _catalog_prepare_new_line_vals(self, child_field, product, quantity, uom, **kwargs):
         """Link the lines added from a task's catalog to that task."""
         vals = super()._catalog_prepare_new_line_vals(

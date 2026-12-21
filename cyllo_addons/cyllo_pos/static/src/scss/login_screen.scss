@@ -1,0 +1,60 @@
+// POS login (Open Register) screen look: Cyllo palette instead of the stock
+// purple Odoo background. Style only: no component, template or workflow is touched.
+
+$cy-login-accent: #9ea700;
+$cy-login-accent-dark: #7f8700;
+$cy-login-accent-soft: rgba(158, 167, 0, 0.14);
+$cy-login-radius: 16px;
+
+.login-overlay.o_attendance_background {
+    background: {
+        image: radial-gradient(circle at 15% 10%, rgba(158, 167, 0, 0.16), transparent 45%),
+            radial-gradient(circle at 90% 90%, rgba(158, 167, 0, 0.10), transparent 50%),
+            linear-gradient(135deg, #fbfbf6 0%, #f1f2e6 100%) !important;
+        color: #f6f6f1;
+        size: cover;
+        attachment: fixed;
+    }
+
+    .screen-login-timer {
+        color: #3b3d2e;
+    }
+
+    .open-register-btn {
+        min-width: 220px;
+        background-color: #fff;
+        border: 1px solid #e4e5d8;
+        border-radius: $cy-login-radius !important;
+        box-shadow: 0 6px 20px rgba(60, 64, 20, 0.10);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+        .oi {
+            color: $cy-login-accent;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: $cy-login-accent;
+            box-shadow: 0 12px 28px rgba(60, 64, 20, 0.16);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $cy-login-accent;
+            outline-offset: 3px;
+        }
+    }
+
+    .select-logout {
+        background-color: $cy-login-accent;
+        border-color: $cy-login-accent;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 500;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $cy-login-accent-dark;
+            border-color: $cy-login-accent-dark;
+        }
+    }
+}

@@ -109,8 +109,7 @@ class CrmSubscriptionReport(models.Model):
         default=lambda self: self.env.context.get('user_id', self.env.user.id),
         index=True,
     )
-    # Odoo 20: _sql_constraints is no longer supported (same DB constraint
-    # name: crm_subscription_report_report_name)
+
     _report_name = models.Constraint('unique(name)', 'Name already exist')
 
     @api.model_create_multi
@@ -178,7 +177,7 @@ class CrmSubscriptionReport(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': f'{model_id.name}_report.xlsx',
             'type': 'binary',
-            'raw': file_data,  # Odoo 20: ir.attachment has no 'datas' field
+            'raw': file_data,
             'res_model': 'crm.subscription.report',
             'res_id': model_id.id,
             'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

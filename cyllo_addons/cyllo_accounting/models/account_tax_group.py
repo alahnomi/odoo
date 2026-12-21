@@ -23,8 +23,6 @@ from odoo import api, fields, models
 
 
 class AccountTaxGroup(models.Model):
-    """Odoo 20 dropped the tax closing accounts from tax groups; the tax return
-    settlement (account.return) still posts against them, so keep them here."""
     _inherit = 'account.tax.group'
 
     tax_payable_account_id = fields.Many2one(

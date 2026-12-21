@@ -59,9 +59,6 @@ class Users(models.Model):
         'name', 'street', 'street2', 'city', 'zip', 'state_id', 'country_id',
         'vat', 'industry_id', 'phone', 'email', 'website', 'color',
     ]
-    # ``res.company.company_registry`` no longer exists in Odoo 20: the registry
-    # number is now an additional identifier of the company partner. The free
-    # text of the onboarding screen is kept in the generic 'OTHER' identifier.
     _ONBOARDING_REGISTRY_KEY = 'OTHER'
     _ONBOARDING_USER_FIELDS = ['name', 'login', 'email', 'lang', 'share', 'login_date']
     _ONBOARDING_USERS_LIMIT = 200

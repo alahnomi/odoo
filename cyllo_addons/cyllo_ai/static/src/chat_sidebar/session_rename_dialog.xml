@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_ai.SessionRenameDialog" owl="1">
+        <Dialog size="'sm'" title.translate="Edit chat title">
+            <label class="form-label" for="cy_ai_session_title">Title</label>
+            <input
+                t-ref="this.inputRef"
+                id="cy_ai_session_title"
+                type="text"
+                class="form-control"
+                placeholder="Chat title"
+                t-model.proxy="this.state.title"
+                t-on-keydown="this.onKeydown"
+            />
+            <t t-set-slot="footer">
+                <button
+                    class="btn btn-primary"
+                    t-on-click="this.save"
+                    t-att-disabled="this.state.saving or !this.state.title.trim()"
+                >Save</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

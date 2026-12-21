@@ -45,9 +45,6 @@ class TestAccountPdcPayment(TestCylloAccountingPdc):
         self.assertEqual(self.pdc_payment.pdc_account_id.name, 'PDC Payment')
 
     def test_compute_outstanding_account_id(self):
-        # Odoo 20 no longer gives the outstanding account to the payment
-        # method lines of a manually created journal: the suspense account
-        # of the journal is the fallback.
         for payment in (self.pdc_payment, self.pdc_payment2):
             self.assertTrue(payment.outstanding_account_id)
             self.assertEqual(

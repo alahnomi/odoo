@@ -1,0 +1,11 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_user_profile,access_user_profile,model_user_profile,cyllo_access_management.group_access_management_admin,crud,
+access_user_profile_user,access_user_profile_user,model_user_profile,base.group_user,r,
+access_profile_management,access_profile_management,model_profile_management,cyllo_access_management.group_access_management_admin,crud,
+access_hide_buttons_tabs,access_hide_buttons_tabs,model_hide_buttons_tabs,cyllo_access_management.group_access_management_admin,crud,
+access_hide_filters,access_hide_filters,model_hide_filters,cyllo_access_management.group_access_management_admin,crud,
+access_domain_access,access_domain_access,model_domain_access,cyllo_access_management.group_access_management_admin,crud,
+access_field_access,access_field_access,model_field_access,cyllo_access_management.group_access_management_admin,crud,
+access_model_access,access_model_access,model_model_access,cyllo_access_management.group_access_management_admin,crud,
+rule_user_profile_company,User Profile: Multi-Company,model_user_profile,,crud,"['|', ('company_ids', '=', False), ('company_ids', 'in', company_ids)]"
+rule_profile_management_company,Profile Management: Multi-Company,model_profile_management,,crud,"['|', ('company_ids', '=', False), ('company_ids', 'in', company_ids)]"

@@ -1,0 +1,62 @@
+/* ============================================================================
+   Cyllo AI — design tokens, dark scheme
+
+   Token values only; selectors mirror the light token declarations. Loaded by
+   cyllo_web.assets_backend_dark after the light bundle, so the chat surfaces
+   follow the same palette as the rest of the Cyllo backend.
+   ========================================================================= */
+
+.cy_ai_chatbot_modal,
+.cy_ai_screen,
+.cy_ai_discuss_message,
+.cy_ai_discuss_welcome {
+    --cy-ai-accent: #9ea700;
+    --cy-ai-accent-strong: #c3cc1a;
+    --cy-ai-accent-tint: rgba(158, 167, 0, 0.14);
+    --cy-ai-accent-line: rgba(158, 167, 0, 0.42);
+    --cy-ai-accent-ring: rgba(158, 167, 0, 0.22);
+    --cy-ai-accent-pulse: rgba(158, 167, 0, 0.55);
+    --cy-ai-on-accent: #11120e;
+
+    --cy-ai-brand-deco-soft: rgba(158, 167, 0, 0.22);
+    --cy-ai-brand-deco-bright: #dffa75;
+
+    --cy-ai-surface: #11120e;
+    --cy-ai-surface-chat: #11120e;
+    --cy-ai-surface-sunken: #0c0d0a;
+    --cy-ai-surface-hover: #1c1e17;
+    --cy-ai-border: #2c2e26;
+    --cy-ai-border-soft: #22241c;
+
+    --cy-ai-text: #e8eaed;
+    --cy-ai-text-strong: #f3f4f6;
+    --cy-ai-text-muted: #b6bbc4;
+    --cy-ai-text-faint: #9aa0ab;
+    --cy-ai-text-disabled: #6d7480;
+
+    --cy-ai-nudge-bg: #2c2e26;
+    --cy-ai-nudge-bg-hover: #3a3d32;
+    --cy-ai-on-nudge: #f3f4f6;
+
+    --cy-ai-success: #75b798;
+    --cy-ai-success-tint: rgba(117, 183, 152, 0.16);
+    --cy-ai-danger: #ea868f;
+    --cy-ai-danger-tint: rgba(234, 134, 143, 0.16);
+
+    --cy-ai-chip-off-bg: rgba(255, 255, 255, 0.06);
+    --cy-ai-chip-off-border: rgba(255, 255, 255, 0.18);
+    --cy-ai-record-ring: rgba(158, 167, 0, 0.70);
+    --cy-ai-record-ring-clear: rgba(158, 167, 0, 0);
+    --cy-ai-record-ripple: rgba(248, 113, 113, 0.50);
+    --cy-ai-loader-track: rgba(255, 255, 255, 0.14);
+    --cy-ai-scrollbar-thumb: rgba(255, 255, 255, 0.24);
+
+    --cy-ai-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --cy-ai-shadow-lg: -5px -10px 32px rgba(0, 0, 0, 0.50), 0 12px 32px rgba(0, 0, 0, 0.50);
+    --cy-ai-shadow-launcher: 0 6px 20px rgba(0, 0, 0, 0.55);
+    --cy-ai-shadow-docked: -4px 0 16px rgba(0, 0, 0, 0.50);
+    --cy-ai-shadow-nudge: 0 4px 14px rgba(0, 0, 0, 0.55);
+    --cy-ai-shadow-sidebar: 2px 0 8px rgba(0, 0, 0, 0.45);
+    --cy-ai-shadow-popup: 0 4px 16px rgba(0, 0, 0, 0.50);
+    --cy-ai-shadow-overlay: 0 4px 24px rgba(0, 0, 0, 0.70);
+}

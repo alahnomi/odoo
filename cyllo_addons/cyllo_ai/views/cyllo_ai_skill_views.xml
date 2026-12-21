@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_cyllo_ai_skill_list" model="ir.ui.view">
+        <field name="name">cyllo.ai.skill.list</field>
+        <field name="model">cyllo.ai.skill</field>
+        <field name="arch" type="xml">
+            <list string="Cyllo AI Skills">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="visibility"/>
+                <field name="tool_mode"/>
+                <field name="tool_ids" widget="many2many_tags" optional="show"/>
+                <field name="agent_ids" widget="many2many_tags" optional="hide"/>
+                <field name="version" optional="show"/>
+                <field name="owner_id" optional="hide"/>
+                <field name="is_builtin" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'approved'"
+                       decoration-info="state == 'pending'"
+                       decoration-danger="state == 'rejected'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_skill_kanban" model="ir.ui.view">
+        <field name="name">cyllo.ai.skill.kanban</field>
+        <field name="model">cyllo.ai.skill</field>
+        <field name="arch" type="xml">
+            <kanban class="o_cy_ai_library" sample="1">
+                <field name="icon"/>
+                <field name="name"/>
+                <field name="short_description"/>
+                <field name="category"/>
+                <field name="state"/>
+                <field name="version"/>
+                <field name="tool_ids"/>
+                <field name="is_builtin"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_cy_ai_card">
+                            <div class="o_cy_ai_card_head">
+                                <span class="o_cy_ai_card_icon"><i t-att-class="record.icon.value or 'ri-flashlight-line'"/></span>
+                                <div class="o_cy_ai_card_title">
+                                    <strong><field name="name"/></strong>
+                                    <span class="text-muted small"><field name="category"/></span>
+                                </div>
+                                <field name="state" widget="label_selection"
+                                       options="{'classes': {'draft': 'default', 'pending': 'info', 'approved': 'success', 'rejected': 'danger'}}"/>
+                            </div>
+                            <div class="o_cy_ai_card_desc text-muted small">
+                                <field name="short_description"/>
+                            </div>
+                            <div class="o_cy_ai_card_foot small text-muted">
+                                <span><i class="oi me-1" data-icon="build"/><t t-out="record.tool_ids.raw_value.length"/> tools</span>
+                                <span t-if="record.version.raw_value">v<t t-out="record.version.value"/></span>
+                                <span t-if="record.is_builtin.raw_value" class="badge text-bg-light">Built-in</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_skill_form" model="ir.ui.view">
+        <field name="name">cyllo.ai.skill.form</field>
+        <field name="model">cyllo.ai.skill</field>
+        <field name="arch" type="xml">
+            <form string="Cyllo AI Skill">
+                <header>
+                    <button name="action_submit_for_approval" type="object"
+                            string="Submit For Approval" class="btn-primary"
+                            invisible="state not in ('draft', 'rejected')"/>
+                    <button name="action_approve" type="object"
+                            string="Approve" class="btn-primary"
+                            invisible="state != 'pending'"
+                            groups="cyllo_ai.group_cyllo_ai_admin"/>
+                    <button name="action_reject" type="object"
+                            string="Reject"
+                            invisible="state != 'pending'"
+                            groups="cyllo_ai.group_cyllo_ai_admin"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,pending,approved"/>
+                </header>
+                <sheet>
+                    <field name="is_ai_admin" invisible="1"/>
+                    <field name="is_builtin" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_versions" type="object"
+                                class="oe_stat_button" icon="history"
+                                invisible="not version">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">v<field name="version" readonly="1"/></span>
+                                <span class="o_stat_text">Versions</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Built-in" bg_color="text-bg-success"
+                            invisible="not is_builtin"/>
+                    <div class="oe_title o_cy_ai_title">
+                        <h1><field name="name" placeholder="e.g. Collections &amp; Dunning"/></h1>
+                        <field name="icon" widget="cy_ai_icon" placeholder="Remix icon, e.g. ri-bank-line (optional)"/>
+                        <field name="short_description" placeholder="One line shown in the chat skill picker…"/>
+                    </div>
+                    <details class="o_cy_ai_draft">
+                        <summary class="o_cy_ai_draft_toggle">
+                            <span class="o_cy_ai_draft_spark"><i class="ri-sparkling-2-line"/></span>
+                            <span class="fw-semibold">Draft With AI</span>
+                            <span class="text-muted small d-none d-md-inline">Describe it, pick agents, skills and tools</span>
+                            <i class="oi ms-auto o_cy_ai_draft_caret" data-icon="keyboard_arrow_down"/>
+                        </summary>
+                        <div class="o_cy_ai_draft_body">
+                            <field name="draft_description" nolabel="1" class="o_cy_ai_draft_desc"
+                                   placeholder="In plain words, what should the assistant always do when this skill is on?"/>
+                            <div class="o_cy_ai_draft_grid">
+                                <label for="agent_ids" string="Agents"/>
+                                <field name="agent_ids" widget="cyllo_ai_link_tags" readonly="not is_ai_admin"
+                                       options="{'no_create': True}" placeholder="Agents that offer this skill"/>
+                                <label for="related_skill_ids" string="Skills"/>
+                                <field name="related_skill_ids" widget="cyllo_ai_link_tags"
+                                       options="{'no_create': True}" placeholder="Skills this one builds on"/>
+                                <label for="tool_ids" string="Tools"/>
+                                <field name="tool_ids" widget="cyllo_ai_link_tags"
+                                       options="{'no_create': True}" placeholder="Tools this skill needs"/>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <widget name="cyllo_ai_skill_draft"/>
+                            </div>
+                        </div>
+                    </details>
+                    <div class="alert alert-info py-2" role="alert"
+                         invisible="state == 'approved' or is_builtin">
+                        A skill needs a Cyllo AI administrator's approval before it
+                        appears in chat. Editing an approved skill sends it back to
+                        Draft for re-approval.
+                    </div>
+                    <div class="text-muted small mb-2" invisible="not approved_by_id">
+                        Approved by <field name="approved_by_id" class="d-inline" readonly="1"/>
+                        on <field name="approved_date" class="d-inline" readonly="1"/>
+                    </div>
+                    <notebook>
+                        <page string="Instructions" name="instructions">
+                            <field name="instructions" nolabel="1" class="o_cy_ai_instructions"
+                                   placeholder="The instructions added to the assistant's prompt whenever this skill is turned on…"/>
+                        </page>
+                        <page string="Inputs &amp; Output" name="io">
+                            <group>
+                                <field name="input_description" placeholder="e.g. A customer name, or a date range"/>
+                                <field name="expected_output" placeholder="e.g. A bulleted list grouped by vendor, with totals"/>
+                                <field name="example_prompts" placeholder="One example request per line"/>
+                            </group>
+                        </page>
+                        <page string="Access" name="access">
+                            <group>
+                                <group>
+                                    <field name="category"/>
+                                    <field name="visibility" readonly="not is_ai_admin"/>
+                                    <field name="tool_mode" readonly="not is_ai_admin"/>
+                                </group>
+                                <group>
+                                    <field name="owner_id" readonly="1"/>
+                                    <field name="active"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_skill_search" model="ir.ui.view">
+        <field name="name">cyllo.ai.skill.search</field>
+        <field name="model">cyllo.ai.skill</field>
+        <field name="arch" type="xml">
+            <search string="Cyllo AI Skills">
+                <field name="name"/>
+                <field name="tool_ids"/>
+                <field name="agent_ids"/>
+                <filter name="mine" string="My Skills" domain="[('owner_id', '=', uid)]"/>
+                <filter name="pending" string="Pending Approval" domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="company" string="Shared With Company" domain="[('visibility', '=', 'company')]"/>
+                <filter name="builtin" string="Built-in" domain="[('is_builtin', '=', True)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cyllo_ai_skill" model="ir.actions.act_window">
+        <field name="name">Skills</field>
+        <field name="res_model">cyllo.ai.skill</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_cyllo_ai_skill_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a reusable skill
+            </p>
+            <p>A skill describes how to do one task: instructions, expected output
+                and the tools it needs. Assign it to agents once approved.</p>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_skill_version_list" model="ir.ui.view">
+        <field name="name">cyllo.ai.skill.version.list</field>
+        <field name="model">cyllo.ai.skill.version</field>
+        <field name="arch" type="xml">
+            <list string="Skill Versions" create="0" edit="0">
+                <field name="version"/>
+                <field name="name"/>
+                <field name="tool_names"/>
+                <field name="approved_by_id"/>
+                <field name="create_date" string="Approved On"/>
+                <button name="action_restore" type="object" string="Restore" icon="undo"
+                        groups="cyllo_ai.group_cyllo_ai_admin"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_skill_version_form" model="ir.ui.view">
+        <field name="name">cyllo.ai.skill.version.form</field>
+        <field name="model">cyllo.ai.skill.version</field>
+        <field name="arch" type="xml">
+            <form string="Skill Version" create="0" edit="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore This Version"
+                            class="btn-primary" groups="cyllo_ai.group_cyllo_ai_admin"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="skill_id"/>
+                            <field name="version"/>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="approved_by_id"/>
+                            <field name="create_date" string="Approved On"/>
+                            <field name="tool_names"/>
+                        </group>
+                    </group>
+                    <separator string="Instructions"/>
+                    <field name="instructions"/>
+                    <separator string="Expected Output"/>
+                    <field name="expected_output"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ChatBot" owl="1">
+        <t t-if="this.state.chatOn and !this.state.isStudio">
+            <div class="cy_ai_chatbot_modal" t-att-style="this.state.dragStyle"
+                t-att-class="{'cy_ai_chatbot_box': true, 'cy_ai_minimized': this.state.minimized, 'cy_ai_maximized': !this.state.minimized, 'cy_ai_dragging': this.state.isDragging, 'cy_ai_has_nudge': this.state.minimized and (this.state.nudge or this.nudgeTarget), 'cy_ai_navbar_launcher': this.state.minimized and !this.ui.isSmall, 'cy_ai_docked': !this.state.minimized and this.state.docked}"
+                t-ref="this.chatbotDiv">
+                <t t-if="!this.state.minimized">
+                    <div class="cy_ai_chatbot_box" t-on-keydown="this.onKeyDown">
+                        <!-- Select text in a response → quote it into the composer. -->
+                        <button class="cy_ai_quote_btn" t-if="this.state.quoteBtn"
+                            t-attf-style="left: {{ this.state.quoteBtn.x }}px; top: {{ this.state.quoteBtn.y }}px;"
+                            t-on-click="this.useQuote">
+                            <i class="ri-double-quotes-l" />
+                            <span>Reply</span>
+                        </button>
+                        <div class="cy_ai_chatbot_header">
+                            <div class="cy_ai_header_left">
+                                <button class="cy_ai_icon_btn" title="Conversations"
+                                    t-on-click="this.toggleHistory">
+                                    <i class="ri-menu-line" />
+                                </button>
+                                <span class="cy_ai_header_title" t-out="this.state.currentTitle" />
+                            </div>
+                            <!-- Reachable suggest affordance while a conversation hides the
+                                 empty-state offer. Keyed on the host's offer (NOT docking, which
+                                 is a generic layout concern), so it's scoped to where suggestions
+                                 are actually offered. -->
+                            <button class="cy_ai_header_suggest"
+                                t-if="this.state.offer and this.state.messages.length"
+                                t-on-click="this.onHeaderSuggest">
+                                <i class="ri-magic-line me-1" />
+                                <span t-out="this.state.offer.label" />
+                            </button>
+                            <div class="cy_ai_header_actions">
+                                <button class="btn btn-outline" title="New chat"
+                                    t-if="this.state.messages.length != 0 and !this.state.isTyping and !this.state.interrupted"
+                                    t-on-click="this.resetChat">
+                                    <i class="ri-add-large-line" />
+                                    New Chat
+                                </button>
+                                <span class="cy_ai_cmu_anchor" t-if="this.catchMeUpTarget">
+                                    <!-- Nudge below the icon (not above: the panel clips overflow) —
+                                         shown whenever a supported form is on screen, including when a
+                                         past conversation is reopened; keyed on the record id so
+                                         switching records re-triggers the fade-in/out. -->
+                                    <div class="cy_ai_header_nudge" t-key="'cmu-hint-' + this.catchMeUpTarget.resId"
+                                        t-on-click="this.onCatchMeUp" role="button" tabindex="0">
+                                        Click to get a summary
+                                    </div>
+                                    <button class="cy_ai_icon_btn" title="Catch me up"
+                                        t-on-click="this.onCatchMeUp">
+                                        <i class="ri-flashlight-line" />
+                                    </button>
+                                </span>
+                                <button class="cy_ai_icon_btn" title="Open in Cyllo AI"
+                                    t-on-click="this.openInScreen">
+                                    <i class="ri-external-link-line" />
+                                </button>
+                                <button class="cy_ai_icon_btn" title="Close"
+                                    t-on-click="this._minimize_chatbot">
+                                    <i class="ri-close-line" />
+                                </button>
+                            </div>
+                        </div>
+                        <div class="cy_ai_chatbot_content">
+                            <div class="cy_ai_upper_chatbot" t-ref="this.upperScroll" t-key="this.state.session_id"
+                                t-on-scroll="this.onMessagesScroll"
+                                t-att-class="(this.state.messages.length === 0 and !this.state.docked) ? 'cy_ai_collapsed' : 'cy_ai_expanded'">
+                                <div t-ref="this.messageContainerRef" class="cy_ai_chat_messages flex-grow-1 mb-2"
+                                    t-on-mouseup="this.onMessagesMouseUp">
+                                    <t t-if="this.state.messages.length === 0">
+                                        <!-- Docked (analytics): a minimal, purpose-built empty state —
+                                         just the "Generate charts" offer, no owl/greeting/prompts. -->
+                                        <t t-if="this.state.docked">
+                                            <!-- Render as a normal bot message (owl avatar, top-left). -->
+                                            <div class="cy_ai_chat_message cy_ai_response_message" t-if="this.state.offer">
+                                                <div class="cy_ai_response_head">
+                                                    <!--                                                <img
+                                                src="/cyllo_ai/static/src/img/cyllo-ai.png"
+                                                alt="Cyllo AI" class="cy_ai_bot_avatar"/>-->
+                                                    <dotlottie-player
+                                                        src="/cyllo_ai/static/src/animations/cyllo_owl.json"
+                                                        background="transparent"
+                                                        speed="1"
+                                                        loop=""
+                                                        autoplay=""></dotlottie-player>
+                                                </div>
+                                                <div class="cy_ai_chat_bubble_wrapper">
+                                                    <div class="cy_ai_chat_bubble cy_ai_bot">
+                                                        <div>Want AI chart suggestions for this sheet?</div>
+                                                        <button class="cy_ai_offer mt-2" t-on-click="this.onOfferClick"
+                                                            t-att-disabled="this.state.offerLoading">
+                                                            <t t-if="this.state.offerLoading">
+                                                                <i class="ri-loader-4-line cy_ai_spin" />
+                                                                <span>Analysing your fields…</span>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <i class="ri-magic-line" />
+                                                                <span t-out="this.state.offer.label" />
+                                                            </t>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        <!-- Normal (floating) chatbot: the usual owl + greeting. -->
+                                        <t t-else="">
+                                            <div class="cy_ai_chatbot_center">
+                                                <dotlottie-player
+                                                    src="/cyllo_ai/static/src/animations/cyllo_owl.json"
+                                                    background="transparent"
+                                                    speed="1"
+                                                    style="width: 300px; height: 150px;"
+                                                    loop=""
+                                                    autoplay=""></dotlottie-player>
+                                                <p class="cy_ai_chatbot_greeting">How can I assist you today?</p>
+                                            </div>
+                                        </t>
+                                    </t>
+                                    <t t-foreach="this.state.messages" t-as="msg" t-key="msg.id or msg_index">
+                                        <t t-if="msg.from === 'user'">
+                                            <ChatUser t-props="{
+                                            text: msg.text,
+                                            html: msg.html,
+                                            chart: msg.chart,
+                                            userImage: this.state.user_image
+                                        }" />
+                                        </t>
+                                        <t t-if="msg.from === 'bot'">
+                                            <ChatResponse t-props="{
+                                            text: msg.text,
+                                            id: msg.id,
+                                            html: msg.html,
+                                            chart_config: msg.chart_config,
+                                            suggestions: msg.suggestions,
+                                            chart: msg.chart,
+                                            widget: msg.widget,
+                                            usage: msg.usage,
+                                            steps: msg.steps,
+                                            thinkingMs: msg.thinkingMs,
+                                            unsaved: msg.unsaved,
+                                            timestamp: msg.timestamp,
+                                            streaming: msg.streaming,
+                                            isPlaying: this.state.playingMessageId === msg.id,
+                                            onPlay: (id, text) => this.playMessage(id, text),
+                                            onStop: () => this.stopSpeaking(),
+                                            interrupted: msg.interrupted and msg_index === this.state.messages.length - 1,
+                                            onInterruptResponse: this.onInterruptResponse.bind(this),
+                                            onEditRequest: (draft) => this.onEditRequest(draft),
+                                            onLoad: (api) => this.registerChartApi(msg_index, api)
+                                        }" />
+                                        </t>
+                                    </t>
+                                    <t t-if="this.state.isTyping">
+                                        <!-- Deliberately identical markup to ChatResponse's streaming
+                                         head, so when the first answer token arrives and the real
+                                         response takes over there is no visible swap. -->
+                                        <div class="cy_ai_chat_message cy_ai_response_message">
+                                            <div class="cy_ai_response_head">
+                                                <!-- <img src="/cyllo_ai/static/src/img/cyllo-ai.png" alt="Cyllo AI" class="cy_ai_bot_avatar" /> -->
+                                                <dotlottie-player
+                                                    src="/cyllo_ai/static/src/animations/cyllo_owl.json"
+                                                    background="transparent"
+                                                    speed="0"
+                                                    loop=""
+                                                    autoplay=""
+                                                    class="cy_ai_bot_avatar"
+                                                />
+                                                <span class="cy_ai_head_live" t-out="this.state.activityStatus or 'Working…'" />
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="cy_ai_bottom_chatbot"
+                                t-att-style="this.state.messages.length === 0 ? 'padding: 12px 14px 14px 14px' : 'padding: 8px'">
+                                <div class="cy_ai_chatbot_input_wrapper" t-ref="this.inputWrapper">
+                                    <t t-if="this.state.slashOpen">
+                                        <div class="cy_ai_slash_menu" role="listbox" aria-label="Commands">
+                                            <t t-foreach="this.filteredSlashCommands" t-as="cmd" t-key="cmd.uid or cmd.key">
+                                                <div role="option"
+                                                    t-att-aria-selected="cmd_index === this.state.slashIndex ? 'true' : 'false'"
+                                                    t-att-class="'cy_ai_slash_item' + (cmd_index === this.state.slashIndex ? ' cy_ai_active' : '')"
+                                                    t-on-click="() => this.selectSlashCommand(cmd)"
+                                                    t-on-mouseenter="() => this.state.slashIndex = cmd_index">
+                                                    <span class="cy_ai_slash_key">
+                                                        <i t-if="cmd.iconClass" t-att-class="cmd.iconClass" />
+                                                        <t t-else="" t-out="cmd.key" />
+                                                    </span>
+                                                    <span class="cy_ai_slash_label" t-out="cmd.label" />
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.agentMenuOpen">
+                                        <div class="cy_ai_slash_menu cy_ai_agent_menu" role="listbox" aria-label="Agents">
+                                            <div class="cy_ai_agent_menu_head">Chat with</div>
+                                            <t t-foreach="this.state.agents" t-as="agent" t-key="agent.id">
+                                                <div role="option"
+                                                    t-att-aria-selected="agent.id === this.state.agentId ? 'true' : 'false'"
+                                                    t-att-class="'cy_ai_slash_item' + (agent.id === this.state.agentId ? ' cy_ai_active' : '')"
+                                                    t-on-click="() => this.selectAgent(agent)">
+                                                    <span class="cy_ai_slash_key"><i class="ri-robot-2-line" /></span>
+                                                    <span class="cy_ai_agent_text">
+                                                        <span class="cy_ai_slash_label" t-out="agent.name" />
+                                                        <small class="cy_ai_agent_desc" t-if="agent.description" t-out="agent.description" />
+                                                    </span>
+                                                    <i t-if="agent.id === this.state.agentId" class="ri-check-line ms-auto" />
+                                                    <i class="ri-external-link-line cy_ai_record_link"
+                                                        t-att-class="{ 'ms-auto': agent.id !== this.state.agentId }"
+                                                        title="Open agent"
+                                                        t-on-click="(ev) => this.openAiRecord(ev, 'cyllo.ai.agent', agent.id)" />
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.toolMenuOpen">
+                                        <div class="cy_ai_slash_menu cy_ai_agent_menu cy_ai_tool_menu" role="listbox" aria-label="Tools">
+                                            <div class="cy_ai_agent_menu_head">Tools for this agent</div>
+                                            <div t-if="!this.state.toolOptions.length" class="cy_ai_slash_item cy_ai_picker_empty">No tools available</div>
+                                            <t t-foreach="this.state.toolOptions" t-as="tool" t-key="tool.id">
+                                                <div role="option"
+                                                    t-att-aria-selected="this.isToolActive(tool.id) ? 'true' : 'false'"
+                                                    t-att-class="'cy_ai_slash_item' + (this.isToolActive(tool.id) ? ' cy_ai_active' : '')"
+                                                    t-on-click="() => this.toggleTool(tool)">
+                                                    <span class="cy_ai_slash_key"><i t-att-class="tool.is_read_only ? 'ri-search-line' : 'ri-edit-2-line'" /></span>
+                                                    <span class="cy_ai_agent_text">
+                                                        <span class="cy_ai_slash_label" t-out="tool.label or tool.name" />
+                                                        <small class="cy_ai_agent_desc" t-out="tool.is_read_only ? 'Read' : 'Write / Action — asks before acting'" />
+                                                    </span>
+                                                    <i t-if="this.isToolActive(tool.id)" class="ri-check-line ms-auto" />
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.pickerOpen">
+                                        <div class="cy_ai_slash_menu" role="listbox" aria-label="Results">
+                                            <t t-if="this.state.pickerLoading">
+                                                <div class="cy_ai_slash_item cy_ai_picker_empty">Searching…</div>
+                                            </t>
+                                            <t t-elif="!this.state.pickerOptions.length">
+                                                <div class="cy_ai_slash_item cy_ai_picker_empty">No matches — keep typing to search</div>
+                                            </t>
+                                            <t t-foreach="this.state.pickerOptions" t-as="opt" t-key="opt.id">
+                                                <div role="option"
+                                                    t-att-aria-selected="opt_index === this.state.pickerIndex ? 'true' : 'false'"
+                                                    t-att-class="'cy_ai_slash_item' + (opt_index === this.state.pickerIndex ? ' cy_ai_active' : '')"
+                                                    t-on-click="() => this.selectPickerOption(opt)"
+                                                    t-on-mouseenter="() => this.state.pickerIndex = opt_index">
+                                                    <span class="cy_ai_slash_label" t-out="opt.name" />
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.mentionOpen">
+                                        <div class="cy_ai_slash_menu" role="listbox" aria-label="Mention a screen">
+                                            <t t-if="this.state.mentionLoading">
+                                                <div class="cy_ai_slash_item cy_ai_picker_empty">Searching…</div>
+                                            </t>
+                                            <t t-elif="!this.state.mentionOptions.length">
+                                                <div class="cy_ai_slash_item cy_ai_picker_empty">No matching screens</div>
+                                            </t>
+                                            <t t-foreach="this.state.mentionOptions" t-as="opt" t-key="opt.id">
+                                                <div role="option"
+                                                    t-att-aria-selected="opt_index === this.state.mentionIndex ? 'true' : 'false'"
+                                                    t-att-class="'cy_ai_slash_item' + (opt_index === this.state.mentionIndex ? ' cy_ai_active' : '')"
+                                                    t-on-click="() => this.selectMention(opt)"
+                                                    t-on-mouseenter="() => this.state.mentionIndex = opt_index">
+                                                    <span class="cy_ai_slash_label" t-out="opt.name" />
+                                                    <span class="cy_ai_slash_badge" t-out="opt.model" />
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.mentionRecordOpen">
+                                        <div class="cy_ai_slash_menu" role="listbox" aria-label="Pin a record (optional)">
+                                            <div class="cy_ai_mention_record_header">
+                                                <i class="ri-arrow-left-line cy_ai_mention_record_back"
+                                                    title="Back — change the model" t-on-click="this.backToMentionMenu" />
+                                                <input type="text"
+                                                    class="cy_ai_mention_record_search"
+                                                    t-ref="this.mentionRecordInput"
+                                                    placeholder="Search a record…"
+                                                    t-on-input="this.onMentionRecordInput"
+                                                    t-on-keydown="this.onKeyDown" />
+                                            </div>
+                                            <t t-if="this.state.mentionRecordLoading">
+                                                <div class="cy_ai_slash_item cy_ai_picker_empty">Searching…</div>
+                                            </t>
+                                            <t t-foreach="this.state.mentionRecordOptions" t-as="opt" t-key="opt.id">
+                                                <div role="option"
+                                                    t-att-aria-selected="opt_index === this.state.mentionRecordIndex ? 'true' : 'false'"
+                                                    t-att-class="'cy_ai_slash_item' + (opt_index === this.state.mentionRecordIndex ? ' cy_ai_active' : '') + (opt.skip ? ' cy_ai_picker_skip' : '')"
+                                                    t-on-click="() => this.selectMentionRecord(opt)"
+                                                    t-on-mouseenter="() => this.state.mentionRecordIndex = opt_index">
+                                                    <span class="cy_ai_slash_label" t-out="opt.name" />
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.quotedText">
+                                        <div class="cy_ai_quote_strip">
+                                            <i class="ri-corner-up-left-line" />
+                                            <span class="cy_ai_quote_text" t-out="this.state.quotedText" />
+                                            <i class="ri-close-line cy_ai_quote_remove"
+                                                title="Remove quote" t-on-click="this.clearQuote" />
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.activeCommand">
+                                        <div class="cy_ai_command_chips">
+                                            <span class="cy_ai_command_chip">
+                                                <i class="ri-flashlight-line" />
+                                                <span t-out="this.state.activeCommand.chip" />
+                                                <t t-if="this.state.activeCommand.selection">
+                                                    <span class="cy_ai_chip_sep">→</span>
+                                                    <span class="cy_ai_chip_target" t-out="this.state.activeCommand.selection.name" />
+                                                </t>
+                                                <i class="ri-close-large-line cy_ai_chip_remove" title="Remove"
+                                                    t-on-click="this.cancelActiveCommand" />
+                                            </span>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.activeSkills.length">
+                                        <div class="cy_ai_command_chips">
+                                            <t t-foreach="this.state.activeSkills" t-as="skill" t-key="skill.id">
+                                                <span class="cy_ai_command_chip">
+                                                    <i t-att-class="skill.icon" />
+                                                    <span t-out="skill.name" />
+                                                    <i class="ri-close-large-line cy_ai_chip_remove" title="Remove skill"
+                                                        t-on-click="() => this.removeSkill(skill.id)" />
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.documents.length">
+                                        <div class="cy_ai_command_chips cy_ai_doc_chips">
+                                            <t t-foreach="this.state.documents" t-as="doc" t-key="doc.key">
+                                                <span t-att-class="'cy_ai_command_chip cy_ai_doc_chip cy_ai_doc_' + doc.state"
+                                                    t-att-title="doc.error or doc.name">
+                                                    <i t-if="doc.state === 'done'" class="ri-file-text-line" />
+                                                    <i t-elif="doc.state === 'failed'" class="ri-error-warning-line" />
+                                                    <i t-else="" class="ri-loader-4-line cy_ai_doc_spin" />
+                                                    <span class="cy_ai_doc_name" t-out="doc.name" />
+                                                    <span class="cy_ai_doc_state" t-if="doc.state !== 'done'"
+                                                        t-out="doc.state === 'failed' ? 'Failed' : (doc.state === 'processing' ? 'Reading…' : 'Queued…')" />
+                                                    <i t-if="doc.state === 'failed' and doc.id" class="ri-restart-line cy_ai_chip_remove"
+                                                        title="Retry" t-on-click="() => this.retryDocument(doc)" />
+                                                    <i class="ri-close-large-line cy_ai_chip_remove" title="Remove document"
+                                                        t-on-click="() => this.removeDocument(doc)" />
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-if="this.state.activeTools.length">
+                                        <div class="cy_ai_command_chips">
+                                            <t t-foreach="this.state.activeTools" t-as="tool" t-key="tool.id">
+                                                <span class="cy_ai_command_chip">
+                                                    <i class="ri-tools-line" />
+                                                    <span t-out="tool.name" />
+                                                    <i class="ri-close-large-line cy_ai_chip_remove" title="Remove tool"
+                                                        t-on-click="() => this.toggleTool(tool)" />
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <!-- @ mentions render as REAL inline pill tokens inside this box
+                                         itself, the moment a screen is picked (see insertPillAtPendingRange
+                                         in chatbot.js) — no separate "in progress" chip while the record
+                                         picker (step two) refines it in place, the pill IS the confirmation,
+                                         and no separate summary row once committed either — that would
+                                         just show each mention twice. -->
+                                    <div class="cy_ai_composer_field">
+                                    <div t-if="this.placeholderParts and !this.state.inputText" class="cy_ai_placeholder" aria-hidden="true">
+                                        <t t-foreach="this.placeholderParts" t-as="part" t-key="part_index">
+                                            <i t-if="part.icon" t-att-class="part.icon" />
+                                            <t t-else="" t-out="part.text" />
+                                        </t>
+                                    </div>
+                                    <div
+                                        class="cy_ai_chat_input_box cy_ai_chat_input_editable"
+                                        t-att-class="{ 'cy_ai_is_empty': !this.state.inputText }"
+                                        t-ref="this.composerRef"
+                                        t-att-contenteditable="(this.state.convertVoice or this.state.isRecording or this.state.mentionRecordOpen) ? 'false' : 'true'"
+                                        t-att-data-placeholder="this.inputPlaceholder"
+                                        t-on-keydown="this.onKeyDown"
+                                        t-on-input="this.onInput"
+                                        t-on-paste="this.onComposerPaste"
+                                        role="textbox"
+                                        aria-multiline="true"
+                                    ></div>
+                                    </div>
+                                    <div class="cy_ai_input_bottom_bar">
+                                        <div class="cy_ai_input_bar_left">
+
+                                            <input type="file" class="d-none" t-ref="this.docInputRef" multiple="multiple"
+                                                accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,.xlsx,.xlsm,.xls,.csv,.tsv"
+                                                t-on-change="this.onDocumentsPicked" />
+                                            <button class="cy_ai_icon_btn cy_ai_add_btn" type="button"
+                                                title="Add a document (PDF, image, Excel, CSV) to summarize or ask about"
+                                                t-on-click="this.openDocumentPicker">
+                                                <i class="ri-add-large-line" />
+                                            </button>
+                                            <button class="cy_ai_agent_btn" type="button"
+                                                t-if="this.state.agents.length > 1"
+                                                title="Choose the agent for this chat"
+                                                t-on-click="this.toggleAgentMenu">
+                                                <i class="ri-robot-2-line" />
+                                                <span t-out="this.currentAgent ? this.currentAgent.name : 'Agent'" />
+                                                <i class="ri-arrow-down-s-line" />
+                                            </button>
+                                            <button class="cy_ai_icon_btn" type="button"
+                                                title="Skills — reusable instructions you can turn on for this chat"
+                                                t-on-click="this.openSkillsMenu">
+                                                <i class="ri-sparkling-2-line" />
+                                            </button>
+                                            <button class="cy_ai_icon_btn cy_ai_tool_btn" type="button"
+                                                t-att-class="{ 'cy_ai_active': this.state.toolMenuOpen }"
+                                                title="Tools — pick the tools the assistant should use"
+                                                t-on-click="this.toggleToolMenu">
+                                                <i class="ri-tools-line" />
+                                            </button>
+                                            <t t-if="this.state.uiContext">
+                                                <div class="cy_ai_context_chips">
+                                                    <span t-att-class="'cy_ai_context_chip cy_ai_inline_mention_pill' + (this.state.contextEnabled ? '' : ' cy_ai_context_off')"
+                                                        role="button" tabindex="0"
+                                                        t-att-aria-pressed="this.state.contextEnabled ? 'true' : 'false'"
+                                                        t-on-click="this.toggleContext"
+                                                        t-on-keydown="(ev) => this.onActivateKey(ev, () => this.toggleContext())"
+                                                        t-att-title="this.state.contextEnabled ? 'Context on — click to stop sending the current screen' : 'Context off — click to include the current screen'">
+                                                        <i t-att-class="'cy_ai_context_toggle ' + (this.state.contextEnabled ? 'ri-at-line' : 'ri-eye-off-line')" />
+                                                        <t t-if="this.state.uiContext.recordName">
+                                                            <span class="cy_ai_context_name" t-out="this.state.uiContext.recordName" />
+                                                            <span class="cy_ai_chip_sep">
+                                                                <i class="ri-circle-fill"></i>
+                                                            </span>
+                                                            <span class="cy_ai_context_model" t-out="this.state.uiContext.modelLabel" />
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span class="cy_ai_context_name" t-out="this.state.uiContext.modelLabel" />
+                                                            <t t-if="this.state.uiContext.viewType">
+                                                                <span class="cy_ai_chip_sep">·</span>
+                                                                <span class="cy_ai_context_model" t-out="this.state.uiContext.viewType" />
+                                                            </t>
+                                                        </t>
+                                                        <i t-if="this.state.contextEnabled" class="ri-close-large-line cy_ai_context_remove" title="Stop sending the current screen" />
+                                                    </span>
+                                                </div>
+                                            </t>
+                                        </div>
+
+                                        <div class="cy_ai_input_bar_right">
+                                            <t t-if="this.state.modelLabel">
+                                                <span class="cy_ai_model_chip"
+                                                    t-att-title="this.state.providerLabel">
+                                                    <span t-out="this.state.modelLabel" />
+                                                    <!-- <i class="ri-arrow-down-s-line" /> -->
+                                                </span>
+                                            </t>
+                                            <t t-if="this.state.isRecording">
+                                                <span class="cy_ai_rec_timer_left" t-out="this.state.recordingDisplay" />
+                                            </t>
+                                            <div class="cy_ai_mic_wrapper">
+                                                <span
+                                                    t-att-class="'cy_ai_mic_btn ' + (this.state.isRecording ? 'cy_ai_recording' : '')"
+                                                    t-on-click="this.state.isRecording ? this.stopRecording : this.recordVoice">
+                                                    <i class="ri-mic-line"></i>
+                                                </span>
+                                                <t t-if="this.state.convertVoice">
+                                                    <div class="cy_ai_mic_loader"></div>
+                                                </t>
+                                            </div>
+                                            <button t-if="this.state.isGenerating and !this.state.isRecording"
+                                                t-on-click="this.stopGenerating"
+                                                class="cy_ai_send_icon_btn cy_ai_stop_btn"
+                                                title="Stop generating">
+                                                <i class="ri-stop-fill"></i>
+                                            </button>
+                                            <button t-else=""
+                                                t-att-disabled="this.state.isTyping or (!this.state.isRecording and !this.state.inputText.trim())"
+                                                t-on-click="this.state.isRecording ? this.cancelRecording : this.handleSend"
+                                                t-attf-class="cy_ai_send_icon_btn {{ this.state.isRecording ? 'btn-danger' : '' }}">
+                                                <t t-if="this.state.isRecording">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </t>
+                                                <t t-elif="this.state.isTyping">
+                                                    <i class="ri-loader-4-line cy_ai_spin" />
+                                                </t>
+                                                <t t-else="">
+                                                    <i class="ri-arrow-up-line"></i>
+                                                </t>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <t t-if="this.state.messages.length === 0 and !this.state.docked">
+                                    <div class="cy_ai_chatbot_actions d-flex flex-wrap gap-1 justify-content-center">
+                                        <div class="cy_ai_chatbot_action_button" role="button" tabindex="0"
+                                            t-on-click="() => this.handleQuickAction('What happened this week')"
+                                            t-on-keydown="(ev) => this.onActivateKey(ev, () => this.handleQuickAction('What happened this week'))">
+                                            <i class="ri-calendar-check-line"></i>
+                                            What happened this week
+                                        </div>
+                                        <div class="cy_ai_chatbot_action_button" role="button" tabindex="0"
+                                            t-on-click="() => this.handleQuickAction('Total sales of current year')"
+                                            t-on-keydown="(ev) => this.onActivateKey(ev, () => this.handleQuickAction('Total sales of current year'))">
+                                            <i class="ri-shopping-bag-line"></i>
+                                            Total sales of current year
+                                        </div>
+                                        <div class="cy_ai_chatbot_action_button" role="button" tabindex="0"
+                                            t-on-click="() => this.handleQuickAction('Total profit of current year')"
+                                            t-on-keydown="(ev) => this.onActivateKey(ev, () => this.handleQuickAction('Total profit of current year'))">
+                                            <i class="ri-money-dollar-box-line"></i>
+                                            Total profit of current year
+                                        </div>
+                                        <div class="cy_ai_chatbot_action_button" role="button" tabindex="0"
+                                            t-on-click="() => this.handleQuickAction('Top 10 customers')"
+                                            t-on-keydown="(ev) => this.onActivateKey(ev, () => this.handleQuickAction('Top 10 customers'))">
+                                            <i class="ri-group-line"></i>
+                                            Top 10 customers
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <t t-if="this.state.minimized">
+                    <!-- Contextual nudge bubble. On desktop the navbar owl (systray) is
+                         the launcher, so the bubble hangs under it; the floating
+                         owl below is kept only on small screens, where the
+                         navbar owl is hidden. A host
+                         module's nudge wins; otherwise "Catch me up?" shows
+                         only while a supported form view is on screen. -->
+                    <div class="cy_ai_nudge" t-if="this.state.nudge" t-att-style="this.nudgeStyle"
+                        t-on-click="this.onNudgeClick" role="button" tabindex="0"
+                        t-att-title="this.state.nudge.label">
+                        <span t-out="this.state.nudge.label" />
+                    </div>
+                    <div t-att-class="'cy_ai_nudge cy_ai_cmu_nudge' + (this.state.nudgeFade ? ' cy_ai_nudge_fade' : '')"
+                        t-elif="this.nudgeTarget and this.state.nudgeGone !== this.nudgeTarget.key" t-att-style="this.nudgeStyle"
+                        t-key="'cmu-nudge-' + this.nudgeTarget.key"
+                        t-on-click="this.onCatchMeUpNudge" role="button" tabindex="0"
+                        title="Catch me up?">
+                        <span>Catch me up?</span>
+                    </div>
+                    <a t-if="this.ui.isSmall" t-att-class="'cy_ai_toggle_icon' + (this.state.isDragging ? ' cy_ai_dragging' : '')"
+                        type="button" tabindex="0" aria-expanded="false"
+                        title="Open Cyllo AI (drag to move)"
+                        t-on-pointerdown="this.onIconPointerDown"
+                        t-on-pointermove="this.onIconPointerMove"
+                        t-on-pointerup="this.onIconPointerUp"
+                        t-on-keydown="this.onIconKeydown">
+                        <dotlottie-player
+                            src="/cyllo_ai/static/src/animations/cyllo_owl.json"
+                            background="transparent"
+                            speed="1"
+                            style="width: 50px; height: 50px"
+                            loop=""
+                            autoplay=""
+                        />
+                    </a>
+                </t>
+                <t t-if="this.state.historyOpen">
+                    <ChatSidebar
+                        onSelect="(session) => this.onSelectSession(session)"
+                        onClose="() => this.toggleHistory()"
+                    />
+                </t>
+            </div>
+        </t>
+    </t>
+</templates>

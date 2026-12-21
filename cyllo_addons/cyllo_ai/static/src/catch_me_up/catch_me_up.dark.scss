@@ -1,0 +1,25 @@
+/* ============================================================================
+   Cyllo AI — catch me up, dark scheme
+
+   Token values only, on the same two roots as the light file: the briefing
+   dialog (.cy_ai_cmu) and the compact card inside a chat message.
+   ========================================================================= */
+
+.cy_ai_cmu,
+.cy_ai_cmu_card {
+    --cmu-accent: #9ea700;
+    --cmu-accent-tint: rgba(158, 167, 0, 0.14);
+    --cmu-accent-line: rgba(158, 167, 0, 0.42);
+    --cmu-surface: #11120e;
+    --cmu-sunken: #0c0d0a;
+    --cmu-hover: #1c1e17;
+    --cmu-border: #2c2e26;
+    --cmu-text: #e8eaed;
+    --cmu-muted: #b6bbc4;
+    --cmu-faint: #9aa0ab;
+    --cmu-danger: #ea868f;
+    --cmu-danger-tint: rgba(234, 134, 143, 0.16);
+    --cmu-warning: #e0a458;
+    --cmu-warning-tint: rgba(224, 164, 88, 0.16);
+    --cmu-success: #75b798;
+}

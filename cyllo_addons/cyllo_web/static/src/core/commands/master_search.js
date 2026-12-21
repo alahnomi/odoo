@@ -79,8 +79,6 @@ commandProviderRegistry.add(
     {
         namespace: "#",
         async provide(options) {
-            // Odoo 20 runs providers inside the palette scope without an `env`
-            // argument: grab the services synchronously, before any await.
             const env = { services: { action: useService("action"), orm: useService("orm") } };
             const result = [addModelCommand(env)];
             const companyIds = user.activeCompanies.map((company) => company.id);

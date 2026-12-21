@@ -416,7 +416,6 @@ class BudgetBudget(models.Model):
     @api.constrains('start_date', 'end_date')
     def _check_start_date(self):
         """ Constraints to check Start date and End Date Validations"""
-        # Odoo 20 may validate while a computed date is still empty.
         for record in self:
             if record.start_date and record.end_date and record.end_date < record.start_date:
                 raise ValidationError('End Date Should be Greater Than  Start date')

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="BarcodeKanbanController" t-inherit="web.KanbanView" t-inherit-mode="primary">
+        <xpath expr="//Layout[last()]" position="inside">
+            <button type="button" class="btn btn-primary o-kanban-button-new" accesskey="c"
+                    t-on-click="() => this.createRecord()" data-bounce-button="" hidden="True">New
+            </button>
+        </xpath>
+        <xpath expr="//t[@t-set-slot='control-panel-actions']" position="replace"/>
+        <xpath expr="//t[@t-set-slot='control-panel-buttons']/t[1]" position="before">
+            <div class="d-flex gap-3 align-items-center">
+                <div class="go-back-barcode" t-on-click="this.handleGoBack" data-tooltip="Go Back">
+                    <i class="ri-arrow-left-s-line"/>
+                </div>
+            </div>
+            <nav aria-label="breadcrumb" class="o_control_panel_breadcrumb">
+                <div class="o_back_button d-flex align-items-center" role="button" t-on-click="this.handleGoToDashboard">
+                    <i class="ri-arrow-left-s-line me-2" style="font-size: 18px;"/>
+                    <span t-out="this.breadcrumbTitle"/>
+                </div>
+            </nav>
+            <CogMenu t-if="!this.hasSelectedRecords"/>
+        </xpath>
+    </t>
+</templates>

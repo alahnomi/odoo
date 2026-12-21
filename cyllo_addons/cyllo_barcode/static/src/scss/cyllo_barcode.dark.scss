@@ -1,0 +1,347 @@
+// =========================================================================
+// Cyllo Barcode — dark theme
+// Loaded only through cyllo_web.assets_backend_dark, after the light
+// barcode stylesheets. Keeps the barcode client actions on the same olive /
+// charcoal palette as the rest of the Cyllo dark theme.
+// =========================================================================
+
+:root {
+    --cy-barcode-bg: #0c0d09;
+    --cy-barcode-surface: #11120e;
+    --cy-barcode-surface-muted: #1c1e17;
+    --cy-barcode-surface-active: #24261b;
+    --cy-barcode-border: #2c2e26;
+    --cy-barcode-border-strong: #3a3d32;
+    --cy-barcode-text: #e8eaed;
+    --cy-barcode-text-soft: #c9cdd4;
+    --cy-barcode-muted: #9aa0ab;
+    --cy-barcode-accent: #b9cf47;
+    --cy-barcode-accent-strong: #9ea700;
+    --cy-barcode-accent-soft: rgba(185, 207, 71, 0.14);
+    --cy-barcode-shadow: rgba(0, 0, 0, 0.55);
+}
+
+/* -------------------------------------------------------------------------
+   Client-action surfaces
+   ------------------------------------------------------------------------- */
+
+.o_cyllo_barcode_main,
+.o_cyllo_barcode_adjustment,
+.o_cyllo_barcode_location,
+.o_cyllo_barcode_batch,
+.o_cyllo_barcode_batch_line,
+.o_cyllo_barcode_operation,
+.cyllo_barcode_kanban {
+    background: var(--cy-barcode-bg) !important;
+    color: var(--cy-barcode-text);
+    color-scheme: dark;
+}
+
+.cyllo-barcode-adjustment-container,
+.cyllo-barcode-adjustment-container .card-columns {
+    background: transparent !important;
+}
+
+.cyllo-barcode--container,
+.barcode-modal-content,
+.cy-barcode_option--box,
+.custom-card,
+.cyllo_barcode-verify-container,
+.barcode-header-container.is-small,
+.cy-barcode-toggle .dropdown-menu {
+    background: var(--cy-barcode-surface) !important;
+    border-color: var(--cy-barcode-border) !important;
+    color: var(--cy-barcode-text);
+}
+
+.cyllo-barcode--container,
+.cy-barcode_option--box,
+.cyllo_barcode-verify-container,
+.cyllo-barcode__scanner-section {
+    box-shadow: 0 8px 24px var(--cy-barcode-shadow) !important;
+}
+
+.cyllo-barcode--header,
+.cybarcode_option-head,
+.custom-card-heading,
+.cyllo-barcode-verifyheader,
+.cyllo_barcode_kanban .card-title,
+.o_cyllo_barcode_main .navbar-brand,
+.o_cyllo_barcode_adjustment .navbar-brand,
+.o_cyllo_barcode_location .navbar-brand,
+.o_cyllo_barcode_batch .navbar-brand,
+.o_cyllo_barcode_batch_line .navbar-brand,
+.o_cyllo_barcode_operation .navbar-brand {
+    color: var(--cy-barcode-text) !important;
+}
+
+.cy-barcode-point--list_item,
+.custom-card-subheading,
+.cyll-barcode-verfy-descripition,
+.cy-barcode-viemore-btn {
+    color: var(--cy-barcode-muted) !important;
+}
+
+.cy-barcode-viemore-btn:hover {
+    color: var(--cy-barcode-text-soft) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Headers / separators
+   ------------------------------------------------------------------------- */
+
+.cyllo-barcode--header,
+.cyllo-barcode__scanner-section,
+.cy-barcode__state,
+.cy-button-stroke,
+.barcode-header-container,
+.barcode-header-container.is-small,
+.go-back-barcode,
+.cy-barcode-toggle .o-dropdown--menu .dropdown-item {
+    border-color: var(--cy-barcode-border) !important;
+}
+
+.barcode-header-container.is-small {
+    background: var(--cy-barcode-surface-muted) !important;
+}
+
+.cy-button-stroke {
+    color: var(--cy-barcode-text-soft) !important;
+}
+
+.cy-button-stroke:focus {
+    border-color: var(--cy-barcode-border-strong) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Main scanner
+   ------------------------------------------------------------------------- */
+
+.barcode-reader {
+    border-color: var(--cy-barcode-border-strong);
+}
+
+.barcode-reader:hover {
+    border-color: var(--cy-barcode-accent) !important;
+}
+
+.info-text {
+    background: var(--cy-barcode-surface-muted) !important;
+    color: var(--cy-barcode-muted) !important;
+}
+
+.info-text:hover {
+    color: var(--cy-barcode-accent) !important;
+}
+
+.main-barcode-button {
+    border-color: var(--cy-barcode-border-strong) !important;
+    color: var(--cy-barcode-accent) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Operation cards
+   ------------------------------------------------------------------------- */
+
+.cy-barcode__state-count.cy-barcode__draft {
+    background-color: var(--cy-barcode-surface-active) !important;
+    color: var(--cy-barcode-text-soft) !important;
+}
+
+.cy-barcode__state-count.cy-barcode__ready {
+    background-color: rgba(250, 228, 149, 0.18) !important;
+    color: #f4e7a8 !important;
+}
+
+.cy-barcode__state-count.cy-barcode__done {
+    background-color: rgba(199, 234, 142, 0.16) !important;
+    color: #c7ea8e !important;
+}
+
+.cy-barcode__btn {
+    background-color: var(--cy-barcode-accent-strong) !important;
+    color: #ffffff !important;
+}
+
+.cy-barcode__btn:hover {
+    background-color: #6f7500 !important;
+}
+
+.cy-barcode_option_skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--cy-barcode-surface-muted) 25%,
+        var(--cy-barcode-surface-active) 50%,
+        var(--cy-barcode-surface-muted) 75%
+    ) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Inventory adjustment cards
+   ------------------------------------------------------------------------- */
+
+.custom-card {
+    border-color: var(--cy-barcode-border) !important;
+}
+
+.button-round-pin {
+    background: var(--cy-barcode-accent-soft) !important;
+    border-color: var(--cy-barcode-border-strong) !important;
+    color: var(--cy-barcode-text) !important;
+}
+
+.barcode-card-active .custom-card {
+    background-color: var(--cy-barcode-accent-strong) !important;
+    border-color: var(--cy-barcode-accent-strong) !important;
+    color: #ffffff !important;
+}
+
+.barcode-card-active .custom-card .custom-card-heading,
+.barcode-card-active .custom-card .custom-card-subheading {
+    color: #ffffff !important;
+}
+
+.o_cyllo_barcode_adjustment .barcode-qty-change {
+    background: var(--cy-barcode-accent-strong) !important;
+    color: #ffffff !important;
+}
+
+.o_cyllo_barcode_adjustment .barcode-qty-change .custom-card-heading,
+.o_cyllo_barcode_adjustment .barcode-qty-change .custom-card-subheading {
+    color: #ffffff !important;
+}
+
+.cy-barcode-toggle {
+    color: var(--cy-barcode-text-soft);
+}
+
+.dropdown-item-style {
+    color: var(--cy-barcode-text-soft) !important;
+}
+
+.dropdown-item-style:hover {
+    background-color: var(--cy-barcode-surface-active) !important;
+    color: var(--cy-barcode-text) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Bottom action bars
+   ------------------------------------------------------------------------- */
+
+.btn-adjustment:not(.barcode-cy-primary),
+.btn-adjustment-clear {
+    background-color: var(--cy-barcode-surface) !important;
+    border-color: var(--cy-barcode-border) !important;
+    color: var(--cy-barcode-text) !important;
+}
+
+.btn-adjustment:not(.barcode-cy-primary):hover,
+.btn-adjustment-clear:hover {
+    background-color: var(--cy-barcode-surface-muted) !important;
+}
+
+.o_cyllo_barcode_batch_line .put_in_pack:hover {
+    background-color: var(--cy-barcode-surface-muted) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Batch cards
+   ------------------------------------------------------------------------- */
+
+.o_cyllo_barcode_batch .card,
+.o_cyllo_barcode_batch_line .card,
+.o_cyllo_barcode_operation .card {
+    background-color: var(--cy-barcode-surface) !important;
+    border-color: var(--cy-barcode-border) !important;
+    color: var(--cy-barcode-text) !important;
+}
+
+.o_cyllo_barcode_batch .card-title,
+.o_cyllo_barcode_batch_line .card-title,
+.o_cyllo_barcode_operation .card-title,
+.o_cyllo_barcode_batch .card-body,
+.o_cyllo_barcode_batch_line .card-body,
+.o_cyllo_barcode_operation .card-body {
+    color: var(--cy-barcode-text) !important;
+}
+
+.badge-stock-picking {
+    color: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   Modal / numeric keypad
+   ------------------------------------------------------------------------- */
+
+.barcode-modal {
+    background-color: rgba(0, 0, 0, 0.72);
+}
+
+#BarcodeMainModal {
+    background-color: rgba(0, 0, 0, 0.72) !important;
+}
+
+.barcode-modal-content {
+    border-color: var(--cy-barcode-border-strong) !important;
+}
+
+.barcode-close {
+    color: var(--cy-barcode-muted);
+}
+
+.barcode-close:hover,
+.barcode-close:focus {
+    color: var(--cy-barcode-text);
+}
+
+#barcode-numpad-keyboard li {
+    background: var(--cy-barcode-surface-muted) !important;
+    border-color: var(--cy-barcode-border-strong) !important;
+    color: var(--cy-barcode-text) !important;
+}
+
+#barcode-numpad-keyboard li:hover {
+    border-color: var(--cy-barcode-accent) !important;
+}
+
+.input_for_quantity {
+    background-color: var(--cy-barcode-surface-muted) !important;
+    border-color: var(--cy-barcode-border-strong) !important;
+    color: var(--cy-barcode-text) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Utility overrides used by the barcode templates
+   ------------------------------------------------------------------------- */
+
+.o_cyllo_barcode_main,
+.o_cyllo_barcode_adjustment,
+.o_cyllo_barcode_location,
+.o_cyllo_barcode_batch,
+.o_cyllo_barcode_batch_line,
+.o_cyllo_barcode_operation,
+.cyllo_barcode_kanban {
+    .text-dark {
+        color: var(--cy-barcode-text) !important;
+    }
+
+    .text-muted {
+        color: var(--cy-barcode-muted) !important;
+    }
+
+    .bg-white {
+        background-color: var(--cy-barcode-surface) !important;
+    }
+
+    .bg-light {
+        background-color: var(--cy-barcode-surface-muted) !important;
+    }
+
+    .border,
+    .border-top,
+    .border-bottom,
+    .border-start,
+    .border-end {
+        border-color: var(--cy-barcode-border) !important;
+    }
+}

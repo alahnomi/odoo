@@ -2257,7 +2257,6 @@ class CylloStudioExport(models.TransientModel):
             }
 
         try:
-            # Odoo 20 replaced ``load_manifest(name)`` with the Manifest class.
             from odoo.modules.module import Manifest
             terp = Manifest.for_addon(module_name, display_warning=False)
             if terp:

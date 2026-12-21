@@ -57,9 +57,7 @@ class TestAccountPdcPaymentRegister(TestCylloAccountingPdc):
         self.assertFalse(self.payment_register.communication)
 
     def test_get_total_amount_using_same_currency(self):
-        # A batch holds the receivable/payable lines of the invoice. Odoo 20
-        # computes a residual amount on every journal item, so the other
-        # lines of the move must not be part of the batch.
+        # A batch holds the receivable/payable lines of the invoice.
         batch_result = dict(
             self.batch_result,
             lines=self.batch_result['lines'].filtered(

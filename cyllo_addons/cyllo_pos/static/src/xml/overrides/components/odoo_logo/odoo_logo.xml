@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Replace the Odoo logo (customer display "Powered by") with Cyllo -->
+    <t t-name="cy_pos_odoo_logo" t-inherit="point_of_sale.OdooLogo"
+       t-inherit-mode="extension">
+        <xpath expr="//*[local-name()='svg']" position="replace">
+            <img src="/cyllo_base/static/src/img/Logo.svg"
+                 alt="Cyllo Logo" class="img-fluid"
+                 t-att-style="this.props.monochrome ? 'filter: brightness(0) invert(1);' : ''"/>
+        </xpath>
+    </t>
+</templates>

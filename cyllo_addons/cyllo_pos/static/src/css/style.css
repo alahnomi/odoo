@@ -1,0 +1,102 @@
+.products-widget-control.h-12 {
+    height: auto !important;
+
+    .input-group .form-control {
+        border: 1px solid #b7b8b1 !important;
+        background-color: #edeee6 !important;
+        width: 350px !important;
+        border-radius: 8px !important;
+        padding: 0 1rem !important;
+
+        input {
+            background-color: transparent !important;
+        }
+    }
+
+    .category-button.flex-column {
+        flex-direction: row !important;
+        max-width: 100% !important;
+        height: 45px !important;
+        padding: 4px 8px !important;
+        gap: 8px !important;
+        border-radius: 8px !important;
+
+        span{
+            padding-left: 8px !important;
+            padding-right: 8px !important;
+        }
+
+        img.h-75 {
+            height: 30px !important;
+        }
+    }
+
+    .category-button.flex-column:has(img) {
+        span{
+            padding-right: 8px !important;
+            padding-left: 0 !important;
+        }
+    }
+
+}
+
+.leftpane {
+    .actionpad {
+        order: 2 !important;
+    }
+}
+
+.partnerlist-screen {
+    .search-bar-container {
+        .form-control {
+            border: 1px solid #b7b8b1 !important;
+            background-color: #edeee6 !important;
+            border-radius: 8px !important;
+
+            input {
+                background-color: transparent !important;
+            }
+        }
+    }
+
+    .unselect-tag,
+    .edit-partner-button.btn-light.border {
+        border: none !important;
+        background-color: #dcddd6 !important;
+    }
+}
+
+.debug-widget {
+    input {
+        border: 1px solid #b7b8b1 !important;
+        background-color: #edeee6 !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+    }
+
+    .btn-link {
+        padding-left: 0 !important;
+    }
+}
+
+/* Cyllo logo for the POS logo placeholder (screensaver / navbar fallback) */
+.pos-logo {
+    background-image: var(--navbar-logo, url("/cyllo_base/static/src/img/Logo.svg")) !important;
+}
+
+/* "No Product Yet?" empty state: Cyllo face instead of the violet Odoo one
+   (the backend equivalent lives in cyllo_web, which is not loaded in the POS) */
+.o_view_nocontent .o_nocontent_help .o_view_nocontent_smiling_face:before {
+    background: transparent url("/cyllo_base/static/src/img/cyllo_smiling_face.svg") no-repeat center;
+    background-size: contain;
+}
+
+/* Loading screen: Cyllo logo and green progress bar instead of the Odoo awning */
+.pos-loader .pos-loader-logo.cy-pos-loader-logo {
+    width: 140px;
+    height: auto;
+}
+
+.pos-loader .pos-loader-bar::after {
+    background: linear-gradient(90deg, #7f8700, #9ea700) !important;
+}

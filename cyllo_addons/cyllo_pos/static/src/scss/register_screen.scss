@@ -1,0 +1,165 @@
+// Register screen look: navbar + search, category tabs and product cards.
+// Style only: no component, template or workflow is touched.
+
+$cy-pos-accent: #9ea700;
+$cy-pos-accent-soft: rgba(158, 167, 0, 0.14);
+$cy-pos-border: #dcddd6;
+$cy-pos-radius: 10px;
+$cy-pos-image-bg: #f8f6f6;
+$cy-pos-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+$cy-pos-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.12);
+
+// ---- Navbar + search ------------------------------------------------------
+.pos-topheader {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+    .navbar-menu {
+        gap: 4px;
+
+        > .btn {
+            border-radius: $cy-pos-radius;
+            font-weight: 500;
+            transition: background-color 0.15s ease, color 0.15s ease;
+
+            &.active {
+                background-color: $cy-pos-accent-soft;
+                color: darken($cy-pos-accent, 12%);
+            }
+        }
+    }
+
+    .pos-rightheader {
+        .input-group {
+            .input-container {
+                border: 1px solid $cy-pos-border;
+                border-radius: $cy-pos-radius;
+                background-color: #f6f6f1 !important;
+                transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+                &:focus-within {
+                    border-color: $cy-pos-accent;
+                    box-shadow: 0 0 0 3px $cy-pos-accent-soft;
+                }
+
+                .o_input {
+                    background-color: transparent;
+                }
+            }
+        }
+
+        .btn {
+            border-radius: $cy-pos-radius;
+        }
+    }
+}
+
+// ---- Category tabs + product cards ----------------------------------------
+.rightpane {
+    .category-list {
+        gap: 8px;
+
+        .category-button {
+            border-width: 1px;
+            border-radius: $cy-pos-radius !important;
+            box-shadow: $cy-pos-shadow;
+            font-weight: 500;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+            &:hover {
+                transform: translateY(-1px);
+                box-shadow: $cy-pos-shadow-hover;
+            }
+
+            &:focus-visible {
+                outline: 2px solid $cy-pos-accent;
+                outline-offset: 2px;
+            }
+
+            .category-img-thumb {
+                border-radius: 8px;
+            }
+        }
+    }
+
+    .product-list {
+        gap: 10px;
+        padding-top: 4px;
+        // Every row gets the height of the tallest card: all cards have the same size.
+        grid-auto-rows: 1fr;
+
+        .product {
+            height: 100%;
+            align-self: stretch;
+            border-radius: 12px !important;
+            // Flat card: a hairline border and a thin category bar, no resting shadow.
+            // The bottom bar keeps the category color (var(--border-color)) set by Odoo.
+            border-width: 1px 1px 3px;
+            border-top-color: $cy-pos-border;
+            border-left-color: $cy-pos-border;
+            border-right-color: $cy-pos-border;
+            overflow: hidden;
+            box-shadow: none;
+            background-color: #fff;
+            // Empty strip above the image: the stock badge sits here, never over the image.
+            padding-top: 1.5rem !important;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: $cy-pos-shadow-hover;
+            }
+
+            &:active {
+                transform: translateY(0);
+                box-shadow: none;
+            }
+
+            &:focus-visible {
+                outline: 2px solid $cy-pos-accent;
+                outline-offset: 2px;
+            }
+
+            // Never let the flex layout shrink the image box (full 4:3 image).
+            .product-img {
+                flex-shrink: 0;
+                // Shorter image area (Odoo default is 4:3 = 75%).
+                --bs-aspect-ratio: 58%;
+                border-radius: 12px 12px 0 0 !important;
+                // Same off-white as the product photos: no gray bands around them.
+                background-color: $cy-pos-image-bg !important;
+
+                img {
+                    background-color: $cy-pos-image-bg !important;
+                    border-radius: 12px 12px 0 0;
+                    // Whole product visible, never cropped.
+                    object-fit: contain !important;
+                    padding: 2px;
+                }
+            }
+
+            .product-content {
+                padding-top: 2px;
+                padding-bottom: 2px;
+
+                .product-name {
+                    font-size: 0.85rem;
+                    font-weight: 500;
+                    color: #3b3d36;
+                    line-height: 1.25;
+                    // Reserve two lines so short and long names give the same card height.
+                    min-height: 2.5em;
+                }
+
+                .product-cart-qty {
+                    background-color: $cy-pos-accent !important;
+                    border-radius: 999px !important;
+                    min-width: 1.4rem;
+                    padding: 0 6px !important;
+                    font-size: 0.8rem !important;
+                    line-height: 1.4rem;
+                    text-align: center;
+                }
+            }
+        }
+    }
+}

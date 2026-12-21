@@ -1,0 +1,19 @@
+.o_tree_editor {
+    select,
+    select.o_input {
+        color-scheme: dark;
+        color: var(--cy-text, #e8eaed);
+
+        option,
+        optgroup {
+            background-color: var(--cy-surface-muted, #1c1e17);
+            color: var(--cy-text, #e8eaed) !important;
+        }
+
+        option:checked,
+        option:hover {
+            background-color: var(--cy-accent, #9ea700);
+            color: #fff !important;
+        }
+    }
+}

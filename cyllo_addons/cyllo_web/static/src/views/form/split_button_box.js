@@ -6,9 +6,7 @@ import { patch } from "@web/core/utils/patch";
 
 const PANE_VISIBLE_BUTTONS = 2;
 
-// In Odoo 20 visibleButtons/additionalButtons/isFull are getters over the
-// `buttonLayout` computed, so they can't be assigned: override the getters
-// instead, using a narrower layout when the form is shown in the split pane.
+
 patch(ButtonBox.prototype, {
     get visibleButtons() {
         return this.getSplitPaneLayout()?.visibleButtons ?? super.visibleButtons;

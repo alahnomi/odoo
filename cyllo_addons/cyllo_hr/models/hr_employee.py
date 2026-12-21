@@ -188,9 +188,6 @@ class HrEmployee(models.Model):
                     'date_end': payslip['to_date'],
                 })
 
-        # Contracts. Odoo 20 removed hr.contract: the contract dates now live on
-        # hr.version (contract_date_start / contract_date_end). Several versions
-        # can belong to the same contract, so results are de-duplicated.
         version_model = self.env['hr.version'] if 'hr.version' in self.env else None
 
         # Ending Contracts
@@ -284,9 +281,6 @@ class HrEmployee(models.Model):
                     recruitment_stages_labels.append(stage.name)
                     recruitment_stages_counts.append(count)
 
-        # Contract Type Data (Chart) - Not usually filtered by date, but by running contracts.
-        # hr.contract.type no longer exists in Odoo 20; the type of a contract is
-        # now the employee type (hr.employee.type) of its version.
         contract_type_labels = []
         contract_type_counts = []
         if version_model is not None:

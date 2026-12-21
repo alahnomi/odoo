@@ -23,7 +23,7 @@
     'name': 'Cyllo UI Component',
     'description': 'Module for getting UI components, defining IR model extension structures (buttons, tabs, filters).',
     'summary': 'Module for getting structures (buttons, tabs, filters).',
-    'version': '20.0.1.0.0',
+    'version': '3.0.0',
     'author': 'Cyllo',
     'company': 'Cyllo',
     'maintainer': 'Cyllo',

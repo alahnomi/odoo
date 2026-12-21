@@ -186,8 +186,3 @@ patch(CylloStatusBarButtons.prototype, {
         });
     },
 });
-// NOTE: do not point the core StatusBarButtons at 'cyllo_studio.Button'. Odoo 20
-// registers t-inherit-mode="extension" templates as extensions of their parent
-// (cyllo_base.StatusBarButtons, which CylloStatusBarButtons uses) and drops the
-// t-name, so that template does not exist; any non-Cyllo StatusBarButtons (e.g.
-// the Settings page) would crash with "Missing template".

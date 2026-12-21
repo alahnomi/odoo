@@ -28,8 +28,7 @@ class BudgetLines(models.Model):
     _name = 'budget.lines'
     _description = 'Budget Management Lines'
 
-    # Odoo 20 forces 'display_name' to be the built-in computed field, so
-    # the stored label lives in 'name' (data moved by the 3.0.0 migration).
+
     name = fields.Char(help='display name of document request')
     account_ids = fields.Many2many('account.account', string='Accounts')
     analytic_account_id = fields.Many2one(

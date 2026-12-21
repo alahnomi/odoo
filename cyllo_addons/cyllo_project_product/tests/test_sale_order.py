@@ -156,11 +156,7 @@ class TestSaleOrder(TestProjectProductBase):
         self.assertEqual(line.product_uom_qty, 0)
 
     def test_update_returns_zero_when_no_existing_line_and_qty_zero(self):
-        """qty=0 with no existing task line creates nothing.
-
-        Odoo 20 returns the catalog data as a dict ({'price': ...}) instead of
-        a bare price.
-        """
+        """qty=0 with no existing task line creates nothing."""
         result = self.sale_order._update_order_line_info(
             self.product_a, 0, self.product_a.uom_id, 'order_line',
             project_task_id=self.task.id,
@@ -171,9 +167,6 @@ class TestSaleOrder(TestProjectProductBase):
 
     def test_update_fallback_to_super_without_task(self):
         """Without task context, the parent _update_order_line_info is used."""
-        # Odoo 20's catalog no longer needs an HTTP request (Odoo 19 called
-        # ``request.update_context`` here, which required a mocked request).
-        # Should not raise; parent creates a regular line
         self.sale_order._update_order_line_info(
             self.product_b, 2, self.product_b.uom_id, 'order_line')
         line = self.sale_order.order_line.filtered(

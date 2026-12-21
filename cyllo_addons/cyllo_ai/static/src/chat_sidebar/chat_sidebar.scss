@@ -1,0 +1,133 @@
+/* ============================================================================
+   Cyllo AI — history sidebar (chat_sidebar.xml)
+   ========================================================================= */
+
+.cy_ai_history_sidebar {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: inherit;
+    margin-top: -10px;
+    margin-left: -10px;
+    border-right: 1px solid var(--cy-ai-border);
+    border-radius: var(--cy-ai-radius-lg) 0 0 var(--cy-ai-radius-lg);
+    box-shadow: var(--cy-ai-shadow-sidebar);
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+
+    &.cy_ai_closing {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+
+    &.cy_ai_ready {
+        opacity: 1;
+        transform: translateX(0);
+        transition: transform 200ms ease, opacity 200ms ease;
+    }
+
+    .cy_ai_history_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--cy-ai-space-5);
+        background: var(--cy-ai-surface);
+        border-radius: var(--cy-ai-radius-md) 0 0 0;
+        font-weight: 600;
+    }
+
+    .cy_ai_history_body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+        overflow-y: auto;
+        background: var(--cy-ai-surface);
+        border-radius: 0 0 0 var(--cy-ai-radius-md);
+        font-size: 16px;
+    }
+
+    .cy_ai_history_empty {
+        padding: var(--cy-ai-space-5);
+        color: var(--cy-ai-text-faint);
+    }
+
+    .cy_ai_recent_chats_header {
+        display: flex;
+        align-items: center;
+        gap: var(--cy-ai-space-3);
+        margin-bottom: var(--cy-ai-space-1);
+        padding: var(--cy-ai-space-4) var(--cy-ai-space-5);
+        background: var(--cy-ai-surface);
+        color: var(--cy-ai-text-faint);
+        font-family: var(--cy-ai-font);
+        font-size: 14px;
+        font-weight: 600;
+
+        i {
+            color: var(--cy-ai-text-faint);
+            font-size: 16px;
+        }
+    }
+
+    .cy_ai_session_list {
+        display: flex;
+        flex-direction: column;
+        padding: 0 15px 10px;
+        background: var(--cy-ai-surface);
+    }
+
+    .cy_ai_session_item {
+        position: relative;
+        z-index: 1;
+        align-items: center;
+        margin-bottom: 5px;
+        padding: 5px var(--cy-ai-space-4);
+        border-radius: var(--cy-ai-radius-sm);
+        font-size: 0.9rem;
+
+        &:hover {
+            z-index: 10;
+            background: var(--cy-ai-surface-hover);
+        }
+    }
+
+    .cy_ai_history_list {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .cy_ai_session_content {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: var(--cy-ai-space-3);
+        padding: var(--cy-ai-space-1) 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .cy_ai_session_title {
+        display: block;
+        flex: 1;
+        padding-right: var(--cy-ai-space-3);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+/* Dropdown trigger shared by the sidebar and the screen history list */
+.cy_ai_session_menu_button {
+    padding: var(--cy-ai-space-1);
+    border-radius: var(--cy-ai-radius-xxs);
+    opacity: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity 0.2s ease;
+}
+

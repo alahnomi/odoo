@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_cyllo_ai_agent_kanban" model="ir.ui.view">
+        <field name="name">cyllo.ai.agent.kanban</field>
+        <field name="model">cyllo.ai.agent</field>
+        <field name="arch" type="xml">
+            <kanban class="o_cy_ai_library" sample="1">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="state"/>
+                <field name="is_default"/>
+                <field name="skill_count"/>
+                <field name="tool_count"/>
+                <field name="config_status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_cy_ai_card">
+                            <div class="o_cy_ai_card_head">
+                                <field name="image_128" widget="image" class="o_cy_ai_card_avatar"
+                                       options="{'size': [36, 36], 'img_class': 'rounded object-fit-cover'}"/>
+                                <div class="o_cy_ai_card_title">
+                                    <strong><field name="name"/></strong>
+                                    <span t-if="record.is_default.raw_value" class="text-muted small">Default agent</span>
+                                </div>
+                                <field name="state" widget="label_selection"
+                                       options="{'classes': {'draft': 'default', 'active': 'success'}}"/>
+                            </div>
+                            <div class="o_cy_ai_card_desc text-muted small">
+                                <field name="description"/>
+                            </div>
+                            <div class="o_cy_ai_card_foot small text-muted">
+                                <span><i class="oi me-1" data-icon="wand_stars"/><t t-out="record.skill_count.value"/> skills</span>
+                                <span><i class="oi me-1" data-icon="build"/><t t-out="record.tool_count.value"/> tools</span>
+                                <span t-att-class="record.config_status.raw_value == 'Ready' ? 'text-success' : 'text-warning'">
+                                    <t t-out="record.config_status.value"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_agent_list" model="ir.ui.view">
+        <field name="name">cyllo.ai.agent.list</field>
+        <field name="model">cyllo.ai.agent</field>
+        <field name="arch" type="xml">
+            <list string="Agents">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description" optional="show"/>
+                <field name="is_default"/>
+                <field name="skill_count" string="Skills"/>
+                <field name="tool_count" string="Tools"/>
+                <field name="sub_agent_ids" widget="many2many_tags" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="config_status"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_agent_form" model="ir.ui.view">
+        <field name="name">cyllo.ai.agent.form</field>
+        <field name="model">cyllo.ai.agent</field>
+        <field name="arch" type="xml">
+            <form string="Agent">
+                <header>
+                    <button name="action_activate" type="object" string="Activate"
+                            class="btn-primary" invisible="state == 'active'"/>
+                    <button name="action_set_draft" type="object" string="Set To Draft"
+                            invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_sessions" type="object"
+                                class="oe_stat_button" icon="forum" icon_class="oi-filled">
+                            <field name="session_count" widget="statinfo" string="Sessions"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Sales Assistant"/></h1>
+                        <field name="description" placeholder="One line shown in the chat agent picker…"/>
+                    </div>
+                    <div class="d-flex gap-3 small mb-3">
+                        <span><i class="oi me-1" data-icon="wand_stars" title="Skills"/><field name="skill_count" class="d-inline"/> skills</span>
+                        <span><i class="oi me-1" data-icon="build" title="Tools"/><field name="tool_count" class="d-inline"/> tools</span>
+                        <span class="text-muted"><field name="config_status" class="d-inline"/></span>
+                    </div>
+                    <notebook>
+                        <page string="Overview" name="overview">
+                            <group>
+                                <group>
+                                    <field name="is_default"/>
+                                    <field name="response_style" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                                <group>
+                                    <field name="llm_model_id" options="{'no_create': True}"
+                                           placeholder="Configured model"/>
+                                    <field name="company_id" groups="base.group_multi_company"
+                                           placeholder="All companies"/>
+                                    <field name="sequence"/>
+                                    <field name="sub_agent_ids" widget="cyllo_ai_link_tags"
+                                           options="{'no_create': True}" placeholder="Other agents this one also uses"/>
+                                </group>
+                            </group>
+                            <div class="o_cy_ai_field_head">
+                                <span class="o_form_label">Instructions</span>
+                            </div>
+                            <field name="instructions" nolabel="1"
+                                   placeholder="Who this agent is, what it should focus on, and any rules it must follow — e.g. 'You help the sales team. Follow company discount policy: never suggest more than 10%.'"/>
+                        </page>
+                        <page string="Skills" name="skills">
+                            <group>
+                                <field name="skill_access" widget="radio" options="{'horizontal': true}"/>
+                            </group>
+                            <field name="skill_ids" invisible="skill_access == 'all'"
+                                   options="{'no_create': True}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="tool_ids" widget="many2many_tags"/>
+                                    <field name="version"/>
+                                </list>
+                            </field>
+                            <div class="text-muted" invisible="skill_access != 'all'">
+                                Every approved skill the user can see is offered in this agent's chats.
+                            </div>
+                        </page>
+                        <page string="Tools" name="tools">
+                            <group>
+                                <field name="tool_access" widget="radio" options="{'horizontal': true}"/>
+                            </group>
+                            <field name="tool_ids" invisible="tool_access == 'all'"
+                                   options="{'no_create': True}">
+                                <list>
+                                    <field name="label"/>
+                                    <field name="name"/>
+                                    <field name="module"/>
+                                    <field name="tool_type" widget="badge"
+                                           decoration-success="tool_type == 'read'"
+                                           decoration-warning="tool_type == 'write'"/>
+                                </list>
+                            </field>
+                            <div class="text-muted" invisible="tool_access != 'all'">
+                                Every enabled tool the user is allowed to use is available.
+                            </div>
+                            <div class="text-muted small mt-2" invisible="tool_access == 'all'">
+                                Tools required by a skill turned on in the chat are added
+                                automatically, for that message only.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cyllo_ai_agent_search" model="ir.ui.view">
+        <field name="name">cyllo.ai.agent.search</field>
+        <field name="model">cyllo.ai.agent</field>
+        <field name="arch" type="xml">
+            <search string="Agents">
+                <field name="name"/>
+                <field name="skill_ids"/>
+                <field name="tool_ids"/>
+                <filter name="active_agents" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cyllo_ai_agent" model="ir.actions.act_window">
+        <field name="name">Agents</field>
+        <field name="res_model">cyllo.ai.agent</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_cyllo_ai_agent_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first agent</p>
+            <p>An agent is a configured assistant: its instructions, model, and
+                the skills and tools it may use.</p>
+        </field>
+    </record>
+</odoo>

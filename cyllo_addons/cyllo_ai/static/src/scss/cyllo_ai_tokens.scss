@@ -1,0 +1,81 @@
+/* ============================================================================
+   Cyllo AI — design tokens
+
+   Shared custom properties for the floating chatbot (chatbot_templates.xml)
+   and the full-screen action (chatbot_screen.xml). Declared on the two roots
+   only, so nothing leaks into the rest of the backend.
+
+   This stylesheet is listed first in the asset bundle; the per-template
+   sheets below consume these variables through var().
+   ========================================================================= */
+
+.cy_ai_chatbot_modal,
+.cy_ai_screen,
+.cy_ai_discuss_message,
+.cy_ai_discuss_welcome {
+    --cy-ai-accent: #5b7301;
+    --cy-ai-accent-strong: #465a00;
+    --cy-ai-accent-tint: rgba(91, 115, 1, 0.07);
+    --cy-ai-accent-line: rgba(91, 115, 1, 0.28);
+    --cy-ai-accent-ring: rgba(91, 115, 1, 0.14);
+    --cy-ai-accent-pulse: rgba(158, 167, 0, 0.5);
+    --cy-ai-on-accent: #ffffff;
+
+    --cy-ai-brand-deco-soft: rgba(158, 167, 0, 0.18);
+    --cy-ai-brand-deco-bright: #dffa75;
+
+    --cy-ai-surface: #ffffff;
+    --cy-ai-surface-chat: #ffffff;
+    --cy-ai-surface-sunken: #f7f8f9;
+    --cy-ai-surface-hover: #eeeeee;
+    --cy-ai-border: #e4e7eb;
+    --cy-ai-border-soft: #eef0f2;
+
+    --cy-ai-text: #1f2328;
+    --cy-ai-text-strong: #111418;
+    --cy-ai-text-muted: #4b5563;
+    --cy-ai-text-faint: #6b7280;
+    --cy-ai-text-disabled: #9ca3af;
+
+    --cy-ai-nudge-bg: #1f2328;
+    --cy-ai-nudge-bg-hover: #111418;
+    --cy-ai-on-nudge: #ffffff;
+
+    --cy-ai-success: #1e7b34;
+    --cy-ai-success-tint: rgba(30, 123, 52, 0.12);
+    --cy-ai-danger: #c0392b;
+    --cy-ai-danger-tint: rgba(192, 57, 43, 0.12);
+
+    --cy-ai-chip-off-bg: rgba(0, 0, 0, 0.04);
+    --cy-ai-chip-off-border: rgba(0, 0, 0, 0.15);
+    --cy-ai-record-ring: rgba(122, 153, 1, 0.6);
+    --cy-ai-record-ring-clear: rgba(122, 153, 1, 0);
+    --cy-ai-record-ripple: rgba(255, 0, 0, 0.4);
+    --cy-ai-loader-track: rgba(0, 0, 0, 0.1);
+    --cy-ai-scrollbar-thumb: rgba(0, 0, 0, 0.22);
+
+    --cy-ai-space-1: 4px;
+    --cy-ai-space-2: 6px;
+    --cy-ai-space-3: 8px;
+    --cy-ai-space-4: 12px;
+    --cy-ai-space-5: 16px;
+
+    --cy-ai-radius-xxs: 4px;
+    --cy-ai-radius-xs: 6px;
+    --cy-ai-radius-sm: 8px;
+    --cy-ai-radius-md: 12px;
+    --cy-ai-radius-lg: 16px;
+    --cy-ai-radius-pill: 999px;
+
+    --cy-ai-shadow-md: 0 4px 16px rgba(16, 24, 40, 0.10);
+    --cy-ai-shadow-lg: -5px -10px 32px rgba(16, 24, 40, 0.12), 0 12px 32px rgba(16, 24, 40, 0.12);
+    --cy-ai-shadow-launcher: 0 6px 20px rgba(0, 0, 0, 0.20);
+    --cy-ai-shadow-docked: -4px 0 16px rgba(0, 0, 0, 0.10);
+    --cy-ai-shadow-nudge: 0 4px 14px rgba(0, 0, 0, 0.22);
+    --cy-ai-shadow-sidebar: 2px 0 8px rgba(0, 0, 0, 0.06);
+    --cy-ai-shadow-popup: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --cy-ai-shadow-overlay: 0 4px 24px rgba(0, 0, 0, 0.30);
+
+    --cy-ai-font: inherit;
+}
+

@@ -79,8 +79,6 @@ export class RepairFloorDashboard extends Component {
         records.forEach(record => {
             record.tags_data = (record.tag_ids || []).map(id => tagMap[id]).filter(Boolean);
 
-            // Odoo 20 has no 'under_repair' state: a started confirmed repair
-            // is shown in the "Under Repair" column.
             record.floor_state = record.state === "confirmed" && record.is_repair_started
                 ? "under_repair" : record.state;
             if (this.state.repairs[record.floor_state]) {

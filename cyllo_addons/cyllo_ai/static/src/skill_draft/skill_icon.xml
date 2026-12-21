@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_ai.SkillIconField">
+        <div class="o_cy_ai_icon_field">
+            <span class="o_cy_ai_card_icon o_cy_ai_icon_preview"><i t-att-class="this.iconClass"/></span>
+            <input type="text" class="o_input" t-ref="this.input"
+                   t-att-id="this.props.id" t-att-readonly="this.props.readonly"
+                   t-att-placeholder="this.props.placeholder or 'ri-bank-line'"
+                   t-on-input="this.onInput" t-on-blur="this.onBlur"/>
+        </div>
+    </t>
+</templates>

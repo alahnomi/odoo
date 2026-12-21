@@ -74,7 +74,6 @@ class PlanAllocation(models.Model):
         help="Sales Order line that generated this planning allocation.",
     )
 
-    # Odoo 20 ignores _sql_constraints; same DB name (plan_allocation_check_period_validation).
     _check_period_validation = models.Constraint(
         'CHECK(end_datetime >= start_datetime)',
         'End date should be greater than start date',

@@ -1,0 +1,50 @@
+/* ============================================================================
+   Cyllo AI — user turn (chat_user.xml)
+   ========================================================================= */
+
+.cy_ai_chat_message.cy_ai_user_message {
+    justify-content: flex-start;
+    flex-direction: row-reverse;
+}
+
+.cy_ai_user_message_content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: var(--cy-ai-space-3);
+}
+
+.cy_ai_avatar.cy_ai_user_avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.cy_ai_user_message .cy_ai_chat_bubble.cy_ai_user {
+    max-width: 78%;
+    padding: 8px;
+    background: var(--cy-ai-surface);
+    border: 1px solid var(--cy-ai-border-soft);
+    border-radius: var(--cy-ai-radius-md);
+    color: var(--cy-ai-text);
+    white-space: pre-wrap;
+}
+
+/* The row wrapper carries the avatar offset; the body only pads its text. */
+.cy_ai_user_message_body {
+    padding: 0 4px;
+}
+
+/* Attachment above the user bubble ("explain this chart") */
+.cy_ai_chat_chart.cy_ai_chat_chart_user {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+/* The quote card needs its own gap inside the bubble (the composer's own
+   quote strip relies on the composer's flex gap instead). */
+.cy_ai_chat_bubble.cy_ai_user .cy_ai_quote_strip {
+    margin-bottom: var(--cy-ai-space-2);
+}

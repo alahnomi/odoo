@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_ai.AiSystray">
+        <button t-if="this.state.isConfigured and !this.ui.isSmall"
+            type="button"
+            class="cy_ai_systray_owl"
+            title="Cyllo AI"
+            data-tooltip="Cyllo AI"
+            aria-label="Open Cyllo AI"
+            data-hotkey="a"
+            t-on-click="this.onClick">
+            <dotlottie-player
+                src="/cyllo_ai/static/src/animations/cyllo_owl.json"
+                background="transparent"
+                speed="1"
+                loop=""
+                autoplay=""
+            />
+        </button>
+    </t>
+
+    <!-- Place the owl just outside (left of) the cyllo_web tray pill. -->
+    <t t-name="cyllo_ai.SystrayMenu.OwlLauncher"
+       t-inherit="cyllo_web.SystrayMenu" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('tray_pill')]" position="before">
+            <AiSystray/>
+        </xpath>
+    </t>
+</templates>

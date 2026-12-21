@@ -146,8 +146,7 @@ class ImportBankStatement(models.TransientModel):
             formatted_keys = ',\n'.join(key[0] for key in duplicate_keys)
             raise ValidationError(_(f"Duplicate key error:\n{formatted_keys}"))
         if records_to_create:
-            # One create call; the request commits the transaction. (A bare
-            # cr.savepoint() here left an unreleased savepoint in Odoo 20.)
+            # One create call; the request commits the transaction.
             self.env['account.bank.statement'].create(records_to_create)
 
     def action_iterate_rows(self, file_type, data_file):
@@ -269,9 +268,6 @@ class ImportBankStatement(models.TransientModel):
         split_tup = os.path.splitext(self.file_name)
         if split_tup[1] in {'.csv', '.xlsx', '.ofx', '.qif', '.xls'}:
             if split_tup[1] in {'.csv', '.xlsx', '.xls'}:
-                # Reading csv file
-                # Odoo 20: a Binary field reads as a BinaryValue holding the
-                # raw file bytes (no longer base64), so don't b64decode it.
                 content = BytesIO(self.attachment.content)
                 try:
                     data_file = pd.read_csv(content) if (

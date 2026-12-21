@@ -62,10 +62,9 @@ class CrmLead(models.Model):
                                            readonly=True)
 
     def action_convert_to_opportunity(self):
-        """Odoo 20 converts a lead from its form without any dialog. When the
+        """converts a lead from its form without any dialog. When the
         lead has duplicates, open the conversion dialog for this lead so the
-        duplicates can still be compared and merged (cyllo "Next" step), as
-        with the Odoo 19 single-lead wizard."""
+        duplicates can still be compared and merged (cyllo "Next" step)"""
         self.ensure_one()
         duplicates = self._get_lead_duplicates(
             partner=self.partner_id,
@@ -158,7 +157,6 @@ class CrmLead(models.Model):
         """cron job for reminding sales persons for the idle leads for more than specified in the settings,deal reminder field"""
         for rec in self.env['crm.lead'].search(
                 [('stage_id.is_won', '!=', True)]):
-            # Odoo 20: ir.config_parameter has typed getters (get_param removed)
             if rec.company_id and self.env[
                 'ir.config_parameter'].sudo().get_bool(
                 'Cyllo_Crm.deal_reminder'):

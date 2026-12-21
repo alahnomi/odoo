@@ -1,0 +1,35 @@
+/* ============================================================================
+   Cyllo AI — navbar launcher (ai_systray.xml)
+   ========================================================================= */
+
+.o_menu_systray .cy_ai_systray_owl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-inline-end: 6px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--cy-navbar-hover-bg, rgba(0, 0, 0, 0.06));
+        outline: none;
+    }
+
+    &:active {
+        transform: scale(0.94);
+    }
+
+    dotlottie-player {
+        width: 32px;
+        height: 32px;
+        pointer-events: none;
+    }
+}
+

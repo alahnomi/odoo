@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_pos_form_delivery_person" model="ir.ui.view">
+        <field name="name">pos.order.form.delivery.person</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="delivery_person_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_tree_delivery_person" model="ir.ui.view">
+        <field name="name">pos.order.list.delivery.person</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="delivery_person_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_filter_delivery_person" model="ir.ui.view">
+        <field name="name">pos.order.search.delivery.person</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="delivery_person_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='customer']" position="after">
+                <filter string="Delivery Person" name="group_delivery_person"
+                        domain="[]" context="{'group_by': 'delivery_person_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
