@@ -1,0 +1,2906 @@
+// Shared dashboard base and sales-forecast dashboard styles.
+.cy_sale_forcast_container {
+    .cy_sale_forcast_prediction_heading {
+        font-size: 26px;
+        font-weight: 700;
+        font-family: "Plus Jakarta Sans", sans-serif !important;
+    }
+
+    .cy_sale_forcast_main_head_container {
+        display: flex;
+        gap: 8px;
+    }
+
+    .cy_sale_forcast_redirect {
+        right: 40px;
+    }
+
+    .cy_churn_main_head {
+        font-size: 16px !important;
+        font-weight: 500;
+    }
+
+    #sale_forecast_chart {
+        width: 82vw;
+        height: 75vh;
+        background: white;
+        border-radius: 8px;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    }
+
+    @media (max-width: 1480px) {
+        #sale_forecast_chart {
+            width: 80vw;
+        }
+    }
+}
+
+.cy_sale_forcast_btn_green {
+    background-color: #9ea700 !important;
+    color: #ffffff !important;
+    border: 1px solid #9ea700 !important;
+    border-radius: 6px;
+    box-shadow: 0 0px 2px 0px rgba(0, 0, 0, 0.15);
+    font-weight: 600;
+}
+
+.cy_sale_forcast_btn_green:hover {
+    background-color: #849600 !important;
+    border-color: #849600 !important;
+    color: #ffffff !important;
+}
+
+.cy_sale_forcast_btn_green:focus {
+    box-shadow: none !important;
+}
+
+.cy_sale_forcast_page {
+
+    /* ── Sales Forecasting guidelines screen ─────────────────────── */
+    /* Header card: no border, no card background */
+    .cy_sale_forcast_guidelines {
+        max-width: 800px;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Feature cards strip */
+    .cy_sale_forcast_guidelines_features {
+        border: none;
+        border-radius: 16px;
+    }
+
+    .cy_sale_forcast_guidelines_features .cy_sale_forcast_guidelines_icon {
+        width: 52px;
+        height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: rgba(76, 175, 80, 0.12);
+        color: #9EA700;
+        font-size: 24px;
+    }
+
+    .cy_sale_forcast_guidelines_features .cy_sale_forcast_guidelines_item {
+        padding: 8px 12px;
+        border-radius: 12px;
+        background: #f8fafc;
+        height: 100%;
+        border: 1px solid var(--border-color)
+    }
+
+    /* Feature-card descriptions: tighter leading than the page body. */
+    .cy_sale_forcast_guidelines_features .cy_sale_forcast_guidelines_item p {
+        line-height: 1.2;
+    }
+
+    /* Desktop: keep the original 50%-wide column (the markup now carries
+       w-100 so phones stay full width even with a stale CSS bundle). */
+    @media (min-width: 992px) {
+        .cy_sale_forcast_guidelines_wrap .cy_sale_forcast_guidelines,
+        .cy_sale_forcast_guidelines_wrap .cy_sale_forcast_guidelines_features {
+            width: 50% !important;
+        }
+    }
+
+    /* Tablet / phone: the 50%-width card squeezes the copy into a narrow
+       column, so the guidelines block goes full width below lg. */
+    @media (max-width: 991.98px) {
+        .cy_sale_forcast_guidelines,
+        .cy_sale_forcast_guidelines_features {
+            width: 100% !important;
+            max-width: 640px;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        /* Let the page scroll instead of clipping the owl at the top and the
+           feature cards at the bottom (the wrapper used to centre a h-100 box). */
+        .cy_sale_forcast_guidelines_wrap {
+            height: auto !important;
+            min-height: 100%;
+            justify-content: flex-start !important;
+            padding: 8px 0 32px;
+        }
+
+        .cy_sale_forcast_guidelines {
+            max-width: 100%;
+            padding-left: 6px !important;
+            padding-right: 6px !important;
+        }
+
+        .cy_sale_forcast_guidelines h1 {
+            font-size: 24px;
+            line-height: 1.25;
+        }
+
+        /* Mobile: drop the intro paragraph entirely — the title and the CTA
+           carry the screen, and the feature cards stay above the fold. */
+        .cy_sale_forcast_guidelines h3.fs-5 {
+            display: none;
+        }
+
+        .cy_sale_forcast_guidelines .cy_sale_forcast_btn_green {
+            width: 100%;
+            padding: 12px 18px !important;
+            font-size: 16px !important;
+        }
+
+        .cy_sale_forcast_guidelines_features {
+            max-width: 100%;
+            margin-top: 20px !important;
+        }
+
+        .cy_sale_forcast_guidelines_features .row {
+            --bs-gutter-y: 12px;
+            padding: 14px 12px !important;
+        }
+
+        .cy_sale_forcast_guidelines_features .cy_sale_forcast_guidelines_item {
+            padding: 12px;
+        }
+    }
+
+    /* Owl animation rendered by the bundled lottie player (local asset) */
+    .cy_sale_forcast_lottie_owl {
+        width: 300px;
+        height: 150px;
+    }
+    .cy_sale_forcast_start_heading{
+        font-size: 22px;
+        color: #111418;
+        font-weight: 700;
+    }
+
+    /* Page wrapper of the forecast dashboard. Scoped positioning context for
+       the loading overlay so the global .cy_sale_forcast_main class is not altered. */
+    & {
+        position: relative;
+    }
+
+    /* Opaque overlay shown while the owl (Lottie) is still loading:
+       the guidelines page renders behind it, so the animation is
+       already loaded and visible the moment the overlay is removed. */
+    .cy_sale_forcast_guidelines_loading_overlay {
+        position: absolute;
+        inset: 0;
+        background: #f8fafc;
+        z-index: 10;
+        border-radius: 0;
+    }
+
+    /* ── Forecast Setup wizard ───────────────────────────────────── */
+    .cy_sale_forcast_wizard {
+        overflow-x: hidden;
+        scrollbar-width: none;
+    }
+
+    .cy_sale_forcast_wizard .cy_sale_forcast_wizard_breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+    }
+
+    .cy_sale_forcast_wizard_breadcrumb_link {
+        cursor: pointer;
+        transition: color 0.15s ease;
+    }
+
+    .cy_sale_forcast_wizard_breadcrumb_link:hover {
+        color: #9ea700;
+        text-decoration: underline;
+    }
+
+    /* Sticky summary column while the page scrolls */
+    .cy_sale_forcast_wizard .cy_sale_forcast_wizard_side {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+    }
+
+    .cy_sale_forcast_wizard_badge_draft {
+        display: inline-flex;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 999px;
+        padding: 6px 14px;
+        color: #6b7280;
+        white-space: nowrap;
+    }
+
+    .cy_sale_forcast_wizard_badge_dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f59e0b;
+        display: inline-block;
+        margin-right: 8px;
+    }
+
+    .cy_sale_forcast_wizard_card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .cy_sale_forcast_wizard_step_num {
+        width: 26px;
+        height: 26px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #1f2937;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        margin-top: 2px;
+    }
+
+    /* Quick pick chips */
+    .cy_sale_forcast_wizard_chip {
+        border: 1px solid #e5e7eb;
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        transition: all 0.15s ease;
+    }
+
+    .cy_sale_forcast_wizard_chip:hover {
+        border-color: #9ea700;
+        color: #9ea700;
+        background: #fbfcee;
+    }
+
+    /* Segmented aggregate control */
+    .cy_sale_forcast_wizard_seg {
+        background: #f1f5f9;
+        border-radius: 10px;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .cy_sale_forcast_wizard_seg_btn {
+        flex: 1;
+        border: none;
+        background: transparent;
+        border-radius: 8px;
+        padding: 8px 0;
+        font-weight: 600;
+        color: #64748b;
+        transition: all 0.15s ease;
+    }
+
+    .cy_sale_forcast_wizard_seg_btn.active {
+        background: #ffffff;
+        color: #1f2937;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Model mode selection cards */
+    .cy_sale_forcast_wizard_mode_card {
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 16px;
+        cursor: pointer;
+        background: #ffffff;
+        transition: all 0.15s ease;
+    }
+
+    .cy_sale_forcast_wizard_mode_card:hover {
+        border-color: #c7cb00;
+    }
+
+    .cy_sale_forcast_wizard_mode_card.selected {
+        border-color: #9ea700;
+        background: #fbfcee;
+        box-shadow: inset 0 0 0 1px #9ea700;
+    }
+
+    .cy_sale_forcast_wizard_mode_icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #f1f5f9;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #475569;
+    }
+
+    .cy_sale_forcast_wizard_mode_card.selected .cy_sale_forcast_wizard_mode_icon {
+        background: #9ea700;
+        color: #ffffff;
+    }
+
+    .cy_sale_forcast_wizard_mode_check {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #9ea700;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    .cy_sale_forcast_wizard_mode_radio {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 2px solid #d1d5db;
+        display: inline-block;
+    }
+
+    .cy_sale_forcast_wizard_mode_badge {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        background: #f1f5f9;
+        color: #64748b;
+        border-radius: 6px;
+        padding: 3px 8px;
+        font-weight: 700;
+    }
+
+    .cy_sale_forcast_wizard_mode_badge_rec {
+        background: #ecfdf5;
+        color: #9ea700;
+    }
+
+    /* Additional fields list */
+    .cy_sale_forcast_wizard_fields_card {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    .cy_sale_forcast_wizard_fields_card .cy_sale_forcast_wizard_fields_list {
+        max-height: 340px;
+    }
+
+    .cy_sale_forcast_wizard_fields_card .list-group-item {
+        border-left: 0;
+        border-right: 0;
+        padding: 12px 16px;
+    }
+
+    .cy_sale_forcast_wizard_fields_card .form-check-input {
+        width: 1.15em;
+        height: 1.15em;
+        flex-shrink: 0;
+    }
+
+    /* Search box with icon */
+    .cy_sale_forcast_wizard_search .form-control {
+        padding-left: 40px;
+        border-radius: 10px;
+        height: 42px;
+    }
+
+    .cy_sale_forcast_wizard_search .cy_sale_forcast_wizard_search_icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        pointer-events: none;
+    }
+
+    /* Monospace technical names */
+    .cy_sale_forcast_wizard_mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+    }
+
+    /* Field type badge */
+    .cy_sale_forcast_wizard_type_badge {
+        font-size: 11px;
+        font-weight: 600;
+        background: #f1f5f9;
+        color: #64748b;
+        border-radius: 8px;
+        padding: 4px 10px;
+        flex-shrink: 0;
+    }
+
+    /* Pre-defined field tiles */
+    .cy_sale_forcast_wizard_field_tile {
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: #ffffff;
+        height: 100%;
+        transition: all 0.15s ease;
+    }
+
+    .cy_sale_forcast_wizard_field_tile.selected {
+        border-color: #9ea700;
+        background: #fbfcee;
+        box-shadow: inset 0 0 0 1px #9ea700;
+    }
+
+    .cy_sale_forcast_wizard_field_icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #f1f5f9;
+        color: #475569;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+        transition: all 0.15s ease;
+    }
+
+    .cy_sale_forcast_wizard_field_tile.selected .cy_sale_forcast_wizard_field_icon {
+        background: #9ea700;
+        color: #ffffff;
+    }
+
+    .cy_sale_forcast_wizard_field_desc {
+        font-size: 12px;
+        line-height: 1.3;
+    }
+
+    /* Custom switch used inside field tiles */
+    .cy_sale_forcast_wizard_switch {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 2.6em;
+        height: 1.35em;
+        border: none;
+        outline: none;
+        background: #e5e7eb;
+        border-radius: 999px;
+        position: relative;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.15s ease;
+    }
+
+    .cy_sale_forcast_wizard_switch:checked {
+        background: #9ea700;
+    }
+
+    .cy_sale_forcast_wizard_switch::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: calc(1.35em - 4px);
+        height: calc(1.35em - 4px);
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        transition: transform 0.15s ease;
+    }
+
+    .cy_sale_forcast_wizard_switch:checked::before {
+        transform: translateX(1.25em);
+    }
+
+    /* Empty-state dash in the summary card */
+    .cy_sale_forcast_wizard_days_empty {
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ── Generated training dataset screen ───────────────────────── */
+    .cy_sale_forcast_training_root {
+    }
+
+    .cy_sale_forcast_training_complete_pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #e7f5ea;
+        color: #1e7e34;
+        border-radius: 999px;
+        padding: 5px 12px;
+        white-space: nowrap;
+    }
+
+    .cy_sale_forcast_training_btn_dark {
+        background: #4d5a00 !important;
+        color: #ffffff !important;
+        border: 1px solid #4d5a00 !important;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    .cy_sale_forcast_training_btn_dark:hover {
+        background: #3f4a00 !important;
+        border-color: #3f4a00 !important;
+    }
+
+    .cy_sale_forcast_training_btn_dark:focus {
+        box-shadow: none !important;
+    }
+
+    /* KPI stat cards — mirrors the HR dashboard KPI card */
+    .cy_sale_forcast_training_kpi {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 16px 20px 14px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cy_sale_forcast_training_kpi_top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .cy_sale_forcast_training_kpi_lead {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .cy_sale_forcast_training_kpi_title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #3f3f46;
+        letter-spacing: 0.1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cy_sale_forcast_training_kpi_icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        background: rgba(158, 167, 0, 0.1);
+        color: #9ea700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+    }
+
+    .cy_sale_forcast_training_kpi_value {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        min-width: 0;
+        font-size: 30px;
+        font-weight: 700;
+        color: #111110;
+        line-height: 1.1;
+        letter-spacing: -0.8px;
+    }
+
+    .cy_sale_forcast_training_kpi_unit {
+        font-size: 13px;
+        font-weight: 500;
+        color: #71717a;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .cy_sale_forcast_training_kpi_foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: auto;
+    }
+
+    .cy_sale_forcast_training_kpi_pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(92, 138, 22, 0.12);
+        color: #5c8a16;
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1;
+        border-radius: 999px;
+        padding: 5px 10px;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cy_sale_forcast_training_kpi_pill i {
+        font-size: 12px;
+    }
+
+    /* Main chart/table card — fixed height so the inner table scrolls */
+    .cy_sale_forcast_training_card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 20px;
+        height: 640px;
+        flex: 0 0 auto;
+    }
+    .cy_sale_forcast_heading {
+        font-size: 26px;
+        font-weight: 600;
+    }
+    .cy_sale_forcast_subheading {
+
+    }
+
+    /* Mobile: stack the header actions below the title so the title stays on
+       one line, and drop the description that would otherwise push the KPI
+       cards below the fold. */
+    @media (max-width: 767.98px) {
+        .cy_sale_forcast_subheading {
+            display: none;
+        }
+
+        .cy_sale_forcast_header {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 12px;
+        }
+
+        .cy_sale_forcast_actions {
+            width: 100%;
+        }
+
+        .cy_sale_forcast_actions .btn {
+            flex: 1 1 0;
+            white-space: nowrap;
+        }
+    }
+
+    @media (max-height: 760px) {
+        .cy_sale_forcast_training_card {
+            height: 520px;
+        }
+    }
+
+    .cy_sale_forcast_training_mode_pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #eef2d8;
+        color: #6b7400;
+        border-radius: 999px;
+        padding: 5px 12px;
+        white-space: nowrap;
+    }
+
+    /* Table / Chart segmented toggle */
+    .cy_sale_forcast_training_toggle {
+        background: #f1f5f9;
+        border-radius: 10px;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .cy_sale_forcast_training_toggle_btn {
+        border: none;
+        background: transparent;
+        border-radius: 8px;
+        padding: 6px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #64748b;
+        transition: all 0.15s ease;
+    }
+
+    .cy_sale_forcast_training_toggle_btn.active {
+        background: #9ea700;
+        color: #ffffff;
+    }
+
+    /* Insufficient-data warning */
+    .cy_sale_forcast_training_warn {
+        background: #fff8e1;
+        border: 1px solid #f3e3a5;
+        border-radius: 12px;
+        padding: 14px 18px;
+        color: #6b5900;
+    }
+
+    .cy_sale_forcast_training_warn .fw-bold {
+        color: #8a6d00;
+    }
+
+    /* Chart container box */
+    .cy_sale_forcast_training_chart_box {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: #fdfdfb;
+        padding: 8px;
+    }
+
+    /* ── Dataset preview: sub-tab chips + redesigned table ───────── */
+    .cy_sale_forcast_training_subtab {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #e5e7eb;
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        transition: all 0.15s ease;
+    }
+
+    .cy_sale_forcast_training_subtab .cy_sale_forcast_training_subtab_count {
+        background: #f1f5f9;
+        color: #64748b;
+        border-radius: 999px;
+        font-size: 11px;
+        padding: 1px 8px;
+        font-weight: 700;
+    }
+
+    .cy_sale_forcast_training_subtab.active {
+        border-color: #9ea700;
+        background: #fbfcee;
+        color: #5f6900;
+    }
+
+    .cy_sale_forcast_training_subtab.active .cy_sale_forcast_training_subtab_count {
+        background: #eef2d8;
+        color: #6b7400;
+    }
+
+    /* Table box + table */
+    .cy_sale_forcast_training_tablebox {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: auto;
+        background: #ffffff;
+    }
+
+    .cy_sale_forcast_training_table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+    }
+
+    .cy_sale_forcast_training_table thead th {
+        background: #f8fafc;
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: left;
+        padding: 10px 14px;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+    }
+
+    .cy_sale_forcast_training_table tbody td {
+        padding: 11px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        white-space: nowrap;
+    }
+
+    .cy_sale_forcast_training_table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .cy_sale_forcast_training_table tbody tr:hover {
+        background: #fbfaf5;
+    }
+
+    .cy_sale_forcast_training_idx {
+        color: #9ca3af;
+        font-size: 12px;
+        font-weight: 600;
+        width: 44px;
+    }
+
+    .cy_sale_forcast_training_right {
+        text-align: right;
+    }
+
+    .cy_sale_forcast_training_status_pill {
+        display: inline-block;
+        background: #eef2d8;
+        color: #6b7400;
+        font-weight: 600;
+        font-size: 12px;
+        border-radius: 999px;
+        padding: 3px 10px;
+    }
+
+    /* Summary sidebar card (dark) */
+    .cy_sale_forcast_wizard_summary {
+        background: #181812;
+        color: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .cy_sale_forcast_wizard_summary_head {
+        padding: 16px 18px 6px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        font-weight: 700;
+        color: #d9d9c7;
+    }
+
+    .cy_sale_forcast_wizard_summary_body {
+        padding: 4px 18px 16px;
+    }
+
+    .cy_sale_forcast_wizard_days_num {
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .cy_sale_forcast_wizard_days_unit {
+        font-size: 14px;
+        opacity: 0.7;
+        margin-left: 8px;
+    }
+
+    .cy_sale_forcast_wizard_summary_range {
+        opacity: 0.75;
+    }
+
+    .cy_sale_forcast_wizard_summary_row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 13px;
+        opacity: 0.95;
+    }
+
+    .cy_sale_forcast_wizard_summary_row > span:last-child {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: right;
+    }
+
+    /* Ready-to-generate card */
+    .cy_sale_forcast_wizard_ready {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 18px;
+    }
+
+    /* Slim scrollbars inside wizard columns */
+    .cy_sale_forcast_wizard ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .cy_sale_forcast_wizard ::-webkit-scrollbar-thumb {
+        background: #d1d5db;
+        border-radius: 3px;
+    }
+
+
+    /* ── "Processing Data" screen ───────────────────────────────────
+       Mirrors the guidelines screen (owl + olive heading + muted copy)
+       without the card or the call to action. */
+    .cy_sale_forcast_proc_inner {
+        max-width: 760px;
+        padding: 0 16px;
+    }
+
+    /* Same heading scale as the guidelines screen (theme h1) so both
+       screens read as one design. */
+    .cy_sale_forcast_proc_inner .fs-5 {
+        line-height: 1.5;
+    }
+
+    /* Animated ellipsis on the "Processing Data" heading: three olive dots
+       that light up in sequence (no extra markup in the copy itself). */
+    .cy_sale_forcast_proc_dots span {
+        display: inline-block;
+        opacity: 0.25;
+        animation: cy_sale_forcast_proc_dot 1.35s infinite ease-in-out;
+    }
+
+    .cy_sale_forcast_proc_dots span:nth-child(2) {
+        animation-delay: 0.18s;
+    }
+
+    .cy_sale_forcast_proc_dots span:nth-child(3) {
+        animation-delay: 0.36s;
+    }
+
+
+    @media (max-width: 767.98px) {
+        .cy_sale_forcast_lottie_owl {
+            width: 300px;
+            height: 150px;
+        }
+    }
+}
+
+@keyframes cy_sale_forcast_proc_dot {
+    0%, 70%, 100% {
+        opacity: 0.25;
+        transform: translateY(0);
+    }
+
+    35% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+.cy_sale_forcast_dropdown_fit_content .o-dropdown--menu {
+    max-width: fit-content;
+    min-width: fit-content;
+    border: 1px solid #dfdfdf;
+}
+
+.cy_churn_customer_go_back {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 9999 !important;
+    position: relative;
+    display: inline-block;
+    padding: 4px;
+}
+
+.cy_sale_forcast_cust--img_container.cy_sale_forcast_card_3.cy_sale_forcast_card_border_shadow.w-100 {
+    max-height: 300px !important;
+    height: 300px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+.cy_sale_forcast_toggle_chart_button {
+    padding: 0.235rem 0.625rem;
+}
+
+.cy_sale_forcast_toggle_chart_button:hover {
+    background: white !important;
+    color: #9ea700 !important;
+}
+
+.cy_sale_forcast_dropdown_filters .cy-marketing-auto_add-parent_container {
+    inset: 0 0 auto auto !important
+}
+
+.cy_demand_prediction_pdf .cy_sale_forcast_dropdown_filters .filter_button {
+    font-size: 14px;
+}
+
+.cy_churn_kpi_sale_card_container .cy_churn_info {
+    border: unset;
+}
+
+.cy_demand_graph_container_card {
+    height: 81vh;
+}
+
+.cy_demand_graph_container_card.cy_sale_forcast_w_82 {
+    width: 82%;
+}
+
+.cy_demand_graph_container_card.cy_sale_forcast_w_93 {
+    width: 93%;
+}
+
+.cy_sale_forcast_analysis_nav.cy_sale_forcast_w_84 {
+    width: 84%
+}
+
+.cy_sale_forcast_analysis_nav.cy_sale_forcast_w_95 {
+    width: 95%
+}
+
+.cy_sale_forcast_height_fit {
+    height: -webkit-fill-available;
+}
+
+.card.cy_demand_prediction_container {
+    margin-top: 12px !important;
+    /* Demand prediction chart needs an explicit height or ECharts renders at 0px */
+    min-height: 380px;
+}
+
+.cy_churn_kpi_sale_card_container .cy_churn_info,
+.cy_churn_info:hover+.cy_churn_explain {
+    z-index: 2;
+}
+
+.cy_churn_tile--perc {
+    font-weight: 600;
+}
+
+.cy_churn_app_icon {
+    width: 32px;
+}
+
+.cy_churn_total_customer {
+    width: 200px;
+}
+
+.cy_sale_forcast_background_white {
+    background: white;
+}
+
+.cy_sale_forcast_card_border_shadow {
+    border: 1px solid #dfdfdf;
+    border-radius: 10px !important;
+}
+
+.cy_churn_total_customer_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.cy_churn_at_risk_customer {
+    width: 164px;
+}
+
+@media (max-width: 1480px) {
+    .cy_churn_total_customer_container {
+        position: absolute;
+        right: 0;
+    }
+
+    .cy_churn_total_customer {
+        width: 164px;
+    }
+
+    .cy_churn_card_inner_container {
+        margin-bottom: 24px;
+    }
+
+    .cy_churn_at_risk_customer {
+        width: 134px;
+    }
+
+    .cy_sale_forcast_make_z_index {
+        z-index: 1;
+        position: relative;
+    }
+
+    .cy_demand_graph_container_card.cy_sale_forcast_w_82,
+    .cy_sale_forcast_analysis_nav.cy_sale_forcast_w_82 {
+        width: 81%;
+    }
+}
+
+.cy_sale_forcast_responsive_18px_font {
+    font-size: clamp(14px, calc(1vw + 1rem), 18px) !important;
+}
+
+.cy_sale_forcast_w_100px {
+    width: 100px;
+}
+
+@media (max-width: 980px) {
+    .cy_sale_forcast_gap_sm_12px {
+        gap: 12px;
+    }
+
+    .cy_churn_chart_partner {
+        margin-top: 16px;
+    }
+}
+
+.cy_demand_prod_search {
+    height: 38px;
+}
+
+.cy_demand_root.cy_sale_forcast_analysis_nav {
+    padding: 4px 0 8px 0;
+}
+
+.form-control.cy_churn_cust_search_bar {
+    height: 32px;
+}
+
+@media (max-width: 1250px) {
+    .cy_churn_at_risk_customer {
+        width: 112px;
+    }
+
+    .cy_churn_total_customer {
+        width: 132px;
+    }
+
+}
+
+.cy_churn_customer_data_main {
+    height: 94vh;
+    overflow: scroll;
+    overflow-x: hidden;
+}
+
+.cy_churn_customer_sale_data {
+
+    .accordion-button,
+    .accordion-item {
+        background-color: #f8fafc;
+    }
+}
+
+.cy_churn_success {
+    color: green;
+}
+
+.cy_churn_danger {
+    color: red;
+}
+
+.cy_demand_product_list_container {
+    border-right: 1px solid #dfdfdf;
+    padding: 16px 16px 16px 4px;
+    overflow: hidden;
+    height: -webkit-fill-available;
+    height: 100%;
+}
+
+.cy_sale_forcast_h_95 {
+    height: 95%;
+}
+
+.cy_demand_loader.cy_sale_forcast_loader {
+    width: 290px;
+    height: 290px;
+}
+
+.cy_demand_prediction_products {
+    padding: 4px;
+    margin: 0 0 16px 0;
+    overflow: auto;
+    max-height: 70vh;
+}
+
+.cy_demand_loading_text {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.cy_sale_forcast_product_name_font {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cy_demand_common_graph {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* Main tile container */
+.cy_sale_forcast_tile_fix {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    white-space: normal;
+    padding: 1rem;
+    /* Optional, for spacing inside tiles */
+    box-sizing: border-box;
+}
+
+/* Tile heading text (example: "Likely to be Churn") */
+.cy_sale_forcast_cust_head {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    word-break: break-word;
+
+    /* Responsive font size across all screen widths */
+    font-size: clamp(0.9rem, 1vw, 1.1rem);
+    line-height: 1.4;
+    font-weight: 600;
+    /* Optional: Make headings bold */
+}
+
+/* Keep 3 tiles per row up to 1366px */
+@media (max-width: 1000px) {
+    .cy_sale_forcast_tile_fix {
+        flex: 0 0 32%;
+        max-width: 32%;
+    }
+}
+
+/* (Optional) Additional support for very small screens like mobile */
+@media (max-width: 576px) {
+    .cy_sale_forcast_tile_fix {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+.cy_sale_forcast_table100_head {
+    background-color: #f8fafc;
+}
+
+/* Remove accordion button styling and make it like a flat card */
+.accordion-item {
+    border: none;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    background-color: #fff;
+}
+
+.accordion-header {
+    padding: 0;
+    /* Remove padding to let button handle spacing */
+}
+
+.accordion-button {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* Remove the arrow icon and collapsed styling */
+.accordion-button::after {
+    display: none;
+}
+
+.accordion-button.collapsed {
+    background: none;
+}
+
+/* Optional: Style the h4 inside button to be inline */
+.accordion-button h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Optional hover effect */
+.accordion-button:hover {
+    background-color: #f9f9f9;
+    cursor: pointer;
+}
+
+/* Hide collapse content unless expanded (Bootstrap handles this) */
+.cy_churn_customer_sale_data .accordion-collapse {
+    border-top: 1px solid #eee;
+    padding: 0 24px 16px 24px;
+}
+
+/* Table styling if you want to reduce spacing inside accordion body */
+.accordion-body table {
+    margin-top: 12px;
+}
+
+/* White background and padding for the quarter heading row */
+.accordion-item>.accordion-header>.accordion-button {
+    background-color: #ffffff !important;
+    border: 1px solid #e6e6e6;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-weight: 500;
+    font-size: 15px;
+    color: #333;
+}
+
+/* Optional: subtle shadow to match card-like appearance */
+.accordion-item>.accordion-header>.accordion-button.collapsed {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+
+.cy_sale_forcast_listView_table th,
+.cy_sale_forcast_listView_table td {
+    text-align: left !important;
+    /* Align all text to the left */
+    padding: 8px 12px !important;
+    /* Optional: add some spacing for better readability */
+}
+
+.cy_sale_forcast_listView_table th {
+    background-color: #EDEDED;
+}
+
+
+@media (max-width: 4000px) {
+    .cy_sale_forcast_card_3 {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+        box-sizing: border-box;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        line-height: 2.5;
+    }
+
+
+    .cy_sale_forcast_card_3 .cy_sale_forcast_dashboard_cell {
+        white-space: nowrap !important;
+        padding: 0.4rem;
+        text-align: center !important;
+        flex: 1 1 33.33%;
+        /* Equal width */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cy_sale_forcast_card_3 .cy_sale_forcast_dashboard_header {
+        margin-top: 0px !important
+    }
+}
+
+
+@media (max-width: 1250px) {
+    .d-flex.flex-wrap.pb-2 {
+        align-items: stretch;
+    }
+
+    .cy_sale_forcast_cust--img_container {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .cy_sale_forcast_card_3 {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        line-height: 2.5;
+    }
+
+    .cy_sale_forcast_responsive_content_wrapper {
+        flex: 1;
+    }
+}
+
+.cy_sale_forcast_analysis_custom_headline {
+    font-size: clamp(0.75rem, 2vw, 0.857rem);
+}
+
+.cy_sale_forcast_dashboard_cell p {
+    font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    margin: 0;
+}
+
+@media (max-width: 1400px) {
+    .cy_sale_forcast_dashboard_header {
+        padding: 2px 2px;
+    }
+
+    .cy_sale_forcast_dashboard_cell {
+        padding: 1px 1px;
+    }
+
+    .cy_sale_forcast_dashboard_cell p {
+        font-size: 0.65rem;
+    }
+}
+
+.cy_sale_forcast_cust--img_container {
+    background: white;
+    height: 300px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+/* For WebKit browsers like Chrome and Safari */
+.cy_sale_forcast_cust--img_container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.cy_sale_forcast_cust--img_container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.cy_sale_forcast_cust--img_container::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 10px;
+    border: 2px solid #f1f1f1;
+}
+
+.cy_sale_forcast_cust--img_container::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+/* Default is down arrow. When expanded, change to up arrow */
+button[aria-expanded="true"] .cy_churn_accordion_arrow {
+    content: "";
+    display: inline-block;
+    transform: rotate(180deg);
+}
+
+[data-darkreader-scheme="dark"] {
+    .cy_churn_customer_sale_data {
+
+        .accordion-item>.accordion-header>.accordion-button {
+            background-color: #323227 !important;
+        }
+
+        .accordion-button,
+        .accordion-item {
+            background-color: transparent !important;
+        }
+    }
+}
+
+/* AI summary floating button + popup panel (Sales Analytics with AI) */
+.cy_sale_forcast_ai_summary_fab {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    color: #ffffff;
+    background-color: #9ea700;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    z-index: 1050;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cy_sale_forcast_ai_summary_fab:hover {
+    background-color: #868d00;
+    transform: translateY(-2px);
+}
+
+.cy_sale_forcast_ai_summary_panel {
+    position: fixed;
+    right: 28px;
+    bottom: 92px;
+    width: 360px;
+    max-width: calc(100vw - 56px);
+    max-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    z-index: 1051;
+}
+
+.cy_sale_forcast_ai_summary_panel_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eceff1;
+}
+
+.cy_sale_forcast_ai_summary_title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #1a237e;
+}
+
+.cy_sale_forcast_ai_summary_close {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    line-height: 1;
+    color: #607d8b;
+    cursor: pointer;
+}
+
+.cy_sale_forcast_ai_summary_close:hover {
+    color: #263238;
+}
+
+.cy_sale_forcast_ai_summary_panel_body {
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.cy_sale_forcast_ai_summary_text {
+    margin: 0;
+    line-height: 1.6;
+    color: #37474f;
+    white-space: pre-wrap;
+}
+
+/* Training Dataset table - prevent sticky header from going under Cyllo's top navbar */
+.cy_sale_forcast_training_table_wrapper {
+    overflow: auto;
+    flex: 1 1 auto;
+    border-radius: 8px;
+    /* Allow the wrapper to shrink so a very wide table scrolls INSIDE it
+       instead of stretching the whole card past the viewport. */
+    min-width: 0;
+    max-width: 100%;
+    /* Confine the sticky header's z-index to this container so it stacks above
+       the table rows but never over page-level popovers (e.g. the systray menu). */
+    isolation: isolate;
+}
+
+/* Keep the Generated Training Dataset card (and its header/Download button)
+   within the viewport; horizontal scrolling stays inside the table wrapper. */
+.cy_sale_forcast_main {
+    min-width: 0;
+    max-width: 100%;
+    overflow-y: scroll;
+    background-color: #f0f5fa;
+    height: 100%;
+}
+
+.cy_sale_forcast_training_progress_card {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.cy_sale_forcast_training_table_wrapper thead th {
+    position: sticky;
+    top: 0;
+    background-color: #198754;
+    color: #ffffff;
+    border: none;
+    z-index: 3;
+    white-space: nowrap;
+}
+
+.cy_sale_forcast_wizard_chart {
+    width: 100%;
+    height: 400px;
+}
+
+/* ====== Churn Dashboard Fixes ====== */
+
+.cy_sale_forcast_container .cy_churn_tile {
+    width: calc(50% - 6px) !important;
+    height: 100% !important;
+    min-height: 180px;
+    margin-bottom: 0 !important;
+    border-radius: 12px;
+}
+
+.cy_sale_forcast_container .cy_churn_tile--icon {
+    font-size: 18px;
+    border-radius: 5px;
+    background-color: #f9aa4f;
+    color: #fff;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cy_sale_forcast_container .cy_churn_tile_activeChurn {
+    background-color: #3E54D5 !important;
+}
+
+.cy_sale_forcast_container .cy_churn_tile_notChurn {
+    background-color: #FF4B4B !important;
+}
+
+.cy_sale_forcast_container .cy_churn_tile_toChurn {
+    background-color: #5EB717 !important;
+}
+
+/* Tooltip styles with !important to prevent overrides */
+.cy_sale_forcast_container .cy_churn_info_content {
+    position: absolute !important;
+    background-color: #222222 !important;
+    border-radius: 4px !important;
+    padding: 0.5rem 0.8rem !important;
+    color: #fff !important;
+    font-size: 12.8px !important;
+    max-width: 300px !important;
+    width: max-content !important;
+    display: none;
+    word-wrap: break-word !important;
+    top: 10px !important;
+    right: 39px !important;
+    z-index: 99 !important;
+}
+
+.cy_sale_forcast_container .cy_churn_active_info:hover+.cy_churn_active_cust_explanation,
+.cy_sale_forcast_container .cy_churn_total_cust_info:hover+.cy_churn_total_cust_explanation,
+.cy_sale_forcast_container .cy_churn_perc_info:hover+.cy_churn_perc_explanation,
+.cy_sale_forcast_container .cy_churn_not_churn_perc_info:hover+.cy_churn_not_churn_perc_explanation {
+    display: block !important;
+}
+
+.cy_sale_forcast_container .cy_churn_info {
+    width: fit-content;
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    color: #a1a1a1;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.cy_sale_forcast_container .cy_churn_info:hover {
+    color: #000;
+}
+
+.cy_sale_forcast_container .cy_churn__success {
+    position: relative;
+    margin-left: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.cy_sale_forcast_container .cy_churn__success::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50px;
+    background-color: #5EB717;
+    position: absolute;
+    left: -14px;
+}
+
+.cy_sale_forcast_container .cy_churn__failed::before {
+    background-color: #FF4B4B !important;
+}
+
+.cy_sale_forcast_container .cy_churn__waiting::before {
+    background-color: #f9aa4f !important;
+}
+
+.cy_sale_forcast_container .cy_churn_nav_btn {
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-left: 4px;
+    transition: all 0.2s;
+}
+
+.cy_sale_forcast_container .cy_churn_nav_btn:hover:not([disabled]) {
+    background-color: #cce0ff !important;
+}
+
+.cy_sale_forcast_container .cy_churn_ps_profile {
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 400;
+    font-family: "Fira Sans", sans-serif;
+    margin-right: 6px;
+    height: 35px !important;
+    width: 35px !important;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* Truncated churn-table cells: show full text via the native hover tooltip
+   (t-att-title) instead of overflowing the column. */
+.cy_churn_name_cell {
+    max-width: 160px;
+    vertical-align: middle;
+}
+
+.cy_churn_desc_cell {
+    max-width: 220px;
+    font-size: 0.9em;
+}
+
+/* Churn Configuration dropdown */
+.cy_churn_config_menu {
+    width: 360px;
+    border: 1px solid #ced4da;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+    border-radius: 6px;
+    z-index: 1050;
+}
+
+.cy_churn_config_title {
+    font-size: 14px;
+    color: #0c1e30;
+    font-weight: 600;
+}
+
+.cy_churn_config_label {
+    font-size: 13px;
+}
+
+.cy_churn_weight_input {
+    width: 70px;
+}
+
+.cy_churn_weight_actions {
+    width: 25px;
+}
+
+/* Customer pagination controls */
+.cy_churn_pager {
+    background-color: #e6f0ff;
+}
+
+.cy_churn_pager--disabled {
+    opacity: 0.4;
+}
+
+/* Per-customer detail panel width + empty-state offset */
+.cy_churn_cust_panel {
+    width: 400px;
+}
+
+.cy_churn_empty_offset {
+    left: 60%;
+}
+
+.cy_sale_forcast_container .cy_churn_table--container {
+    overflow: auto;
+    border-radius: 12px;
+}
+
+.cy_sale_forcast_container .cy_churn_table {
+    width: 100%;
+}
+
+.cy_sale_forcast_container .cy_churn_tabl_header__section {
+    background: #fff;
+    border-radius: 12px 12px 0 0;
+}
+
+.cy_sale_forcast_container .cy_churn_selected_customer td {
+    background-color: #f0f7ff !important;
+    font-weight: 500;
+}
+
+.cy_sale_forcast_container .cy_sale_forcast_cursor_pointer:hover td {
+    background-color: #f8fafc;
+}
+
+/* Invalid date field highlight (replaces the browser alert on missing dates) */
+.cy_sale_forcast_date_invalid,
+.cy_sale_forcast_date_invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.35) !important;
+}
+
+/* =====================================================================
+   Sale-analytics-owned styles relocated from cyllo_analytics.
+   (Sale/Churn/Demand dashboards. Shared churn classes remain in analytics.)
+   ===================================================================== */
+
+@media (max-width: 575px) {
+    .cy_sale_forcast_analysis_head {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cy_sale_forcast_graph_area {
+        padding-right: 1rem;
+    }
+
+    .cy_demand_predit_head {
+        white-space: wrap;
+    }
+}
+
+.cy_demand_prdt_main_container .form-control:focus {
+    border: 1px solid #f1f1f1;
+    box-shadow: unset !important;
+}
+
+.cy_demand_predict_btn:hover,
+.cy_demand_predict_btn.active {
+    background-color: #f0f1f3;
+    border-right: 0px;
+    color: #94b300;
+}
+
+.cy_churn_graph .card {
+    border: none;
+    margin-top: 0px !important;
+}
+
+.cy_churn_active_info:hover+.cy_churn_active_cust_explanation {
+    display: block;
+}
+
+.cy_sale_forcast_listView_table tbody tr:hover .cy_sale_forcast_redirect {
+    display: block;
+}
+
+/* relocated from cyllo_analytics/cyllo_sheet.css */
+.cy_demand_prdt_main_container .cy_sale_forcast_search {
+    border-radius: 6px 0 0 6px !important;
+    background-color: #f1f1f1;
+}
+
+/* =====================================================================
+   Demand Prediction results table (was missing from all stylesheets,
+   causing collapsed/overlapping Forecast columns). Restored here.
+   ===================================================================== */
+
+.cy_demand_sub_table {
+    overflow-x: auto;
+}
+
+/* Columns are p-0, so remove Bootstrap .row negative margins; otherwise the
+   left-most Measures label gets clipped by the scroll container's edge. */
+.cy_demand_prediction_table {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.cy_demand_prediction_table_list {
+    width: max-content;
+    border-collapse: collapse;
+}
+
+.cy_demand_prediction_table_list th,
+.cy_demand_prediction_table_list td {
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+    text-align: center;
+    white-space: nowrap;
+    min-width: 92px;
+    height: 40px;
+}
+
+.cy_demand_prediction_head th,
+.cy_sale_forcast_table_mainhead_row th {
+    background-color: #f6f7f4;
+    font-weight: 600;
+}
+
+.cy_demand_prdt_sm_head {
+    font-weight: 500;
+}
+
+/* Measures label column: wide enough for "Average Sales Price", left-aligned, no clip */
+.cy_demand_label_col {
+    min-width: 170px;
+    overflow: visible;
+}
+
+.cy_demand_label_col .cy_demand_prediction_table_list th {
+    text-align: left;
+    white-space: nowrap;
+    min-width: 160px;
+    padding-left: 12px;
+}
+
+.cy_demand_prediction_chart,
+.cy_sale_forcast_chart_col {
+    width: 100%;
+    height: 360px;
+}
+
+/* Compact data-range pill on the churn dashboard (full text on hover) */
+.cy_churn_daterange_pill {
+    background-color: #eef1e6;
+    color: #5f6b3a;
+    font-weight: 500;
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: default;
+}
+
+/* Narrow index column in the Sales Forecast main-summary table */
+.cy_sale_forcast_index_col {
+    width: 1%;
+}
+
+/* Sales-forecast ECharts tooltip (echarts renders the formatter HTML, but
+   Odoo's stylesheet is global so these classes apply). Only the two
+   data-driven colours stay inline. */
+.cy_sale_forcast_tt_title {
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.cy_sale_forcast_tt_row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.cy_sale_forcast_tt_dot {
+    display: inline-block;
+    min-width: 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-top: 3px;
+}
+
+.cy_sale_forcast_tt_label {
+    word-break: break-word;
+}
+
+.cy_sale_forcast_tt_reasons {
+    margin-top: 8px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 8px;
+    font-size: 11px;
+    color: #444;
+}
+
+.cy_sale_forcast_tt_reasons_title {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.cy_sale_forcast_tt_score_wrap {
+    margin-bottom: 6px;
+}
+
+.cy_sale_forcast_tt_score {
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 10px;
+}
+
+.cy_sale_forcast_tt_reason {
+    margin-bottom: 4px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+/* Blocking overlay shown while churn training runs. It is positioned inside
+   the dashboard root (.cy_churn_container is position: relative), so it covers only
+   the dashboard content and leaves the app navbar and sidebar usable. */
+.cy_churn_training_overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(1px);
+    backdrop-filter: blur(1px);
+}/* =========================================================================
+ * Demand Prediction dashboard — "soft cards" design (mockup style).
+ *
+ * Every rule is scoped under .cy_demand_container, a class that only exists on the
+ * root of DemandPredictionDashboard, so the shared class names used by the
+ * other dashboards are unaffected.
+ * ========================================================================= */
+
+.cy_demand_container {
+
+        --d-bg: #f7f6f1;
+        --d-card: #ffffff;
+        --d-border: #e8e6df;
+        --d-radius: 14px;
+        --d-text: #20242b;
+        --d-strong: #2c3138;
+        --d-muted: #7b8189;
+        --d-faint: #9aa0a8;
+        --d-olive: #97a600;
+        --d-olive-deep: #84920a;
+        --d-olive-soft: #f4f5e3;
+        --d-red: #e2453c;
+        --d-red-deep: #c0392b;
+        --d-tint: #f6f4e9;
+        --d-line: #f1efe8;
+
+        background: var(--d-bg);
+        padding: 20px 24px 28px;
+        overflow-y: auto;
+        min-height: 100%;
+
+
+    /* Cancels the old full-page layout helpers from style.css */
+    .cy_demand_graph_container_card {
+        height: auto;
+    }
+
+    /* ------------------------------------------------------------------ header */
+    .cy_demand_header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+    }
+
+    .cy_demand_title {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+        color: var(--d-text);
+        line-height: 1.2;
+    }
+
+    .cy_demand_doc {
+        color: var(--d-olive);
+        font-size: 19px;
+        line-height: 1;
+        text-decoration: none;
+    }
+
+    .cy_demand_subrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 5px;
+    }
+
+    .cy_demand_subtitle {
+        font-size: 12.5px;
+        color: var(--d-muted);
+    }
+
+    .cy_demand_datepill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--d-tint);
+        border: 1px solid #efeddd;
+        color: #6f7566;
+        font-size: 11.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: default;
+    }
+
+    /* --------------------------------------------------------------- actions bar */
+    .cy_demand_actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-left: auto;
+    }
+
+    /* the FilterDropdown wrapper carries a top margin by default */
+    .cy_demand_filter {
+        margin-top: 0 !important;
+    }
+
+    /* the header buttons use the standard btn btn-primary look, same as the
+       other analytics dashboards — no per-dashboard overrides here */
+    .cy_demand_export .dropdown-toggle::after {
+        margin-left: 2px;
+    }
+
+    /* ------------------------------------------------------------------- layout */
+    .cy_demand_body {
+        display: grid;
+        grid-template-columns: 288px minmax(0, 1fr);
+        gap: 16px;
+        /* Stretch the main column to the rail height so empty/loading states can be
+           centred in the available content area. The rail itself keeps its own
+           height through align-self: start. */
+        align-items: stretch;
+    }
+
+    .cy_demand_main {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+    }
+
+    .cy_demand_card {
+        background: var(--d-card);
+        border: 1px solid var(--d-border);
+        border-radius: var(--d-radius);
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    }
+
+    /* -------------------------------------------------------------- product rail */
+    .cy_demand_rail {
+        background: var(--d-card);
+        border: 1px solid var(--d-border);
+        border-radius: var(--d-radius);
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+        padding: 14px;
+        align-self: start;
+        /* fixed height: the card keeps its size while the product list (or the
+           search results) scrolls inside it */
+        height: calc(100vh - 210px);
+        min-height: 380px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cy_demand_search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 38px;
+        padding: 0 12px;
+        border-radius: 10px;
+        background: var(--d-tint);
+        border: 1px solid transparent;
+        color: var(--d-faint);
+        flex: 0 0 auto;
+    }
+
+    .cy_demand_search:focus-within {
+        border-color: #dfe2b6;
+        background: #fbfbf3;
+    }
+
+    .cy_demand_search_input {
+        width: 100%;
+        border: 0;
+        outline: none;
+        background: transparent;
+        font-size: 13px;
+        color: var(--d-text);
+    }
+
+    .cy_demand_search_input::placeholder {
+        color: #a3a8ae;
+    }
+
+    .cy_demand_prodlist {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+        overflow-y: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+        scrollbar-width: thin;
+        scrollbar-color: #d9d6c4 transparent;
+    }
+
+    .cy_demand_prodlist::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .cy_demand_prodlist::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .cy_demand_prodlist::-webkit-scrollbar-thumb {
+        background: #d9d6c4;
+        border-radius: 999px;
+    }
+
+    .cy_demand_prod {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        cursor: pointer;
+    }
+
+    .cy_demand_prod:hover {
+        background: #faf9f4;
+    }
+
+    .cy_demand_prod--active {
+        background: var(--d-olive-soft);
+        border-color: #dfe2b6;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+
+    .cy_demand_prod_avatar {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cy_demand_prod_avatar_img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+        display: block;
+        background: #ffffff;
+    }
+
+    .cy_demand_prod_avatar_img.cy_demand_is_broken {
+        display: none;
+    }
+
+    .cy_demand_prod_text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .cy_demand_prod_name {
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--d-strong);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .cy_demand_prod--active .cy_demand_prod_name {
+        color: #6d7a06;
+    }
+
+    .cy_demand_prod_code {
+        font-size: 11px;
+        color: var(--d-faint);
+    }
+
+    .cy_demand_prod_delta {
+        flex: 0 0 auto;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 999px;
+    }
+
+    .cy_demand_prod_delta.cy_demand_is_up {
+        background: #e9f3dd;
+        color: #4d7c1f;
+    }
+
+    .cy_demand_prod_delta.cy_demand_is_down {
+        background: #fbe7e5;
+        color: var(--d-red-deep);
+    }
+
+    .cy_demand_prod_delta.cy_demand_is_new {
+        background: #eef1f6;
+        color: #5b6b86;
+    }
+
+    /* rail skeleton while the first forecast is running */
+    .cy_demand_skeleton {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .cy_demand_skeleton_row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+    }
+
+    .cy_demand_skeleton_avatar {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #f0eee5;
+    }
+
+    .cy_demand_skeleton_lines {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1 1 auto;
+    }
+
+    .cy_demand_skeleton_line {
+        height: 9px;
+        border-radius: 999px;
+        background: #f0eee5;
+    }
+
+    .cy_demand_skeleton_line.cy_demand_short {
+        width: 45%;
+    }
+
+    .cy_demand_skeleton_avatar,
+    .cy_demand_skeleton_line {
+        animation: cy_demand_skeleton_pulse 1.4s ease-in-out infinite;
+    }
+
+
+    .cy_demand_rail_empty {
+        flex: 0 0 auto;
+        padding: 18px 8px 0;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--d-faint);
+    }
+
+    /* ------------------------------------------------------------ product header */
+    .cy_demand_prodcard {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+    }
+
+    .cy_demand_prodhead {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .cy_demand_prodhead_avatar {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cy_demand_prodhead_text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+    }
+
+    .cy_demand_eyebrow {
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--d-faint);
+    }
+
+    .cy_demand_prodtitle {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--d-text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cy_demand_avgprice {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+    .cy_demand_avgprice_label {
+        font-size: 12px;
+        color: var(--d-faint);
+    }
+
+    .cy_demand_avgprice_value {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--d-strong);
+    }
+
+    /* ---------------------------------------------------------------- KPI cards */
+    .cy_demand_kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .cy_demand_kpi {
+        background: var(--d-card);
+        border: 1px solid var(--d-border);
+        border-radius: var(--d-radius);
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+        padding: 14px 16px 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .cy_demand_kpi_label {
+        font-size: 11.5px;
+        color: var(--d-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cy_demand_kpi_value {
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.5px;
+        color: var(--d-text);
+        white-space: nowrap;
+    }
+
+    .cy_demand_kpi_unit {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: var(--d-faint);
+        margin-left: 3px;
+    }
+
+    .cy_demand_kpi_sub {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .cy_demand_kpi_sub.cy_demand_is_up {
+        color: #4d7c1f;
+    }
+
+    .cy_demand_kpi_sub.cy_demand_is_down,
+    .cy_demand_kpi_sub.cy_demand_is_alert {
+        color: var(--d-red-deep);
+    }
+
+    .cy_demand_kpi_sub.cy_demand_is_muted {
+        color: var(--d-faint);
+    }
+
+    /* ------------------------------------------------------------------- chart */
+    .cy_demand_chartcard {
+        padding: 16px 18px 6px;
+    }
+
+    .cy_demand_cardhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 4px;
+    }
+
+    .cy_demand_cardtitle {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--d-text);
+    }
+
+    .cy_demand_charttools {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .cy_demand_legend {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 11.5px;
+        color: #6b7280;
+    }
+
+    .cy_demand_legend_item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .cy_demand_swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        display: inline-block;
+    }
+
+    .cy_demand_swatch.cy_demand_is_actual {
+        background: #a3b315;
+    }
+
+    .cy_demand_swatch.cy_demand_is_forecast {
+        background: var(--d-red);
+    }
+
+    .cy_demand_segmented {
+        display: inline-flex;
+        padding: 2px;
+        border-radius: 8px;
+        background: #f4f3ec;
+    }
+
+    .cy_demand_segbtn {
+        border: 0;
+        background: transparent;
+        padding: 4px 12px;
+        border-radius: 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--d-muted);
+        line-height: 1.3;
+    }
+
+    .cy_demand_segbtn.cy_demand_is_on {
+        background: var(--d-card);
+        color: var(--d-strong);
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+    }
+
+    .cy_demand_chartwrap {
+        height: 360px;
+        position: relative;
+    }
+
+    .cy_demand_prediction_chart {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* ------------------------------------------------------------ period table */
+    .cy_demand_tablecard {
+        padding: 6px 6px 4px;
+        overflow: hidden;
+    }
+
+    .cy_demand_table_scroll {
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+        scrollbar-color: #cfd39a #f3f2ea;
+    }
+
+    .cy_demand_table_scroll::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .cy_demand_table_scroll::-webkit-scrollbar-track {
+        background: #f3f2ea;
+        border-radius: 999px;
+    }
+
+    .cy_demand_table_scroll::-webkit-scrollbar-thumb {
+        background: #cfd39a;
+        border-radius: 999px;
+    }
+
+    .cy_demand_table {
+        width: max-content;
+        min-width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 12px;
+    }
+
+    .cy_demand_table th,
+    .cy_demand_table td {
+        padding: 9px 14px;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .cy_demand_table thead th {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--d-muted);
+        border-bottom: 1px solid #ecebe4;
+    }
+
+    .cy_demand_table tbody th,
+    .cy_demand_table tbody td {
+        border-bottom: 1px solid var(--d-line);
+        color: #3d434b;
+    }
+
+    .cy_demand_table tbody tr:last-child th,
+    .cy_demand_table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .cy_demand_table_label {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--d-card);
+        text-align: left !important;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--d-strong) !important;
+    }
+
+    .cy_demand_table thead .cy_demand_table_label {
+        color: var(--d-muted) !important;
+    }
+
+    .cy_demand_table .cy_demand_is_forecast {
+        background: #fbfaf1;
+    }
+
+    .cy_demand_table .cy_demand_is_strong {
+        color: var(--d-red-deep) !important;
+        font-weight: 700;
+    }
+
+    /* ------------------------------------------------------- loading / empty UI */
+    .cy_demand_loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 380px;
+    }
+
+    .cy_demand_empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 64px 24px;
+        text-align: center;
+    }
+
+    /* In the main column the empty state fills the stretched column so its message
+       sits in the vertical centre of the content area, not at the top. */
+    .cy_demand_main > .cy_demand_empty,
+    .cy_demand_main > .cy_demand_loading {
+        flex: 1;
+    }
+
+    .cy_demand_empty_icon {
+        font-size: 34px;
+        color: #c9c5b6;
+    }
+
+    .cy_demand_empty_title {
+        margin: 4px 0 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--d-text);
+    }
+
+    .cy_demand_empty_text {
+        margin: 0;
+        max-width: 540px;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--d-muted);
+    }
+
+    &--empty .cy_demand_empty {
+        margin-top: 24px;
+    }
+
+    /* ------------------------------------------------------------- responsive */
+    @media (max-width: 1280px) {
+        .cy_demand_kpis {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 900px) {
+        .cy_demand_body {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cy_demand_rail {
+            height: 360px;
+            min-height: 0;
+        }
+
+        .cy_demand_actions {
+            margin-left: 0;
+        }
+
+        /* The Filters panel is anchored to the button's right edge by default, so
+           on narrow screens it grows past the left side of the viewport and its
+           fields get clipped. Anchor it to the button's left edge instead and cap
+           the width to the visible area. */
+        .cy_demand_actions .cy_sale_forcast_dropdown_filters .cy-marketing-auto_add-parent_container {
+            inset: 0 auto auto 0 !important;
+            min-width: 0 !important;
+            width: #{'min(320px, calc(100vw - 88px))'} !important;
+            max-width: calc(100vw - 88px);
+        }
+    }
+
+    @media (max-width: 720px) {
+        & {
+            padding: 14px;
+        }
+
+        .cy_demand_kpis {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cy_demand_kpi_value {
+            font-size: 22px;
+        }
+
+        .cy_demand_chartwrap {
+            height: 280px;
+        }
+    }
+}
+
+@keyframes cy_demand_skeleton_pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.55;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Shared design-system classes
+//
+// These utilities are also provided by cyllo_analytics / cyllo_dashboard.
+// They are re-declared here under the module prefix so the sale-analytics
+// dashboards keep their look even if the asset order of those modules
+// changes. Only the subset used by this module is copied.
+// ---------------------------------------------------------------------------
+.cy_sale_forcast_background {
+    background: #f8fafc !important;
+}
+
+.cy_sale_forcast_button_stroke {
+    border: 1px solid var(--cy-dash-border-soft);
+    background-color: transparent;
+    color: var(--cy-dash-text-body);
+    font-weight: 500;
+    font-size: 13px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+
+    &:focus {
+        box-shadow: none;
+        border-color: var(--cy-dash-border-soft);
+    }
+}
+
+.cy_sale_forcast_border_btm {
+    border-bottom: 1px solid #dfdfdf;
+}
+
+.cy_sale_forcast_listview_head {
+    background: #f7f7f7;
+    border-bottom: 0.5px solid var(--border-color);
+    position: sticky;
+    top: 0;
+}
+
+.cy_sale_forcast_grid_loading_spinner {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.cy_sale_forcast_grid_loading_dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--dashboard-primary-color, #aabc14);
+    animation: cy_sale_forcast_grid_dot_bounce 1.2s infinite ease-in-out;
+
+    &:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    &:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+}
+
+@keyframes cy_sale_forcast_grid_dot_bounce {
+    0%,
+    80%,
+    100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+    }
+
+    40% {
+        transform: scale(1.0);
+        opacity: 1.0;
+    }
+}
+
+.cy_sale_forcast_sheet_loading_label {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    color: var(--cy-text-muted, #6b7280);
+}
+
+.cy_sale_forcast_marketing_auto_dialog_txt {
+    color: #222222;
+    font-size: 12.8px;
+    white-space: nowrap;
+}

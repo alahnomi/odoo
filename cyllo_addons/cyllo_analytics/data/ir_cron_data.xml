@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_dashboard_alert_evaluate" model="ir.cron">
+            <field name="name">Dashboard: Evaluate Alerts</field>
+            <field name="model_id" ref="model_dashboard_alert"/>
+            <field name="state">code</field>
+            <field name="code">model._evaluate_all_alerts()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+        </record>
+        <!-- Triggered (ir.cron._trigger) when data an alert watches changes; the daily
+             schedule is only a safety net. Alerts used to be evaluated inline inside
+             the transaction of whoever wrote the watched record. -->
+        <record id="ir_cron_dashboard_alert_pending" model="ir.cron">
+            <field name="name">Dashboard: Evaluate Queued Alerts</field>
+            <field name="model_id" ref="model_dashboard_alert"/>
+            <field name="state">code</field>
+            <field name="code">model._evaluate_pending_alerts()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+        <record id="ir_cron_dashboard_share_link_purge" model="ir.cron">
+            <field name="name">Dashboard: Deactivate Expired Share Links</field>
+            <field name="model_id" ref="model_dashboard_share_link"/>
+            <field name="state">code</field>
+            <field name="code">model.purge_expired_links()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+    </data>
+    <!-- Not noupdate: runs on every module update, and is a no-op once rewritten. -->
+    <data noupdate="0">
+        <function model="dashboard.alert" name="_rewrite_legacy_automations"/>
+    </data>
+</odoo>

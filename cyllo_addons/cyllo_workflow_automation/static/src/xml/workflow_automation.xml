@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+	<t t-name="client_action.automation_view">
+		<div class="cy_workflow_main_container" t-ref="this.root">
+			<t t-if="this.state.saveLoading">
+			<SaveLoading message="'Building Your Workflow'"
+                         image="'/cyllo_workflow_automation/static/src/img/building_flow/Building-flow.svg'"/>
+		</t>
+            <div class="cy_workflow_main_nav">
+<!--				Workflow Navbar: same layout as the Analytics sheet editor header
+                    (back crumb | divider | ghost actions ... pager) -->
+                <div class="cy_workflow_nav_bar d-flex align-items-center justify-content-between">
+                    <div class="cy_workflow_nav_left d-flex align-items-center">
+                        <nav class="cy_workflow_nav_breadcrumb" aria-label="Breadcrumb">
+                            <a href="#" class="cy_workflow_crumb_back" data-hotkey="b"
+                               title="Back to Automations" t-on-click.prevent="this.handleClickBack">
+                                <i class="ri-arrow-left-s-line"/>
+                                <span>Automations</span>
+                            </a>
+                        </nav>
+                        <span class="cy_workflow_nav_divider"/>
+                        <div class="cy_workflow_nav_actions d-flex align-items-center">
+                            <a class="btn btn-secondary" data-hotkey="c" t-on-click="() => this.onClickNewRule()">
+                                <i class="ri-add-large-line"/>
+                                <span>New</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cy_workflow_nav_right d-flex align-items-center">
+                        <div class="cy_workflow_nav_actions d-flex align-items-center">
+                            <a t-if="this.state.canUndo" class="btn btn-secondary cy_workflow_nav_icon_only"
+                               t-on-click="this.undo" title="Undo (Ctrl+Z)">
+                                <i class="ri-arrow-go-back-line"/>
+                            </a>
+                            <a t-if="this.state.canRedo" class="btn btn-secondary cy_workflow_nav_icon_only"
+                               t-on-click="this.redo" title="Redo (Ctrl+Shift+Z)">
+                                <i class="ri-arrow-go-forward-line"/>
+                            </a>
+                            <a class="btn btn-secondary" data-hotkey="x" t-on-click.prevent="this.clearModuleSelected">
+                                <i class="ri-eraser-line"/>
+                                <span>Clear</span>
+                            </a>
+                            <!-- Reusable toggle: marks this automation as callable from Reuse Automation nodes -->
+                            <a t-att-class="'btn btn-secondary ' + (this.state.isReusable ? 'cy_workflow_nav_toggled' : '')"
+                               t-on-click="this.toggleReusable"
+                               t-att-title="this.state.isReusable ? 'Marked as Reusable - click to disable' : 'Click to mark as Reusable'">
+                                <i t-att-class="'ri-loop-' + (this.state.isReusable ? 'right' : 'left') + '-line'"/>
+                                <span>Reusable</span>
+                            </a>
+                            <a t-att-class="'btn cy_workflow_test_trigger ' + (this.state.testRunning ? 'btn-secondary disabled' : 'btn-primary')"
+                               t-on-click="this.onTestWorkflow">
+                                <i class="ri-flask-line"/>
+                                <span>Test Workflow</span>
+                            </a>
+                            <a t-if="this.canShowSaveButton" class="btn btn-primary" data-hotkey="s"
+                               t-att-class="this.saveClass" t-on-click="this.onSave">
+                                <i class="ri-save-line"/>
+                                <span>Save</span>
+                            </a>
+                        </div>
+                        <WorkPager recordList="this.recordList" currentRecord="this.currentRecord" update.bind="(navigateId)=>this.navigatePage(navigateId)"/>
+                    </div>
+                </div>
+			</div>
+            <div class="cy_workflow_main cy_workflow_automation">
+<!--				Workflow Sidebar-->
+                <div class="cy_workflow_sidebar">
+                    <!-- Sidebar head (like the Analytics sheet sidebar): title, then tabs -->
+                    <div class="cy_workflow_sidebar_head">
+                    <div class="cy_workflow_sidebar_title">
+                        <label for="cy-w-auto-name-input" class="cy_workflow_sidebar_title_label">Automation Title</label>
+                        <input
+                            data-hotkey="f"
+                            t-ref="this.inputNameRef"
+                            type="text"
+                            name="name"
+                            id="cy-w-auto-name-input"
+                            class="cy_workflow_auto_name_label cy_workflow_o_input"
+                            t-att-value="this.state.name"
+                            t-on-input="(ev) => this.updateName(ev.target.value)"
+                            autocomplete="off"/>
+                    </div>
+                    <!-- Model: above the tabs, so it is visible on both Blocks and Variables.
+                         Hidden for generic reusable automations (no fixed model). -->
+                    <div class="cy_workflow_sidebar_model" t-if="!this.state.isGenericReusable"
+                         t-attf-class="#{this.model_blk? '': ' cy_workflow_disabled'}">
+                        <label class="form-label cy-modal-form_label">
+                            <h6>Model</h6>
+                        </label>
+                        <div class="form-control cy_workflow_select"
+                             t-attf-class=" {{this.model_blk? 'cy_workflow_glowing_border':'' }}"
+                             data-node="model"
+                             data-type="model">
+                            <Many2XAutocomplete
+                                    resModel="'ir.model'"
+                                    getDomain="this.getDomain"
+                                    fieldString="'Models'"
+                                    activeActions="{}"
+                                    update.bind="this.onSelectPrimary"
+                                    value="this.state.model"
+                                    context="{'id':this.state.model_id}"
+                                    placeholder="'Choose a model'"/>
+                        </div>
+                    </div>
+					<div class="cy_workflow_w_nav cy_workflow_w_nav_tabs cy_workflow_w_nav_tabs2" id="myTab" role="tablist">
+						<div class="cy_workflow_w_nav_item">
+							<div t-attf-class="cy_workflow_w_nav_link #{this.state.block ? 'active': ''}"
+                                 t-on-click="() => this.selectTab('block')">
+							   Blocks
+							</div>
+						</div>
+                        <div class="cy_workflow_w_nav_item">
+							<div t-attf-class="cy_workflow_w_nav_link #{this.state.block ? '': 'active'}"
+                                 t-on-click="() => this.selectTab('variable')">
+							Variables
+							</div>
+						</div>
+					</div>
+                    </div>
+                    <t t-if="this.state.block">
+						<div class="cy_workflow_tab_content" t-ref="this.mainBlk" id="myTabContent">
+                        <!-- Generic Mode banner: shown when automation has no fixed model -->
+                        <div t-if="this.state.isGenericReusable" class="alert alert-warning mx-3 mt-3 mb-2 py-2 px-3 small">
+                            <strong><i class="ri-global-line me-1"/>Generic Mode</strong> — No object required.
+                            This automation works with any model passed by the calling workflow.
+                        </div>
+                            <div id="accordion">
+								<div t-attf-class="cy_workflow_w_card #{this.trigger_blk? ' ': ' cy_workflow_disabled'} ">
+									<div class="trigger cy_workflow_w_card_header" data-bs-toggle="collapse"
+                                         data-bs-target="#trigger_blocks">
+										<h5 class="mb-0">
+											<button class="cy_workflow_work_btn btn btn-link" data-toggle="collapse"
+                                                    data-target="#collapseOne"
+                                                    aria-expanded="true" aria-controls="collapseOne">
+												<span>
+													<i class="ri-flashlight-line" aria-hidden="true"/>
+                                                    Trigger Blocks
+												</span>
+                                                <i class="oi" data-icon="keyboard_arrow_down"/>
+											</button>
+										</h5>
+									</div>
+                                    <div class="collapse" id="trigger_blocks">
+                                        <div class="card-body cy_workflow_sidebar_btn">
+                                            <t t-foreach="this.triggerActions" t-as="action" t-key="action.id">
+												<t t-if="!action.model_id || action.model_id[0] === this.state.model_id">
+                                            <div t-att-class="'cy_workflow_collapse_btn' + (this.isTriggerUsed(action) ? ' cy_workflow_disabled' : '')"
+                                                 t-on-dragstart="(ev) => this.dragStartTrigger(ev, action)"
+                                                 draggable="true"
+                                                 t-attf-data-node="{{action.name}}"
+                                                 t-attf-data-action="{{action.id}}"
+                                                 t-att-data-trigger_type="action.trigger_type"
+                                                 data-type="trigger">
+														<i t-att-class="this.triggerIconClass(action)" aria-hidden="true"/>
+                                                        <p t-out="action.name"/>
+													</div>
+												</t>
+											</t>
+                                            <div id="cy_w_cr_trigger" t-attf-class="cy_workflow_collapse_btn #{this.state.isGenericReusable ? 'cy_workflow_disabled' : ''}"
+                                                 style="border: 2px dotted #9ea70075;"
+                                                 t-att-draggable="this.state.isGenericReusable ? 'false' : 'true'"
+                                                 t-attf-data-node=""
+                                                 t-attf-data-action=""
+                                                 data-type="trigger"
+                                                 t-att-title="this.state.isGenericReusable ? 'Create Trigger requires a specific model and is not available in generic reusable automations' : ''"
+                                                 t-on-click="this.onCreateTrigger">
+                                                <i class="ri-add-circle-fill"></i>
+                                                <p>Create Trigger</p>
+                                            </div>
+										</div>
+									</div>
+								</div>
+                                <div t-attf-class="cy_workflow_w_card #{this.other_blk? ' ': 'cy_workflow_disabled'}">
+										<div class="cy_workflow_w_card_header" data-bs-toggle="collapse"
+                                             data-bs-target="#orm-blocks">
+											<h5 class="mb-0">
+												<button class="cy_workflow_work_btn btn btn-link" data-toggle="collapse"
+                                                        data-target="#collapseOne"
+                                                        aria-expanded="true" aria-controls="collapseOne">
+													<span>
+														<i class="ri-database-2-line" aria-hidden="true"/>
+                                                        Builtin Blocks
+													</span>
+                                                    <i class="oi" data-icon="keyboard_arrow_down"/>
+												</button>
+											</h5>
+										</div>
+                                    <div class="collapse" id="orm-blocks">
+										<div class="card-body cy_workflow_sidebar_btn">
+                                            <div class="cy_workflow_collapse_btn"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'create')"
+                                                 draggable="true" data-node="Create">
+                                                <i class="ri-add-circle-line" aria-hidden="true"/>
+                                                <p>Create</p>
+                                            </div>
+                                            <div class="cy_workflow_collapse_btn "
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'search')"
+                                                 draggable="true" data-node="Search">
+												<i class="ri-search-line" aria-hidden="true"/>
+                                                <p>Search</p>
+											</div>
+                                            <div class="cy_workflow_collapse_btn"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'write_action')"
+                                                 draggable="true" data-node="Write">
+                                                <i class="ri-edit-line" aria-hidden="true"/>
+                                                <p>Write</p>
+                                            </div>
+										</div>
+									</div>
+								</div>
+                                <div t-attf-class="cy_workflow_w_card #{this.other_blk? ' ': 'cy_workflow_disabled'}">
+								<div t-attf-class="cy_workflow_w_card_header #{this.other_blk? ' ': 'cy_workflow_disabled'}"
+                                     data-bs-toggle="collapse"
+                                     data-bs-target="#logic-blocks">
+									<h5 class="mb-0">
+										<button class="cy_workflow_work_btn btn btn-link" data-toggle="collapse"
+                                                data-target="#collapseOne"
+                                                aria-expanded="true" aria-controls="collapseOne">
+											<span>
+												<i class="ri-puzzle-line" aria-hidden="true"/>
+                                                Logic Blocks
+											</span>
+                                            <i class="oi" data-icon="keyboard_arrow_down"/>
+										</button>
+									</h5>
+								</div>
+                                    <div class="collapse" id="logic-blocks">
+										<div class="card-body cy_workflow_sidebar_btn">
+											<div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'condition')"
+                                                 data-node="Condition">
+												<i class="ri-git-merge-line" aria-hidden="true"/>
+                                                <p>Condition</p>
+											</div>
+                                        <div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'loop')"
+                                                 data-node="Loop">
+                                                <i class="ri-repeat-line" aria-hidden="true"/>
+                                                <p>Loop</p>
+                                        </div>
+                                        </div>
+								    </div>
+							    </div>
+                                <div t-attf-class="cy_workflow_w_card #{this.other_blk? ' ': 'cy_workflow_disabled'}">
+									<div t-attf-class="cy_workflow_w_card_header #{this.other_blk? ' ': 'cy_workflow_disabled'}"
+                                         data-bs-toggle="collapse"
+                                         data-bs-target="#functional-blocks">
+										<h5 class="mb-0">
+											<button class="cy_workflow_work_btn btn btn-link" data-toggle="collapse"
+                                                    data-target="#collapseOne"
+                                                    aria-expanded="true" aria-controls="collapseOne">
+												<span>
+													<i class="ri-shapes-line" aria-hidden="true"/>
+                                                    Functional Blocks
+												</span>
+                                                <i class="oi" data-icon="keyboard_arrow_down"/>
+											</button>
+										</h5>
+									</div>
+                                    <div class="collapse" id="functional-blocks">
+                                        <div class="card-body cy_workflow_sidebar_btn">
+                                            <div t-attf-class="cy_workflow_collapse_btn #{this.state.isGenericReusable ? 'cy_workflow_disabled' : ''}"
+                                                 t-att-draggable="this.state.isGenericReusable ? 'false' : 'true'"
+                                                 t-on-dragstart="(ev) => this.dragStartButtonClick(ev)"
+                                                 data-node="Button Click"
+                                                 t-att-title="this.state.isGenericReusable ? 'Button Click requires a specific model and is not available in generic reusable automations' : ''">
+                                                <i class="ri-cursor-line" aria-hidden="true"/>
+                                                <p>Button Click</p>
+                                            </div>
+                                            <div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'code')"
+                                                 data-node="Code">
+                                                <i class="ri-code-s-slash-line" aria-hidden="true"/>
+                                                <p>Code</p>
+                                            </div>
+                                            <div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'warning')"
+                                                 data-node="Warning">
+                                                <i class="ri-error-warning-line" aria-hidden="true"/>
+                                                <p>Warning</p>
+                                            </div>
+                                            <t t-if="!this.isFieldChangeTrigger">
+                                            <div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'follower')"
+                                                 data-node="Follower">
+                                                <i class="ri-user-follow-line" aria-hidden="true"/>
+                                                <p>Follower</p>
+                                            </div>
+                                            </t>
+                                            <!-- Mail is also available for field-change flows: the
+                                                 server then sends it only when the record is
+                                                 saved (see WorkAuto._runs_on_ui_onchange). -->
+                                            <div class="cy_workflow_collapse_btn"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'mail')"
+                                                 draggable="true" data-node="Mail">
+                                                <i class="ri-mail-line" aria-hidden="true"/>
+                                                <p>Mail</p>
+                                            </div>
+                                            <t t-if="!this.isFieldChangeTrigger">
+                                            <div class="cy_workflow_collapse_btn"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'SMS')"
+                                                 draggable="true" data-node="SMS">
+                                                <i class="ri-message-2-line" aria-hidden="true"/>
+                                                <p>SMS</p>
+                                            </div>
+                                            </t>
+                                            <t t-if="this.state.hasWhatsappModule and !this.isFieldChangeTrigger">
+                                            <div class="cy_workflow_collapse_btn"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'whatsapp')"
+                                                 draggable="true" data-node="WhatsApp">
+                                                <i class="ri-whatsapp-line" aria-hidden="true"/>
+                                                <p>WhatsApp</p>
+                                            </div>
+                                            </t>
+                                            <t t-if="!this.isFieldChangeTrigger">
+                                            <div class="cy_workflow_collapse_btn"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'SMS')"
+                                                 draggable="true" data-node="Activity">
+                                                <i class="ri-calendar-check-line" aria-hidden="true"/>
+                                                <p>Activity</p>
+                                            </div>
+                                            </t>
+                                            <div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'reuseAutomation')"
+                                                 data-node="Reuse Automation">
+                                                <i class="ri-recycle-line" aria-hidden="true"/>
+                                                <p>Reuse Automation</p>
+                                            </div>
+                                            <div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'window')"
+                                                 data-node="Window">
+                                                <i class="ri-window-line" aria-hidden="true"/>
+                                                <p>Window</p>
+                                            </div>
+                                            <div class="cy_workflow_collapse_btn "
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'duplicate')"
+                                                 draggable="true" data-node="Duplicate">
+												<i class="ri-file-copy-line" aria-hidden="true"/>
+                                                <p>Duplicate</p>
+											</div>
+                                            <div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'webhook')"
+                                                 data-node="Webhook">
+                                                <i class="ri-webhook-line" aria-hidden="true"/>
+                                                <p>Webhook</p>
+                                            </div>
+                                            <div class="cy_workflow_collapse_btn" draggable="true"
+                                                 t-on-dragstart="(ev) => this.dragStart(ev,'try_catch')"
+                                                 data-node="Try Catch"
+                                                 data-type="action_to_do">
+                                                <i class="ri-shield-check-line" aria-hidden="true"/>
+                                                <p>Try Catch</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Inline Cron Schedule panel – visible only for time-based triggers -->
+                            <t t-if="this.isTimeTrigger">
+                                <div class="cy_workflow_w_card">
+                                    <div class="cy_workflow_w_card_header cy_workflow_trigger_panel" data-bs-toggle="collapse"
+                                         data-bs-target="#cron-settings-panel">
+                                        <h5 class="mb-0">
+                                             <button class="cy_workflow_work_btn btn btn-link">
+                                                <span>
+                                                    <i class="ri-time-line" style="margin-right:4px;"/>
+                                                    Cron Schedule
+                                                </span>
+                                                <i class="oi" data-icon="keyboard_arrow_down"/>
+                                            </button>
+                                        </h5>
+                                    </div>
+                                    <div class="collapse show" id="cron-settings-panel">
+                                        <div class="card-body px-3 py-2">
+
+                                            <!-- Frequency -->
+                                            <div class="form-group mb-2">
+                                                <label class="form-label cy-modal-form_label">Frequency</label>
+                                                <select class="form-control form-select"
+                                                        t-on-change="(ev) => this.onCronFieldChange('time_trigger_mode', ev)">
+                                                    <option value="" t-att-selected="!this.state.cronMode">-- Choose --</option>
+                                                    <option value="hour" t-att-selected="this.state.cronMode === 'hour'">Every Hour</option>
+                                                    <option value="day"  t-att-selected="this.state.cronMode === 'day'">Every Day</option>
+                                                    <option value="week" t-att-selected="this.state.cronMode === 'week'">Every Week</option>
+                                                    <option value="month" t-att-selected="this.state.cronMode === 'month'">Every Month</option>
+                                                    <option value="year" t-att-selected="this.state.cronMode === 'year'">Every Year</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Time of day (12-hour format with AM/PM) -->
+                                            <div class="form-group mb-2">
+                                                <label class="form-label cy-modal-form_label">Time</label>
+                                                <div class="d-flex gap-2">
+                                                    <select class="form-control form-select"
+                                                            t-on-change="(ev) => this.onCronTimePartChange('hour12', ev)">
+                                                        <option value="1" t-att-selected="this.cronTimeParts.hour12 === 1">01</option>
+                                                        <option value="2" t-att-selected="this.cronTimeParts.hour12 === 2">02</option>
+                                                        <option value="3" t-att-selected="this.cronTimeParts.hour12 === 3">03</option>
+                                                        <option value="4" t-att-selected="this.cronTimeParts.hour12 === 4">04</option>
+                                                        <option value="5" t-att-selected="this.cronTimeParts.hour12 === 5">05</option>
+                                                        <option value="6" t-att-selected="this.cronTimeParts.hour12 === 6">06</option>
+                                                        <option value="7" t-att-selected="this.cronTimeParts.hour12 === 7">07</option>
+                                                        <option value="8" t-att-selected="this.cronTimeParts.hour12 === 8">08</option>
+                                                        <option value="9" t-att-selected="this.cronTimeParts.hour12 === 9">09</option>
+                                                        <option value="10" t-att-selected="this.cronTimeParts.hour12 === 10">10</option>
+                                                        <option value="11" t-att-selected="this.cronTimeParts.hour12 === 11">11</option>
+                                                        <option value="12" t-att-selected="this.cronTimeParts.hour12 === 12">12</option>
+                                                    </select>
+                                                    <input type="number" class="form-control"
+                                                           min="0" max="59" step="1"
+                                                           t-att-value="this.cronTimeParts.minute"
+                                                           t-on-change="(ev) => this.onCronTimePartChange('minute', ev)"/>
+                                                    <select class="form-control form-select"
+                                                            t-on-change="(ev) => this.onCronTimePartChange('ampm', ev)">
+                                                        <option value="AM" t-att-selected="this.cronTimeParts.ampm === 'AM'">AM</option>
+                                                        <option value="PM" t-att-selected="this.cronTimeParts.ampm === 'PM'">PM</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <!-- Day of week – only for week -->
+                                            <t t-if="this.state.cronMode === 'week'">
+                                                <div class="form-group mb-2">
+                                                    <label class="form-label cy-modal-form_label">Day of Week</label>
+                                                    <select class="form-control form-select"
+                                                            t-on-change="(ev) => this.onCronFieldChange('time_trigger_weekday', ev)">
+                                                        <option value="0" t-att-selected="this.state.cronWeekday === '0'">Monday</option>
+                                                        <option value="1" t-att-selected="this.state.cronWeekday === '1'">Tuesday</option>
+                                                        <option value="2" t-att-selected="this.state.cronWeekday === '2'">Wednesday</option>
+                                                        <option value="3" t-att-selected="this.state.cronWeekday === '3'">Thursday</option>
+                                                        <option value="4" t-att-selected="this.state.cronWeekday === '4'">Friday</option>
+                                                        <option value="5" t-att-selected="this.state.cronWeekday === '5'">Saturday</option>
+                                                        <option value="6" t-att-selected="this.state.cronWeekday === '6'">Sunday</option>
+                                                    </select>
+                                                </div>
+                                            </t>
+
+                                            <!-- Day of month – only for month / year -->
+                                            <t t-if="this.state.cronMode === 'month' or this.state.cronMode === 'year'">
+                                                <div class="form-group mb-2">
+                                                    <label class="form-label cy-modal-form_label">Day of Month (1–31)</label>
+                                                    <input type="number" class="form-control"
+                                                           min="1" max="31"
+                                                           t-att-value="this.state.cronDay"
+                                                           t-on-change="(ev) => this.onCronFieldChange('time_trigger_day', ev, 'int')"/>
+                                                </div>
+                                            </t>
+
+                                            <!-- Month – only for year -->
+                                            <t t-if="this.state.cronMode === 'year'">
+                                                <div class="form-group mb-2">
+                                                    <label class="form-label cy-modal-form_label">Month (1–12)</label>
+                                                    <input type="number" class="form-control"
+                                                           min="1" max="12"
+                                                           t-att-value="this.state.cronMonth"
+                                                           t-on-change="(ev) => this.onCronFieldChange('time_trigger_month', ev, 'int')"/>
+                                                </div>
+                                            </t>
+
+                                            <!-- Run Now button -->
+                                            <div class="form-group mt-3">
+                                                <button
+                                                    t-att-class="'btn btn-sm w-100 ' + (this.state.runNowLoading ? 'btn-secondary disabled' : 'btn-outline-success')"
+                                                    t-on-click="this.onRunNow"
+                                                    t-att-disabled="this.state.runNowLoading">
+                                                    <i t-att-class="this.state.runNowLoading ? 'fa fa-spinner fa-spin' : 'ri-play-circle-line'"/>
+                                                    <span class="ms-1">Run Now</span>
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- Inline Watched Field panel – visible only for field_change triggers -->
+                            <t t-if="this.isFieldChangeTrigger">
+                                <div class="cy_workflow_w_card">
+                                    <div class="cy_workflow_w_card_header cy_workflow_trigger_panel" data-bs-toggle="collapse"
+                                         data-bs-target="#field-change-panel">
+                                        <h5 class="mb-0">
+                                            <button class="cy_workflow_work_btn btn btn-link">
+                                                <span>
+                                                    <i class="ri-git-branch-line" style="margin-right:4px;"/>
+                                                    Watched Field
+                                                </span>
+                                                <i class="oi" data-icon="keyboard_arrow_down"/>
+                                            </button>
+                                        </h5>
+                                    </div>
+                                    <div class="collapse show" id="field-change-panel">
+                                        <div class="card-body px-3 py-2">
+                                            <div class="form-group mb-2">
+                                                <label class="form-label cy-modal-form_label">Field to Watch</label>
+                                                <t t-if="this.state.watchedFieldName">
+                                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                                        <span class="badge bg-primary" t-out="this.state.watchedFieldName"/>
+                                                        <a class="text-danger" style="cursor:pointer;"
+                                                           t-on-click="() => this.setWatchedField(false, '')">
+                                                            <i class="ri-close-line"/>
+                                                        </a>
+                                                    </div>
+                                                </t>
+                                                <div class="form-control cy_workflow_select">
+                                                    <Many2XAutocomplete
+                                                        resModel="'ir.model.fields'"
+                                                        getDomain="() => [['model_id', '=', this.state.model_id], ['store', '=', true]]"
+                                                        fieldString="'Field'"
+                                                        activeActions="{}"
+                                                        update.bind="(selection) => this.onWatchedFieldSelect(selection)"
+                                                        value="this.state.watchedFieldName"
+                                                        placeholder="'Choose a field to watch'"/>
+                                                </div>
+                                                <small class="text-muted">
+                                                    The workflow runs whenever this field changes on a record.
+                                                    Use <code>current_record</code> in action nodes to access the triggering record.
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+
+
+						</div>
+					</t>
+                    <div class="cy_workflow_section_variable" t-else="">
+						<t t-if="this.state.selectedVariable">
+							<VariableDetails t-props="this.variableDetailProps"/>
+						</t>
+                        <t t-else="">
+							<div class="cy_workflow_make_variable_container">
+								<div class="cy_workflow_make_variable_btn" t-on-click="this.makeVariable">
+									<span class="cy_workflow_icon_wrapper">
+										<i class="ri-add-line"/>
+									</span>
+                                    <span class="cy_workflow_btn-text">Make Variable</span>
+								</div>
+							</div>
+
+                            <FoldOut title="'Global Variables'">
+								<div class="cy_workflow_variables_list">
+									<t t-foreach="this.globalVariablesContext" t-as="variable" t-key="variable_index">
+										<VariableItem name="variable.variable_name" type="variable.variable_type"
+                                                      selectVariable.bind="() => this.selectVariable(variable)"/>
+									</t>
+								</div>
+							</FoldOut>
+                            <t t-if="this.state.variables.length > 0">
+								<FoldOut title="'Flow Variables'">
+									<div class="cy_workflow_variables_list">
+										<t t-foreach="this.state.variables" t-as="variable" t-key="variable_index">
+											<VariableItem
+                                                    name="variable.variable_name"
+                                                    type="variable.variable_type"
+                                                    showEdit="variable.delete"
+                                                    showDelete="variable.delete"
+                                                    edit.bind="() => this.editVariable(variable)"
+                                                    delete.bind="() => this.deleteVariable(variable)"
+                                                    selectVariable.bind="() => this.selectVariable(variable)"
+                                            />
+										</t>
+									</div>
+								</FoldOut>
+							</t>
+                            <t t-if="this.accessibleVariables.length > 0">
+								<FoldOut title="this.titleAccessibleVariables">
+									<div class="cy_workflow_variables_list">
+										<t t-foreach="this.accessibleVariables" t-as="variable" t-key="variable_index">
+											<VariableItem name="variable.variable_name" type="variable.variable_type"
+                                                          selectVariable.bind="() => this.selectVariable(variable)"/>
+										</t>
+									</div>
+								</FoldOut>
+							</t>
+						</t>
+					</div>
+				</div>
+
+                <div t-ref="this.mainBtn" class="cy_workflow_flow_diagram">
+					    <!-- Main container for the flow diagram -->
+                    <div t-on-drop="this.drop" t-on-dragover="this.allowDrop">
+						<div t-ref="this.drawBoard" id="drawflow"
+                             t-attf-style="pointer-events:{{this.drawBoardState.edit? 'all' : 'none'}};"/>
+                        <div t-if="this.state.canvasBusy" class="cy_workflow_canvas_busy">
+                            <div class="cy_workflow_canvas_busy__card">
+                                <i class="ri-loader-4-line cy_workflow_canvas_busy__spinner"/>
+                                <span t-out="this.state.canvasBusyMessage"/>
+                            </div>
+                        </div>
+                        <div t-if="this.state.testRunning" class="cy_workflow_test_overlay">
+                            <div class="cy_workflow_test_overlay__card">
+                                <i class="ri-loader-4-line cy_workflow_test_overlay__spinner"/>
+                                <span>Running test...</span>
+                            </div>
+                        </div>
+                        <div t-if="!this.drawBoardState.edit &amp;&amp; (!this.state.testResult || this.state.testResultMinimized)" class="cy_workflow_canvas_locked">
+							<i class="ri-lock-fill"/>
+                            <span>Locked!</span>
+						</div>
+                        <div t-if="!this.state.testResult || this.state.testResultMinimized"
+                             t-attf-class="cy_workflow_btn_lock position-fixed {{this.drawBoardState.edit ? '' : 'cy_workflow_locked'}}"
+                             t-on-click="this.changeMode">
+							<i t-if="this.drawBoardState.edit" class="ri-lock-fill"/>
+                            <i t-else="" class="ri-lock-unlock-fill"/>
+						</div>
+                         <div t-if="!this.state.testResult || this.state.testResultMinimized"
+                              class="cy_workflow_zoom_controls cy_workflow_bar_zoom position-fixed">
+                            <button class="cy_workflow_zoom_button" title="Zoom In" t-on-click="this.zoomIn"><i style="color:#111;" class="ri-add-line"/></button>
+                            <div class="cy_workflow_divider"/>
+                            <span class="cy_workflow_zoom_percent" t-out="this.state.zoomPercent or 100 + '%'"/>
+                            <div class="cy_workflow_divider"/>
+                            <button class="cy_workflow_zoom_button" title="Zoom Out" t-on-click="this.zoomOut"><i style="color:#111;" class="ri-subtract-line"/></button>
+                            <div class="cy_workflow_divider"/>
+                            <button class="cy_workflow_zoom_button" title="Fit to Screen" t-on-click="this.zoomReset"><i style="color:#111;" class="ri-focus-3-line"/></button>
+                        </div>
+
+                        <TestResultPanel
+                            visible="this.state.testResult ? true : false"
+                            minimized="this.state.testResultMinimized"
+                            summary="this.state.testResult ? this.state.testResult.summary : {}"
+                            results="this.state.testResult ? this.state.testResult.results : []"
+                            onToggleMinimize.bind="this.toggleTestResultPanel"
+                        />
+					</div>
+				</div>
+			</div>
+		</div>
+	</t>
+</templates>

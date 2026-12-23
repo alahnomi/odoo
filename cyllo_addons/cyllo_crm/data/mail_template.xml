@@ -8,6 +8,7 @@
             <field name="subject">{{ object.frequency.title()}} Subscription Report : {{ object.name.title()}}</field>
             <field name="email_from">{{ object.company_id.email}}</field>
             <field name="email_to">{{ object.user_id.partner_id.email }}</field>
+            <field name="use_default_to" eval="False"/>
             <field name="body_html" type="html">
                 <div>
                     <p>Hi <t t-out="object.user_id.name"/>,</p>

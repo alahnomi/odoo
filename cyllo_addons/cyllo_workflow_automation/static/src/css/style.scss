@@ -1,0 +1,1175 @@
+:root {
+    --dfBackgroundColor: rgba(255, 255, 255, 0);
+    --dfBackgroundSize: 30px 30px;
+    --dfBackgroundImage: linear-gradient(rgba(169, 169, 169, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(169, 169, 169, 0.4) 1px, transparent 1px);
+}
+
+.cy_workflow_them_edit_link {
+    position: absolute;
+    top: 10px;
+    right: 100px;
+    color: black;
+    font-size: 40px;
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.cy_workflow_github_link {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: black;
+}
+
+.wrapper {
+    width: 100%;
+    height: calc(100vh - 67px);
+    display: flex;
+}
+
+.gap-2 {
+    gap: 5px;
+}
+
+.cy_workflow_toast_message {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #9EA700;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 1050;
+}
+
+.cy_workflow_variable_pill {
+    border-radius: 0px !important;
+    padding: 0 !important;
+    border: 1px solid #dedede;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.divider {
+    width: 1px;
+    height: 24px;
+    background-color: #dee2e6;
+    margin: 0 12px;
+}
+
+.cy_workflow_copy_btn {
+    background-color: #e9ecef;
+    color: #343a40;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: #ced4da;
+        cursor: pointer;
+    }
+}
+
+.cy_workflow_drag_drawflow {
+    line-height: 50px;
+    border-bottom: 1px solid var(--border-color);
+    padding-left: 20px;
+    cursor: move;
+    user-select: none;
+}
+
+.btn-export {
+    float: right;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: white;
+    font-weight: bold;
+    border: 1px solid #0e5ba3;
+    background: #4ea9ff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.cy_workflow_btn_clear {
+    float: right;
+    position: absolute;
+    top: 10px;
+    right: 85px;
+    color: white;
+    font-weight: bold;
+    border: 1px solid #96015b;
+    background: #e3195a;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.cy_workflow_swal_wide {
+    width: 80% !important;
+}
+
+.cy_workflow_bar_zoom {
+    float: right;
+    position: absolute;
+    bottom: 67px;
+    right: 40px;
+    display: flex;
+    font-size: 24px;
+    color: white;
+    background: #555555;
+    border-radius: 4px;
+    border-right: 1px solid var(--border-color);
+    z-index: 5;
+}
+
+#drawflow {
+    position: relative;
+    height: 100%;
+    overflow-y: auto;
+    background-color: var(--dfBackgroundColor);
+    background-size: var(--dfBackgroundSize);
+    background: #f3f2f2;
+}
+
+@media only screen and (max-width: 768px) {
+    .col {
+        width: 50px;
+
+        .cy_workflow_drag_drawflow {
+            span {
+                display: none;
+            }
+        }
+    }
+
+    #drawflow {
+        width: calc(100% - 1px);
+    }
+}
+/* Editing Drawflow */
+
+.drawflow {
+    .drawflow-node {
+        &.selected {
+            background: white;
+            box-shadow: #9ea700cf 0 1px 12px 2px;
+        }
+
+        &.Condition.selected {
+            background: white;
+        }
+
+        &.selected .cy_workflow_title_box {
+            color: #22598c;
+        }
+
+        .input, .output {
+            height: 15px;
+            width: 15px;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        .input:hover, .output:hover {
+            background: #4ea9ff;
+        }
+
+        .output {
+            right: 10px;
+            background: #F44336;
+        }
+
+        .input {
+            left: -10px;
+            background: #4CAF50;
+        }
+    }
+
+    .connection {
+        .main-path {
+            stroke: #505050c7;
+            stroke-width: 3px;
+        }
+    }
+
+    > .drawflow-delete {
+        border: 2px solid #43b993;
+        background: white;
+        color: #43b993;
+        -webkit-box-shadow: 0 2px 20px 2px #43b993;
+        box-shadow: 0 2px 20px 2px #43b993;
+    }
+
+    .cy_workflow_title_box {
+        svg {
+            position: initial;
+        }
+    }
+}
+
+.drawflow-delete {
+    border: 2px solid #4ea9ff;
+    background: white;
+    color: #4ea9ff;
+    -webkit-box-shadow: 0 2px 20px 2px #4ea9ff;
+    box-shadow: 0 2px 20px 2px #4ea9ff;
+}
+
+.drawflow-node {
+    .cy_workflow_title_box {
+        height: 100%;
+        background: var(--background-box-title);
+        border-radius: 4px 4px 0px 0px;
+        padding-left: 10px;
+
+        .cy_workflow_settings_icon {
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .cy_workflow_delete_icon {
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+
+            i {
+                transition: transform 0.3s ease-in-out;
+            }
+        }
+    }
+
+    &.Condition .cy_workflow_title_box {
+        background: none;
+        border-bottom: none;
+    }
+}
+
+.cy_workflow_flow_diagram {
+    > div {
+        position: relative;
+    }
+    // the wrapper of the canvas gives it a definite height to fill
+
+    > div:has(> #drawflow) {
+        height: 100%;
+    }
+}
+
+.cy_workflow_node_container {
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.drawflow {
+    .drawflow-node {
+        &.cy_workflow_test_running {
+            filter: drop-shadow(0 0 14px rgba(34, 197, 94, 0.35));
+            border-color: rgba(34, 197, 94, 0.85);
+            box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.22), 0 8px 24px rgba(34, 197, 94, 0.18);
+        }
+
+        &.cy_workflow_test_running::after {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            padding: 3px;
+            border-radius: inherit;
+            pointer-events: none;
+            background: linear-gradient(110deg,
+                rgba(34, 197, 94, 0) 0%,
+                rgba(34, 197, 94, 0.14) 28%,
+                rgba(74, 222, 128, 0.95) 50%,
+                rgba(34, 197, 94, 0.14) 72%,
+                rgba(34, 197, 94, 0) 100%);
+            background-size: 220% 100%;
+            animation: cy-test-border-flow 1.15s linear infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+        }
+
+        &.Condition.cy_workflow_test_running {
+            animation: none;
+            filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.22));
+            border-color: transparent;
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.55), 0 8px 24px rgba(34, 197, 94, 0.14);
+        }
+
+        &.Condition.cy_workflow_test_running::after {
+            content: none;
+        }
+
+        &.cy_workflow_test_warning {
+            border: 2px solid #f59e0b;
+            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.18), 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        &.cy_workflow_test_warning .cy_workflow_node_container .cy_workflow_title_box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #854d0e;
+        }
+
+        &.cy_workflow_test_error {
+            border: 2px solid #ef4444;
+            box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.18), 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        &.cy_workflow_test_error .cy_workflow_node_container .cy_workflow_title_box {
+            background: linear-gradient(135deg, #fee2e2, #fca5a5);
+            color: #991b1b;
+        }
+
+        &.Condition.cy_workflow_test_warning,
+        &.Condition.cy_workflow_test_error,
+        &.Condition.cy_workflow_test_success {
+            border-color: transparent;
+        }
+
+        &.Condition.cy_workflow_test_warning {
+            box-shadow: 0 0 0 2px #f59e0b, 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        &.Condition.cy_workflow_test_error {
+            box-shadow: 0 0 0 2px #ef4444, 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+    }
+
+    .connection {
+        &.cy_workflow_test_flow_active .main-path {
+            stroke: rgba(74, 222, 128, 0.95);
+            stroke-width: 4px;
+            stroke-linecap: round;
+            stroke-dasharray: 8 10;
+            animation: cy-test-flow-travel 0.85s linear infinite;
+            filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.5));
+            transition: stroke 160ms ease, stroke-width 160ms ease, filter 160ms ease, opacity 160ms ease;
+        }
+    }
+
+    &.cy_workflow_test_flow_mode .connection .main-path {
+        stroke: rgba(34, 197, 94, 0.24);
+        stroke-width: 2.6px;
+        stroke-linecap: round;
+        filter: drop-shadow(0 0 3px rgba(34, 197, 94, 0.16));
+        transition: stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease, filter 180ms ease;
+    }
+
+    .connection {
+        &.cy_workflow_test_flow_complete .main-path {
+            stroke: rgba(34, 197, 94, 0.55);
+            stroke-width: 3px;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.24));
+            transition: stroke 180ms ease, stroke-width 180ms ease, filter 180ms ease;
+        }
+    }
+}
+
+.cy_workflow_test_tooltip {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    transform: translateX(-50%) translateY(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 6;
+
+    &.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .cy_workflow_tooltip_text {
+        display: inline-block;
+        min-width: 180px;
+        max-width: 260px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.92);
+        color: #fff;
+        font-size: 12px;
+        line-height: 1.4;
+        text-align: center;
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.2);
+    }
+}
+/* Canvas busy gate: unlike .cy_workflow_test_overlay this one is interactive, so it
+swallows drops and node clicks while an async canvas operation is running. */
+
+.cy_workflow_canvas_busy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 24px;
+    z-index: 9;
+    pointer-events: auto;
+    cursor: progress;
+    background: rgba(248, 250, 252, 0.35);
+}
+
+.cy_workflow_canvas_busy__card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    background: rgba(17, 24, 39, 0.9);
+    color: #fff;
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.24);
+}
+
+.cy_workflow_canvas_busy__spinner {
+    animation: cy-test-spin 0.9s linear infinite;
+}
+
+.cy_workflow_test_overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 24px;
+    z-index: 7;
+    pointer-events: none;
+}
+
+.cy_workflow_test_overlay__card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.9);
+    color: #fff;
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.24);
+}
+
+.cy_workflow_test_overlay__spinner {
+    animation: cy-test-spin 0.9s linear infinite;
+}
+
+.cy_workflow_test_trigger {
+    &.disabled {
+        pointer-events: none;
+        opacity: 0.7;
+    }
+}
+
+@keyframes cy-test-border-flow {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -20% 0;
+    }
+}
+
+@keyframes cy-test-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes cy-test-flow-travel {
+    from {
+        stroke-dashoffset: 54;
+        opacity: 0.72;
+    }
+
+    50% {
+        opacity: 1;
+        stroke: rgba(74, 222, 128, 0.98);
+        filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.55));
+    }
+
+    to {
+        stroke-dashoffset: 0;
+        opacity: 0.78;
+    }
+}
+
+.cy_workflow_gm_section_divider {
+    border-color: #e0f2f1;
+    margin: 16px 0 12px;
+}
+
+.cy_workflow_gm_section {
+    .cy_workflow_gm_section_header {
+        padding: 6px 10px;
+        background: #f0faf9;
+        border-left: 3px solid #00897b;
+        border-radius: 3px;
+    }
+
+    .cy_workflow_gm_config_panel {
+        padding: 12px 14px;
+        background: #fafafa;
+        border: 1px solid #e8f5e9;
+        border-radius: 6px;
+        margin-top: 8px;
+    }
+
+    .cy_workflow_gm_info_box {
+        padding: 8px 12px;
+        background: #e8f5e9;
+        border-radius: 4px;
+        border: 1px solid #c8e6c9;
+    }
+}
+
+.cy_workflow_gm_section_icon {
+    color: #00897b;
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.cy_workflow_gm_section_title {
+    font-size: 14px;
+}
+
+.cy_workflow_gm_help_inline {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.drawflow-node {
+    .cy_workflow_box {
+        padding: 10px 20px 20px 20px;
+        font-size: 14px;
+        color: #555555;
+
+        p {
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+    }
+
+    &.cy_workflow_welcome {
+        width: 250px;
+    }
+
+    &.cy_workflow_slack .cy_workflow_title_box {
+        border-radius: 4px;
+    }
+
+    input, select, textarea {
+        border-radius: 4px;
+        border: 1px solid var(--border-color);
+        height: 30px;
+        line-height: 30px;
+        font-size: 16px;
+        width: 158px;
+        color: #555555;
+    }
+
+    textarea {
+        height: 100px;
+    }
+
+    &.cy_workflow_personalized {
+        background: red;
+        height: 200px;
+        text-align: center;
+        color: white;
+    }
+
+    &.cy_workflow_personalized .input {
+        background: yellow;
+    }
+
+    &.cy_workflow_personalized .output {
+        background: green;
+    }
+
+    &.cy_workflow_personalized.selected {
+        background: blue;
+    }
+}
+
+.drawflow {
+    .connection {
+        .point {
+            stroke: var(--border-color);
+            stroke-width: 2;
+            fill: white;
+            transform: translate(-9999px, -9999px);
+
+            &.selected, &:hover {
+                fill: #4ea9ff;
+            }
+        }
+    }
+}
+
+.cy_workflow_accessible_variables {
+    .title {
+        span {
+            font-size: 0.9rem;
+            font-weight: bolder;
+        }
+    }
+}
+
+.cy_workflow_work_auto_form {
+    .o_input {
+        padding: 5px 4px;
+    }
+}
+
+.modal-body {
+    .cy_workflow_variable_toggle {
+        button.dropdown-toggle {
+            all: unset;
+        }
+    }
+
+    .dropdown-item {
+        &:hover {
+            background-color: #f8f9fa;
+        }
+    }
+}
+
+.cy_workflow_auto_form {
+    .cy_workflow_variable_toggle {
+        button.dropdown-toggle {
+            width: 100%;
+        }
+    }
+
+    input.o_input {
+        border-radius: unset !important;
+    }
+}
+
+.cy_workflow_auto_search {
+    .o_input {
+        padding: 5px 4px;
+    }
+}
+
+.cy_workflow_wd_50 {
+    width: 50%;
+}
+
+.cy_workflow_wd_40 {
+    width: 40%;
+}
+
+.cy_workflow_wd_60 {
+    width: 60%;
+}
+
+.cy-modal-form_label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.cy_workflow_config_modal,
+.cy_workflow_modal_body,
+.cy_workflow_auto_form {
+    label, .form-label, .cy-modal-form_label {
+        font-weight: 600;
+    }
+}
+
+.cy_workflow_flex_column {
+    flex-direction: column;
+}
+
+.cy_workflow_create_field_row {
+    > .flex-grow-1 {
+        min-width: 0;
+    }
+
+    .cy_workflow_field_type_dropdown_wrapper {
+        flex: 0 0 auto;
+    }
+}
+
+.cy_workflow_mail_toolbar_sep {
+    align-self: stretch;
+    width: 1px;
+    background-color: var(--bs-border-color, #dee2e6);
+    opacity: 0.6;
+}
+
+.cy_workflow_mail_editor {
+    &:empty:before {
+        content: attr(placeholder);
+        color: var(--bs-secondary-color, #6c757d);
+    }
+}
+//mycss
+
+@keyframes archShakeVibrate {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    10% {
+        transform: translate(-3px, -2px) rotate(-0.5deg);
+    }
+
+    20% {
+        transform: translate(3px, -4px) rotate(0.5deg);
+    }
+
+    30% {
+        transform: translate(-3px, -6px) rotate(-0.5deg);
+    }
+
+    40% {
+        transform: translate(3px, -4px) rotate(0.5deg);
+    }
+
+    50% {
+        transform: translate(-3px, -2px) rotate(-0.5deg);
+    }
+
+    60% {
+        transform: translate(3px, 0) rotate(0.5deg);
+    }
+
+    70% {
+        transform: translate(-3px, 0) rotate(-0.5deg);
+    }
+
+    80% {
+        transform: translate(3px, -1px) rotate(0.5deg);
+    }
+
+    90% {
+        transform: translate(-3px, 0) rotate(-0.5deg);
+    }
+}
+
+.cy_workflow_validation_tooltip {
+    position: absolute;
+    top: -53px;
+    left: 20px;
+    background-color: #ff4d4d;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.drawflow-node {
+    &.Condition .cy_workflow_validation_tooltip {
+        top: -90px;
+        left: 10px;
+    }
+
+    &.Condition .cy_workflow_flow_err {
+        all: unset !important;
+    }
+}
+
+.cy_workflow_flow_err {
+    border: 1.8px dashed #ff4d4d !important;
+}
+
+.drawflow {
+    .drawflow-node {
+        border: 1px solid #fff;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+        &.cy_workflow_test_success {
+            border: 2px solid #22c55e;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        &.Condition.cy_workflow_test_success {
+            border-color: transparent;
+            box-shadow: 0 0 0 2px #22c55e, 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+    }
+}
+
+.cy_workflow_validation_tooltip {
+    &::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 20px;
+        border-width: 8px;
+        border-style: solid;
+        border-color: #ff4d4d transparent transparent transparent;
+    }
+
+    .cy_workflow_tooltip_text {
+        display: block;
+        white-space: nowrap;
+    }
+    /* Animation for smooth appearance, arch shaking, and vibration */
+
+    &.show {
+        opacity: 1;
+        transform: translateY(0);
+        animation: archShakeVibrate 0.8s cubic-bezier(.36, .07, .19, .97) both;
+    }
+}
+
+.cy_workflow_work_auto_buttons {
+    margin-right: 250px;
+}
+
+.cy_workflow_save_btn {
+    display: flex;
+    background: #9ea70069;
+    color: #dadada;
+    align-items: center;
+    /* justify-content: center; */
+    padding: 0.3125rem 0.625rem;
+    border-radius: 5px;
+
+    &:hover {
+        cursor: pointer;
+        color: #FFFFFF;
+        background: #8e9600;
+    }
+}
+
+.input-container {
+    position: relative;
+    width: 300px;
+}
+
+.cy_workflow_o_input {
+    width: 100%;
+    border: 1px solid #0000002b;
+    font-size: 16px;
+    border-radius: 4px;
+    background-color: #fefdfa;
+    transition: all 0.3s ease;
+    height: 33px;
+    color: #3e3e3e;
+    padding: 0 0 0 10px;
+
+    &:focus {
+        border: 1px solid #9ea700bd;
+        box-shadow: 0 0 2px 0 #9EA700;
+        outline: none;
+        padding: 0 0 0 10px;
+    }
+
+    &::placeholder {
+        color: transparent;
+    }
+}
+
+.input-container {
+    label {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+        background-color: #ffffff;
+        padding: 0 5px;
+        font-size: 13px;
+        color: #757575;
+        transition: all 0.3s ease;
+        pointer-events: none;
+        font-weight: 600;
+    }
+}
+
+.cy_workflow_o_input {
+    &:focus + label, &:not(:placeholder-shown) + label {
+        top: 0;
+        font-size: 12px;
+        color: #9ea700;
+    }
+}
+
+.cy_workflow_flow_err {
+    .cy_workflow_o_input {
+        border-color: #ff3860;
+    }
+
+    label {
+        color: #ff3860;
+    }
+}
+
+.cy_workflow_auto_name_text {
+    height: 39px;
+}
+
+.cy_workflow_warning {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    color: #856404;
+    padding: 15px 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    position: relative;
+    transition: all 0.3s ease;
+
+    &::before {
+        content: "\26A0";
+        font-size: 24px;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+}
+
+.cy_workflow_node_container {
+    .success {
+        display: none;
+        top: -46px;
+        left: 63px;
+        font-size: 11px;
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .failed {
+        display: none;
+        top: 40px;
+        left: 114px;
+        font-size: 10px;
+        color: #FF8982;
+        font-weight: bold;
+    }
+
+    .default {
+        display: none;
+        left: 74px;
+        top: 83px;
+        font-size: 10px;
+        color: #b47706;
+        font-weight: bold;
+    }
+}
+
+.cy_workflow_modal_body {
+    .cy_workflow_variable_toggle {
+        button {
+            width: 100% !important;
+        }
+    }
+
+    .cy_workflow_follower_select {
+        select {
+            padding-top: 5px;
+            padding-bottom: 10px;
+        }
+    }
+}
+//controls
+
+.cy_workflow_zoom_controls {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.cy_workflow_zoom_button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    border: none;
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &:hover {
+        background-color: #f0f0f0;
+    }
+
+    &:active {
+        background-color: #e0e0e0;
+    }
+}
+
+.cy_workflow_divider {
+    height: 1px;
+    background-color: #e0e0e0;
+}
+
+.cy_workflow_zoom_percent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 32px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #444;
+    user-select: none;
+    letter-spacing: 0.02em;
+}
+
+.cy_workflow_btn_lock {
+    position: absolute;
+    bottom: 20px;
+    right: 40px;
+    background-color: white;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 909;
+
+    &.cy_workflow_locked {
+        background-color: #f8d9d9;
+    }
+
+    &:hover {
+        cursor: pointer;
+        background-color: #f0f0f0;
+    }
+
+    i {
+        font-size: 24px;
+        color: #333;
+    }
+}
+
+.cy_workflow_canvas_locked {
+    display: flex;
+    gap: 3px;
+    position: absolute;
+    top: 85px;
+    right: 20px;
+    padding: 5px 10px;
+    background-color: white;
+    border-radius: 8px;
+
+    span {
+        font-weight: bold;
+        user-select: none;
+    }
+}
+//make variable
+
+.cy_workflow_make_variable_container {
+    padding: 16px;
+    text-align: center;
+}
+
+.cy_workflow_make_variable_btn {
+    background-color: #9ea700;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 12px 12px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
+
+    &:hover {
+        background-color: #b0b904;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 8px rgba(52, 152, 219, 0.3);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(52, 152, 219, 0.2);
+    }
+
+    .cy_workflow_icon_wrapper {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        margin-right: 8px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    }
+
+    .ri-add-line {
+        font-size: 18px;
+        transition: all 0.3s ease;
+    }
+
+    .cy_workflow_btn-text {
+        position: relative;
+        z-index: 1;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: all 0.5s ease;
+    }
+
+    &:hover {
+        .cy_workflow_icon_wrapper {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        &::before {
+            width: 300px;
+            height: 300px;
+        }
+    }
+}
+//variable usage
+
+.cy_workflow_find_usage {
+    border: solid 2px #f59509 !important;
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="FieldSelector">
+        <div class="cy_workflow_field_selector d-flex align-items-end gap-2">
+            <t t-component="this.component" t-props="this.extractProps"/>
+            <FieldTypeDropdown
+                    currentLabel="this.getDropdownLabel(this.state.fieldType)"
+                    onSelected="(type) => this.selectFieldType(type)"
+                    options="this.defaultOptions"
+            />
+        </div>
+    </t>
+</templates>

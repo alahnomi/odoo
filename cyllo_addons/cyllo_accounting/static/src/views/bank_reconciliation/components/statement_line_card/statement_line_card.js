@@ -9,16 +9,7 @@ import { EditLineDialog } from "../edit_line_dialog/edit_line_dialog";
 import { EditTransactionDialog } from "../edit_transaction_dialog/edit_transaction_dialog";
 import { computeHasOpenBalance, unwrapRelationLabel } from "../../reconcile_state_utils";
 
-/**
- * One statement line, rendered as a single card that expands in place -
- * Odoo 19 Enterprise's bank-reconciliation layout, built from scratch for
- * cyllo_accounting: no left-list/right-detail split, no notebook tabs, no separate
- * "Validate" step. Unreconciled lines stay unfolded, showing whatever is
- * already matched on them (read straight from reconcile_data_json, which
- * account.bank.statement.line keeps in sync with the real journal entry on
- * every action) plus the action button row; reconciled lines collapse to a
- * one-line summary.
- */
+
 export class StatementLineCard extends Component {
     static template = "cyllo_accounting.StatementLineCard";
     static components = { ActionButtonRow, Chatter };

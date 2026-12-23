@@ -1,0 +1,49 @@
+// =========================================================================
+// Mirrors js/sheet_filter/sheetDomainSelector.xml, sheetFilterDomain.xml
+// and tree_editor.xml.
+// =========================================================================
+
+.cy_analytics_sheet_condition_container {
+    .w-100.p-2.border.rounded-3.bg-white {
+        transition: box-shadow 0.2s ease;
+    }
+
+    .w-100.p-2.border.rounded-3.bg-white:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+}
+
+.cy_analytics_sheet_remove_group_domain {
+    color: red;
+    font-weight: 500;
+}
+
+.cy_analytics_sheet_condition_container_dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cy_analytics_sheet_domains_selected_filter .o_domain_selector {
+    padding-bottom: 16px;
+}
+
+.cy_analytics_sheet_condition_container {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.cy_analytics_sheet_domain_row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cy_analytics_sheet_domain_warning_message {
+    color: #fab233;
+}
+
+.cy_analytics_sheet_font_highlight_model {
+    font-weight: 500;
+}

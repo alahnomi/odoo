@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_workflow_automation.WorkflowCardRenderer">
+        <div tabindex="-1"
+             t-attf-class="{{ this.props.list.isGrouped ? 'o_kanban_grouped align-content-stretch' : 'cy_workflow_o_autocard_renderer o_renderer row px-3 cy-template_container' }}">
+            <div class="d-flex">
+                <t t-foreach="this.getWorkRecords()" t-as="record" t-key="record_index">
+                    <t t-if="record.group">
+                        <t t-set="group" t-value="record.group"/>
+                        <t t-set="isGroupProcessing" t-value="'false'"/>
+                        <div class="o_kanban_group"
+                             t-attf-class="{{ '' }}"
+                             t-att-data-id="group.id"
+                             style="width: min-content;">
+                            <div class="d-flex align-items-center justify-content-center pt-1 fs-4 lh-1 text-nowrap opacity-50 opacity-100-hover flex-grow-1"
+                                 t-attf-class="{{!this.groupRecords(record.group).length?'cy_workflow_auto_card_column_title':''}}">
+                                <t t-out="this.groupName"/>
+                                <span class="badge text-bg-500 rounded-pill lh-1 ms-2" t-out="group.count"/>
+                            </div>
+                            <t t-set="records" t-value="this.groupRecords(record.group)"/>
+                            <t t-foreach="this.groupRecords(record.group)" t-as="groupRecord" t-key="groupRecord.id">
+                                <div class="cy_workflow_auto_group_card mt-3"><WorkflowCard value="groupRecord" model="this.props.resModel" onDelete.bind="this.onDelete"/></div>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+            </div>
+            <div class="cy_workflow_auto_card_container flex-wrap gap-3">
+                <t t-foreach="this.getWorkRecords()" t-as="record" t-key="record_index">
+                    <t t-if="!record.group">
+                        <WorkflowCard value="record" model="this.props.resModel" onDelete.bind="this.onDelete"/>
+                    </t>
+                </t>
+            </div>
+            <div class="cy_workflow_empty_record o_view_nocontent" t-if="!this.getWorkRecords().length">
+                <div class="o_nocontent_help">
+                    <p class="o_view_nocontent_smiling_face">
+                        Record is empty
+                    </p>
+                    <p>
+                        Click on <a data-hotkey="c" t-on-click="e => this.onClickCreate(e)" data-bounce-button=""
+                       class="cy_workflow_create_record">Create New Rule</a> To create Record ...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

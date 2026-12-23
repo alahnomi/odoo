@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="DemandPredictionDashboard" owl="1">
+        <t t-if="this.demandState.showTable">
+            <div class="cy_demand_prediction_pdf cy_sale_forcast_background cy_sale_forcast_container cy_demand_container h-100"
+                 t-ref="this.root">
+
+                <!-- ══════════════════════════════════════════════════════ -->
+                <!-- PAGE HEADER                                           -->
+                <!-- ══════════════════════════════════════════════════════ -->
+                <div class="cy_demand_header">
+                    <div class="cy_demand_headline">
+                        <div class="d-flex align-items-center gap-2">
+                            <h1 class="cy_demand_title">Demand Prediction Dashboard</h1>
+                            <a href="/cyllo_sale_analytics/static/docs/Demand_Forecasting_User_Manual.pdf"
+                               target="_blank"
+                               class="cy_demand_doc"
+                               title="Documentation">
+                                <i class="ri-question-line"/>
+                            </a>
+                        </div>
+                        <div class="cy_demand_subrow">
+                            <span class="cy_demand_subtitle" t-out="this.demandSummary"/>
+                            <t t-if="this.demandState.formattedDate.startDate and this.demandState.formattedDate.endDate">
+                                <span class="cy_demand_datepill"
+                                      t-att-title="'Actual sales from ' + this.demandState.formattedDate.startDate + ' to ' + this.demandState.formattedDate.endDate">
+                                    <i class="ri-calendar-line"/>
+                                    <t t-out="this.shortDate(this.demandState.formattedDate.startDate)"/> –
+                                    <t t-out="this.shortDate(this.demandState.formattedDate.endDate)"/>
+                                </span>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="cy_demand_actions">
+                        <FilterDropdown mainClass="'cy_sale_forcast_dropdown_filters cy_demand_filter'"
+                                        class="'btn btn-primary'"
+                                        onClick.bind="this.datePeriod"
+                                        display_name="this.demandState.labels.filters || 'Filters'"
+                                        name="this.demandState.labels.filters || 'Demand filters'">
+                            <t t-set-slot="contents">
+                                <div class="col-12">
+                                    <label for="act-start-date"
+                                           class="cy_sale_forcast_marketing_auto_dialog_txt">Start Date:</label>
+                                    <div>
+                                        <input type="date"
+                                               id="act-start-date"
+                                               t-att-max="this.dateToday"
+                                               class="start_date w-100 form-control"
+                                               name="start-date"
+                                               t-model.proxy="this.demandState.actStartDate"/>
+                                    </div>
+                                </div>
+                                <div class="col-12 my-3">
+                                    <label for="end-date"
+                                           class="cy_sale_forcast_marketing_auto_dialog_txt">End Date:</label>
+                                    <div>
+                                        <input type="date"
+                                               id="act-end-date"
+                                               t-att-max="this.dateToday"
+                                               class="end_date w-100 form-control"
+                                               name="end-date"
+                                               t-model.proxy="this.demandState.actEndDate"/>
+                                    </div>
+                                </div>
+                                <div class="col-12 my-3">
+                                    <label for="period-dmd">Future Periods:</label>
+                                    <input class="form-control cy_sale_forcast_button_stroke"
+                                           type="number"
+                                           min="0"
+                                           max="500"
+                                           id="period-dmd"
+                                           value="30"
+                                           placeholder="Future Period"
+                                           t-model.proxy="this.demandState.periodDemand"
+                                           title="Period for Forecasting"/>
+                                </div>
+                                <div class="col-12 my-3">
+                                    <label for="frequency">Frequency:</label>
+                                    <select id="frequency"
+                                            class="form-select cy_sale_forcast_button_stroke"
+                                            t-model.proxy="this.demandState.frequencyDemand"
+                                            title="Frequency for Forecasting">
+                                        <option value="D">Day</option>
+                                        <option value="M">Month</option>
+                                        <option value="Y">Year</option>
+                                    </select>
+                                </div>
+                            </t>
+                        </FilterDropdown>
+
+                        <div class="position-relative">
+                            <!-- Odoo 17+ Dropdown API: default slot = toggler, items in the "content" slot -->
+                            <div class="btn-group cy_sale_forcast_dropdown_fit_content cy_demand_export">
+                                <Dropdown>
+                                    <button type="button" class="btn btn-primary dropdown-toggle">
+                                        <span class="ri-upload-line"/>
+                                        Export
+                                    </button>
+                                    <t t-set-slot="content">
+                                        <DropdownItem onSelected.bind="this.exportDemandPDF">
+                                            <span class="ri-file-pdf-line"/>
+                                            <span class="ms-2">PDF</span>
+                                        </DropdownItem>
+                                        <DropdownItem onSelected.bind="this.exportDemandPNG">
+                                            <span class="ri-file-image-line"/>
+                                            <span class="ms-2">PNG</span>
+                                        </DropdownItem>
+                                        <DropdownItem onSelected.bind="this.exportDemandXLSX">
+                                            <span class="ri-file-excel-line"/>
+                                            <span class="ms-2">XLSX</span>
+                                        </DropdownItem>
+                                    </t>
+                                </Dropdown>
+                            </div>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary d-flex align-items-center gap-1"
+                                t-on-click="this.demandForecastAction">
+                            <span class="ri-refresh-line"/>
+                            Re-run forecast
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════ -->
+                <!-- BODY: product rail + main column                       -->
+                <!-- ══════════════════════════════════════════════════════ -->
+                <div class="cy_demand_body">
+
+                    <!-- ── product rail ─────────────────────────────────── -->
+                    <aside class="cy_demand_rail">
+                        <div class="cy_demand_search">
+                            <i class="ri-search-line"/>
+                            <input type="search"
+                                   class="cy_demand_search_input"
+                                   placeholder="Search products"
+                                   t-model.proxy="this.state.search"
+                                   aria-label="Search products"/>
+                        </div>
+                        <ul class="cy_demand_prodlist" t-if="this.state.prodList.length">
+                            <t t-foreach="this.state.prodList" t-as="prod" t-key="prod_index">
+                                <t t-set="prod" t-value="Object.values(prod)[0]"/>
+                                <li class="cy_demand_prod"
+                                    t-att-class="{'cy_demand_prod--active': prod[0] == this.demandState.defaultProduct[0]}"
+                                    t-on-click="() => this.onClickProduct(prod)">
+                                    <span class="cy_demand_prod_avatar"
+                                          t-att-style="'background-color: ' + this.avatarColor(prod_index)">
+                                        <t t-out="this.prodInitials(prod[1])"/>
+                                        <!-- Product photo; the initials above stay visible
+                                             for products without one. -->
+                                        <img t-if="this.prodImage(prod[0])"
+                                             class="cy_demand_prod_avatar_img"
+                                             t-att-src="'/web/image/product.product/' + prod[0] + '/image_128'"
+                                             t-att-alt="this.prodName(prod[1])"
+                                             loading="lazy"
+                                             t-on-error="(ev) => ev.target.classList.add('cy_demand_is_broken')"/>
+                                    </span>
+                                    <span class="cy_demand_prod_text">
+                                        <span class="cy_demand_prod_name" t-out="this.prodName(prod[1])"/>
+                                        <span class="cy_demand_prod_code"
+                                              t-if="this.prodCode(prod[1])"
+                                              t-out="this.prodCode(prod[1])"/>
+                                    </span>
+                                    <span t-if="this.prodDelta(prod[0]) !== null"
+                                          t-attf-class="cy_demand_prod_delta {{ this.prodDeltaClass(prod[0]) }}"
+                                          t-out="this.prodDeltaLabel(prod[0])"/>
+                                </li>
+                            </t>
+                        </ul>
+                        <div t-if="this.demandState.status === 'none' and !this.state.prodList.length"
+                             class="cy_demand_skeleton">
+                            <div t-foreach="[0, 1, 2, 3, 4, 5]" t-as="row" t-key="row"
+                                 class="cy_demand_skeleton_row">
+                                <span class="cy_demand_skeleton_avatar"/>
+                                <span class="cy_demand_skeleton_lines">
+                                    <span class="cy_demand_skeleton_line"/>
+                                    <span class="cy_demand_skeleton_line cy_demand_short"/>
+                                </span>
+                            </div>
+                        </div>
+                        <div t-elif="!this.state.prodList.length" class="cy_demand_rail_empty">
+                            No products found
+                        </div>
+                    </aside>
+
+                    <!-- ── main column ──────────────────────────────────── -->
+                    <section class="cy_demand_main">
+
+                        <!-- loading -->
+                        <div t-if="this.demandState.status === 'none'" class="cy_demand_loading">
+                            <div class="cy_sale_forcast_grid_loading_spinner">
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                            </div>
+                            <span class="cy_sale_forcast_sheet_loading_label">Loading your data…</span>
+                        </div>
+
+                        <!-- not enough data for this product -->
+                        <t t-elif="!this.demandState.noData">
+                            <div class="cy_demand_empty cy_sale_forcast_no_data">
+                                <i class="ri-bar-chart-box-line cy_demand_empty_icon"/>
+                                <h3 class="cy_demand_empty_title"
+                                    t-out="'Not enough data for ' + this.selectedProductName + '.'"/>
+                                <p class="cy_demand_empty_text">
+                                    Sales data is insufficient for this frequency.
+                                    Increase the sales data by adjusting the start and end dates.
+                                </p>
+                            </div>
+                        </t>
+
+                        <!-- dashboard -->
+                        <t t-else="">
+                            <!-- product header card -->
+                            <div class="cy_demand_card cy_demand_prodcard">
+                                <div class="cy_demand_prodhead">
+                                    <span class="cy_demand_prodhead_avatar"
+                                          t-att-style="'background-color: ' + this.avatarColor(this.selectedProductIndex)">
+                                        <t t-out="this.prodInitials(this.demandState.defaultProduct[1])"/>
+                                        <img t-if="this.prodImage(this.demandState.defaultProduct[0])"
+                                             class="cy_demand_prod_avatar_img"
+                                             t-att-src="'/web/image/product.product/' + this.demandState.defaultProduct[0] + '/image_128'"
+                                             t-att-alt="this.prodName(this.demandState.defaultProduct[1])"
+                                             t-on-error="(ev) => ev.target.classList.add('cy_demand_is_broken')"/>
+                                    </span>
+                                    <div class="cy_demand_prodhead_text">
+                                        <span class="cy_demand_eyebrow">Product</span>
+                                        <span class="cy_demand_prodtitle"
+                                              t-out="this.demandState.defaultProduct[1]"/>
+                                    </div>
+                                </div>
+                                <div class="cy_demand_avgprice">
+                                    <span class="cy_demand_avgprice_label">Avg. price</span>
+                                    <span class="cy_demand_avgprice_value" t-out="this.formatMoney(this.avgPrice)"/>
+                                </div>
+                            </div>
+
+                            <!-- KPI cards -->
+                            <div class="cy_demand_kpis">
+                                <div class="cy_demand_kpi">
+                                    <span class="cy_demand_kpi_label">Forecast units</span>
+                                    <span class="cy_demand_kpi_value" t-out="this.formatNumber(this.forecastTotals.qty)"/>
+                                    <span t-if="this.unitsDeltaPct !== null"
+                                          t-attf-class="cy_demand_kpi_sub {{ this.unitsDeltaPct >= 0 ? 'cy_demand_is_up' : 'cy_demand_is_down' }}">
+                                        <i t-attf-class="ri-arrow-{{ this.unitsDeltaPct >= 0 ? 'up' : 'down' }}-sf"/>
+                                        <t t-out="Math.abs(this.unitsDeltaPct)"/>% vs last
+                                        <t t-out="this.comparedPeriods"/> periods
+                                    </span>
+                                </div>
+                                <div class="cy_demand_kpi">
+                                    <span class="cy_demand_kpi_label">Forecast revenue</span>
+                                    <span class="cy_demand_kpi_value" t-out="this.formatMoney(this.forecastTotals.revenue)"/>
+                                    <span t-if="this.comparedRevenue"
+                                          t-attf-class="cy_demand_kpi_sub {{ this.revenueDelta >= 0 ? 'cy_demand_is_up' : 'cy_demand_is_down' }}">
+                                        <i t-attf-class="ri-arrow-{{ this.revenueDelta >= 0 ? 'up' : 'down' }}-sf"/>
+                                        <t t-out="this.formatMoney(Math.abs(this.revenueDelta))"/> vs actual
+                                    </span>
+                                </div>
+                                <div class="cy_demand_kpi">
+                                    <span class="cy_demand_kpi_label">Peak demand</span>
+                                    <span class="cy_demand_kpi_value">
+                                        <t t-out="this.formatNumber(this.forecastTotals.peak ? this.forecastTotals.peak.qty : 0)"/>
+                                        <span class="cy_demand_kpi_unit">units</span>
+                                    </span>
+                                    <span class="cy_demand_kpi_sub cy_demand_is_alert" t-if="this.forecastTotals.peak">
+                                        <t t-out="this.shortDate(this.forecastTotals.peak.date)"/> · plan stock ahead
+                                    </span>
+                                </div>
+                                <div class="cy_demand_kpi">
+                                    <span class="cy_demand_kpi_label">Forecast accuracy</span>
+                                    <span class="cy_demand_kpi_value">
+                                        <t t-out="this.accuracy"/><span class="cy_demand_kpi_unit">%</span>
+                                    </span>
+                                    <span class="cy_demand_kpi_sub cy_demand_is_muted">
+                                        MAPE <t t-out="this.mape"/>% · last
+                                        <t t-out="this.accuracyMetrics.periods"/> periods
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- chart card -->
+                            <div class="cy_demand_card cy_demand_chartcard">
+                                <div class="cy_demand_cardhead">
+                                    <h3 class="cy_demand_cardtitle">Quantity sold — actual vs forecast</h3>
+                                    <div class="cy_demand_charttools">
+                                        <span class="cy_demand_legend">
+                                            <span class="cy_demand_legend_item">
+                                                <i class="cy_demand_swatch cy_demand_is_actual"/>Actual
+                                            </span>
+                                            <span class="cy_demand_legend_item">
+                                                <i class="cy_demand_swatch cy_demand_is_forecast"/>Forecast
+                                            </span>
+                                        </span>
+                                        <span class="cy_demand_segmented">
+                                            <button type="button"
+                                                    t-attf-class="cy_demand_segbtn {{ this.state.typeChart === 'bar' ? 'cy_demand_is_on' : '' }}"
+                                                    t-on-click="() => this.onClickChartType('bar')">Bars</button>
+                                            <button type="button"
+                                                    t-attf-class="cy_demand_segbtn {{ this.state.typeChart === 'line' ? 'cy_demand_is_on' : '' }}"
+                                                    t-on-click="() => this.onClickChartType('line')">Line</button>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="cy_demand_chartwrap cy_sale_forcast_chart_col" t-ref="this.chartContainer">
+                                    <div id="demand_prediction_chart" class="cy_demand_prediction_chart"/>
+                                </div>
+                            </div>
+
+                            <!-- period table card -->
+                            <div class="cy_demand_card cy_demand_tablecard">
+                                <div class="cy_demand_table_scroll" t-ref="this.tableScroll">
+                                    <table class="cy_demand_table">
+                                        <thead>
+                                            <tr>
+                                                <th class="cy_demand_table_label">Period</th>
+                                                <t t-foreach="this.analyticsTable.analysisTableActual"
+                                                   t-as="data" t-key="'a_' + data_index">
+                                                    <th t-out="this.shortDate(data.date)"/>
+                                                </t>
+                                                <t t-foreach="this.analyticsTable.analysisTableForecast"
+                                                   t-as="data" t-key="'f_' + data_index">
+                                                    <th class="cy_demand_is_forecast" t-out="this.shortDate(data.date)"/>
+                                                </t>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <th class="cy_demand_table_label">Quantity sold</th>
+                                                <t t-foreach="this.analyticsTable.analysisTableActual"
+                                                   t-as="data" t-key="'qa_' + data_index">
+                                                    <td t-out="this.formatNumber(data.qty)"/>
+                                                </t>
+                                                <t t-foreach="this.analyticsTable.analysisTableForecast"
+                                                   t-as="data" t-key="'qf_' + data_index">
+                                                    <td class="cy_demand_is_forecast cy_demand_is_strong" t-out="this.formatNumber(data.qty)"/>
+                                                </t>
+                                            </tr>
+                                            <tr>
+                                                <th class="cy_demand_table_label">Avg. sales price</th>
+                                                <t t-foreach="this.analyticsTable.analysisTableActual"
+                                                   t-as="data" t-key="'pa_' + data_index">
+                                                    <td t-out="this.formatNumber(data.avg_price)"/>
+                                                </t>
+                                                <t t-foreach="this.analyticsTable.analysisTableForecast"
+                                                   t-as="data" t-key="'pf_' + data_index">
+                                                    <td class="cy_demand_is_forecast" t-out="this.formatNumber(data.avg_price)"/>
+                                                </t>
+                                            </tr>
+                                            <tr>
+                                                <th class="cy_demand_table_label">Revenue</th>
+                                                <t t-foreach="this.analyticsTable.analysisTableActual"
+                                                   t-as="data" t-key="'ra_' + data_index">
+                                                    <td t-out="this.formatNumber(data.sub_total)"/>
+                                                </t>
+                                                <t t-foreach="this.analyticsTable.analysisTableForecast"
+                                                   t-as="data" t-key="'rf_' + data_index">
+                                                    <td class="cy_demand_is_forecast" t-out="this.formatNumber(data.subtotal)"/>
+                                                </t>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </t>
+                    </section>
+                </div>
+            </div>
+        </t>
+        <t t-else="">
+            <div class="cy_sale_forcast_background cy_sale_forcast_container cy_demand_container h-100 cy_demand_container--empty">
+                <div class="cy_demand_header">
+                    <div class="cy_demand_headline">
+                        <div class="d-flex align-items-center gap-2">
+                            <h1 class="cy_demand_title">Demand Prediction Dashboard</h1>
+                            <a href="/cyllo_sale_analytics/static/docs/Demand_Forecasting_User_Manual.pdf"
+                               target="_blank"
+                               class="cy_demand_doc"
+                               title="Documentation">
+                                <i class="ri-question-line"/>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="cy_demand_card cy_demand_empty cy_sale_forcast_no_data">
+                    <i class="ri-folder-forbid-line cy_demand_empty_icon"/>
+                    <h3 class="cy_demand_empty_title">No data has been recorded.</h3>
+                    <p class="cy_demand_empty_text">
+                        There should be sale orders for demand prediction. The dataset is
+                        too small to perform a meaningful prediction — the model may have
+                        limited accuracy due to the small dataset size.
+                    </p>
+                </div>
+            </div>
+        </t>
+    </t>
+</templates>

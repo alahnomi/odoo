@@ -1,0 +1,139 @@
+// Floor screen: top bar (new order, floors, edit button) and the edit mode switch.
+
+.floor-screen {
+    background-color: $cy-fp-surface-muted;
+    color: $cy-fp-text;
+
+    .o_fp_toolbar {
+        transform: translateY(0);
+        opacity: 1;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+
+        .new-order {
+            border-radius: $cy-fp-radius;
+            font-weight: 600;
+            box-shadow: $cy-fp-shadow-soft;
+        }
+
+        .floor-selector {
+            .button-floor {
+                border-radius: $cy-fp-radius-pill;
+                border-color: $cy-fp-border;
+                background-color: $cy-fp-surface;
+                color: $cy-fp-text !important;
+                font-weight: 500;
+                transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+
+                &:hover {
+                    background-color: $cy-fp-primary-soft;
+                    border-color: $cy-fp-primary;
+                }
+
+                &.active {
+                    background-color: $cy-fp-primary;
+                    border-color: $cy-fp-primary;
+                    color: $cy-fp-surface !important;
+                    box-shadow: $cy-fp-shadow-soft;
+                }
+            }
+        }
+
+        .right-buttons {
+            .occupied-tables-btn,
+            .edit-plan,
+            .button-table-selector {
+                border-radius: $cy-fp-radius;
+                background-color: $cy-fp-surface;
+                border: 1px solid $cy-fp-border;
+                color: $cy-fp-text;
+
+                &:hover {
+                    border-color: $cy-fp-primary;
+                    color: $cy-fp-primary-dark;
+                }
+            }
+        }
+    }
+
+    // Edit toolbar (floor selector, add table / decor) slides in over the top bar.
+    .o_fp_edit_toolbar {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        background-color: $cy-fp-surface;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+
+        .toolbar-floor-selector {
+            border-radius: $cy-fp-radius;
+            border-color: $cy-fp-border;
+            background-color: $cy-fp-surface-muted;
+        }
+
+        .btn-outline-secondary {
+            border-radius: $cy-fp-radius;
+            border-color: $cy-fp-border;
+            color: $cy-fp-text;
+
+            &:hover {
+                background-color: $cy-fp-primary-soft;
+                border-color: $cy-fp-primary;
+            }
+        }
+    }
+}
+
+// Editor bar (undo / redo / discard / save): shown over the POS top bar.
+body {
+    .o_fp_edit_navbar {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+
+        .btn-primary {
+            border-radius: $cy-fp-radius;
+            background-color: $cy-fp-primary;
+            border-color: $cy-fp-primary;
+
+            &:hover {
+                background-color: $cy-fp-primary-dark;
+                border-color: $cy-fp-primary-dark;
+            }
+        }
+
+        .btn-outline-secondary {
+            border-radius: $cy-fp-radius;
+            border-color: $cy-fp-border;
+        }
+    }
+}
+
+// Edit mode: the normal bar fades out, the editor bars fade in.
+.o_fp_edit_mode {
+    .pos-topheader > *:not(.o_fp_edit_navbar),
+    .floor-screen .o_fp_toolbar {
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+
+        * {
+            overflow: hidden !important;
+        }
+    }
+
+    .o_fp_edit_navbar,
+    .floor-screen .o_fp_edit_toolbar {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}

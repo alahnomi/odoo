@@ -1,0 +1,6 @@
+// =========================================================================
+// SCSS tokens shared by the analytics stylesheets. Loaded first: every scss file
+// of a bundle is compiled together, so these are visible to all the files below.
+// =========================================================================
+
+$theme-color0: var(--dashboard-primary-color);

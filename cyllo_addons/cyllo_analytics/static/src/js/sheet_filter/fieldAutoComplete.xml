@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="FieldAutoComplete" owl="1">
+        <div class="o-autocomplete">
+            <input type="text"
+                   class="o-autocomplete--input o_input"
+                   autocomplete="off"
+                   t-att-placeholder="this.props.placeholder"
+                   t-model.proxy="this.state.value"
+                   t-on-input="this.onInputDebounced"
+                   t-on-blur="this.onInputBlur"
+                   t-on-focus="this.onInput"
+                   t-ref="this.ref"/>
+            <ul t-if="this.state.open"
+                class="o-autocomplete--dropdown-menu ui-widget show dropdown-menu ui-autocomplete"
+                t-on-mousedown.prevent=""
+                t-ref="this.sourcesList">
+                <t t-foreach="this.state.data" t-as="option" t-key="option_index">
+                    <li class="o-autocomplete--dropdown-item ui-menu-item d-block"
+                        t-on-click="() => this.onOptionClick(option)">
+                        <a href="#" class="dropdown-item ui-menu-item-wrapper text-truncate">
+                            <t t-out="option.label"/>
+                        </a>
+                    </li>
+                </t>
+                <li t-if="this.state.hiddenCount" class="o-autocomplete--dropdown-item ui-menu-item d-block text-muted px-3 py-1 small">
+                    <t t-out="this.state.hiddenCount"/> more: keep typing to narrow the list.
+                </li>
+            </ul>
+        </div>
+        <t t-foreach="this.state.domain" t-as="domain" t-key="domain.id">
+             <DomainCreator domain="domain"
+                            index="domain_index"
+                            addToDomain="this.props.addToDomain"
+                            remove.bind="this.onClickRemove"/>
+        </t>
+    </t>
+    <t t-inherit="FieldAutoComplete"
+       t-inherit-mode="primary"
+       t-name="FieldAutoCompleteGlobal"
+       owl="1">
+        <xpath expr="//t[@t-foreach='this.state.domain']" position="replace"/>
+    </t>
+</templates>

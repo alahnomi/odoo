@@ -1,0 +1,137 @@
+// Floor plan editor: side panel with the properties of the selected table /
+// decor / floor, and the pickers used by the add table / add decor dialogs.
+
+.floor-screen {
+    .o_fp_edit_menu {
+        z-index: 1002;
+        width: $cy-fp-edit-menu-width;
+        padding: 20px;
+        overflow: auto;
+        color: $cy-fp-text;
+        background-color: $cy-fp-surface;
+        border-left: 1px solid $cy-fp-border;
+        transform: translateX($cy-fp-edit-menu-width);
+        box-shadow: none !important;
+        transition-duration: 0.25s;
+        transition-property: transform, box-shadow;
+        transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+
+        &.visible {
+            transform: translateX(0);
+            box-shadow: $cy-fp-shadow !important;
+        }
+
+        .btn-close {
+            opacity: 0.6;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+
+        .form-control {
+            border-radius: $cy-fp-radius-sm;
+            border-color: $cy-fp-border;
+
+            &:focus {
+                border-color: $cy-fp-primary;
+                box-shadow: 0 0 0 0.2rem $cy-fp-primary-soft;
+            }
+        }
+
+        .btn-outline-secondary {
+            border-radius: $cy-fp-radius-sm;
+            border-color: $cy-fp-border;
+            color: $cy-fp-text;
+
+            &.active,
+            &:hover {
+                background-color: $cy-fp-primary-soft;
+                border-color: $cy-fp-primary;
+                color: $cy-fp-primary-dark;
+            }
+        }
+
+        input[type="range"] {
+            accent-color: $cy-fp-primary;
+        }
+
+        // Colour swatches
+        .o_fp_color_item {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+
+            &.selected {
+                box-shadow:
+                    0 0 0 1px $cy-fp-primary,
+                    inset 0 0 0 2px $cy-fp-primary,
+                    inset 0 0 0 4px $cy-fp-handle-bg;
+            }
+
+            // "No colour": checkerboard
+            &.no-color {
+                --checker-size: 10px;
+                --checker-color: #ccc;
+                --checker-bg: white;
+                position: relative;
+                cursor: pointer;
+                background:
+                    linear-gradient(45deg, var(--checker-color) 25%, transparent 25%) 0 0 / var(--checker-size) var(--checker-size),
+                    linear-gradient(-45deg, var(--checker-color) 25%, transparent 25%) 0 0 / var(--checker-size) var(--checker-size),
+                    linear-gradient(45deg, transparent 75%, var(--checker-color) 75%) 0 0 / var(--checker-size) var(--checker-size),
+                    linear-gradient(-45deg, transparent 75%, var(--checker-color) 75%) 0 0 / var(--checker-size) var(--checker-size);
+                background-color: var(--checker-bg);
+            }
+        }
+    }
+}
+
+// "Add decor" dialog
+.o_fp_decor_menu {
+    .decor_item {
+        width: 36px;
+        height: 36px;
+        border-radius: $cy-fp-radius-sm;
+
+        &:hover {
+            outline: 2px solid $cy-fp-primary;
+        }
+    }
+}
+
+// "Add table" dialog: shape icons
+.o_fp_table_format_popover {
+    .icon-wrapper {
+        width: 140px;
+    }
+
+    .icon-table-rect,
+    .icon-table-square,
+    .icon-table-round,
+    .icon-table-oval {
+        height: 48px;
+        border: 2px solid $cy-fp-text;
+    }
+
+    .icon-table-rect {
+        width: 68px;
+        border-radius: 4px;
+    }
+
+    .icon-table-square {
+        width: 48px;
+        border-radius: 4px;
+    }
+
+    .icon-table-round {
+        width: 48px;
+        border-radius: 50%;
+    }
+
+    .icon-table-oval {
+        width: 68px;
+        border-radius: $cy-fp-radius-pill;
+    }
+}

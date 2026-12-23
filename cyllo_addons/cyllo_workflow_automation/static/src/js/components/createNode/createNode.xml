@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="CreateNode" t-inherit="ConfigurationBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('modal-body')]" position="inside">
+            <Record t-props="this.recordProps" t-slot-scope="data">
+                <div class="cy_workflow_auto_form d-flex cy_workflow_flex_column">
+                    <label for="label" class="form-label  cy-modal-form_label">
+                        Label
+                    </label>
+                    <input type="text"
+                           class="o_input"
+                           autocomplete="off"
+                           placeholder="Label"
+                           t-on-focusout="(ev) => this.setLabel(ev.target.value)"
+                           t-att-value="this.getLabel"/>
+                    <div class="mt-3">
+                        <div class="cy_workflow_variable_input_container">
+                            <label for="variableName" class="form-label  cy-modal-form_label">Variable Name</label>
+                            <div class="cy_workflow_input-wrapper">
+                                <input
+                                        id="variableName"
+                                        class="cy_workflow_variable_input "
+                                        autocomplete="off"
+                                        t-model.proxy="this.state.searchInput"
+                                        t-on-input="this.handleInput"
+                                        placeholder="Enter variable name"
+                                        t-on-change="() => this.setNewValue()"
+                                        t-attf-class="{{ this.state.errorMessage ? 'is-invalid': ''}} {{this.state.successMessage ? 'is-valid': ''}}"
+                                />
+                                <span t-if="this.state.successMessage" class="cy_workflow_valid_icon">
+                                    <i class="ri-check-line"/>
+                                </span>
+                            </div>
+                            <t t-if="this.variableNameSuggestions.length > 0">
+                                <div class="mt-2">
+                                    <span class="text-muted small fw-semibold me-1">Suggestions:</span>
+                                    <t t-foreach="this.variableNameSuggestions" t-as="s" t-key="s">
+                                        <button
+                                                type="button"
+                                                class="btn btn-sm btn-outline-secondary me-1 mb-1 px-2 py-0"
+                                                t-on-click="() => this.selectSuggestion(s)"
+                                        >
+                                            <t t-out="s"/>
+                                        </button>
+                                    </t>
+                                </div>
+                            </t>
+                            <p t-if="this.state.errorMessage"
+                               t-attf-class="cy_workflow_error_message d-flex align-items-end message-animate {{ this.state.isHiding ? 'hiding' : '' }}">
+                                <span class="cy_workflow_error-icon d-flex align-items-end">
+                                    <i class="ri-error-warning-line"/>
+                                </span>
+                                <span class="text" t-out="this.state.errorMessage"/>
+                            </p>
+                            <p t-if="this.state.successMessage"
+                               t-attf-class="success-message message-animate {{ this.state.isHiding ? 'hiding' : '' }}">
+                                <span class="success-icon">
+                                    <i class="ri-check-line"/>
+                                </span>
+                                <span t-out="this.state.successMessage"/>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <label for="model_id"
+                               class="form-label  cy-modal-form_label">
+                            Model
+                        </label>
+                        <Many2OneField
+                                canOpen="false"
+                                record="data.record"
+                                name="'model_id'"
+                                id="'model_id'"
+                                domain="this.getDomain"
+                        />
+                    </div>
+                    <div class="cy_workflow_warning mt-2">Please check all required fields in the form. If any are missing, add
+                        them. Incomplete forms may cause errors.
+                    </div>
+                    <t t-if="this.requiredField">
+                        <t t-foreach="this.requiredField" t-as="field" t-key="field_index">
+                            <div class="mb-2">
+                                <label class="form-label  cy-modal-form_label">
+                                    <t t-out="field.string"/>
+                                </label>
+                                <t t-set="info" t-value="this.getValueEditorInfo(field)"/>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <t t-component="info.component"
+                                           t-props="this.getComponentProps(info, field)"/>
+                                    </div>
+                                    <div class="flex-shrink-0 d-flex align-items-end justify-content-end">
+                                        <FieldTypeDropdown
+                                                currentLabel="this.getDropdownLabel(field.selectionType)"
+                                                onSelected="(type) => this.toggleIncludeVariable(type, field.name)"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                    <CustomTreeEditor
+                            getPathEditorInfo.bind="this.getPathEditorInfo"
+                            resModel="this.modelState.model.model" tree="this.tree"
+                            createNewNode.bind="this.createNewNode"
+                            nodeUpdate.bind="this.nodeUpdate"
+                            nodeValueUpdate.bind="this.nodeValueUpdate"
+                            deleteNode.bind="this.deleteNode"
+                            variables="this.variables"
+                    >
+                        <t t-set-slot="newButton">
+                            <span><i class="ri-add-fill"/>Add Field
+                            </span>
+                        </t>
+                    </CustomTreeEditor>
+                </div>
+            </Record>
+        </xpath>
+    </t>
+    <t t-name="cyllo_workflow_automation.create.field">
+        <div t-attf-class="o_tree_editor_editor #{this._classes}">
+            <t t-component="this.info.component" t-props="this.info.extractProps({ value: this.value, update: this.update })"/>
+        </div>
+    </t>
+</templates>

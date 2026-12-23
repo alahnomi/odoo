@@ -1,0 +1,155 @@
+// =========================================================================
+// Mirrors js/presentation/presentation.xml.
+// =========================================================================
+
+.cy_presentation th.o_list_record_selector.o_list_controller.align-middle.pe-1.cursor-pointer,
+.scroll th.o_list_record_selector.o_list_controller.align-middle.pe-1.cursor-pointer {
+    transform: unset !important;
+}
+
+.demo_video audio::-webkit-media-controls-timeline,
+.demo_video video::-webkit-media-controls-timeline {
+    display: none;
+}
+
+.demo_video audio::-webkit-media-controls,
+.demo_video video::-webkit-media-controls {
+    display: none;
+}
+
+.cy_analytics_tile.cy_analytics_dashboard_chart:hover .cy_analytics_zoom_widget {
+    display: flex;
+}
+
+.card-collection {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0px 35px;
+    justify-content: center;
+}
+
+.card-collection {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.presentation-label {
+    font-size: 15px !important;
+    color: var(--dashboard-text-color) !important;
+}
+
+.present-btn-text {
+    color: white !important;
+    font-weight: 500;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.presentation-tooltip {
+    position: relative;
+    display: inline-block;
+    top: -8px;
+}
+
+.no-data-container {
+    margin-top: -5% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    flex-direction: column;
+}
+
+.no-data-message {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.no-data-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.title_presentation {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+}
+
+img.presentation_helper {
+    /* 3840x2160 on disk, so height:auto is what keeps its shape at whatever
+       width the panel has. It used to be nudged down 15px by position/top,
+       which pushed its lower edge past the panel it sits in. */
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.chart-container-div {
+    background-color: #fafafa;
+}
+
+.slide-tools-extra {
+    width: 15vw;
+    border-radius: 10px;
+}
+
+/* .o_action_manager is overflow:hidden, so a client action scrolls itself or
+   not at all. Scoped to the preview: the player and editor share
+   .cy_presentation and must not scroll. */
+.cy_presentation_preview {
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* The header carries the only way out (back), the only way to start, and the
+   help panel, so it stays put while the charts scroll under it. The rule above
+   makes the preview root the scrolling box, which is what sticky resolves
+   against. Scoped to the preview for that reason: the player and editor do not
+   scroll, so there is nothing for it to stick to there. */
+.cy_presentation_preview > .control-panel {
+    position: sticky;
+    top: 0;
+    /* .cy_presentation .card is position:relative, so the cards would show
+       through a transparent bar as they pass beneath it. */
+    background-color: var(--dashboard-modal-background-color);
+    border-bottom: 1px solid var(--border-color);
+    /* Above the cards and the count badges they carry, which sit at 6. */
+    z-index: 20;
+}
+
+.cy_presentation .card {
+    position: relative;
+}
+
+.cy_presentation .card .oi-stack,
+.cy_presentation .card .oi-stack.oi-3x {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+    line-height: 26px;
+    z-index: 6;
+}
+
+.cy_presentation .card .oi-stack::after {
+    content: attr(data-count);
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--dashboard-primary-color, #344bd2);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 26px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}

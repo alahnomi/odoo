@@ -1,0 +1,112 @@
+// =========================================================================
+// Mirrors xml/presentation_maker.xml.
+// =========================================================================
+
+/* Higher specificity override for presentation — beats main.css margin-left: 16% !important */
+body.cy-presentation-active .o_action_manager> :nth-child(n) {
+    margin-left: 0 !important;
+    width: 100% !important;
+}
+
+@media (min-width: 1099px) and (max-width: 1430px) {
+    .o_action_manager:not(.menuListFixed) .cy_presentation_view {
+        margin-left: unset !important;
+    }
+
+    .o_action_manager:not(.menuListFixed) .scroll {
+        /*margin-left: 6% !important;*/
+    }
+}
+
+body.cy-sheet-active .o_navbar {
+    display: none !important;
+}
+
+.btn-go-back {
+    cursor: pointer;
+    height: 50px;
+    width: 110px;
+    border-radius: 25px !important;
+    font-size: 20px !important;
+}
+
+.cy_presentation_view p {
+    word-wrap: break-word;
+}
+
+.present-main-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    position: relative;
+}
+
+.cy_presentation .present-main-div > .cy_analytics_kpi_top_card {
+    position: relative;
+    inset: auto !important;
+    width: unquote("min(640px, 80vw)") !important;
+    height: unquote("min(320px, 55vh)") !important;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--dashboard-background-color);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+.cy_presentation_view {
+    --cy-presentation-controls-h: 52px;
+}
+
+.cy-presentation-controls {
+    min-height: var(--cy-presentation-controls-h);
+}
+
+.cy_presentation.cy_presentation_view.cy-has-controls {
+    .reveal {
+        .slides {
+            > section {
+                padding-top: var(--cy-presentation-controls-h);
+            }
+
+            > section.cy-note-slide {
+                padding-top: var(--cy-presentation-controls-h) !important;
+            }
+        }
+    }
+}
+
+.cy_presentation {
+    .reveal .slides > section {
+        top: 0 !important;
+    }
+
+    .cy-deck-slide {
+        overflow: hidden;
+    }
+
+    .cy-deck-stage {
+        flex: 1 1 auto;
+        min-height: 0;
+        min-width: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        > .cy-deck-grid {
+            flex: 0 0 auto;
+            margin: 0 auto;
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            aspect-ratio: 16 / 9;
+        }
+    }
+
+    .cy-deck-box {
+        position: relative;
+    }
+}

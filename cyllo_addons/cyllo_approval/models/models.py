@@ -395,11 +395,7 @@ class BaseModel(models.AbstractModel):
 
         res['arch'] = etree.tostring(arch, encoding='unicode')
 
-        # Odoo 19 stores res['models'] as frozendict({model: tuple(field_names)}).
-        # It maps each model to the SET of field names the client needs to fetch.
-        # Our arch modifications add new <field> nodes whose names aren't in that
-        # set, so the client says "field is undefined" when parsing the arch.
-        # Fix: rebuild res['models'] as a plain dict and add all injected names.
+
         try:
             rebuilt_models = {
                 m: list(fields) for m, fields in res.get('models', {}).items()

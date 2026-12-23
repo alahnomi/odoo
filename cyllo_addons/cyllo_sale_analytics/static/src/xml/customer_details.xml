@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="CustomerChurnDetails" owl="1">
+        <div t-ref="this.rootRef"
+             class="cy_sale_forcast_container cy_churn_customer_data_main cy_sale_forcast_background cy_churn_customer_container">
+            <div class="cy_churn_customer_shell">
+
+                <!-- breadcrumb trail -->
+                <nav class="cy_churn_customer_crumbs" aria-label="Breadcrumb">
+                    <span class="cy_churn_customer_crumb_link"
+                          role="button"
+                          t-on-click="() => this.goBack()">Churn Prediction Dashboard</span>
+                    <i class="ri-arrow-right-s-line" aria-hidden="true"/>
+                    <span class="cy_churn_customer_crumb_current" aria-current="page">
+                        <t t-out="this.state.custDetails.custName"/>
+                    </span>
+                </nav>
+
+                <!-- page header -->
+                <div class="cy_churn_customer_head">
+                    <div class="cy_churn_customer_head_text">
+                        <h1 class="cy_churn_customer_title"><t t-out="this.state.custDetails.custName"/></h1>
+                        <p class="cy_churn_customer_sub"
+                           t-if="this.state.dateRange and this.state.dateRange.length">
+                            <t t-out="this.periodLabel()"/> ·
+                            <t t-out="this.state.dateRange[0][0]"/> –
+                            <t t-out="this.state.dateRange[this.state.dateRange.length - 1][1]"/>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- churn summary cards -->
+                <div class="cy_churn_customer_stats">
+                    <div class="cy_churn_customer_stat">
+                        <div class="cy_churn_customer_stat_top">
+                            <span class="cy_churn_customer_stat_label">Likely to be Churn</span>
+                            <span class="cy_churn_customer_stat_icon"><i class="ri-alert-line"/></span>
+                        </div>
+                        <div t-attf-class="cy_churn_customer_stat_value {{this.churnTone(this.state.custDetails.Churn)}}"
+                             t-out="this.churnLabel(this.state.custDetails.Churn)"/>
+                        <span t-attf-class="cy_churn_customer_pill {{this.churnTone(this.state.custDetails.Churn)}}"
+                              t-out="this.churnNote(this.state.custDetails.Churn)"/>
+                    </div>
+                    <div class="cy_churn_customer_stat">
+                        <div class="cy_churn_customer_stat_top">
+                            <span class="cy_churn_customer_stat_label">Probability of Churn</span>
+                            <span class="cy_churn_customer_stat_icon"><i class="ri-pie-chart-line"/></span>
+                        </div>
+                        <div class="cy_churn_customer_stat_value cy_churn_is_bad">
+                            <t t-out="this.state.custDetails.prob_yes"/><span class="cy_churn_customer_unit">%</span>
+                        </div>
+                        <span class="cy_churn_customer_meter">
+                            <span class="cy_churn_is_bad"
+                                  t-attf-style="width: {{this.state.custDetails.prob_yes}}%"/>
+                        </span>
+                    </div>
+                    <div class="cy_churn_customer_stat">
+                        <div class="cy_churn_customer_stat_top">
+                            <span class="cy_churn_customer_stat_label">Probability of Not Churn</span>
+                            <span class="cy_churn_customer_stat_icon"><i class="ri-shield-check-line"/></span>
+                        </div>
+                        <div class="cy_churn_customer_stat_value cy_churn_is_ok">
+                            <t t-out="this.state.custDetails.prob_no"/><span class="cy_churn_customer_unit">%</span>
+                        </div>
+                        <span class="cy_churn_customer_meter">
+                            <span class="cy_churn_is_ok"
+                                  t-attf-style="width: {{this.state.custDetails.prob_no}}%"/>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- charts + period table -->
+                <div t-if="this.state.custDetails.total_sales" class="cy_churn_customer_grid">
+                    <div class="cy_churn_customer_card">
+                        <div class="cy_churn_customer_card_head">
+                            <h3 class="cy_churn_customer_card_title">
+                                <t t-out="this.state.labels.total_sale_orders || 'Total Sale Orders'"/>
+                            </h3>
+                            <span class="cy_churn_customer_chip"><t t-out="this.periodLabel()"/></span>
+                        </div>
+                        <div class="cy_churn_customer_plot">
+                            <canvas id="freq_chart"/>
+                        </div>
+                    </div>
+                    <div class="cy_churn_customer_card">
+                        <div class="cy_churn_customer_card_head">
+                            <h3 class="cy_churn_customer_card_title">
+                                <t t-out="this.state.labels.total_sale_amount || 'Total Sale Amount'"/>
+                            </h3>
+                            <span class="cy_churn_customer_chip"><t t-out="this.periodLabel()"/></span>
+                        </div>
+                        <div class="cy_churn_customer_plot">
+                            <canvas id="mon_chart"/>
+                        </div>
+                    </div>
+                    <div class="cy_churn_customer_card">
+                        <div class="cy_churn_customer_card_head">
+                            <h3 class="cy_churn_customer_card_title">
+                                <t t-out="this.state.labels.period || 'Period'"/>
+                            </h3>
+                        </div>
+                        <div class="cy_churn_customer_periods">
+                            <table class="cy_churn_customer_table">
+                                <thead>
+                                    <tr>
+                                        <th><t t-out="this.state.labels.period || 'Period'"/></th>
+                                        <th class="text-end">Start date</th>
+                                        <th class="text-end">End date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="index" t-value="1"/>
+                                    <t t-foreach="this.state.dateRange or []"
+                                       t-as="date"
+                                       t-key="date_index">
+                                        <tr>
+                                            <td class="cy_churn_customer_period_name">
+                                                <t t-out="this.periodLabel()"/>-<t t-out="index"/>
+                                            </td>
+                                            <td class="text-end cy_churn_customer_date"><t t-out="date[0]"/></td>
+                                            <td class="text-end cy_churn_customer_date"><t t-out="date[1]"/></td>
+                                        </tr>
+                                        <t t-set="index" t-value="index + 1"/>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- sale orders: one always-open card per period -->
+                <div t-if="this.state.custDetails.total_sales" class="cy_churn_customer_period_cards">
+                    <t t-foreach="Object.keys(this.state.saleOrders)"
+                       t-as="item" t-key="item_index">
+                        <div t-if="this.state.saleOrders[item].length"
+                             class="cy_churn_customer_card cy_churn_customer_orders">
+                            <div class="cy_churn_customer_orders_head">
+                                <h3 class="cy_churn_customer_orders_title">
+                                    <t t-out="this.periodLabel()"/>-<t t-out="item"/>
+                                    <span class="cy_churn_customer_orders_count">
+                                        <t t-out="this.state.saleOrders[item].length"/>
+                                    </span>
+                                </h3>
+                                <button type="button"
+                                        class="cy_churn_customer_viewall"
+                                        t-on-click="() => this.openAllOrders(item)">
+                                    View All
+                                </button>
+                            </div>
+                            <div class="cy_churn_customer_orders_body">
+                                <table class="cy_churn_customer_table cy_churn_customer_orders_table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order Number</th>
+                                            <th>Date</th>
+                                            <th>Salesperson</th>
+                                            <th class="text-end">Untaxed Amount</th>
+                                            <th class="text-end">Total</th>
+                                            <th class="text-end">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="this.state.saleOrders[item]"
+                                           t-as="order"
+                                           t-key="order_index">
+                                            <tr t-on-click="() => this.onClickSaleOrder(order.id)">
+                                                <td class="cy_churn_customer_order_name">
+                                                    <t t-out="order.name"/>
+                                                </td>
+                                                <td class="cy_churn_customer_date">
+                                                    <t t-out="order.date_order"/>
+                                                </td>
+                                                <td class="cy_churn_customer_salesperson">
+                                                    <span class="cy_churn_customer_sales">
+                                                        <img t-attf-src="/web/image/res.users/{{order.user_id[0]}}/avatar_128"
+                                                             t-att-alt="order.user_id[1]"
+                                                             loading="lazy"/>
+                                                        <span class="cy_churn_customer_sales_name"><t t-out="order.user_id[1]"/></span>
+                                                    </span>
+                                                </td>
+                                                <td class="text-end cy_churn_customer_amount">
+                                                    <t t-out="this.formatMoney(order.amount_untaxed)"/>
+                                                </td>
+                                                <td class="text-end cy_churn_customer_amount">
+                                                    <t t-out="this.formatMoney(order.amount_total)"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <span t-attf-class="cy_churn_customer_status {{this.orderStateTone(order.state)}}"
+                                                          t-out="order.state"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- empty state -->
+                <div t-else="" class="cy_churn_customer_empty">
+                    <span class="cy_churn_customer_empty_icon"><i class="ri-file-list-3-line"/></span>
+                    <h3 class="cy_churn_customer_empty_title">No Sale Orders</h3>
+                    <p class="cy_churn_customer_empty_text">
+                        There are no sale orders for <t t-out="this.state.custDetails.custName"/>
+                        <t t-if="this.state.dateRange and this.state.dateRange.length">
+                            from <t t-out="this.state.dateRange[0][0]"/>
+                            to <t t-out="this.state.dateRange[this.state.dateRange.length - 1][1]"/>
+                        </t>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </t>
+</templates>

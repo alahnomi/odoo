@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="WhatsAppNode" t-inherit="ConfigurationBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('modal-body')]" position="inside">
+            <div class="cy_workflow_auto_form">
+                <div t-if="!this.waState.isInstalled and !this.waState.checking"
+                     class="alert alert-warning d-flex align-items-center gap-2 mb-3">
+                    <i class="oi" data-icon="warning"/>
+                    <span>
+                        <strong>cyllo_whatsapp is not installed.</strong>
+                        This node will be skipped at runtime. Install and configure the WhatsApp module first.
+                    </span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label class="form-label cy-modal-form_label">Label</label>
+                        <TypeToggler
+                            options="this.getTogglerOptions"
+                            value="this.isTemplateMode"
+                            updateValue.bind="this.updateMode"
+                            width="18"
+                        />
+                    </div>
+                    <input
+                        type="text"
+                        class="o_input"
+                        autocomplete="off"
+                        placeholder="e.g. Send WhatsApp to customer"
+                        t-on-focusout="this.setLabel"
+                        t-att-value="this.getLabel"
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label cy-modal-form_label">Source Record</label>
+                    <small class="text-muted d-block mb-1">
+                        Pick the workflow variable that holds the record you want to message.
+                    </small>
+                    <CustomDropdown
+                        options="this.getRecordVariables"
+                        defaultValue="this.getSelectedRecord"
+                        onChange="(val) => this.updateRecord(val)"
+                        placeholder="'Select record variable...'"
+                        searchable="true"
+                        width="''"
+                    />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label cy-modal-form_label">Partner Field Path</label>
+                    <small class="text-muted d-block mb-1">
+                        Choose whether to send to a fixed contact, a workflow variable, or a related field path -- the resolved partner must have a WhatsApp number.
+                    </small>
+                    <t t-set="partnerInfo" t-value="this.getPartnerValueEditorInfo()"/>
+                    <div class="d-flex mb-1">
+                        <div class="flex-grow-1 me-2">
+                            <t t-component="partnerInfo.component"
+                               t-props="this.getPartnerComponentProps(partnerInfo)"/>
+                        </div>
+                        <FieldTypeDropdown
+                                currentLabel="this.getPartnerDropdownLabel()"
+                                onSelected="(type) => this.togglePartnerFieldType(type)"
+                        />
+                    </div>
+                </div>
+
+                <div t-if="this.isTemplateMode" class="mb-3">
+                    <label class="form-label cy-modal-form_label">WhatsApp Template</label>
+                    <small class="text-muted d-block mb-1">
+                        Only approved templates are shown. Templates are managed under WhatsApp -&gt; Templates.
+                    </small>
+                    <Many2XAutocomplete
+                        resModel="'whatsapp.template'"
+                        getDomain.bind="this.getTemplateDomain"
+                        fieldString="'WhatsApp Templates'"
+                        activeActions="{}"
+                        update.bind="this.onSelectTemplate"
+                        value="this.getTemplateName"
+                    />
+                </div>
+
+                <div t-if="!this.isTemplateMode" class="mb-3">
+                    <label class="form-label cy-modal-form_label">Message</label>
+                    <small class="text-muted d-block mb-1">
+                        Free-form messages only work within Meta's 24-hour customer service window.
+                        Use templates for first-contact or marketing messages.
+                    </small>
+                    <div class="cy_workflow_mail_toolbar d-flex align-items-center gap-1 border border-bottom-0 rounded-top px-2 py-1">
+                        <button type="button" class="btn btn-sm btn-outline-primary" title="Bold (*text*)"
+                                t-on-mousedown.prevent="() => this.applyWaFormat('*')">
+                            <b>B</b>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" title="Italic (_text_)"
+                                t-on-mousedown.prevent="() => this.applyWaFormat('_')">
+                            <i>I</i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" title="Strikethrough (~text~)"
+                                t-on-mousedown.prevent="() => this.applyWaFormat('~')">
+                            <s>S</s>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" title="Monospace (```text```)"
+                                t-on-mousedown.prevent="() => this.applyWaFormat('```')">
+                            <i class="oi" data-icon="code"/>
+                        </button>
+                        <span class="cy_workflow_mail_toolbar_sep mx-1"/>
+                        <button type="button" class="btn btn-sm btn-outline-primary" title="Bulleted list"
+                                t-on-mousedown.prevent="() => this.applyWaList(false)">
+                            <i class="oi" data-icon="format_list_bulleted"/>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" title="Numbered list"
+                                t-on-mousedown.prevent="() => this.applyWaList(true)">
+                            <i class="oi" data-icon="format_list_numbered"/>
+                        </button>
+                    </div>
+                    <textarea
+                        class="form-control rounded-top-0"
+                        rows="5"
+                        placeholder="Type your message here..."
+                        t-ref="this.messageRef"
+                        t-on-focusout="this.setFreeMessage"
+                        t-att-value="this.getFreeMessage"
+                    />
+                </div>
+
+                <div class="mb-3 mt-3">
+                    <label class="form-label cy-modal-form_label">Attachments</label>
+                    <CustomDropdown
+                        options="this.getAttachmentModeOptions"
+                        defaultValue="this.getAttachmentMode"
+                        onChange="(val) => this.updateAttachmentMode(val)"
+                        placeholder="'No Attachment'"
+                        searchable="false"
+                        width="''"
+                    />
+                </div>
+
+                <div class="mb-3" t-if="this.getAttachmentMode === 'static'">
+                    <label class="form-label cy-modal-form_label">Upload Files</label>
+                    <small class="text-muted d-block mb-2">
+                        Files uploaded here are stored in the system and sent whenever this node runs.
+                    </small>
+
+                    <div t-if="this.getStaticAttachments.length" class="mb-2">
+                        <div
+                            t-foreach="this.getStaticAttachments"
+                            t-as="att"
+                            t-key="att.id"
+                            class="d-flex align-items-center justify-content-between border rounded px-2 py-1 mb-1 bg-light"
+                        >
+                            <span class="text-truncate me-2">
+                                <i class="oi me-1 text-muted" data-icon="attach_file"/>
+                                <t t-out="att.name"/>
+                            </span>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-link text-danger p-0"
+                                t-on-click="() => this.removeStaticAttachment(att.id)"
+                            >
+                                <i class="oi" data-icon="close"/>
+                            </button>
+                        </div>
+                    </div>
+
+                    <input
+                        type="file"
+                        class="d-none"
+                        t-ref="this.fileInputRef"
+                        t-on-change="this.onFileInputChange"
+                    />
+                    <button
+                        t-if="!this.waState.uploadingFile"
+                        type="button"
+                        class="btn btn-sm btn-outline-primary"
+                        t-on-click="this.openFilePicker"
+                    >
+                        <i class="oi me-1" data-icon="upload"/> Add File
+                    </button>
+                    <span t-if="this.waState.uploadingFile" class="text-muted">
+                        <i class="oi oi-spin me-1" data-icon="progress_activity"/> Uploading...
+                    </span>
+                </div>
+
+                <div class="mb-3" t-if="this.getAttachmentMode === 'auto'">
+                    <label class="form-label cy-modal-form_label">Report / Document Type</label>
+                    <small class="text-muted d-block mb-1">
+                        Render a PDF from the selected record each time this workflow runs.
+                    </small>
+                    <div t-if="!this.getSelectedRecord" class="alert alert-warning py-2 px-3 mb-0">
+                        <i class="ri-exclamation-circle-line me-1"/>
+                        Select a <strong>Source Record</strong> above to filter reports.
+                    </div>
+                    <Many2XAutocomplete
+                        t-if="this.getSelectedRecord"
+                        resModel="'ir.actions.report'"
+                        getDomain.bind="this.getAutoReportDomain"
+                        fieldString="'Reports'"
+                        activeActions="{}"
+                        update.bind="this.onSelectAutoReport"
+                        value="this.getAutoReportName"
+                    />
+                </div>
+
+                <div class="mb-3" t-if="this.getAttachmentMode === 'auto' and this.waState.autoReportRequiresFilters">
+                    <label class="form-label cy-modal-form_label">Report Filters</label>
+                    <small class="text-muted d-block mb-2">
+                        This report is generated from a date range and accounting filters rather
+                        than the selected record. They are recalculated fresh every time the
+                        workflow runs.
+                    </small>
+
+                    <div class="mb-2">
+                        <label class="form-label cy-modal-form_label">Date Range</label>
+                        <CustomDropdown
+                            options="this.getDatePresetOptions"
+                            defaultValue="this.getDatePreset"
+                            onChange="(val) => this.updateDatePreset(val)"
+                            placeholder="'Select date range...'"
+                            searchable="false"
+                            width="''"
+                        />
+                    </div>
+
+                    <div class="row mb-2" t-if="this.getDatePreset === 'custom'">
+                        <div class="col-md-6">
+                            <label class="form-label cy-modal-form_label">Start Date</label>
+                            <input type="date" class="o_input" t-on-change="this.setCustomStartDate" t-att-value="this.getCustomStartDate"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label cy-modal-form_label">End Date</label>
+                            <input type="date" class="o_input" t-on-change="this.setCustomEndDate" t-att-value="this.getCustomEndDate"/>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label cy-modal-form_label">Journals (optional)</label>
+                        <div t-if="this.getReportJournals.length" class="mb-2">
+                            <div
+                                t-foreach="this.getReportJournals"
+                                t-as="journal"
+                                t-key="journal.id"
+                                class="d-flex align-items-center justify-content-between border rounded px-2 py-1 mb-1 bg-light"
+                            >
+                                <span class="text-truncate me-2"><t t-out="journal.name"/></span>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-link text-danger p-0"
+                                    t-on-click="() => this.removeReportJournal(journal.id)"
+                                >
+                                    <i class="oi" data-icon="close"/>
+                                </button>
+                            </div>
+                        </div>
+                        <Many2XAutocomplete
+                            resModel="'account.journal'"
+                            getDomain.bind="this.getReportJournalDomain"
+                            fieldString="'Journals'"
+                            activeActions="{}"
+                            update.bind="this.onAddReportJournal"
+                            value="''"
+                        />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label cy-modal-form_label">Analytic Accounts (optional)</label>
+                        <div t-if="this.getReportAnalytics.length" class="mb-2">
+                            <div
+                                t-foreach="this.getReportAnalytics"
+                                t-as="analytic"
+                                t-key="analytic.id"
+                                class="d-flex align-items-center justify-content-between border rounded px-2 py-1 mb-1 bg-light"
+                            >
+                                <span class="text-truncate me-2"><t t-out="analytic.name"/></span>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-link text-danger p-0"
+                                    t-on-click="() => this.removeReportAnalytic(analytic.id)"
+                                >
+                                    <i class="oi" data-icon="close"/>
+                                </button>
+                            </div>
+                        </div>
+                        <Many2XAutocomplete
+                            resModel="'account.analytic.account'"
+                            getDomain.bind="this.getReportAnalyticDomain"
+                            fieldString="'Analytic Accounts'"
+                            activeActions="{}"
+                            update.bind="this.onAddReportAnalytic"
+                            value="''"
+                        />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label cy-modal-form_label">Target Move</label>
+                        <CustomDropdown
+                            options="this.getTargetMoveOptions"
+                            defaultValue="this.getTargetMove"
+                            onChange="(val) => this.updateTargetMove(val)"
+                            placeholder="'Select target move...'"
+                            searchable="false"
+                            width="''"
+                        />
+                    </div>
+                </div>
+
+                <div t-if="this.waState.isInstalled" class="alert alert-info d-flex gap-2 mt-2 mb-0">
+                    <i class="oi oi-filled mt-1" data-icon="info"/>
+                    <small>
+                        The sending user must have their WhatsApp account configured
+                        (Settings -&gt; Users -&gt; WhatsApp Account tab). If not configured,
+                        execution will raise a warning and halt the workflow.
+                    </small>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

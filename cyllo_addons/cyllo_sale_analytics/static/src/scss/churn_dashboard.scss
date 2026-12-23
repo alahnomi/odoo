@@ -1,0 +1,1458 @@
+/* =========================================================================
+ * Churn Prediction dashboard styling — "soft cards" design.
+ *
+ * Every rule is scoped under .cy_churn_container, a class that exists only on the
+ * root of ChurnPredictionDashboard. The churn dashboard shares class names
+ * with Demand Prediction, Sales Forecasting and Customer Details, so scoping
+ * is what keeps this restyle from leaking into those screens.
+ * ========================================================================= */
+
+/* ---------- palette ---------- */
+.cy_churn_container {
+
+        /* Containing block for the training overlay, so it covers only the
+           dashboard content area (not the app navbar or the sidebar). Isolation
+           keeps the overlay's z-index local, so navbar menus still paint above
+           the dashboard while a recompute is running. */
+        position: relative;
+        isolation: isolate;
+        /* One KPI grid row. The chart card is derived from it so the two columns
+           line up: 3 rows + the 2 gaps between them. */
+        --cy-tile-h: 124px;
+        --cy-chart-h: calc(var(--cy-tile-h) * 3 + var(--cy-grid-gap) * 2);
+        --cy-grid-gap: 16px;
+        --cy-card-bg: #ffffff;
+        --cy-card-border: #e8eaed;
+        --cy-card-radius: 14px;
+        --cy-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+        --cy-text-strong: #101828;
+        --cy-text-muted: #667085;
+        --cy-row-border: #f1f3f5;
+        --cy-head-bg: #f9fafb;
+        --cy-olive: #9ea700;
+
+
+    /* Title + "Based on ..." on the left, actions on the right. The header wraps,
+       so on a narrow screen the actions drop onto their own line underneath the
+       "Based on ..." text instead of widening the page. */
+    .cy_churn_header {
+        padding: 16px;
+    }
+
+    .cy_churn_actions {
+        position: relative;
+        /* Keep the action bar's layering local. The value sits above the dashboard
+           content (KPI cards, tables) but below the app navbar (z-index 100), so
+           the navbar's open menus (the More "Configuration" menu, user menu, etc.)
+           are never covered by the action buttons. */
+        z-index: 10;
+        margin-left: auto;
+    }
+
+    /* The Filters panel is absolutely positioned inside the Filters wrapper. On
+       narrow screens the actions wrap and a panel anchored under the Filters
+       button covered the Configuration button below it, swallowing its clicks.
+       Anchor the panel to the whole action bar instead, and keep every button
+       above it as a second line of defence. These values are local to the action
+       bar's stacking context, so they never rise above the navbar. */
+    .cy_churn_actions > * {
+        position: relative;
+        z-index: 2;
+    }
+
+    .cy_churn_actions > .cy_sale_forcast_dropdown_filters {
+        z-index: 1;
+    }
+
+    .cy_churn_actions .cy_sale_forcast_dropdown_filters {
+        position: static !important;
+    }
+
+    .cy_churn_actions .cy-marketing-auto_add-parent_container {
+        top: 100% !important;
+        right: 0 !important;
+        margin-top: 8px !important;
+    }
+
+    @media (max-width: 991.98px) {
+        .cy_churn_actions {
+            margin-left: 4px;
+        }
+    }
+
+    /* FilterDropdown wraps its button in a positioned div with a top margin */
+    .cy_sale_forcast_container .cy_sale_forcast_dropdown_filters {
+        margin-top: 0 !important;
+    }
+
+    /* nothing in the header may widen the page */
+    .cy_sale_forcast_container {
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .cy_sale_forcast_container .cy_sale_forcast_dropdown_filters .filter_button::after {
+        margin-left: 2px;
+    }
+
+    .cy_churn_actions .cy_sale_forcast_dropdown_filters .filter_button {
+        font-size: 14px;
+    }
+
+    /* =========================================================================
+     * KPI cards — label top-left, big value + unit, neutral icon square
+     * top-right, and a small status pill underneath.
+     * ========================================================================= */
+    .cy_churn_kpi_row {
+        padding: 0;
+    }
+
+    /* two by two grid of KPI cards, filling the 8-column block */
+    .cy_churn_kpi_group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: var(--cy-tile-h);
+        gap: var(--cy-grid-gap);
+        margin: 0 0 var(--cy-grid-gap) 0;
+    }
+
+    .cy_churn_kpi {
+        background: var(--cy-card-bg);
+        border: 1px solid var(--cy-card-border);
+        border-radius: var(--cy-card-radius);
+        box-shadow: var(--cy-card-shadow);
+        height: var(--cy-tile-h);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+        overflow: hidden;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .cy_churn_kpi__main {
+        min-width: 0;
+    }
+
+    .cy_churn_kpi__label {
+        margin: 0 0 2px;
+        color: var(--cy-text-muted);
+        font-size: 13.5px;
+        font-weight: 500;
+        line-height: 1.3;
+        white-space: nowrap;
+    }
+
+    .cy_churn_kpi__value {
+        color: var(--cy-text-strong);
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cy_churn_kpi__unit {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--cy-text-muted);
+        margin-left: 6px;
+    }
+
+    /* neutral icon square in the top-right corner of every card */
+    .cy_churn_kpi__icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #f4f5f4;
+        color: #4b5563;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        flex: 0 0 44px;
+    }
+
+    /* status pill under the value */
+    .cy_churn_kpi__pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        align-self: flex-start;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cy_churn_kpi__pill--ok {
+        background: #eef2d8;
+        color: #5f6900;
+    }
+
+    .cy_churn_kpi__pill--muted {
+        background: #f2f4f7;
+        color: #667085;
+    }
+
+    .cy_churn_kpi__pill--warn {
+        background: #fef3e2;
+        color: #b25e09;
+    }
+
+    /* =========================================================================
+     * Overall churn card — beige panel with a donut ring, centred "Analyzed"
+     * label and a custom legend with counts.
+     * ========================================================================= */
+    .cy_churn_table_col {
+        padding: 0;
+        margin-bottom: 16px;
+        /* A flex item defaults to min-width:auto, so this column would grow to the
+           table's min-width and push the whole page sideways -- taking the frozen
+           columns off screen with it. Zero lets the table scroll inside instead. */
+        min-width: 0;
+    }
+
+    .cy_churn_kpi_row,
+    .cy_churn_chart_col--main {
+        min-width: 0;
+    }
+
+    .cy_churn_chart_col--main {
+        padding-left: var(--cy-grid-gap);
+        margin-bottom: var(--cy-grid-gap);
+    }
+
+    .cy_churn_overall {
+        background: var(--cy-card-bg);
+        border: 1px solid var(--cy-card-border) !important;
+        border-radius: var(--cy-card-radius) !important;
+        box-shadow: var(--cy-card-shadow) !important;
+        height: var(--cy-chart-h);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .cy_churn_overall__title {
+        margin: 0;
+        color: var(--cy-text-strong);
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .cy_churn_overall__panel {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        margin-top: 10px;
+        background: #f6f7ef;
+        border-radius: 12px;
+        padding: 6px 12px 10px;
+    }
+
+    .cy_churn_donut_wrap {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .cy_churn_donut {
+        width: 100%;
+        height: 100%;
+        min-height: 170px;
+    }
+
+    .cy_churn_donut_center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .cy_churn_donut_center__label {
+        color: #98a2b3;
+        font-size: 12.5px;
+        font-weight: 500;
+    }
+
+    .cy_churn_donut_center__value {
+        color: var(--cy-text-strong);
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    /* custom legend under the donut */
+    .cy_churn_donut_legend {
+        border-top: 1px solid #e7e8df;
+        padding-top: 8px;
+        flex: 0 0 auto;
+    }
+
+    .cy_churn_legend_cell {
+        padding: 0 6px;
+        text-align: center;
+    }
+
+    .cy_churn_legend_label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #344054;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cy_churn_legend_dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+        flex: 0 0 9px;
+    }
+
+    .cy_churn_legend_perc {
+        color: var(--cy-text-strong);
+        font-size: 14px;
+        font-weight: 700;
+        margin: 2px 0 0;
+        text-align: center;
+    }
+
+    .cy_churn_legend_counts {
+        border-top: 1px solid #e7e8df;
+        margin-top: 8px;
+        padding-top: 8px;
+        color: var(--cy-text-muted);
+        font-size: 12.5px;
+        text-align: center;
+    }
+
+    .cy_churn_legend_counts > div {
+        padding: 0 6px;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    /* =========================================================================
+     * Churn table — plain muted header + rows rendered as separate rounded
+     * cards on a very light background.
+     * ========================================================================= */
+    .cy_churn_table--container {
+        background: var(--cy-card-bg);
+        border: 1px solid var(--cy-card-border) !important;
+        border-radius: var(--cy-card-radius) !important;
+        box-shadow: var(--cy-card-shadow) !important;
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .cy_churn_tabl_header__section {
+        background: transparent;
+        border-bottom: 0 !important;
+        border-radius: var(--cy-card-radius) var(--cy-card-radius) 0 0;
+        padding: 18px 20px 14px !important;
+    }
+
+    .cy_churn_tabl_header__section .cy_churn_tile_text {
+        margin-bottom: 0;
+        color: var(--cy-text-strong);
+        font-size: 17px !important;
+        font-weight: 600;
+    }
+
+    /* page indicator "1 / 3" between the search and the arrows */
+    .cy_churn_page_label {
+        color: var(--cy-text-muted);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .cy_churn_partner_search_container {
+        background: var(--cy-card-bg);
+        border: 1px solid var(--cy-card-border);
+        border-radius: 999px;
+        height: 38px;
+        min-width: 260px;
+    }
+
+    .cy_churn_partner_search_container .cy_sale_forcast_icons {
+        color: #98a2b3;
+    }
+
+    .cy_churn_cust_search_bar {
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        font-size: 14px;
+    }
+
+    .cy_churn_cust_search_bar:focus {
+        border: 0;
+        box-shadow: none;
+    }
+
+    .cy_churn_nav_btn {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: var(--cy-card-bg);
+        border: 1px solid var(--cy-card-border);
+        border-radius: 50%;
+        color: var(--cy-text-strong);
+    }
+
+    .cy_churn_nav_btn:hover:not([disabled]) {
+        background-color: var(--cy-head-bg) !important;
+        border-color: #d0d5dd;
+    }
+
+    .cy_churn_pager--disabled {
+        opacity: 0.4;
+    }
+
+    .cy_churn_table {
+        /* inset light panel that holds the flat rows (Time-Off list style) */
+        overflow-x: auto;
+        overflow-y: visible;
+        min-height: 300px;
+        background: #f8f8f2;
+        border-radius: 10px;
+        margin: 0 16px 16px;
+        /* global style.css forces width:100% on .cy-churn_table, which with the
+           side margins would overflow the card by 32px */
+        width: auto !important;
+        /* no left padding: the sticky column pins at left:0, and any padding there
+           would leave a strip where the scrolled columns remain visible */
+        padding: 0 14px 8px 0;
+        /* a real, always-visible horizontal scrollbar (drag-to-pan still works) */
+        scrollbar-width: thin;                     /* Firefox */
+        scrollbar-color: #b4b87a #ececdf;          /* Firefox: thumb, track */
+        cursor: default;
+    }
+
+    .cy_churn_table::-webkit-scrollbar {
+        height: 8px;
+        display: block;
+    }
+
+    .cy_churn_table::-webkit-scrollbar-track {
+        background: #ececdf;
+        border-radius: 999px;
+    }
+
+    .cy_churn_table::-webkit-scrollbar-thumb {
+        background: #b4b87a;
+        border-radius: 999px;
+    }
+
+    .cy_churn_table::-webkit-scrollbar-thumb:hover {
+        background: var(--cy-olive);
+    }
+
+    .cy_churn_table--dragging {
+        cursor: grabbing;
+        user-select: none;
+    }
+
+    .cy_churn_predict_table {
+        width: 100%;
+        /* Without a min-width the table shrinks to the container and the columns
+           just squeeze, so the horizontal scroll never engages. This makes the
+           middle columns overflow and become pannable instead. */
+        min-width: 1080px;
+        /* flat rows, but NOT border-collapse: collapse — Chrome paints collapsed
+           borders/backgrounds at table level, which makes the sticky columns lose
+           their background and lets the scrolled columns show through them. */
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* --- column widths --------------------------------------------------------- */
+    /* No frozen columns: Sl.No / Customer scroll with the rest of the table. */
+    .cy_churn_predict_table th:nth-child(1),
+    .cy_churn_predict_table td:nth-child(1) {
+        width: 80px;
+        min-width: 80px;
+    }
+
+    .cy_churn_predict_table th:nth-child(2),
+    .cy_churn_predict_table td:nth-child(2) {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .cy_churn_predict_table th.cy_churn_col_risk,
+    .cy_churn_predict_table td.cy_churn_col_risk {
+        /* 110px bar + 8px gap + value + 20px right padding must fit inside */
+        width: 190px;
+        min-width: 190px;
+    }
+
+    /* the risk value is the last thing in the table — never let it overflow the
+       cell (it used to spill past the scrollable edge and get cut) */
+    .cy_churn_predict_table td.cy_churn_col_risk {
+        padding-right: 20px !important;
+    }
+
+    /* --- header row: muted labels with a thin divider underneath -------------- */
+    .cy_churn_predict_table thead tr {
+        background: #f8f8f2;
+    }
+
+    .cy_churn_prdt_thead th {
+        padding: 12px 16px !important;
+        background: transparent !important;
+        border-bottom: 1px solid #e5e5df !important;
+        color: #6b7280;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* --- rows: flat, separated by thin lines ---------------------------------- */
+    .cy_churn_predict_table tbody tr {
+        background: transparent;
+    }
+
+    .cy_churn_predict_table tbody td {
+        padding: 13px 16px !important;
+        border: 0;
+        border-bottom: 1px solid #ecece6 !important;
+        color: #344054;
+        font-size: 13.5px;
+        vertical-align: middle;
+        background: transparent;
+        white-space: nowrap;
+    }
+
+    /* the last row closes the list */
+    .cy_churn_predict_table tbody tr:last-child td {
+        border-bottom: 0 !important;
+    }
+
+    /* global style.css forces text-align:left !important; the serial column
+       should still read centred */
+    .cy_churn_predict_table td.text-center {
+        text-align: center !important;
+    }
+
+    .cy_churn_predict_table tbody tr:hover td {
+        background-color: #f1f1e8;
+    }
+
+    /* The Customer cell carries Bootstrap's d-flex, which takes the <td> out of
+       table layout and leaves a white gap in the column. Put it back. */
+    .cy_churn_predict_table tbody td.d-flex {
+        display: table-cell !important;
+        white-space: nowrap;
+    }
+
+    .cy_churn_name_cell {
+        max-width: none;
+        overflow: visible;
+        vertical-align: middle;
+        font-weight: 600;
+        color: var(--cy-text-strong);
+    }
+
+    .cy_churn_desc_cell {
+        max-width: 320px;
+    }
+
+    /* --- avatar: partner photo over the initials fallback --------------------- */
+    .cy_churn_avatar {
+        position: relative;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        flex: 0 0 34px;
+        overflow: hidden;
+    }
+
+    .cy_churn_avatar_img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+    }
+
+    .cy_churn_avatar_img--broken {
+        display: none;
+    }
+
+    .cy_churn_avatar--0 { background: #d9c400; color: #3f3a00; }
+    .cy_churn_avatar--1 { background: #e4edcf; color: #5f6900; }
+    .cy_churn_avatar--2 { background: #f1e792; color: #6b5d00; }
+
+    /* --- sale orders: plain olive count with a chevron ------------------------- */
+    .cy_churn_orders_chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 1px;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        font-weight: 600;
+        font-size: 13.5px;
+        color: var(--cy-olive);
+        background: transparent;
+        text-decoration: none;
+    }
+
+    .cy_churn_orders_chip i {
+        font-size: 15px;
+        color: var(--cy-olive);
+    }
+
+    .cy_churn_orders_chip:hover {
+        border: 0;
+        background: transparent;
+        color: #7a8300;
+        text-decoration: underline;
+    }
+
+    .cy_churn_orders_chip:hover i {
+        color: #7a8300;
+    }
+
+    .cy_churn_amount {
+        font-weight: 600;
+        color: var(--cy-text-strong);
+    }
+
+    /* --- churn status: plain coloured text (Time-Off list style) --------------- */
+    .cy_churn_status_pill {
+        display: inline-flex;
+        align-items: center;
+        background: transparent !important;
+        border-radius: 0;
+        padding: 0 !important;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .cy_churn_status_pill::before {
+        display: none;
+    }
+
+    .cy_churn_status_pill--ok      { background: transparent !important; color: var(--cy-olive); }
+    .cy_churn_status_pill--waiting { background: transparent !important; color: #b7791f; }
+    .cy_churn_status_pill--risk    { background: transparent !important; color: #d64545; }
+
+    /* --- risk percentage: olive bar on a light track --------------------------- */
+    .cy_churn_risk_progress {
+        /* !important: cyllo_analytics' global style.css paints every .progress
+           track with the olive dashboard colour (background-color ... !important,
+           width: 0), which would make the whole capsule solid olive. */
+        width: 110px !important;
+        height: 8px !important;
+        flex: 0 0 110px;
+        background-color: #e9eaec !important;
+        border-radius: 999px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .cy_churn_risk_progress .progress-bar {
+        background-color: var(--cy-olive);
+        border-radius: 999px;
+    }
+
+    .cy_churn_risk_value {
+        min-width: 34px;
+        flex: 0 0 auto;
+        color: var(--cy-text-strong);
+        font-size: 13px;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    /* the selected row keeps a soft olive wash */
+    .cy_churn_selected_customer td {
+        background-color: #f3f4e6 !important;
+    }
+
+    /* =========================================================================
+     * Responsive
+     *   wide            : 2x3 KPI grid  |  donut beside it
+     *   < 1400px        : KPI cards in one column  |  donut still beside
+     *   < 992px (Cyllo's lg): everything in a single column
+     * ========================================================================= */
+    @media (max-width: 1399.98px) {
+        /* one column: cards then the chart, each the width of a single card */
+        .cy_churn_kpi_group {
+            grid-template-columns: minmax(0, 1fr);
+            grid-auto-rows: auto;
+        }
+
+        .cy_churn_kpi_row,
+        .cy_churn_chart_col--main {
+            flex: 0 0 100%;
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .cy_churn_kpi {
+            min-height: 110px;
+            height: auto;
+        }
+
+        .cy_churn_chart_col--main {
+            padding-left: 0;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        /* Bootstrap already drops col-lg-* to full width here; the chart column
+           just needs its left padding removed and a workable height */
+        .cy_churn_chart_col--main {
+            padding-left: 0;
+        }
+
+        .cy_churn_overall {
+            height: var(--cy-chart-h);
+        }
+
+        /* last resort on very small screens: let the dashboard itself pan rather
+           than clipping content that cannot shrink any further */
+        .cy_churn_kpi_sale_card_container {
+            overflow-x: auto;
+        }
+
+        .cy_churn_tabl_header__section {
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cy_churn_partner_search_container {
+            min-width: 0;
+            flex: 1 1 200px;
+        }
+    }
+}
+
+/* =========================================================================
+ * Customer churn detail — "HR dashboard" card styling.
+ *
+ * Scoped under .cy_churn_customer_container, the class that only exists on the root of the
+ * CustomerChurnDetails action. It reuses the churn dashboard palette (olive
+ * accents, soft white cards) with the flatter KPI-card look of the HR
+ * overview: label + big value + icon chip, tinted pills, light plot wells.
+ * ========================================================================= */
+.cy_churn_customer_container {
+
+        --cust-bg: #f7f8f4;
+        --cust-card: #ffffff;
+        --cust-border: #e9ebe3;
+        --cust-radius: 14px;
+        --cust-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+        --cust-text: #1c2119;
+        --cust-muted: #6f7568;
+        --cust-olive: #9ea700;
+        --cust-olive-dark: #7f8800;
+        --cust-olive-soft: #eef3d6;
+        --cust-ok: #4d6b00;
+        --cust-ok-soft: #eaf3d6;
+        --cust-warn: #b54708;
+        --cust-warn-soft: #fdf0e3;
+        --cust-bad: #c0261b;
+        --cust-bad-soft: #fdecea;
+
+        background: var(--cust-bg);
+        padding: 16px 22px 36px;
+        height: 94vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+
+    .cy_churn_customer_shell {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* ------------------------------------------------------------ breadcrumbs */
+    .cy_churn_customer_crumbs {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0 0 6px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--cust-muted);
+        min-width: 0;
+    }
+
+    .cy_churn_customer_crumb_link {
+        color: var(--cust-olive-dark);
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_crumb_link:hover {
+        text-decoration: underline;
+    }
+
+    .cy_churn_customer_crumbs i {
+        font-size: 14px;
+        color: #b3b8a8;
+    }
+
+    .cy_churn_customer_crumb_current {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+        color: #4b5245;
+    }
+
+    /* ---------------------------------------------------------------- header */
+    .cy_churn_customer_head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 2px 0 18px;
+    }
+
+    .cy_churn_customer_back {
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid var(--cust-border);
+        background: var(--cust-card);
+        color: #4b5245;
+        font-size: 20px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--cust-shadow);
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .cy_churn_customer_back:hover {
+        background: #f4f6ea;
+        color: var(--cust-olive-dark);
+    }
+
+    .cy_churn_customer_head_text {
+        min-width: 0;
+    }
+
+    .cy_churn_customer_title {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        color: var(--cust-text);
+        font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    .cy_churn_customer_sub {
+        margin: 3px 0 0;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--cust-muted);
+    }
+
+    /* ------------------------------------------------------------ stat cards */
+    .cy_churn_customer_stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .cy_churn_customer_stat {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+        min-height: 138px;
+        padding: 16px 18px 16px;
+        background: var(--cust-card);
+        border: 1px solid var(--cust-border);
+        border-radius: var(--cust-radius);
+        box-shadow: var(--cust-shadow);
+    }
+
+    .cy_churn_customer_stat_top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .cy_churn_customer_stat_label {
+        padding-top: 3px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #545b4d;
+    }
+
+    .cy_churn_customer_stat_icon {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--cust-olive-soft);
+        color: var(--cust-olive);
+        font-size: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: -2px;
+    }
+
+    .cy_churn_customer_stat_value {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--cust-text);
+        overflow-wrap: break-word;
+    }
+
+    .cy_churn_customer_stat_value.cy_churn_is_ok { color: #3f6b16; }
+    .cy_churn_customer_stat_value.cy_churn_is_warn { color: #b45309; }
+    .cy_churn_customer_stat_value.cy_churn_is_bad { color: #d92d20; }
+
+    .cy_churn_customer_unit {
+        margin-left: 2px;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .cy_churn_customer_pill {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 2px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_pill.cy_churn_is_ok { background: var(--cust-ok-soft); color: var(--cust-ok); }
+    .cy_churn_customer_pill.cy_churn_is_warn { background: var(--cust-warn-soft); color: var(--cust-warn); }
+    .cy_churn_customer_pill.cy_churn_is_bad { background: var(--cust-bad-soft); color: var(--cust-bad); }
+
+    .cy_churn_customer_meter {
+        position: relative;
+        display: block;
+        height: 6px;
+        margin-top: 8px;
+        border-radius: 999px;
+        background: #eef0e6;
+        overflow: hidden;
+    }
+
+    .cy_churn_customer_meter > span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--cust-olive);
+        transition: width 0.4s ease;
+    }
+
+    .cy_churn_customer_meter > span.cy_churn_is_ok { background: #a3b315; }
+    .cy_churn_customer_meter > span.cy_churn_is_bad { background: #e2675c; }
+
+    /* ----------------------------------------------------------- card shells */
+    .cy_churn_customer_grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .cy_churn_customer_card {
+        min-width: 0;
+        padding: 16px 18px 18px;
+        background: var(--cust-card);
+        border: 1px solid var(--cust-border);
+        border-radius: var(--cust-radius);
+        box-shadow: var(--cust-shadow);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cy_churn_customer_card_head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+        min-height: 22px;
+    }
+
+    .cy_churn_customer_card_title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--cust-text);
+        line-height: 1.3;
+    }
+
+    .cy_churn_customer_chip {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--cust-olive-soft);
+        color: #5f6900;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* --------------------------------------------------------------- charts */
+    .cy_churn_customer_plot {
+        box-sizing: border-box;
+        flex: 1 1 auto;
+        height: 236px;
+        min-height: 236px;
+        padding: 8px;
+        background: #fafbf6;
+        border: 1px solid #f1f2ea;
+        border-radius: 10px;
+    }
+
+    .cy_churn_customer_plot canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    /* --------------------------------------------------------------- tables */
+    .cy_churn_customer_table {
+        width: 100%;
+        margin: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 13px;
+        color: #3d4338;
+    }
+
+    .cy_churn_customer_table thead th {
+        padding: 10px 14px;
+        background: #f5f6ef;
+        border-bottom: 0;
+        color: #6b7280;
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_table thead th:first-child {
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+    }
+
+    .cy_churn_customer_table thead th:last-child {
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+    }
+
+    .cy_churn_customer_table tbody td {
+        padding: 12px 14px;
+        border-bottom: 1px solid #f4f5ef;
+        vertical-align: middle;
+        color: #4b5563;
+    }
+
+    .cy_churn_customer_table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .cy_churn_customer_table tbody tr {
+        transition: background 0.12s ease;
+    }
+
+    .cy_churn_customer_table tbody tr:hover td {
+        background: #fbfcf6;
+    }
+
+    .cy_churn_customer_periods {
+        flex: 1 1 auto;
+    }
+
+    .cy_churn_customer_period_name {
+        font-weight: 700;
+        color: #22271f;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_date {
+        color: var(--cust-muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_amount {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    /* ------------------------------------------------------- sale order lists */
+    .cy_churn_customer_period_cards {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .cy_churn_customer_orders {
+        padding: 20px 20px 0;
+    }
+
+    .cy_churn_customer_orders_head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .cy_churn_customer_orders_title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        color: #111110;
+    }
+
+    .cy_churn_customer_orders_count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 30px;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: 999px;
+        background: var(--cust-olive-soft);
+        color: #5f6900;
+        font-size: 11.5px;
+        font-weight: 700;
+    }
+
+    .cy_churn_customer_viewall {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
+        height: 26px;
+        padding: 7px 13px;
+        border: 0;
+        border-radius: 6px;
+        background: #9ea700;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+
+    .cy_churn_customer_viewall:hover {
+        background: #8f9700;
+        color: #ffffff;
+    }
+
+    .cy_churn_customer_orders_body {
+        overflow: auto;
+        max-height: 344px;
+        margin-bottom: 20px;
+        /* No top padding: the sticky header pins to the scrollport top, so any
+           top padding becomes a strip above it where scrolled rows show through. */
+        padding: 0 12px 12px;
+        background: #fafaf8;
+        border-radius: 12px;
+        scrollbar-width: thin;
+        scrollbar-color: #d6dbc4 transparent;
+        /* keep the card from growing with long order lists */
+    }
+
+    .cy_churn_customer_orders_body::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .cy_churn_customer_orders_body::-webkit-scrollbar-thumb {
+        background: #d6dbc4;
+        border-radius: 999px;
+    }
+
+    .cy_churn_customer_orders_body::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    /* Order list mirrors the HR dashboard list: soft grey panel, flat muted
+       header, no cell borders and thin row dividers. */
+    .cy_churn_customer_orders_table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .cy_churn_customer_orders_table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        /* top padding lives here (not on the scroller) so the header's own
+           background always covers the area it sticks over. */
+        padding: 14px 12px 10px;
+        background: #fafaf8;
+        border: 0;
+        border-bottom: 1px solid rgba(82, 82, 91, 0.14);
+        border-radius: 0;
+        color: #71717a;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_orders_table thead th:first-child,
+    .cy_churn_customer_orders_table thead th:last-child {
+        border-radius: 0;
+    }
+
+    .cy_churn_customer_orders_table tbody td {
+        padding: 8px 12px;
+        border: 0;
+        border-bottom: 1px solid rgba(82, 82, 91, 0.09);
+        color: #71717a;
+        font-size: 13px;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_orders_table tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .cy_churn_customer_orders_table tbody tr {
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+
+    .cy_churn_customer_orders_table tbody tr:hover td {
+        background: rgba(158, 167, 0, 0.05);
+    }
+
+    .cy_churn_customer_order_name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #18181b;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_salesperson {
+        color: #71717a;
+    }
+
+    .cy_churn_customer_sales {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_sales img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: #eef0e6;
+    }
+
+    .cy_churn_customer_sales_name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #18181b;
+    }
+
+    .cy_churn_customer_orders_table .cy_churn_customer_amount {
+        font-size: 13px;
+        font-weight: 600;
+        color: #18181b;
+    }
+
+    /* status is plain coloured text, like the HR list */
+    .cy_churn_customer_status {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #9ea700;
+        text-transform: capitalize;
+        white-space: nowrap;
+    }
+
+    .cy_churn_customer_status.cy_churn_is_ok { color: #9ea700; }
+    .cy_churn_customer_status.cy_churn_is_warn { color: var(--cust-warn); }
+    .cy_churn_customer_status.cy_churn_is_bad { color: var(--cust-bad); }
+
+    /* ------------------------------------------------------------ empty state */
+    .cy_churn_customer_empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 56px 24px;
+        background: var(--cust-card);
+        border: 1px solid var(--cust-border);
+        border-radius: var(--cust-radius);
+        box-shadow: var(--cust-shadow);
+    }
+
+    .cy_churn_customer_empty_icon {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 12px;
+        border-radius: 50%;
+        background: var(--cust-olive-soft);
+        color: var(--cust-olive);
+        font-size: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cy_churn_customer_empty_title {
+        margin: 0 0 6px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--cust-text);
+    }
+
+    .cy_churn_customer_empty_text {
+        max-width: 440px;
+        margin: 0;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--cust-muted);
+    }
+
+    /* ---------------------------------------------------------- responsiveness */
+    @media (max-width: 1180px) {
+        .cy_churn_customer_grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        /* the period table keeps the full width under the two charts */
+        .cy_churn_customer_grid > .cy_churn_customer_card:last-child {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 900px) {
+        & {
+            padding: 14px 14px 28px;
+        }
+
+        .cy_churn_customer_stats,
+        .cy_churn_customer_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cy_churn_customer_grid > .cy_churn_customer_card:last-child {
+            grid-column: auto;
+        }
+
+        .cy_churn_customer_stat {
+            min-height: 0;
+        }
+
+        .cy_churn_customer_title {
+            font-size: 20px;
+        }
+    }
+
+    @media (max-width: 720px) {
+        .cy_churn_customer_orders {
+            padding: 14px 12px 10px;
+        }
+
+        .cy_churn_customer_orders_body {
+            max-height: 300px;
+        }
+
+        .cy_churn_customer_crumbs {
+            font-size: 12px;
+        }
+
+        .cy_churn_customer_orders_head {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cy_churn_customer_table {
+            font-size: 12.5px;
+        }
+
+        .cy_churn_customer_table thead th,
+        .cy_churn_customer_table tbody td {
+            padding: 9px 10px;
+        }
+    }
+}
+
+/* The filter's "Apply Filter" link: the shared analytics rule turns its text
+   white on hover, but outside the analytics dashboard it has no background of
+   its own, so the label vanished. Give it the primary fill (and keep the text
+   white) in every state. */
+.cy_sale_forcast_dropdown_filters .cy_analytics_filter_dropdown_apply {
+    background: var(--dashboard-primary-color, var(--primary, #9ea700));
+    color: #fff;
+    border-radius: 5px;
+
+    &:hover,
+    &:focus,
+    &:active {
+        background: var(--dashboard-primary-color, var(--primary, #9ea700));
+        color: #fff;
+        filter: brightness(0.92);
+    }
+}

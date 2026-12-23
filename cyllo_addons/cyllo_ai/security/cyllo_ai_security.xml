@@ -5,9 +5,6 @@
         <field name="sequence">20</field>
     </record>
 
-    <!-- Odoo 19 split group categorisation out of ir.module.category into the
-         res.groups.privilege model: res.groups.category_id is gone, replaced by
-         privilege_id, and the privilege points at the module category. -->
     <record id="res_groups_privilege_cyllo_ai" model="res.groups.privilege">
         <field name="name">Cyllo AI</field>
         <field name="sequence">20</field>

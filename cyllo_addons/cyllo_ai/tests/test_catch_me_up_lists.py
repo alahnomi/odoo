@@ -54,7 +54,6 @@ class TestCatchMeUpLists(TransactionCase):
     def _invoice_sale_order(self, order, due, invoice_date=None):
         invoice = order._create_invoices()
         if invoice_date:
-            # Odoo 19 locks invoice_date once the move is posted.
             invoice.invoice_date = invoice_date
         invoice.action_post()
         invoice.invoice_date_due = due

@@ -1,0 +1,190 @@
+// =========================================================================
+// Sales Forecasting (guidelines screen, wizard, training results) — dark theme
+// Loaded through cyllo_web.assets_backend_dark. The light rules are written as
+// `.cy_sale_forcast_page .x`, so these use the same scope plus !important.
+// =========================================================================
+
+.cy_sale_forcast_page {
+    color: #e8eaed;
+    color-scheme: dark;
+
+    .text-muted {
+        color: #9aa0ab !important;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .cy_sale_forcast_start_heading,
+    .cy_sale_forcast_heading,
+    .cy_sale_forcast_subheading {
+        color: #f3f4f6 !important;
+    }
+
+    .cy_sale_forcast_subheading {
+        color: #9aa0ab !important;
+    }
+
+    // Guidelines screen
+    .cy_sale_forcast_guidelines_features .cy_sale_forcast_guidelines_item,
+    .cy_sale_forcast_guidelines_loading_overlay {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    .cy_sale_forcast_guidelines_features .cy_sale_forcast_guidelines_item h6 {
+        color: #f3f4f6 !important;
+    }
+
+    .cy_sale_forcast_guidelines_features .cy_sale_forcast_guidelines_icon {
+        background: rgba(158, 167, 0, 0.2) !important;
+    }
+
+    // Wizard: cards, tiles and chips
+    .cy_sale_forcast_wizard_card,
+    .cy_sale_forcast_wizard_fields_card,
+    .cy_sale_forcast_wizard_ready,
+    .cy_sale_forcast_wizard_mode_card,
+    .cy_sale_forcast_wizard_field_tile,
+    .cy_sale_forcast_wizard_chip,
+    .cy_sale_forcast_wizard_badge_draft,
+    .cy_sale_forcast_training_card,
+    .cy_sale_forcast_training_kpi,
+    .cy_sale_forcast_training_tablebox,
+    .cy_sale_forcast_training_subtab {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+        color: #e8eaed;
+        box-shadow: none !important;
+    }
+
+    .cy_sale_forcast_wizard_mode_card.selected,
+    .cy_sale_forcast_wizard_field_tile.selected,
+    .cy_sale_forcast_training_subtab.active,
+    .cy_sale_forcast_wizard_chip:hover {
+        background: var(--cy-active-bg) !important;
+        border-color: #9ea700 !important;
+        color: #dfe58a !important;
+    }
+
+    .cy_sale_forcast_wizard_seg,
+    .cy_sale_forcast_training_toggle,
+    .cy_sale_forcast_wizard_mode_icon,
+    .cy_sale_forcast_wizard_field_icon,
+    .cy_sale_forcast_wizard_type_badge,
+    .cy_sale_forcast_wizard_mode_badge,
+    .cy_sale_forcast_training_subtab .cy_sale_forcast_training_subtab_count {
+        background: var(--cy-surface-muted) !important;
+        color: #b6bcc7 !important;
+    }
+
+    .cy_sale_forcast_wizard_seg_btn {
+        color: #9aa0ab !important;
+    }
+
+    .cy_sale_forcast_wizard_seg_btn.active {
+        background: var(--cy-surface) !important;
+        color: #f3f4f6 !important;
+    }
+
+    .cy_sale_forcast_training_toggle_btn {
+        color: #9aa0ab !important;
+    }
+
+    .cy_sale_forcast_training_toggle_btn.active,
+    .cy_sale_forcast_wizard_mode_card.selected .cy_sale_forcast_wizard_mode_icon,
+    .cy_sale_forcast_wizard_field_tile.selected .cy_sale_forcast_wizard_field_icon {
+        background: #9ea700 !important;
+        color: #ffffff !important;
+    }
+
+    .cy_sale_forcast_wizard_mode_badge_rec,
+    .cy_sale_forcast_training_mode_pill,
+    .cy_sale_forcast_training_status_pill,
+    .cy_sale_forcast_training_subtab.active .cy_sale_forcast_training_subtab_count {
+        background: rgba(158, 167, 0, 0.2) !important;
+        color: #cbd44a !important;
+    }
+
+    .cy_sale_forcast_training_complete_pill {
+        background: rgba(76, 175, 80, 0.16) !important;
+        color: #7ed38a !important;
+    }
+
+    .cy_sale_forcast_wizard_step_num {
+        background: var(--cy-surface-muted) !important;
+        color: #f3f4f6 !important;
+    }
+
+    .cy_sale_forcast_wizard_mode_radio {
+        border-color: #4a4f58 !important;
+    }
+
+    .cy_sale_forcast_wizard_switch {
+        background: #4a4f58 !important;
+    }
+
+    .cy_sale_forcast_wizard_switch:checked {
+        background: #9ea700 !important;
+    }
+
+    .cy_sale_forcast_wizard_search_icon,
+    .cy_sale_forcast_training_idx {
+        color: #9aa0ab !important;
+    }
+
+    // Training results
+    .cy_sale_forcast_training_kpi_title,
+    .cy_sale_forcast_training_kpi_value {
+        color: #f3f4f6 !important;
+    }
+
+    .cy_sale_forcast_training_kpi_unit {
+        color: #9aa0ab !important;
+    }
+
+    .cy_sale_forcast_training_kpi_icon {
+        background: rgba(158, 167, 0, 0.2) !important;
+    }
+
+    .cy_sale_forcast_training_kpi_pill {
+        background: rgba(126, 211, 138, 0.16) !important;
+        color: #8fd68a !important;
+    }
+
+    .cy_sale_forcast_training_chart_box {
+        background: var(--cy-surface-sunken) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    .cy_sale_forcast_training_table thead th {
+        background: var(--cy-surface-muted) !important;
+        color: #9aa0ab !important;
+        border-bottom-color: var(--border-color) !important;
+    }
+
+    .cy_sale_forcast_training_table tbody td {
+        border-bottom-color: var(--border-color) !important;
+        color: #e8eaed;
+    }
+
+    .cy_sale_forcast_training_table tbody tr:hover {
+        background: var(--cy-surface-muted) !important;
+    }
+
+    .cy_sale_forcast_training_warn {
+        background: rgba(245, 158, 11, 0.14) !important;
+        border-color: rgba(245, 158, 11, 0.4) !important;
+        color: #f5cf7a !important;
+
+        .fw-bold {
+            color: #f5b04c !important;
+        }
+    }
+
+    .cy_sale_forcast_wizard ::-webkit-scrollbar-thumb {
+        background: #4a4f58 !important;
+    }
+}
+
+.cy_churn_training_overlay {
+    background: rgba(15, 17, 20, 0.82) !important;
+}

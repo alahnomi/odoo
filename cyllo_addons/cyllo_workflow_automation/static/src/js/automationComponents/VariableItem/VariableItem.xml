@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+        <!-- Template for displaying a single variable item with information and action buttons -->
+    <t t-name="VariableItem">
+        <div class="cy_workflow_variable_item">
+            <div class="cy_workflow_variable_info">
+                <span class="cy_workflow_variable_name" t-out="this.props.name"/>
+                <span class="cy_workflow_variable_type" t-out="this.props.type"/>
+            </div>
+            <div class="cy_workflow_variable_actions">
+                <button t-if="this.props.showEdit" class="cy_workflow_variable_action_btn cy_workflow_edit_btn" t-on-click="this.onEditClick">
+                    <i class="oi oi-filled" data-icon="edit"/>
+                </button>
+                <button t-if="this.props.showDelete" class="cy_workflow_variable_action_btn cy_workflow_delete_btn" t-on-click="this.onDeleteClick">
+                    <i class="oi oi-filled" data-icon="delete"/>
+                </button>
+                <button class="cy_workflow_variable_action_btn cy_workflow_details_btn" t-on-click="this.onDetailsClick">
+                    <i class="oi" data-icon="chevron_right"/>
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>

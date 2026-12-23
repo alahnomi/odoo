@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="SheetFilterDomain">
+        <Dialog size="'md'" title="'Sheet Filters'">
+            <div t-ref="this.root" class="cy_analytics_sheet_condition_container_dialog">
+                <div>
+                    <input type="text"
+                           t-att-class="this.warnClass"
+                           class="o-autocomplete--input o_input cy_analytics_sheet_filter_name_input"
+                           autocomplete="off"
+                           t-model.proxy="this.state.name"
+                           placeholder="Filter Name"/>
+                </div>
+                <t t-if="!this.state.domainNoEdit">
+                    <div>
+                        <select t-if="this.resModels.length"
+                                class="form-select w-auto"
+                                t-on-change="this.onModelSelect">
+                            <option value="" disabled="1" selected="1">+ Choose Model</option>
+                            <option t-foreach="this.resModels"
+                                    t-as="model"
+                                    t-key="model.model"
+                                    t-att-value="model_index">
+                                <t t-out="model.name"/>
+                            </option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="cy_analytics_sheet_domain_warning_message"
+                             t-if="this.state.domainWarn"><i
+                                class="ri-error-warning-line me-1"/>Please
+                            Provide a valid domain or remove the empty domain
+                        </div>
+                    </div>
+                    <div class="cy_analytics_sheet_condition_container cy_analytics_sheet_domains_selected_filter">
+                        <t t-foreach="this.state.domains" t-as="resModel"
+                           t-key="resModel_index">
+                            <div class="cy_analytics_sheet_domain_row">
+                                <div class="w-100">
+                                    <SheetDomainSelector
+                                            t-props="this.getDomainSelectorProps(resModel)"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div>
+                        <div class="cy_analytics_sheet_domain_warning_message"><i
+                                class="ri-error-warning-line me-1"/>This Filter
+                            is not editable at the moment, but it supports
+                            toggling on and off.
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <t t-set-slot="footer">
+                <div>
+                    <button t-if="!this.state.domainNoEdit" class="btn btn-primary"
+                            type="button" t-on-click="this.handleSaveFilter">
+                        Save
+                    </button>
+                    <button class="ms-2 btn btn-secondary" type="button"
+                            t-on-click="() => this.props.close()">
+                        Close
+                    </button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+</templates>

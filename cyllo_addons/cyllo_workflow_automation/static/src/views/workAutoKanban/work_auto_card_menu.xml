@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_workflow_automation.WorkAutoCardMenu">
+        <a role="menuitem" href="#" class="dropdown-item" t-on-click.prevent="this.onRename">
+            <i class="ri-edit-line me-2"/>Rename
+        </a>
+        <a role="menuitem" href="#" class="dropdown-item text-danger" t-on-click.prevent="this.onDelete">
+            <i class="ri-delete-bin-line me-2"/>Delete
+        </a>
+        <a role="menuitem" href="#" class="dropdown-item" t-on-click.prevent="this.onToggleActive">
+            <i t-att-class="(this.isActive ? 'ri-pause-circle-line' : 'ri-play-circle-line') + ' me-2'"/>
+            <t t-if="this.isActive">Deactivate</t>
+            <t t-else="">Activate</t>
+        </a>
+    </t>
+</templates>

@@ -1,0 +1,42 @@
+.o_menu_systray.o_website_systray {
+    // Website core sets this to darken($primary, 10%) (red in this DB).
+    // Use the Cyllo navbar token instead.
+    --border-color: var(--cy-navbar-border, #dee2e6);
+
+    // Hover feedback for the Website editor controls (My Website switcher,
+    // Published toggle and mobile preview). These live in the systray, where
+    // Odoo's standard navbar hover rules do not apply.
+    .o_website_switcher_container > .o-dropdown,
+    .o_website_publish_container,
+    .o_mobile_preview > a {
+        transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--cy-navbar-hover-bg);
+            color: var(--cy-navbar-text-hover);
+        }
+
+        &:active {
+            background-color: var(--cy-navbar-active-bg);
+        }
+    }
+
+    .o_mobile_preview > a > span {
+        font-size: 20px;
+    }
+
+    // The switcher trigger has no horizontal padding of its own, so the hover
+    // pill would stick to the website name.
+    .o_website_switcher_container > .o-dropdown {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    // Website removes the horizontal padding of the publish link on md+.
+    // Restore a little so the label and switch have breathing room.
+    .o_website_publish_container > a {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <!-- "Create / Edit Custom Trigger": opened as a dialog (dialog service) from the workflow editor -->
+    <t t-name="CustomTrigger">
+        <Dialog size="'md'"
+                title="this.props.editTriggerId ? 'Edit Custom Trigger' : 'Create Custom Trigger'"
+                contentClass="'cy_workflow_custom_trigger_modal'">
+            <div class="cy_workflow_ct_form">
+                <div class="cy_workflow_ct_field">
+                    <label class="cy_workflow_ct_label" for="customTriggerName">Name</label>
+                    <input id="customTriggerName"
+                           class="o_input"
+                           autocomplete="off"
+                           autofocus="autofocus"
+                           t-model.proxy="this.state.trigger_name"
+                           t-on-keydown="this.onNameKeydown"/>
+                </div>
+                <div class="cy_workflow_ct_field">
+                    <label class="cy_workflow_ct_label">Function</label>
+                    <CustomDropdown
+                            options="this.btnTriggers"
+                            defaultValue="this.state.trigger_value"
+                            onChange="(value) => this.updateBtnFn(value)"
+                            placeholder="'Select a function'"
+                            searchable="true"
+                            width="'100%'"
+                            maxHeight="'220px'"
+                    />
+                </div>
+                <div class="cy_workflow_ct_field">
+                    <label class="cy_workflow_ct_label">Icon</label>
+                    <div class="cy_workflow_icon_upload_section">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="cy_workflow_icon_preview" t-att-class="{ 'cy_workflow_has_icon': this.iconSrc }" t-on-click="this.uploadIcon">
+                                <t t-if="this.iconSrc">
+                                    <img t-att-src="this.iconSrc" alt="Trigger Icon" class="preview-image"/>
+                                </t>
+                                <t t-else="">
+                                    <i class="oi text-muted" data-icon="image"/>
+                                </t>
+                            </div>
+                            <div class="cy_workflow_icon_actions d-flex align-items-center gap-2">
+                                <input type="file" t-ref="this.fileInputRef" style="display: none;" accept="image/*" t-on-change="this.handleIconUpload"/>
+                                <button type="button" class="btn btn-secondary" t-on-click="this.uploadIcon">
+                                    <t t-if="this.state.icon">Change Icon</t>
+                                    <t t-else="">Upload Icon</t>
+                                </button>
+                                <button type="button" t-if="this.state.icon" class="btn btn-link text-danger" t-on-click="this.removeIcon">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="this.onSave">
+                    <t t-if="this.props.editTriggerId">Update</t>
+                    <t t-else="">Save</t>
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.onDiscard">Discard</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

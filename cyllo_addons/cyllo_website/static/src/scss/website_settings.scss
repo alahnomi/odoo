@@ -1,0 +1,66 @@
+// Website Settings > Website Identification > Favicon.
+//
+// Odoo overlays the image controls at the bottom of the preview, but the
+// favicon preview is only 50px wide while the edit and delete buttons need
+// ~68px together. The buttons therefore end up underneath the preview (the
+// delete button only peeks out on the right edge).
+//
+// Put the preview and its actions on a single row instead: 50px preview,
+// then the edit and delete buttons beside it.
+.o_setting_right_pane {
+    div.o_field_widget.o_field_image[name="favicon"] {
+        // The settings form stretches every field to 50% width; let this one
+        // shrink to its content so the actions stay next to the preview.
+        width: auto;
+        max-width: none;
+        flex: 0 0 auto;
+        margin-bottom: 8px;
+
+        > div {
+            // Override `d-inline-block` and the core 100% width/height.
+            display: inline-flex !important;
+            align-items: center;
+            vertical-align: middle;
+            gap: 6px;
+            width: auto;
+            height: 50px;
+        }
+
+        // Core positions the controls absolutely over the image. Move them
+        // into the flex row, after the preview, and keep them visible: on a
+        // white background the light buttons are otherwise easy to miss.
+        .o_image_uploader_container {
+            position: static !important;
+            order: 2;
+            width: auto !important;
+            justify-content: flex-start !important;
+            align-items: center;
+            opacity: 1 !important;
+        }
+
+        img {
+            order: 1;
+            flex: 0 0 auto;
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        // Give the transparent, borderless core buttons a visible shape when
+        // they no longer sit on top of the image.
+        button {
+            color: var(--cy-text-muted);
+            background-color: var(--cy-surface);
+            border: 1px solid var(--cy-surface-chip) !important;
+            box-shadow: 0 1px 2px var(--cy-shadow);
+
+            &:hover,
+            &:focus-visible {
+                color: var(--cy-accent-text);
+                background-color: var(--cy-active-soft);
+                border-color: var(--cy-accent) !important;
+            }
+        }
+    }
+}

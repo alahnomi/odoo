@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_analytics.AlertConfigurationDialog" owl="1">
+        <Dialog size="'md'" title="'Set Smart Alert'">
+            <t t-set-slot="header">
+                <div class="d-flex w-100 align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <h5 class="mb-0">
+                            Set Smart Alert
+                        </h5>
+                    </div>
+                    <button type="button" class="btn-close" aria-label="Close" tabindex="-1" t-on-click="this.props.close"/>
+                </div>
+            </t>
+
+            <div class="cy_analytics_alert_body">
+                <!-- ── Alert Name ── -->
+                <div class="mb-3">
+                    <label class="cy-modal-form_label mb-1 cy_analytics_alert_label">Alert Name</label>
+                    <input type="text" class="cy_analytics_sidebar_input"
+                           t-model.proxy="this.state.name"
+                           placeholder="e.g. Sales Target Alert"/>
+                </div>
+
+                <!-- ── Measure Conditions (only when chart has measures) ── -->
+                <t t-if="this.hasMeasures">
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="fw-semibold">Measure-Specific Conditions</span>
+                            <small class="text-muted ms-2">Set individual thresholds for multiple measures</small>
+                        </div>
+
+                        <t t-foreach="this.state.measureConditions" t-as="row" t-key="row_index">
+                            <div class="border p-3 mb-2 cy_analytics_alert_measure_row"
+                                 t-att-class="{ 'cy_analytics_alert_measure_row_active': row.enabled }">
+
+                                <!-- Measure toggle row -->
+                                <div class="d-flex align-items-center">
+                                    <span class="cy_analytics_slider_container me-3">
+                                        <label class="switch">
+                                            <input type="checkbox"
+                                                   t-att-id="'msr_' + row_index"
+                                                   t-att-checked="row.enabled"
+                                                   t-on-change="() => this.toggleMeasure(row_index)"/>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </span>
+                                    <label t-att-for="'msr_' + row_index"
+                                           class="mb-0 fw-bold me-auto cy_analytics_alert_strong_label"
+                                           t-out="row.label"/>
+                                    <span t-if="row.enabled" class="badge rounded-pill cy_analytics_alert_badge_active">Active</span>
+                                    <span t-if="!row.enabled" class="badge rounded-pill bg-light text-muted cy_analytics_alert_badge_off">Off</span>
+                                </div>
+
+                                <!-- Condition + Value (visible only when measure is enabled) -->
+                                <t t-if="row.enabled">
+                                    <div class="row g-3 mt-1">
+                                        <div class="col-7 mt-2">
+                                            <label class="form-label small text-muted mb-1 cy_analytics_alert_field_label">Condition</label>
+                                            <div class="position-relative cy_analytics_alert_ac">
+                                                <AutoComplete
+                                                    value="this.getConditionLabel(row)"
+                                                    sources="this.conditionSources(row)"
+                                                    placeholder="'Select Condition...'"
+                                                />
+                                                <i class="ri-arrow-down-s-line cy_analytics_alert_select_arrow"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-5 mt-2">
+                                            <label class="form-label small text-muted mb-1 cy_analytics_alert_field_label">Threshold Value</label>
+                                            <input type="number" class="cy_analytics_sidebar_input"
+                                                   t-model.proxy.number="row.value"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- No measures fallback -->
+                <t t-if="!this.hasMeasures">
+                    <div class="alert alert-warning mb-3">
+                        <i class="oi me-1" data-icon="warning"/>
+                        No numeric measures found in this chart. Open the sheet editor and add a measure to use alerts.
+                    </div>
+                </t>
+
+                <!-- ── Dimension-based Filter (Domain-Wise) ── -->
+                <t t-if="this.hasDimension">
+                    <div class="border p-3 mb-3 cy_analytics_alert_dim_box"
+                         t-att-class="{ 'cy_analytics_alert_dim_box_active': this.state.dimension_filter }">
+
+                        <div class="d-flex align-items-center">
+                            <span class="cy_analytics_slider_container me-3">
+                                <label class="switch">
+                                    <input type="checkbox"
+                                           id="dimensionFilterToggle"
+                                           t-model.proxy="this.state.dimension_filter"/>
+                                    <span class="slider round"></span>
+                                </label>
+                            </span>
+                            <label for="dimensionFilterToggle" class="fw-bold mb-0 me-auto cy_analytics_alert_strong_label">
+                                Filter by <t t-out="this.dimensionAxisName"/>
+                            </label>
+                            <i t-if="!this.state.dimension_filter" class="ri-filter-off-line text-muted cy_analytics_alert_filter_icon"/>
+                            <i t-if="this.state.dimension_filter" class="ri-filter-line cy_analytics_alert_filter_icon cy_analytics_alert_filter_icon_active"/>
+                        </div>
+
+                        <t t-if="this.state.dimension_filter">
+                            <div class="mt-2 p-2 mb-2 cy_analytics_alert_hint_box">
+                                <small class="text-muted cy_analytics_alert_field_label">
+                                    <i class="ri-information-line me-1 cy_analytics_alert_accent_icon"/>
+                                    Alert will only trigger when values for this specific <t t-out="this.dimensionAxisName"/> meet the conditions.
+                                </small>
+                            </div>
+                            <div>
+                                <label class="form-label small fw-bold mb-1 cy_analytics_alert_sublabel">
+                                    Target <t t-out="this.dimensionAxisName"/> Value
+                                </label>
+                                <div class="position-relative cy_analytics_alert_ac">
+                                    <AutoComplete
+                                        value="this.state.dimension_value"
+                                        sources="this.dimensionSources"
+                                        placeholder="'Search or select a value...'"
+                                    />
+                                    <i class="ri-arrow-down-s-line cy_analytics_alert_select_arrow"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- ── Notifications ── -->
+                <div class="mb-3">
+                    <label class="cy-modal-form_label mb-2 cy_analytics_alert_label">Notifications</label>
+                    <div class="p-3 border cy_analytics_alert_panel">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="cy_analytics_slider_container">
+                                <label class="switch">
+                                    <input type="checkbox" id="notifyScreen" t-model.proxy="this.state.screen_notification"/>
+                                    <span class="slider round"></span>
+                                </label>
+                            </span>
+                            <label class="form-check-label fw-semibold cy_analytics_alert_switch_label" for="notifyScreen">Real-time Screen Warning</label>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="cy_analytics_slider_container">
+                                <label class="switch">
+                                    <input type="checkbox" id="notifyEmail" t-model.proxy="this.state.send_email"/>
+                                    <span class="slider round"></span>
+                                </label>
+                            </span>
+                            <label class="form-check-label fw-semibold cy_analytics_alert_switch_label" for="notifyEmail">Send Email to Group</label>
+                        </div>
+
+                        <!-- ── Recipients (M2M style) ── -->
+                        <t t-if="this.state.send_email">
+                            <div class="mt-3 px-3 py-2 border cy_analytics_alert_recipients_box">
+                                <label class="form-label small fw-bold mb-1 cy_analytics_alert_sublabel">Recipients</label>
+
+                                <div class="cy_analytics_dashboard_tags mb-2" t-if="this.state.notify_users.length > 0">
+                                    <t t-foreach="this.state.notify_users" t-as="user" t-key="user.id">
+                                        <span class="cy_analytics_dashboard_tag">
+                                            <t t-out="user.display_name"/>
+                                            <i class="ri-close-line"
+                                               t-on-click="() => this.removeUser(user.id)"/>
+                                        </span>
+                                    </t>
+                                </div>
+
+                                <div class="position-relative cy_analytics_alert_ac">
+                                    <AutoComplete
+                                        sources="this.userSources"
+                                        placeholder="'Search and add users...'"
+                                    />
+                                </div>
+                                <small class="text-muted mt-1 d-block cy_analytics_alert_hint_sm">Select users to receive email alerts when conditions are met.</small>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- ── Notify User ── -->
+                <div class="mb-1 px-3 py-2 cy_analytics_alert_user d-flex align-items-center gap-2">
+                    <i class="ri-user-follow-line text-muted cy_analytics_alert_user_icon"/>
+                    <span class="fw-bold cy_analytics_alert_username"><t t-out="this.state.userName"/></span>
+                    <small class="text-muted ms-auto">Odoo inbox &amp; activities on trigger</small>
+                </div>
+
+            </div>
+
+            <t t-set-slot="footer">
+                <div class="d-flex justify-content-between w-100">
+                    <div class="d-flex align-items-center">
+                        <button t-if="this.state.alertId" class="btn btn-outline-danger btn-sm border-0 cy-analytics-alert-delete-btn"
+                                t-on-click="this.onDelete">
+                            <i class="ri-delete-bin-line me-1"/>Delete Alert
+                        </button>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-secondary" t-on-click="this.props.close">
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary" t-on-click="this.onSave">
+                            <i class="ri-save-line me-1"/>Save Alert
+                        </button>
+                    </div>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+</templates>

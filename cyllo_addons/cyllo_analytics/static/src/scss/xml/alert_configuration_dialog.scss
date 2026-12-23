@@ -1,0 +1,143 @@
+// =========================================================================
+// Mirrors xml/alert_configuration_dialog.xml.
+// =========================================================================
+
+/* ── Smart Alert dialog (moved from inline styles) ───────────────────── */
+
+.cy_analytics_alert_body {
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.cy_analytics_alert_label {
+    font-size: 14px;
+}
+
+/* Measure condition row — base = disabled look, --active = enabled look */
+
+.cy_analytics_alert_measure_row,
+.cy_analytics_alert_dim_box,
+.cy_analytics_alert_user {
+    background: #fcfcfc;
+    border-color: var(--border-color);
+    border-radius: 12px;
+}
+
+.cy_analytics_alert_measure_row_active,
+.cy_analytics_alert_dim_box_active {
+    background: #fff;
+    border-color: #9ea700 !important;
+}
+
+.cy_analytics_alert_strong_label {
+    font-size: 14px;
+}
+
+.cy_analytics_alert_badge_active {
+    background: #ebedb7;
+    color: #9ea700;
+    font-size: 10px;
+}
+
+.cy_analytics_alert_badge_off {
+    font-size: 10px;
+}
+
+.cy_analytics_alert_field_label {
+    font-size: 12px;
+}
+
+/* AutoComplete inputs styled to match .cy_analytics_sidebar_input (underline look). */
+.cy_analytics_alert_ac .o-autocomplete,
+.cy_analytics_alert_ac .o-autocomplete--input {
+    width: 100%;
+}
+
+.cy_analytics_alert_ac {
+    .o-autocomplete--input {
+        display: block;
+        border: none !important;
+        border-bottom: 1px solid var(--border-color) !important;
+        background: transparent;
+        font-size: 14px;
+        color: #222;
+        padding: 2px 24px 4px 0;
+        /* right pad leaves room for the dropdown arrow */
+        outline: none;
+        border-radius: 0 !important;
+    }
+
+    .o-autocomplete--input:focus {
+        border-bottom-color: var(--primary) !important;
+        box-shadow: none !important;
+    }
+}
+
+.cy_analytics_alert_select_arrow {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ea700;
+    pointer-events: none;
+}
+
+/* Dimension filter box — base = disabled look, --active = enabled look */
+
+.cy_analytics_alert_filter_icon {
+    font-size: 18px;
+}
+
+.cy_analytics_alert_filter_icon_active {
+    color: #9ea700;
+}
+
+.cy_analytics_alert_hint_box {
+    background: rgba(158, 167, 0, 0.05);
+    border: 1px dashed rgba(158, 167, 0, 0.2);
+    border-radius: 8px;
+}
+
+.cy_analytics_alert_accent_icon {
+    color: #9ea700;
+    font-size: 14px;
+}
+
+.cy_analytics_alert_sublabel {
+    font-size: 12px;
+    color: #555;
+}
+
+.cy_analytics_alert_panel {
+    background: #fcfcfc;
+    border-radius: 12px;
+}
+
+.cy_analytics_alert_switch_label {
+    font-size: 12.5px;
+    color: #444;
+}
+
+.cy_analytics_alert_recipients_box {
+    background: #fff;
+    border-style: dashed !important;
+    border-color: #9ea700 !important;
+    border-radius: 8px;
+}
+
+.cy_analytics_alert_hint_sm {
+    font-size: 10px;
+}
+
+.cy_analytics_alert_user_icon {
+    font-size: 16px;
+}
+
+.cy_analytics_alert_username {
+    font-size: 14px;
+}
+
+/* .cy-analytics-alert-delete-btn {
+    font-size: 12.5px;
+} */
+

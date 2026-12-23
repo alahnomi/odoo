@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_analytics.PresentationMaker">
+		<div class="cy_presentation cy_presentation_view w-100"
+             t-att-class="{ 'cy-has-controls': this.state.exit and !this.state.warning }">
+			<div t-if="!this.state.warning" class="cy-presentation-controls position-absolute top-0 w-100 d-flex justify-content-between align-items-center p-2 gap-2" style="z-index: 10;">
+				<button class="btn btn-secondary cursor-pointer"
+                        t-if="this.state.exit"
+                        t-on-click="this.exitPresentation"
+                        title="Leave Presentation"><i class="ri-arrow-left-line"></i> Back</button>
+                <button class="btn btn-secondary cursor-pointer"
+                        t-if="this.state.exit"
+                        t-on-click="this.triggerFullScreen"
+                        title="Full Screen"> <i class="ri-fullscreen-line"></i> Full Screen</button>
+			</div>
+            <div class="reveal"
+                 style="height:100dvh; width:100vw;"
+                 t-ref="this.ref"
+                 t-on-dblclick="this.triggerFullScreen">
+				<div class="slides">
+					<section t-if="this.titlePage" class="cy-title-slide">
+						<h2><t t-out="this.heading"/></h2>
+                        <p><t t-out="this.subheading"/></p>
+					</section>
+                    <!-- A saved deck plays the slides it was arranged
+                         into. The quick presentation below plays the
+                         dashboard's charts; only one of the two is
+                         ever populated. -->
+                    <t t-foreach="this.state.deckSlides" t-as="slide" t-key="slide.id">
+                        <section class="cy-deck-slide">
+                            <div class="cy-deck-heading"
+                                 t-if="slide.heading or slide.subheading"
+                                 t-attf-style="text-align: {{ slide.heading_align or 'left' }};">
+                                <h2 t-if="slide.heading" t-out="slide.heading"
+                                    t-attf-style="color: {{ slide.heading_color or 'inherit' }};"/>
+                                <p t-if="slide.subheading" t-out="slide.subheading"
+                                   t-attf-style="color: {{ slide.subheading_color or 'inherit' }};"/>
+                            </div>
+                            <!-- The stage takes whatever height is left under the
+                                 heading; the board inside keeps its fixed 16:9
+                                 shape and is scaled down to fit it. -->
+                            <div class="cy-deck-stage">
+                                <div class="cy-deck-grid">
+                                    <div t-foreach="slide.items" t-as="item"
+                                         t-key="item.id"
+                                         class="cy-deck-box"
+                                         t-att-style="this.deckItemStyle(item)">
+                                        <t t-if="item.item_type === 'chart' and item.chart">
+                                            <!-- A KPI is a number with a target, not a
+                                                 plottable series: sending it to GraphTile
+                                                 drew an empty axis of "undefined" labels. -->
+                                            <KpiSheetChart t-if="item.chart.type === 'kpi'"
+                                                           query="item.chart"
+                                                           kpi="item.chart.kpi"
+                                                           name="item.chart.name"
+                                                           theme="this.chartData.themeData"
+                                                           editSheet="true"/>
+                                            <GraphTile t-elif="item.chart.type !== 'table'"
+                                                       value="item.chart"
+                                                       theme="this.chartData.theme"
+                                                       style="this.chartData.style"
+                                                       themeColor="this.chartData.themeData.theme_color_ids"
+                                                       toggleClass="'cy_db_presentation_select'"/>
+                                            <Table t-else=""
+                                                   data="item.chart"
+                                                   style="this.chartData.style"
+                                                   toggleClass="'cy_db_presentation_select'"/>
+                                        </t>
+                                        <img t-elif="item.item_type === 'image'"
+                                             class="cy-deck-image"
+                                             t-attf-style="object-fit: {{ item.image_fit or 'contain' }};"
+                                             t-attf-src="/web/image/dashboard.presentation.item/{{ item.id }}/image"
+                                             alt=""/>
+                                        <div t-else="" class="cy-deck-text"
+                                             t-attf-style="text-align: {{ item.text_align or 'left' }}; color: {{ item.text_color or 'inherit' }};"
+                                             t-out="this.noteMarkup({note_html: item.html})"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </t>
+                    <t t-foreach="this.chartData.data" t-as="data" t-key="data_index">
+                    <section>
+						<div class="present-main-div">
+							<!-- Same reason as the deck slides above: a KPI is a number
+							     against a target, and GraphTile plotted it as a series
+							     with an axis of "undefined" labels. presentationCharts()
+							     already attaches .kpi to these entries. -->
+							<KpiSheetChart t-if="data.type === 'kpi'"
+							               query="data"
+							               kpi="data.kpi"
+							               name="data.name"
+							               theme="this.chartData.themeData"
+							               editSheet="true"/>
+							<GraphTile t-elif="data.type !== 'table'"
+                                       value="data"
+                                       theme="this.chartData.theme"
+                                       style="this.chartData.style"
+                                       themeColor="this.chartData.themeData.theme_color_ids"
+                                       toggleClass="'cy_db_presentation_select'"/>
+                            <Table t-else=""
+                                   data="data"
+                                   style="this.chartData.style"
+                                   toggleClass="'cy_db_presentation_select'"/>
+						</div>
+					</section>
+                    <!-- A chart with a note gets a second slide: the same
+                         chart on the left, the note beside it, the divider
+                         between them draggable. Emitted only when there is a
+                         note, so charts without one present exactly as
+                         before. -->
+                    <section t-if="data.note_html" class="cy-note-slide">
+                        <div class="cy-note-split"
+                             t-attf-style="grid-template-columns: {{ this.noteRatio(data) }}% 10px 1fr;">
+                            <div class="present-main-div cy-note-chart">
+                                <GraphTile t-if="data.type !== 'table'"
+                                           value="data"
+                                           theme="this.chartData.theme"
+                                           style="this.noteChartStyle(data)"
+                                           themeColor="this.chartData.themeData.theme_color_ids"
+                                           toggleClass="'cy_db_presentation_select'"/>
+                                <Table t-else=""
+                                       data="data"
+                                       style="this.noteChartStyle(data)"
+                                       toggleClass="'cy_db_presentation_select'"/>
+                            </div>
+                            <div class="cy-note-divider"
+                                 t-on-pointerdown="(ev) => this.startNoteDrag(ev, data)"
+                                 title="Drag to resize"/>
+                            <div class="cy-note-body" t-out="this.noteMarkup(data)"/>
+                        </div>
+                    </section>
+                    </t>
+                    <section t-if="this.state.warning">
+						<h2>Attention <img
+                                src="/cyllo_analytics/static/src/img/warning_logo.png"
+                                width="85px;"/></h2>
+                        <p>
+							It appears that the presentation session may have been lost. To restart the session,
+							please go back and click on 'Start' to continue with the presentation.
+							We apologize for any inconvenience and appreciate your understanding.
+						</p>
+                        <button class="btn btn-primary btn-go-back"
+                                t-on-click="this.exitPresentation"
+                                style="cursor: pointer;">Go Back</button>
+					</section>
+				</div>
+			</div>
+		</div>
+    </t>
+</templates>

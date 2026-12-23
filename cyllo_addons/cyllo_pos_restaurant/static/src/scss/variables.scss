@@ -1,0 +1,33 @@
+// Cyllo floor plan: shared colours, sizes and radii.
+// This file is loaded first so the other floor plan files can use the variables.
+
+// Brand
+$cy-fp-primary: #9ea600;
+$cy-fp-primary-dark: #7d8300;
+$cy-fp-primary-soft: rgba(158, 166, 0, 0.12);
+
+// Surfaces and text
+$cy-fp-surface: #ffffff;
+$cy-fp-surface-muted: #f6f7f2;
+$cy-fp-border: #dfe2d6;
+$cy-fp-text: #2b2f1f;
+$cy-fp-text-muted: #6b705c;
+
+// Shapes
+$cy-fp-radius: 10px;
+$cy-fp-radius-sm: 6px;
+$cy-fp-radius-pill: 999rem;
+$cy-fp-shadow: 0 6px 18px -6px rgba(43, 47, 31, 0.28);
+$cy-fp-shadow-soft: 0 1px 3px rgba(43, 47, 31, 0.12);
+
+// Editor handles
+$cy-fp-handle-accent: #01bad2;
+$cy-fp-handle-bg: #ffffff;
+$cy-fp-handle-edge: 16px;
+$cy-fp-handle-border: 2px;
+$cy-fp-handle-line: 3px;
+$cy-fp-rotation-distance: 22px;
+$cy-fp-snap-guide: #1da0fb;
+
+// Panels
+$cy-fp-edit-menu-width: 320px;

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <!--
+     CustomDropdown template provides a customizable dropdown component for selecting options. It supports search functionality
+     and displays the currently selected value or a placeholder when no value is selected. -->
+    <t t-name="CustomDropdown">
+        <div class="custom-dropdown o-autocomplete" t-attf-class="{ this.state.isOpen? 'dropdown':'' }" t-ref="this.dropdown"
+             t-att-style="'width: ' + this.props.width">
+            <div t-on-click.stop="this.toggleDropdown" class="d-flex" t-ref="this.triggerRef">
+                <t t-if="this.props.searchable">
+                    <input
+                        t-if="this.props.searchable"
+                        type="text"
+                        class="o-autocomplete--input o_input"
+                        t-model.proxy="this.state.searchTerm"
+                        t-att-placeholder="this.displayValue"
+                        t-on-input="this.onInput"
+                        t-att-readonly="!this.state.isOpen"
+                        t-ref="this.inputRef"
+                        t-att-disabled="this.props.disabled"
+                    />
+                </t>
+                <t t-else="" t-on-click.stop="this.toggleDropdown">
+                    <span class="selected-text o-autocomplete--input o_input">
+                        <t t-out="this.displayValue"/>
+                    </span>
+                </t>
+                <i t-att-data-icon="this.state.isOpen ? 'expand_less' : 'expand_more'"/>
+            </div>
+            <t t-if="this.state.isOpen and !this.props.disabled">
+                <ul class="o-autocomplete--dropdown-menu ui-widget show"
+                    t-att-style="'width: ' + this.props.width"
+                    t-att-class="this.ulDropdownClass"
+                    t-ref="this.recordListRef">
+                    <li t-foreach="this.filteredOptions" t-as="option" t-key="option.value"
+                        t-att-class="this.o_m2o_dropdown_option"
+                        t-on-click.stop="() => this.selectOption(option)"
+                        class="o-autocomplete--dropdown-item ui-menu-item d-block ">
+                        <a class="dropdown-item ui-menu-item-wrapper text-truncate"
+                           t-att-class="{ 'ui-state-active': this.checkActive(option) }">
+                            <span>
+                                <t t-out="option.label"/>
+                            </span>
+                        </a>
+                    </li>
+                    <li t-if="this.filteredOptions.length === 0" class="no-results">No results found</li>
+                </ul>
+            </t>
+        </div>
+    </t>
+</templates>

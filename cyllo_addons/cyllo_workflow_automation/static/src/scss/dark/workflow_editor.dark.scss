@@ -1,0 +1,660 @@
+// Dark mode for the Workflow Automation editor (canvas, nodes, sidebar, controls,
+// test panel, popups). Loaded through the `cyllo_web.assets_backend_dark` bundle,
+// after the light stylesheets, so same-specificity rules here win; `!important` is
+// only used where a light rule is itself `!important` or id-prefixed.
+
+$wf-text: #e8eaed;
+$wf-text-soft: #b6bbc4;
+$wf-text-muted: #8b919c;
+$wf-surface: var(--cy-surface, #16181c);
+$wf-surface-2: var(--cy-surface-muted, #22252b);
+$wf-sunken: var(--cy-surface-sunken, #0f1114);
+$wf-line: var(--border-color, rgba(255, 255, 255, 0.12));
+$wf-accent: #b8c200;
+
+// ── Page + canvas ───────────────────────────────────────────────────────────
+.cy_workflow_main.cy_workflow_automation {
+    background: $wf-sunken;
+}
+
+#drawflow {
+    background-color: $wf-sunken;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1.2px, transparent 1.3px);
+}
+
+.cy_workflow_canvas_locked {
+    background-color: $wf-surface;
+}
+
+.cy_workflow_canvas_busy {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+// ── Nodes ───────────────────────────────────────────────────────────────────
+#drawflow .drawflow-node {
+    background: $wf-surface-2;
+    border-color: $wf-line;
+    color: $wf-text;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 14px rgba(0, 0, 0, 0.45);
+
+    &.Condition,
+    &.Try.Catch {
+        background: $wf-surface-2;
+    }
+
+    &:hover {
+        border-color: rgba($wf-accent, 0.7);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    &.selected,
+    &.Condition.selected {
+        background: $wf-surface-2;
+        border-color: $wf-accent;
+        box-shadow: 0 0 0 3px rgba($wf-accent, 0.25), 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .cy_workflow_title_box,
+    &.Condition .cy_workflow_title_box,
+    &.selected .cy_workflow_title_box,
+    .cy_workflow_node_title {
+        color: $wf-text;
+    }
+
+    .cy_workflow_node_subtitle {
+        color: $wf-text-muted;
+    }
+
+    .cy_workflow_node_action {
+        color: $wf-text-soft;
+
+        &:hover {
+            color: #ffffff;
+        }
+
+        &.cy_workflow_node_action_delete:hover {
+            color: #f87171;
+        }
+    }
+
+    // ports keep their colour, only the ring is adapted to the dark node
+    .input,
+    .output {
+        border-color: $wf-surface-2 !important;
+    }
+
+    // validation / test states: dark friendly titles
+    &.cy_workflow_test_warning .cy_workflow_node_container .cy_workflow_title_box {
+        background: rgba(245, 158, 11, 0.18);
+        color: #fcd34d;
+    }
+
+    &.cy_workflow_test_error .cy_workflow_node_container .cy_workflow_title_box {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+    }
+}
+
+// connections
+.drawflow .connection .main-path {
+    stroke: rgba(255, 255, 255, 0.55);
+}
+
+.drawflow .connection .point {
+    fill: $wf-surface-2;
+    stroke: rgba(255, 255, 255, 0.7);
+}
+
+#drawflow .cy_workflow_flow_arrow_head {
+    fill: #c5c9d0;
+    stroke: #c5c9d0;
+}
+
+.drawflow-delete {
+    background: $wf-surface-2;
+    color: #4ea9ff;
+}
+
+// node hover tooltips / condition legends
+.cy_workflow_condition_tooltip_container,
+.cy_workflow_tooltip_container {
+    background-color: $wf-surface-2;
+    border: 1px solid $wf-line;
+
+    span {
+        color: $wf-text;
+    }
+}
+
+// ── Top controls: undo / clear / reusable / test / save ─────────────────────
+.cy_workflow_draw_board_controls {
+    border-bottom-color: $wf-line;
+
+    .cy_workflow_work_save_container {
+        .btn-secondary {
+            background: $wf-surface-2;
+            border-color: $wf-line;
+            color: $wf-text;
+
+            &:hover {
+                background: color-mix(in srgb, #ffffff 10%, #{$wf-surface-2});
+            }
+        }
+
+        .btn-outline-secondary {
+            background: transparent;
+            border-color: $wf-line;
+            color: $wf-text;
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.08);
+                border-color: rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .btn-outline-primary {
+            background: transparent;
+            color: $wf-accent;
+            border-color: rgba($wf-accent, 0.6);
+
+            &:hover {
+                background: $wf-accent;
+                color: #111;
+            }
+        }
+
+        &.cy-menu_icon,
+        .cy-menu_icon {
+            color: $wf-text !important;
+        }
+    }
+}
+
+.cy_workflow_work-auto-buttons.cy-icons,
+.cy_workflow_work-auto-buttons .cy-icons {
+    color: $wf-text !important;
+}
+
+.cy_workflow_menu {
+    border-bottom-color: $wf-line;
+}
+
+// ── Zoom / lock controls ────────────────────────────────────────────────────
+.cy_workflow_zoom_controls {
+    background: $wf-surface;
+    border-color: $wf-line;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+
+    .cy_workflow_zoom_button {
+        background-color: transparent;
+        color: $wf-text;
+
+        &:hover,
+        &:active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+    }
+
+    .cy_workflow_divider {
+        background-color: $wf-line;
+    }
+
+    .cy_workflow_zoom_percent {
+        color: $wf-text-soft;
+    }
+}
+
+.cy_workflow_btn_lock {
+    background-color: $wf-surface;
+    border-color: $wf-line;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+
+    i {
+        color: $wf-text;
+    }
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    &.cy_workflow_locked {
+        background-color: rgba(239, 68, 68, 0.22);
+    }
+}
+
+// ── Sidebar ─────────────────────────────────────────────────────────────────
+.cy_workflow_main.cy_workflow_automation .cy_workflow_sidebar,
+.cy_workflow_sidebar,
+.cy_workflow_sidebar .cy_workflow_tab_content,
+.cy_workflow_sidebar_footer {
+    background: $wf-surface;
+    color: $wf-text;
+}
+
+.cy_workflow_main.cy_workflow_automation .cy_workflow_sidebar {
+    .cy_workflow_sidebar_head,
+    .cy_workflow_w_nav.cy_workflow_w_nav_tabs2 {
+        background: $wf-surface;
+    }
+
+    .cy_workflow_w_nav.cy_workflow_w_nav_tabs2 .cy_workflow_w_nav_link {
+        color: $wf-text-muted;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        &.active {
+            color: $wf-text;
+        }
+    }
+
+    .cy_workflow_tab_content,
+    .cy_workflow_section_variable {
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.22);
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.4);
+            }
+        }
+    }
+
+    .cy_workflow_select.form-control {
+        background: $wf-surface-2;
+        border-color: $wf-line;
+        color: $wf-text;
+    }
+}
+
+.cy_workflow_tab_content p,
+.cy_workflow_automation .cy_workflow_tab_content p {
+    color: $wf-text-soft;
+}
+
+// block groups (Trigger / Builtin / Logic / Functional / Watched Field)
+.cy_workflow_sidebar {
+    #accordion .cy_workflow_w_card_header,
+    #accordion .cy_workflow_w_card_header.cy_workflow_trigger_panel,
+    .cy_workflow_w_card:has(#trigger_blocks) .cy_workflow_w_card_header,
+    .cy_workflow_w_card:has(#orm-blocks) .cy_workflow_w_card_header,
+    .cy_workflow_w_card:has(#logic-blocks) .cy_workflow_w_card_header,
+    .cy_workflow_w_card:has(#functional-blocks) .cy_workflow_w_card_header {
+        background: rgba(255, 255, 255, 0.04) !important;
+        border-color: $wf-line !important;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .btn-link,
+        .btn-link:hover,
+        .btn-link:focus {
+            color: $wf-text !important;
+        }
+    }
+
+    #accordion .cy_workflow_sidebar_btn .cy_workflow_collapse_btn {
+        background: $wf-surface-2;
+        border-color: $wf-line;
+        color: $wf-text;
+
+        &:hover {
+            background: color-mix(in srgb, #ffffff 8%, #{$wf-surface-2});
+            border-color: rgba($wf-accent, 0.6);
+        }
+    }
+}
+
+#cy_touch_drag_ghost,
+.cy_workflow_touch_drag_ghost {
+    background-color: rgba(34, 37, 43, 0.92) !important;
+
+    p {
+        color: $wf-text !important;
+    }
+}
+
+// variables tab
+.cy_workflow_fold_out {
+    background-color: $wf-surface;
+    border-color: $wf-line;
+
+    .cy_workflow_fold_out_header {
+        background-color: $wf-surface-2;
+
+        &:hover {
+            background-color: color-mix(in srgb, #ffffff 8%, #{$wf-surface-2});
+        }
+
+        i,
+        span {
+            color: $wf-text;
+        }
+    }
+
+    .cy_workflow_fold_out_content {
+        border-top-color: $wf-line;
+    }
+}
+
+.cy_workflow_variable_item {
+    background-color: $wf-surface;
+    border-bottom-color: $wf-line;
+
+    &:hover {
+        background-color: $wf-surface-2;
+    }
+
+    .cy_workflow_variable_name {
+        color: $wf-text;
+    }
+
+    .cy_workflow_variable_type {
+        color: $wf-text-muted;
+    }
+
+    .cy_workflow_variable_action_btn {
+        color: $wf-text-soft;
+    }
+}
+
+.cy_workflow_variable_details_layout {
+    color: $wf-text;
+
+    .cy_workflow_variable_header {
+        border-bottom-color: $wf-line;
+
+        .cy_workflow_btn-back {
+            color: $wf-text-soft;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.08);
+            }
+        }
+
+        .cy_workflow_variable_title {
+            color: $wf-text;
+        }
+    }
+
+    .cy_workflow_variable_body {
+        .cy_workflow_info_label {
+            color: $wf-text-muted;
+        }
+
+        .cy_workflow_variable_usage_node_item {
+            border-color: $wf-line;
+        }
+    }
+
+    .cy_workflow_variable_footer .btn {
+        background-color: $wf-surface-2;
+        color: $wf-text;
+    }
+}
+
+// ── Test result panel ───────────────────────────────────────────────────────
+.cy_workflow_test_result_panel {
+    background: rgba(24, 26, 31, 0.96);
+    border-color: $wf-line;
+
+    .cy_workflow_test_result_panel__title,
+    .cy_workflow_test_result_panel__item_label {
+        color: $wf-text;
+    }
+
+    .cy_workflow_test_result_panel__summary,
+    .cy_workflow_test_result_panel__item_message {
+        color: $wf-text-soft;
+    }
+
+    .cy_workflow_test_result_panel__minimize {
+        background: $wf-surface-2;
+        border-color: $wf-line;
+        color: $wf-text;
+
+        &:hover {
+            background: color-mix(in srgb, #ffffff 10%, #{$wf-surface-2});
+        }
+    }
+
+    .cy_workflow_test_result_panel__item {
+        background: $wf-surface-2;
+
+        &.cy_workflow_is_success {
+            background: rgba(34, 197, 94, 0.16);
+        }
+
+        &.cy_workflow_is_warning {
+            background: rgba(245, 158, 11, 0.16);
+        }
+
+        &.cy_workflow_is_error {
+            background: rgba(239, 68, 68, 0.18);
+        }
+    }
+}
+
+// ── Popups (confirm / error) ────────────────────────────────────────────────
+.cy_workflow_confirmation_popup .cy_workflow_confirmation_popup_content,
+.cy_workflow_error_popup .cy_workflow_error_popup_content,
+.cy_workflow_error_notification_content {
+    background-color: $wf-surface-2;
+}
+
+.cy_workflow_confirmation_popup_title,
+.cy_workflow_error_popup_title {
+    color: $wf-text;
+}
+
+.cy_workflow_confirmation_popup_message,
+.cy_workflow_error_popup_message,
+.cy_workflow_error_message {
+    color: $wf-text-soft;
+}
+
+.cy_workflow_error_popup .cy_workflow_error_popup_details {
+    .cy_workflow_error_details {
+        background-color: $wf-surface;
+        border-color: $wf-line;
+        color: $wf-text-soft;
+    }
+
+    .btn-link:hover,
+    .cy_workflow_copy_btn:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
+.cy_workflow_copy_btn {
+    background-color: $wf-surface-2;
+    color: $wf-text;
+}
+
+// ── Block configuration dialogs (inputs, pickers, dropdowns) ────────────────
+.cy_workflow_o_input,
+.cy_workflow_variable_input {
+    background-color: $wf-surface-2;
+    border-color: $wf-line;
+    color: $wf-text;
+}
+
+.input-container label {
+    background-color: $wf-surface-2;
+    color: $wf-text-muted;
+}
+
+.cy_workflow_variable_pill,
+.divider {
+    border-color: $wf-line;
+    background-color: transparent;
+}
+
+.custom-dropdown.o-autocomplete {
+    .d-flex {
+        background-color: $wf-surface-2;
+        border-color: $wf-line;
+
+        input,
+        .selected-text {
+            color: $wf-text;
+        }
+
+        i {
+            color: $wf-text-soft;
+        }
+    }
+
+    .o-autocomplete--dropdown-menu {
+        background-color: $wf-surface-2;
+        border-color: $wf-line;
+
+        .o-autocomplete--dropdown-item a,
+        .no-results {
+            color: $wf-text;
+        }
+    }
+}
+
+.cy_workflow_work_auto_draggable_item {
+    background-color: $wf-surface-2;
+    color: $wf-text;
+}
+
+.cy_workflow_work_auto_drop_zone {
+    background-color: $wf-surface;
+    border-color: $wf-line;
+    color: $wf-text;
+}
+
+.cy_workflow_gm_section {
+    .cy_workflow_gm_section_header {
+        background: rgba(0, 137, 123, 0.16);
+    }
+
+    .cy_workflow_gm_config_panel {
+        background: $wf-surface-2;
+        border-color: $wf-line;
+    }
+
+    .cy_workflow_gm_info_box {
+        background: rgba(76, 175, 80, 0.14);
+        border-color: rgba(76, 175, 80, 0.35);
+    }
+}
+
+.cy_workflow_gm_section_divider {
+    border-color: $wf-line;
+}
+
+.cy_workflow_warning {
+    background-color: rgba(255, 193, 7, 0.14);
+    color: #ffd966;
+}
+
+.cy_workflow_icon_preview {
+    background-color: $wf-surface-2;
+    border-color: $wf-line;
+}
+
+// ── Second pass: things hard-coded in templates / with higher specificity ──
+// Bootstrap utility classes and inline styles used by the block dialogs
+.modal,
+.cy_workflow_main {
+    .bg-white {
+        background-color: $wf-surface-2 !important;
+        color: $wf-text;
+    }
+
+    .bg-light {
+        background-color: $wf-surface !important;
+        color: $wf-text;
+    }
+
+    textarea,
+    textarea.form-control,
+    .cy-modal-form_input {
+        background-color: $wf-surface-2;
+        border-color: $wf-line;
+        color: $wf-text;
+    }
+
+    // inline `background: white` icon buttons (copy URL, etc.)
+    button[style*="background: white"],
+    button[style*="background:white"],
+    button[style*="background: #fff"] {
+        background: $wf-surface-2 !important;
+        border-color: $wf-line !important;
+    }
+
+    // inline light "chips" (payload tags)
+    .badge[style*="#f5f6e6"] {
+        background: rgba($wf-accent, 0.16) !important;
+        color: $wf-accent !important;
+    }
+
+    .btn-outline-secondary {
+        color: $wf-text;
+        border-color: $wf-line;
+    }
+}
+
+// Autocomplete / function dropdown: the highlighted row was solid white
+.o-autocomplete--dropdown-menu,
+.custom-dropdown.o-autocomplete .o-autocomplete--dropdown-menu {
+    .o-autocomplete--dropdown-item,
+    .dropdown-item {
+        .dropdown-item,
+        a,
+        &.dropdown-item {
+            color: $wf-text;
+        }
+
+        &.focus,
+        &.ui-state-active,
+        &:hover,
+        &:focus,
+        .dropdown-item.focus,
+        .dropdown-item.ui-state-active,
+        .dropdown-item:hover,
+        a:hover {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            color: #ffffff !important;
+        }
+    }
+}
+
+// Confirm / error popups: match the light rules' nesting so the colours win
+.cy_workflow_confirmation_popup .cy_workflow_confirmation_popup_content,
+.cy_workflow_error_popup .cy_workflow_error_popup_content {
+    background-color: $wf-surface-2;
+    color: $wf-text;
+}
+
+.cy_workflow_confirmation_popup {
+    .cy_workflow_confirmation_popup_title {
+        color: $wf-text;
+    }
+
+    .cy_workflow_confirmation_popup_message {
+        color: $wf-text-soft;
+    }
+
+    .cy_workflow_confirmation_popup_btn.btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: transparent;
+        color: $wf-text;
+    }
+}
+
+.cy_workflow_error_popup {
+    .cy_workflow_error_popup_title {
+        color: $wf-text;
+    }
+
+    .cy_workflow_error_popup_message {
+        color: $wf-text-soft;
+    }
+}

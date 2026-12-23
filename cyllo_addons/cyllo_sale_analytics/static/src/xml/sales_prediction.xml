@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="SalesPredictionDashboard" owl="1">
+        <div class="cy_sale_forcast_main cy_sale_forcast_background h-100 p-4 cy_sale_forcast_page">
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- GUIDELINES STATUS (+ LOADING overlay)                   -->
+            <!-- The owl (Lottie iframe) lives here permanently, so it   -->
+            <!-- loads exactly once. While state.status is 'loading', an -->
+            <!-- opaque overlay hides the page; it is removed only once  -->
+            <!-- both the animation and the saved-forecast check are     -->
+            <!-- ready (maybeShowGuidelines / onLottieLoad).             -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <div t-if="this.state.status === 'guidelines' or this.state.status === 'loading'"
+                 class="cy_sale_forcast_guidelines_wrap position-relative d-flex flex-column align-items-center justify-content-center h-100">
+                <div class="text-center p-3 card w-100 cy_sale_forcast_guidelines">
+                    <div class="mb-4 text-center mx-auto d-flex justify-content-center">
+                        <!-- Local owl animation, rendered by the bundled lottie
+                             player (see _initOwlAnimation in the JS) -->
+                        <div class="cy_sale_forcast_lottie_owl" t-ref="this.owlLottieRef"></div>
+                    </div>
+                    <h1 class="cy_sale_forcast_start_heading">Sales Forecasting Data Preparation</h1>
+                    <h3 class="mb-5 text-muted fs-5 d-none d-md-block">
+                        Welcome to the advanced predictive forecasting module.
+                        Please select a date range and the necessary data fields you wish to include
+                        to train your models securely and generate a dynamic analysis table.
+                    </h3>
+                    <button class="btn cy_sale_forcast_btn_green py-3 px-5 shadow fw-bold fs-5" t-on-click="this.startWizard">
+                        <b>Get Started</b>
+                    </button>
+                </div>
+
+                <!-- ══════════════════════════════════════════════════════ -->
+                <!-- FEATURE CARDS STRIP (below the guidelines card)         -->
+                <!-- ══════════════════════════════════════════════════════ -->
+                <div class="cy_sale_forcast_guidelines_features w-100 mt-4">
+                    <div class="row g-4 px-4 py-3">
+                        <div class="col-md-6">
+                            <div class="cy_sale_forcast_guidelines_item d-flex align-items-center gap-3">
+                                <span class="cy_sale_forcast_guidelines_icon"><i class="ri-bar-chart-2-line"></i></span>
+                                <div class="text-start">
+                                    <h6 class="fw-bold mb-0">What you can do?</h6>
+                                    <p class="text-muted mb-0 small">Prepare your data and build powerful forecasts with ease.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="cy_sale_forcast_guidelines_item d-flex align-items-center gap-3">
+                                <span class="cy_sale_forcast_guidelines_icon"><i class="ri-calendar-line"></i></span>
+                                <div class="text-start">
+                                    <h6 class="fw-bold mb-0">Select Date Range</h6>
+                                    <p class="text-muted mb-0 small">Choose the period for your forecasting data.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="cy_sale_forcast_guidelines_item d-flex align-items-center gap-3">
+                                <span class="cy_sale_forcast_guidelines_icon"><i class="ri-database-2-line"></i></span>
+                                <div class="text-start">
+                                    <h6 class="fw-bold mb-0">Pick Data Fields</h6>
+                                    <p class="text-muted mb-0 small">Include the right fields for your analysis.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="cy_sale_forcast_guidelines_item d-flex align-items-center gap-3">
+                                <span class="cy_sale_forcast_guidelines_icon"><i class="ri-lightbulb-line"></i></span>
+                                <div class="text-start">
+                                    <h6 class="fw-bold mb-0">Get Insights</h6>
+                                    <p class="text-muted mb-0 small">Use AI mode to predict external factors affecting your sales.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- WIZARD STATUS                                           -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <div t-if="this.state.status === 'wizard'" class="cy_sale_forcast_wizard h-100">
+
+                <!-- ── Page header ── -->
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <div class="cy_sale_forcast_wizard_breadcrumb small text-muted mb-1">
+                            <span class="cy_sale_forcast_wizard_breadcrumb_link" role="button" t-on-click="this.cancelWizard">Predictive Analytics</span>
+                            <i class="ri-arrow-right-s-line"></i>
+                            <span class="fw-semibold text-dark">Forecast Setup</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h3 class="fw-bold mb-0">Forecast Setup</h3>
+                            <a href="/cyllo_sale_analytics/static/docs/viewer.html?file=Sales_Forecasting_User_Manual.pdf" target="_blank" class="text-primary fs-5" title="Documentation">
+                                <i class="ri-question-line"/>
+                            </a>
+                        </div>
+                        <p class="text-muted small mb-0 d-none d-md-block">Configure what to predict, how far ahead, and which signals the model should use.</p>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- ── Left column: step cards ── -->
+                    <div class="col-lg-8 pe-lg-3">
+
+                        <!-- Step 1 · Forecast window -->
+                        <div class="cy_sale_forcast_wizard_card mb-3">
+                            <div class="d-flex gap-3 mb-3">
+                                <span class="cy_sale_forcast_wizard_step_num">1</span>
+                                <div>
+                                    <h5 class="fw-bold mb-0">Forecast window</h5>
+                                    <p class="text-muted small mb-0">The period you want predictions for, and how to group them.</p>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">Start date</label>
+                                    <input type="date" class="form-control"
+                                           t-att-class="{'cy_sale_forcast_date_invalid': this.state.startDateInvalid}"
+                                           t-on-change="() => this.state.startDateInvalid = false"
+                                           t-model.proxy="this.state.startDate"/>
+                                    <small t-if="this.state.startDateInvalid" class="text-danger">Start Date is required.</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold small">End date</label>
+                                    <input type="date" class="form-control"
+                                           t-att-class="{'cy_sale_forcast_date_invalid': this.state.endDateInvalid}"
+                                           t-on-change="() => this.state.endDateInvalid = false"
+                                           t-model.proxy="this.state.endDate"/>
+                                    <small t-if="this.state.endDateInvalid" class="text-danger">A valid End Date is required.</small>
+                                </div>
+                            </div>
+
+                            <!-- Quick pick · previous dates -->
+                            <div class="d-flex align-items-center flex-wrap gap-2 mt-2">
+                                <span class="text-muted small fw-semibold">Quick pick</span>
+                                <button type="button" class="cy_sale_forcast_wizard_chip" t-on-click="() => this.applyQuickPick('30d')">Previous 30 days</button>
+                                <button type="button" class="cy_sale_forcast_wizard_chip" t-on-click="() => this.applyQuickPick('quarter')">Previous quarter</button>
+                                <button type="button" class="cy_sale_forcast_wizard_chip" t-on-click="() => this.applyQuickPick('6m')">Previous 6 months</button>
+                                <button type="button" class="cy_sale_forcast_wizard_chip" t-on-click="() => this.applyQuickPick('12m')">Previous 12 months</button>
+                            </div>
+
+                            <label class="form-label fw-semibold small mt-3 mb-2">Aggregate by</label>
+                            <div class="cy_sale_forcast_wizard_seg d-flex" role="group">
+                                <button type="button" class="cy_sale_forcast_wizard_seg_btn"
+                                        t-att-class="{'active': this.state.aggregate === 'M'}"
+                                        t-on-click="() => this.state.aggregate = 'M'">Monthly</button>
+                                <button type="button" class="cy_sale_forcast_wizard_seg_btn"
+                                        t-att-class="{'active': this.state.aggregate === 'Y'}"
+                                        t-on-click="() => this.state.aggregate = 'Y'">Yearly</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 · Model mode -->
+                        <div class="cy_sale_forcast_wizard_card mb-3">
+                            <div class="d-flex gap-3 mb-3">
+                                <span class="cy_sale_forcast_wizard_step_num">2</span>
+                                <div>
+                                    <h5 class="fw-bold mb-0">Model mode</h5>
+                                    <p class="text-muted small mb-0">Pick how the forecast is calculated.</p>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="cy_sale_forcast_wizard_mode_card h-100"
+                                         t-att-class="{'selected': this.state.mode === 'algorithm'}"
+                                         t-on-click="() => this.setMode('algorithm')" role="button">
+                                        <div class="d-flex align-items-start justify-content-between mb-2">
+                                            <span class="cy_sale_forcast_wizard_mode_icon"><i class="ri-functions"></i></span>
+                                            <span class="cy_sale_forcast_wizard_mode_check" t-if="this.state.mode === 'algorithm'"><i class="ri-check-line"></i></span>
+                                            <span class="cy_sale_forcast_wizard_mode_radio" t-else=""></span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <span class="fw-bold">Algorithm Mode</span>
+                                            <span class="cy_sale_forcast_wizard_mode_badge">Predictable</span>
+                                        </div>
+                                        <p class="text-muted small mb-0">Classic statistical models trained only on your historical records. Fast and fully explainable.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="cy_sale_forcast_wizard_mode_card h-100"
+                                         t-att-class="{'selected': this.state.mode === 'ai'}"
+                                         t-on-click="() => this.setMode('ai')" role="button">
+                                        <div class="d-flex align-items-start justify-content-between mb-2">
+                                            <span class="cy_sale_forcast_wizard_mode_icon"><i class="ri-magic-line"></i></span>
+                                            <span class="cy_sale_forcast_wizard_mode_check" t-if="this.state.mode === 'ai'"><i class="ri-check-line"></i></span>
+                                            <span class="cy_sale_forcast_wizard_mode_radio" t-else=""></span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <span class="fw-bold">AI Mode</span>
+                                            <span class="cy_sale_forcast_wizard_mode_badge cy_sale_forcast_wizard_mode_badge_rec">Recommended</span>
+                                        </div>
+                                        <p class="text-muted small mb-0">Blends your history with outside signals like news and market events for sharper predictions.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AI-mode news keywords (optional; used to semantically search news) -->
+                            <div t-if="this.state.mode === 'ai'" class="mt-3 cy_sale_forcast_news_keyfield">
+                                <label class="form-label fw-semibold small mb-1" for="cy_fcnews_kw">
+                                    <i class="ri-newspaper-line me-1"></i> News Keywords
+                                    <span class="text-muted fw-normal">(optional, comma-separated — searched semantically &amp; given higher preference)</span>
+                                </label>
+                                <input type="text" id="cy_fcnews_kw" class="form-control form-control-sm"
+                                       t-model.proxy="this.state.keywords"
+                                       placeholder="e.g. currency exchange rate, global crisis, fuel prices"/>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 · Pre-defined fields -->
+                        <div class="cy_sale_forcast_wizard_card mb-3">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="d-flex gap-3">
+                                    <span class="cy_sale_forcast_wizard_step_num">3</span>
+                                    <div>
+                                        <h5 class="fw-bold mb-0">Pre-defined fields</h5>
+                                        <p class="text-muted small mb-0">Common signals we already know how to prepare.</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary me-2" t-on-click="this.selectAllCustomFields">Select all</button>
+                                    <button class="btn btn-sm btn-outline-secondary" t-on-click="this.clearAllCustomFields">Clear</button>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.customer_info}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-user-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.customer_info"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Who placed each order</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_customer_info"
+                                           t-att-checked="this.state.customFields.customer_info"
+                                           t-on-change="() => this.toggleCustomField('customer_info')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.sale_order_amount}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-money-dollar-circle-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.sale_order_amount"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Order value, the main target</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_sale_order_amount"
+                                           t-att-checked="this.state.customFields.sale_order_amount"
+                                           t-on-change="() => this.toggleCustomField('sale_order_amount')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.holidays}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-calendar-check-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.holidays"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Public holidays and closures</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_holidays"
+                                           t-att-checked="this.state.customFields.holidays"
+                                           t-on-change="() => this.toggleCustomField('holidays')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.product_features}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-box-3-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.product_features"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Category, price, attributes</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_products"
+                                           t-att-checked="this.state.customFields.product_features"
+                                           t-on-change="() => this.toggleCustomField('product_features')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.seasonality}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-sun-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.seasonality"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Weekly and yearly patterns</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_seasonality"
+                                           t-att-checked="this.state.customFields.seasonality"
+                                           t-on-change="() => this.toggleCustomField('seasonality')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.active_customer}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-group-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.active_customer"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Customers buying per period</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_active_customer"
+                                           t-att-checked="this.state.customFields.active_customer"
+                                           t-on-change="() => this.toggleCustomField('active_customer')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" t-if="this.state.availableFields.includes('opportunity_id')">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.leads_opportunities}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-funnel-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.leads_opportunities"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Leads and opportunities</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_leads"
+                                           t-att-checked="this.state.customFields.leads_opportunities"
+                                           t-on-change="() => this.toggleCustomField('leads_opportunities')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" t-if="this.state.availableFields.includes('opportunity_id')">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.opportunity_id}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-bookmark-2-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.opportunity_id"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Opportunity name and ID</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_opp_id"
+                                           t-att-checked="this.state.customFields.opportunity_id"
+                                           t-on-change="() => this.toggleCustomField('opportunity_id')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" t-if="this.state.availableFields.includes('campaign_id')">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.campaign_id}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-megaphone-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.campaign_id"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Marketing campaigns</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_campaign_id"
+                                           t-att-checked="this.state.customFields.campaign_id"
+                                           t-on-change="() => this.toggleCustomField('campaign_id')"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" t-if="this.state.availableFields.includes('website_id')">
+                            <div class="cy_sale_forcast_wizard_field_tile" t-att-class="{'selected': this.state.customFields.website_visitors}">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy_sale_forcast_wizard_field_icon"><i class="ri-global-line"></i></span>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold small"><t t-out="this.state.predefinedLabels.website_visitors"/></div>
+                                        <div class="text-muted cy_sale_forcast_wizard_field_desc">Website visitors vs orders</div>
+                                    </div>
+                                    <input class="cy_sale_forcast_wizard_switch" type="checkbox" id="chk_visitors"
+                                           t-att-checked="this.state.customFields.website_visitors"
+                                           t-on-change="() => this.toggleCustomField('website_visitors')"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                        </div>
+
+                        <!-- Step 4 · Additional application fields -->
+                        <div class="cy_sale_forcast_wizard_card mb-3">
+                            <div class="d-flex gap-3 mb-3">
+                                <span class="cy_sale_forcast_wizard_step_num">4</span>
+                                <div>
+                                    <h5 class="fw-bold mb-0">Additional application fields</h5>
+                                    <p class="text-muted small mb-0">Any other field from your sales records <span class="cy_sale_forcast_wizard_mono">ir.fields</span></p>
+                                </div>
+                            </div>
+
+                            <div class="cy_sale_forcast_wizard_search position-relative mb-3">
+                                <i class="ri-search-line cy_sale_forcast_wizard_search_icon"></i>
+                                <input type="text" class="form-control"
+                                       placeholder="Search by name or technical name..."
+                                       t-model.proxy="this.state.searchIrField"/>
+                            </div>
+
+                            <div class="cy_sale_forcast_wizard_fields_card">
+                                <div class="cy_sale_forcast_wizard_fields_list overflow-auto">
+                                    <div class="list-group list-group-flush">
+                                        <t t-foreach="this.filteredIrFields" t-as="field" t-key="field.name">
+                                            <label class="list-group-item list-group-item-action d-flex align-items-center gap-3 cy_sale_forcast_cursor_pointer">
+                                                <input class="form-check-input mt-0" type="checkbox"
+                                                       t-att-checked="this.state.selectedIrFields[field.name]"
+                                                       t-on-change="() => this.toggleIrField(field.name)"/>
+                                                <div class="flex-grow-1 d-flex flex-column">
+                                                    <span class="fw-semibold"><t t-out="field.field_description"/></span>
+                                                    <small class="text-muted cy_sale_forcast_wizard_mono"><t t-out="field.name"/></small>
+                                                </div>
+                                                <span t-if="field.type_label" class="cy_sale_forcast_wizard_type_badge"><t t-out="field.type_label"/></span>
+                                            </label>
+                                        </t>
+                                        <div t-if="this.filteredIrFields.length === 0" class="p-4 text-center text-muted">
+                                            No fields match your search.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Right column: summary + actions ── -->
+                    <div class="col-lg-4 ps-lg-1 cy_sale_forcast_wizard_side">
+                        <div class="cy_sale_forcast_wizard_summary mb-3">
+                            <div class="cy_sale_forcast_wizard_summary_head">
+                                FORECAST SUMMARY
+                            </div>
+                            <div class="cy_sale_forcast_wizard_summary_body">
+                                <t t-if="this.wizardSummary.days > 0">
+                                    <div class="d-flex align-items-baseline mb-1">
+                                        <span class="cy_sale_forcast_wizard_days_num"><t t-out="this.wizardSummary.days"/></span>
+                                        <span class="cy_sale_forcast_wizard_days_unit">days</span>
+                                    </div>
+                                    <div class="small mb-3 cy_sale_forcast_wizard_summary_range"><t t-out="this.wizardSummary.start"/> → <t t-out="this.wizardSummary.end"/></div>
+                                </t>
+                                <t t-else="">
+                                    <div class="cy_sale_forcast_wizard_days_num cy_sale_forcast_wizard_days_empty mb-1">—</div>
+                                    <div class="small mb-3 cy_sale_forcast_wizard_summary_range">Choose a start and end date</div>
+                                </t>
+                                <div class="cy_sale_forcast_wizard_summary_row"><span>Periods</span><span class="fw-semibold"><t t-out="this.wizardSummary.aggregate"/></span></div>
+                                <div class="cy_sale_forcast_wizard_summary_row"><span>Model</span><span class="fw-semibold"><t t-out="this.wizardSummary.model"/></span></div>
+                                <div t-if="this.state.mode === 'ai'" class="cy_sale_forcast_wizard_summary_row">
+                                    <span>News keywords</span>
+                                    <span class="fw-semibold"><t t-out="this.state.keywords ? this.state.keywords : 'Optional'"/></span>
+                                </div>
+                                <div class="cy_sale_forcast_wizard_summary_row"><span>Fields</span><span class="fw-semibold"><t t-out="this.wizardSummary.fields"/></span></div>
+                            </div>
+                        </div>
+
+                        <div class="cy_sale_forcast_wizard_ready">
+                            <div class="fw-bold mb-3">Before you generate</div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i t-att-class="this.wizardSummary.hasStart ? 'ri-checkbox-circle-fill text-success' : 'ri-checkbox-blank-circle-line text-muted'"></i>
+                                <span class="small" t-att-class="{'text-muted': !this.wizardSummary.hasStart}">Pick a start date</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i t-att-class="this.wizardSummary.hasEnd ? 'ri-checkbox-circle-fill text-success' : 'ri-checkbox-blank-circle-line text-muted'"></i>
+                                <span class="small" t-att-class="{'text-muted': !this.wizardSummary.hasEnd}">Pick an end date</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <i class="ri-checkbox-circle-fill text-success"></i>
+                                <span class="small">Choose how to aggregate</span>
+                            </div>
+                            <div class="alert alert-warning small d-flex align-items-center gap-2 py-2 mb-3" role="alert">
+                                <i class="ri-error-warning-line flex-shrink-0"></i>
+                                <div><strong>Heads up:</strong> generating this dataset can take a while on large volumes.</div>
+                            </div>
+                            <button class="btn cy_sale_forcast_btn_green w-100 py-2 shadow-sm" t-on-click="this.submitWizard">Generate Result
+                            </button>
+                            <button class="btn w-100 mt-2 text-muted" t-on-click="this.cancelWizard">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- PROCESSING STATUS                                       -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- Same composition as the guidelines screen: owl, olive
+                 heading, muted copy — but no card and no button. -->
+            <div t-if="this.state.status === 'processing'"
+                 class="cy_sale_forcast_proc_wrap d-flex flex-column align-items-center justify-content-center h-100">
+                <div class="text-center cy_sale_forcast_proc_inner">
+                    <div class="mb-4 text-center mx-auto d-flex justify-content-center">
+                        <!-- Local owl animation, rendered by the bundled lottie player -->
+                        <div class="cy_sale_forcast_lottie_owl" t-ref="this.procLottieRef"></div>
+                    </div>
+                    <h1 class="mb-4 text-primary fw-bold">
+                        Processing Data<span class="cy_sale_forcast_proc_dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+                    </h1>
+                    <p class="mb-0 text-muted fs-5">
+                        Fetching and organizing the dataset based on your selections.
+                        This may take a moment.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════════ -->
+            <!-- TABLE STATUS                                            -->
+            <!-- ══════════════════════════════════════════════════════ -->
+            <div t-if="this.state.status === 'table'" class="cy_sale_forcast_training_root">
+
+                <!-- ── Page header ── -->
+                <div class="cy_sale_forcast_header d-flex justify-content-between align-items-start mb-3 flex-shrink-0">
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="cy_sale_forcast_heading">Forecast results</span>
+                        </div>
+                        <p t-if="this.state.totalRows > 0" class="cy_sale_forcast_subheading">
+                            <t t-out="this.state.totalRows"/> records generated. The preview shows up to 100 rows — download the file to get the full dataset.
+                        </p>
+                        <p t-else="" class="cy_sale_forcast_subheading">
+                            No records match the selected criteria. Adjust the date range or aggregation and try again.
+                        </p>
+                    </div>
+                    <div class="cy_sale_forcast_actions d-flex gap-2">
+                        <button class="btn btn-primary" t-on-click="this.cancelWizard">
+                            <i class="ri-refresh-line me-1"></i> New forecast
+                        </button>
+                        <button t-if="this.state.totalRows > 0" class="btn btn-primary" t-on-click="this.downloadAllXlsx">
+                            <i class="ri-download-2-line me-1"></i> Download XLSX
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ── Empty state ── -->
+                <div t-if="this.state.totalRows === 0"
+                     class="cy_sale_forcast_training_card d-flex flex-column align-items-center justify-content-center text-center p-5 flex-grow-1">
+                    <i class="ri-file-search-line" style="font-size:56px;color:#9ea700;"></i>
+                    <h3 class="fw-bold mt-3 mb-1">No data found</h3>
+                    <p class="text-muted mb-4">No records match the selected criteria. Adjust the date range or aggregation and try again.</p>
+                    <button class="btn cy_sale_forcast_btn_green" t-on-click="this.cancelWizard">
+                        <i class="ri-refresh-line me-1"></i> New forecast
+                    </button>
+                </div>
+
+                <!-- ── KPI stat cards ── -->
+                <div t-if="this.state.totalRows > 0" class="row g-3 mb-3 flex-shrink-0">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="cy_sale_forcast_training_kpi">
+                            <div class="cy_sale_forcast_training_kpi_top">
+                                <div class="cy_sale_forcast_training_kpi_lead">
+                                    <span class="cy_sale_forcast_training_kpi_title">Records</span>
+                                    <span class="cy_sale_forcast_training_kpi_value"><t t-out="this.datasetStats.records"/><span class="cy_sale_forcast_training_kpi_unit"><t t-out="this.datasetStats.aggregate"/></span></span>
+                                </div>
+                                <span class="cy_sale_forcast_training_kpi_icon"><i class="ri-file-list-3-line"></i></span>
+                            </div>
+                            <div class="cy_sale_forcast_training_kpi_foot">
+                                <span class="cy_sale_forcast_training_kpi_pill"><i class="ri-arrow-right-up-line"></i><t t-out="this.datasetStats.aggregateLabel"/></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="cy_sale_forcast_training_kpi">
+                            <div class="cy_sale_forcast_training_kpi_top">
+                                <div class="cy_sale_forcast_training_kpi_lead">
+                                    <span class="cy_sale_forcast_training_kpi_title">Sale orders</span>
+                                    <span class="cy_sale_forcast_training_kpi_value"><t t-out="this.datasetStats.saleOrders"/><span class="cy_sale_forcast_training_kpi_unit">Orders</span></span>
+                                </div>
+                                <span class="cy_sale_forcast_training_kpi_icon"><i class="ri-shopping-cart-2-line"></i></span>
+                            </div>
+                            <div class="cy_sale_forcast_training_kpi_foot">
+                                <span class="cy_sale_forcast_training_kpi_pill"><i class="ri-arrow-right-up-line"></i>Linked across records</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="cy_sale_forcast_training_kpi">
+                            <div class="cy_sale_forcast_training_kpi_top">
+                                <div class="cy_sale_forcast_training_kpi_lead">
+                                    <span class="cy_sale_forcast_training_kpi_title">Order lines</span>
+                                    <span class="cy_sale_forcast_training_kpi_value"><t t-out="this.datasetStats.orderLines"/><span class="cy_sale_forcast_training_kpi_unit">Lines</span></span>
+                                </div>
+                                <span class="cy_sale_forcast_training_kpi_icon"><i class="ri-stack-line"></i></span>
+                            </div>
+                            <div class="cy_sale_forcast_training_kpi_foot">
+                                <span class="cy_sale_forcast_training_kpi_pill"><i class="ri-arrow-right-up-line"></i>Line-level detail</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="cy_sale_forcast_training_kpi">
+                            <div class="cy_sale_forcast_training_kpi_top">
+                                <div class="cy_sale_forcast_training_kpi_lead">
+                                    <span class="cy_sale_forcast_training_kpi_title">Total amount</span>
+                                    <span class="cy_sale_forcast_training_kpi_value"><t t-out="this.datasetStats.totalAmount"/></span>
+                                </div>
+                                <span class="cy_sale_forcast_training_kpi_icon"><i class="ri-money-dollar-circle-line"></i></span>
+                            </div>
+                            <div class="cy_sale_forcast_training_kpi_foot">
+                                <span class="cy_sale_forcast_training_kpi_pill"><i class="ri-arrow-right-up-line"></i>Avg. trend score <t t-out="this.datasetStats.trendScore"/></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Main card: chart / table ── -->
+                <div t-if="this.state.totalRows > 0" class="cy_sale_forcast_training_card flex-grow-1 d-flex flex-column overflow-hidden">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 flex-shrink-0">
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="fw-bold mb-0">
+                                <t t-if="this.state.activeTab === 'chart'">Predicted sales for 10 periods</t>
+                                <t t-else="">Dataset preview</t>
+                            </h4>
+                            <span t-if="this.state.activeTab === 'chart'" class="cy_sale_forcast_training_mode_pill small fw-semibold">
+                               <t t-out="this.state.mode === 'ai' ? 'AI prediction' : 'Algorithm prediction'"/>
+                            </span>
+                        </div>
+                        <div class="cy_sale_forcast_training_toggle d-flex" role="group">
+                            <button type="button" class="cy_sale_forcast_training_toggle_btn"
+                                    t-att-class="{'active': this.state.activeTab === 'chart'}"
+                                    t-on-click="() => this.toggleTab('chart')">
+                                <i class="ri-bar-chart-2-line me-1"></i> Chart
+                            </button>
+                            <button type="button" class="cy_sale_forcast_training_toggle_btn"
+                                    t-att-class="{'active': this.state.activeTab === 'table'}"
+                                    t-on-click="() => this.toggleTab('table')">
+                                <i class="ri-table-line me-1"></i> Table
+                            </button>
+                        </div>
+                    </div>
+                        <t t-if="this.state.hasForecast and this.state.activeTab === 'chart'">
+                            <div class="flex-grow-1 d-flex flex-column overflow-hidden">
+                                <div class="cy_sale_forcast_training_chart_box flex-grow-1">
+                                    <div class="cy_sale_forcast_news_stage position-relative h-100">
+                                        <div id="sale_forecast_wizard_chart" class="cy_sale_forcast_wizard_chart"></div>
+
+                                        <!-- Floating news trigger (AI mode) -->
+                                        <button t-if="this.state.mode === 'ai'" type="button"
+                                                class="cy_sale_forcast_news_fab btn d-flex align-items-center justify-content-center shadow"
+                                                title="News keywords &amp; recompute"
+                                                t-on-click="this.toggleNewsPanel">
+                                            <i class="ri-newspaper-line"></i>
+                                        </button>
+
+                                        <!-- Non-modal side panel: edit keywords &amp; recompute -->
+                                        <div t-if="this.state.mode === 'ai' and this.state.showNewsPanel"
+                                             class="cy_sale_forcast_news_panel d-flex flex-column shadow-lg rounded">
+                                            <div class="cy_sale_forcast_news_panel__head d-flex align-items-center justify-content-between px-3 py-2">
+                                                <span class="fw-semibold">
+                                                    <i class="ri-search-eye-line me-1"></i> News Keywords
+                                                </span>
+                                                <button type="button" class="btn btn-sm btn-link p-0 cy_sale_forcast_news_panel__close"
+                                                        t-on-click="this.closeNewsPanel" title="Close">
+                                                    <i class="ri-close-line"></i>
+                                                </button>
+                                            </div>
+                                            <div class="cy_sale_forcast_news_panel__body flex-grow-1 px-3 py-2 overflow-auto">
+                                                <p class="text-muted mb-2 cy_sale_forcast_news_hint">
+                                                    Add/refine comma-separated keywords, then recompute from the
+                                                    algorithm baseline. Unchanged keywords keep the current result.
+                                                </p>
+                                                <textarea class="form-control form-control-sm cy_sale_forcast_news_panel__input" rows="3"
+                                                          t-model.proxy="this.state.panelKeywords"
+                                                          placeholder="e.g. currency exchange rate, global crisis, oil price"></textarea>
+                                            </div>
+                                            <div class="cy_sale_forcast_news_panel__foot px-3 py-2 border-top d-flex gap-2">
+                                                <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                        t-on-click="this.closeNewsPanel">Close</button>
+                                                <button type="button" class="btn btn-sm cy_sale_forcast_news_btn flex-grow-1"
+                                                        t-att-disabled="this.state.recomputing"
+                                                        t-on-click="this.recomputePrediction">
+                                                    <span t-if="this.state.recomputing">
+                                                        <i class="ri-loader-4-line cy_sale_forcast_news_spin me-1"></i> Recomputing…
+                                                    </span>
+                                                    <span t-else="">
+                                                        <i class="ri-refresh-line me-1"></i> Recompute Prediction
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-elif="this.state.activeTab === 'chart'">
+                            <div class="cy_sale_forcast_training_warn d-flex align-items-start gap-2 mb-3 flex-shrink-0">
+                                <i class="ri-error-warning-line fs-5 mt-1"></i>
+                                <div>
+                                    <div class="fw-bold">Insufficient data for forecasting</div>
+                                    <div class="small">At least 5 data points/periods are required to generate a reliable forecast. Please select a wider date range or a different aggregation level with more sales activity.</div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- ── Footer stats (chart view) ── -->
+                        <div t-if="this.state.activeTab === 'chart'" class="d-flex justify-content-between align-items-center small pt-2 mt-2 flex-shrink-0">
+                            <span t-if="!this.state.hasForecast">
+                                <span class="fw-bold"><t t-out="this.state.totalRows"/></span> of <span class="fw-bold">5</span> periods needed for a forecast
+                            </span>
+                            <span t-else="" class="fw-semibold text-primary">
+                                Forecast generated
+                            </span>
+                            <span class="text-muted">Preview limited to 100 rows</span>
+                        </div>
+
+                <!-- ══════════════════════════════════════════════════ -->
+                <!--  TABLE VIEW PANEL                                   -->
+                <!--  Contains inner sub-tabs when sub-tables exist:    -->
+                <!--  • Main Summary                                     -->
+                <!--  • Sale Orders Breakdown                           -->
+                <!--  • Order Lines Breakdown  (if product_features chosen) -->
+                <!-- ══════════════════════════════════════════════════ -->
+                <div t-if="this.state.activeTab === 'table'"
+                     class="flex-grow-1 d-flex flex-column overflow-hidden">
+
+                    <!-- ── Sub-tab chips + row search ── -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button type="button" class="cy_sale_forcast_training_subtab"
+                                    t-att-class="{'active': this.state.activeSubTab === 'main'}"
+                                    t-on-click="() => this.toggleSubTab('main')">
+                                <i class="ri-list-check"></i> Main summary
+                                <span class="cy_sale_forcast_training_subtab_count"><t t-out="this.state.totalRows"/></span>
+                            </button>
+                            <button type="button" t-if="this.state.saleOrdersTableData.length > 0" class="cy_sale_forcast_training_subtab"
+                                    t-att-class="{'active': this.state.activeSubTab === 'sale_orders'}"
+                                    t-on-click="() => this.toggleSubTab('sale_orders')">
+                                <i class="ri-shopping-cart-2-line"></i> Sale orders
+                                <span class="cy_sale_forcast_training_subtab_count"><t t-out="this.state.saleOrdersTableData.length"/></span>
+                            </button>
+                            <button type="button" t-if="this.state.orderLinesTableData.length > 0" class="cy_sale_forcast_training_subtab"
+                                    t-att-class="{'active': this.state.activeSubTab === 'orderlines'}"
+                                    t-on-click="() => this.toggleSubTab('orderlines')">
+                                <i class="ri-stack-line"></i> Order lines
+                                <span class="cy_sale_forcast_training_subtab_count"><t t-out="this.state.orderLinesTableData.length"/></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ── MAIN SUMMARY TABLE ── -->
+                    <div t-if="this.state.activeSubTab === 'main'" class="cy_sale_forcast_training_tablebox flex-grow-1 overflow-auto">
+                        <table class="cy_sale_forcast_training_table">
+                            <thead>
+                                <tr>
+                                    <th class="cy_sale_forcast_training_idx">#</th>
+                                    <t t-foreach="this.state.tableColumns" t-as="col" t-key="col">
+                                        <th t-att-class="{'cy_sale_forcast_training_right': this.isRightCol(this.colLabel(col))}"><t t-out="this.colLabel(col)"/></th>
+                                    </t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.filteredTableRows" t-as="row" t-key="row_index">
+                                    <tr>
+                                        <td class="cy_sale_forcast_training_idx"><t t-out="(row_index + 1).toString().padStart(2, '0')"/></td>
+                                        <t t-foreach="this.state.tableColumns" t-as="col" t-key="col">
+                                            <td t-att-class="{'cy_sale_forcast_training_right': this.isRightCol(this.colLabel(col))}">
+                                                <span t-if="this.isStatusCol(this.colLabel(col))" class="cy_sale_forcast_training_status_pill"><t t-out="row[col]"/></span>
+                                                <t t-else="" t-out="this.formatCell(row[col], this.colLabel(col))"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div t-if="this.filteredTableRows.length === 0" class="p-4 text-center text-muted">No rows match your search.</div>
+                    </div>
+
+                    <!-- ── SALE ORDERS BREAKDOWN TABLE ── -->
+                    <div t-if="this.state.activeSubTab === 'sale_orders' and this.state.saleOrdersTableData.length > 0"
+                         class="cy_sale_forcast_training_tablebox flex-grow-1 overflow-auto">
+                        <table class="cy_sale_forcast_training_table">
+                            <thead>
+                                <tr>
+                                    <th class="cy_sale_forcast_training_idx">#</th>
+                                    <t t-foreach="this.state.saleOrdersTableColumns" t-as="col" t-key="col">
+                                        <th t-att-class="{'cy_sale_forcast_training_right': this.isRightCol(this.colLabel(col))}"><t t-out="this.colLabel(col)"/></th>
+                                    </t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.filteredSaleOrderRows" t-as="row" t-key="row_index">
+                                    <tr>
+                                        <td class="cy_sale_forcast_training_idx"><t t-out="(row_index + 1).toString().padStart(2, '0')"/></td>
+                                        <t t-foreach="this.state.saleOrdersTableColumns" t-as="col" t-key="col">
+                                            <td t-att-class="{'cy_sale_forcast_training_right': this.isRightCol(this.colLabel(col))}">
+                                                <span t-if="this.isStatusCol(this.colLabel(col))" class="cy_sale_forcast_training_status_pill"><t t-out="row[col]"/></span>
+                                                <t t-else="" t-out="this.formatCell(row[col], this.colLabel(col))"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div t-if="this.filteredSaleOrderRows.length === 0" class="p-4 text-center text-muted">No rows match your search.</div>
+                    </div>
+
+                    <!-- ── ORDER LINES BREAKDOWN TABLE ── -->
+                    <div t-if="this.state.activeSubTab === 'orderlines' and this.state.orderLinesTableData.length > 0"
+                         class="cy_sale_forcast_training_tablebox flex-grow-1 overflow-auto">
+                        <table class="cy_sale_forcast_training_table">
+                            <thead>
+                                <tr>
+                                    <th class="cy_sale_forcast_training_idx">#</th>
+                                    <t t-foreach="this.state.orderLinesTableColumns" t-as="col" t-key="col">
+                                        <th t-att-class="{'cy_sale_forcast_training_right': this.isRightCol(this.colLabel(col))}"><t t-out="this.colLabel(col)"/></th>
+                                    </t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.filteredOrderLineRows" t-as="row" t-key="row_index">
+                                    <tr>
+                                        <td class="cy_sale_forcast_training_idx"><t t-out="(row_index + 1).toString().padStart(2, '0')"/></td>
+                                        <t t-foreach="this.state.orderLinesTableColumns" t-as="col" t-key="col">
+                                            <td t-att-class="{'cy_sale_forcast_training_right': this.isRightCol(this.colLabel(col))}">
+                                                <span t-if="this.isStatusCol(this.colLabel(col))" class="cy_sale_forcast_training_status_pill"><t t-out="row[col]"/></span>
+                                                <t t-else="" t-out="this.formatCell(row[col], this.colLabel(col))"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div t-if="this.filteredOrderLineRows.length === 0" class="p-4 text-center text-muted">No rows match your search.</div>
+                    </div>
+
+                    <!-- ── Footer stats (table view) ── -->
+                    <div class="d-flex justify-content-between align-items-center small pt-2 mt-2 flex-shrink-0">
+                        <span t-if="!this.state.hasForecast">
+                            <span class="fw-bold"><t t-out="this.state.totalRows"/></span> of <span class="fw-bold">5</span> periods needed for a forecast
+                        </span>
+                        <span t-else="" class="fw-semibold text-primary">
+                            Forecast generated
+                        </span>
+                        <span class="text-muted">Preview limited to 100 rows</span>
+                    </div>
+
+                </div>
+                <!-- /TABLE VIEW PANEL -->
+                </div>
+                <!-- /MAIN CARD -->
+
+            </div>
+            <!-- /TABLE STATUS -->
+
+            <!-- Opaque loading overlay: hides the guidelines page (and the
+                 owl while it is still animating in) until everything is ready.
+                 Kept as a direct child of .cy_sale_forcast_main so it covers the page
+                 padding as well. -->
+            <div t-if="this.state.status === 'loading'"
+                 class="cy_sale_forcast_guidelines_loading_overlay d-flex flex-column align-items-center justify-content-center gap-2">
+                <div class="cy_sale_forcast_grid_loading_spinner">
+                    <span class="cy_sale_forcast_grid_loading_dot"/>
+                    <span class="cy_sale_forcast_grid_loading_dot"/>
+                    <span class="cy_sale_forcast_grid_loading_dot"/>
+                </div>
+                <span class="cy_sale_forcast_sheet_loading_label">Loading…</span>
+            </div>
+
+        </div>
+    </t>
+</templates>

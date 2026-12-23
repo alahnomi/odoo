@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ExplainAnomalyModal" owl="1">
+        <Dialog size="'md'" footer="false" contentClass="'explain-anomaly-modal'">
+            <t t-set-slot="header">
+                <div class="modal-title ai-heading-gradient text-break">
+                    <span class="ri-bard-line"/>
+                    <span class="ms-1">Why is this point unusual?</span>
+                </div>
+                <button type="button"
+                        class="btn close-icon-modal ri-close-line"
+                        aria-label="Close"
+                        tabindex="-1"
+                        t-on-click="this.dismiss"/>
+            </t>
+            <div class="p-2">
+                <div class="mb-3 p-2 rounded"
+                     style="background: rgba(220, 38, 38, 0.08); border-left: 3px solid #DC2626;">
+                    <div>
+                        <strong t-out="this.props.point.dimension_label"/>
+                        <span> — </span>
+                        <span t-out="this.props.point.measure_name"/>
+                    </div>
+                    <div class="small">
+                        Actual: <strong t-out="this.props.point.actual"/>,
+                        expected between <span t-out="this.props.point.expected_low"/>
+                        and <span t-out="this.props.point.expected_high"/>
+                        (<span t-out="this.props.point.deviation_pct"/>%
+                        <t t-out="this.props.point.direction === 'above' ? 'above' : 'below'"/> normal)
+                    </div>
+                </div>
+                <div t-if="this.state.loading" class="loading-chat px-1 pt-1">
+                    <span class="loading__dot"/>
+                    <span class="loading__dot"/>
+                    <span class="loading__dot"/>
+                </div>
+                <div t-else=""
+                     t-att-class="this.state.error ? 'text-danger' : ''"
+                     t-out="this.state.explanation"/>
+            </div>
+        </Dialog>
+    </t>
+</templates>

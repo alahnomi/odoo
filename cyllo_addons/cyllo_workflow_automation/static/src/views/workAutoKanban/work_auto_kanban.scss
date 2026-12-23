@@ -1,0 +1,122 @@
+.o_work_auto_kanban {
+    // The default width is declared on .o_kanban_renderer itself, so it has to be
+    // overridden there (setting it on the view root would be shadowed).
+    .o_kanban_renderer {
+        // content width: card padding + border add ~34px, for ~220px in total
+        --KanbanRecord-width: 186px;
+    }
+
+    .o_kanban_record {
+        text-align: center;
+
+        main {
+            align-items: center;
+            padding-top: 0.25rem;
+        }
+    }
+
+    .o_work_auto_card_inactive {
+        opacity: 0.55;
+        filter: grayscale(40%);
+    }
+
+    .o_work_auto_card_badge {
+        margin-bottom: 0.5rem;
+    }
+
+    .o_work_auto_generic_pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 7px;
+        border-radius: 20px;
+        border: 1px solid #ffc107;
+        background: #fff3cd;
+        color: #856404;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+    }
+
+    // Model -> Trigger -> Builtin blocks
+    .o_work_auto_flow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem 0;
+    }
+
+    .o_work_auto_flow_box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 130px;
+        min-height: 36px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background-color: #f0f0f0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .o_work_auto_flow_arrow {
+        color: #6c757d;
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    .o_work_auto_card_image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 150px;
+
+        img {
+            max-width: 130px;
+            max-height: 130px;
+        }
+    }
+
+    .o_work_auto_card_title {
+        margin-top: 0.5rem;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+// Rename dialog (opened from the card menu)
+.cy_workflow_rename_automation_modal {
+    .modal-content {
+        border: none;
+        border-radius: 14px;
+        box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
+    }
+
+    .modal-header, .modal-footer {
+        border: none;
+    }
+
+    .modal-body {
+        padding-top: 8px !important;
+    }
+}
+
+.cy_workflow_rename_automation_label {
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cy_workflow_rename_automation_input {
+    min-height: 42px;
+    border-radius: 10px;
+    border-color: rgba(148, 163, 184, 0.45);
+    box-shadow: none;
+
+    &:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+}

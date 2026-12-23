@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="TypeToggler">
+        <div class="cy_workflow_type_toggler" t-att-class="this.props.class">
+            <t t-foreach="this.props.options" t-as="option" t-key="option.value">
+                <button
+                    class="cy_workflow_type_toggler__button"
+                    t-att-class="{ 'cy_workflow_type_toggler__button__active': this.isActive(option) }"
+                    t-on-click="() => this.toggleInput(option)">
+                    <t t-out="option.label"/>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

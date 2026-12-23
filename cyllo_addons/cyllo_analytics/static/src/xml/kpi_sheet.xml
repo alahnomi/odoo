@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="cyllo_analytics.KpiSheet" owl="1">
+        <div t-ref="this.kpiCardRef" class="d-flex justify-content-center align-centre-table p-5 pb-1">
+            <div class="kpi-sheet-parent cy_analytics_kpi_card_main_container">
+                <div class="card cy_analytics_card_with_ratio">
+                    <div class="cy_analytics_card_content">
+                        <div class="card-body kpi-card-body">
+                            <t t-if="this.state.measureView === 'View 1'"
+                                t-call="kpi.sheet.view.type.1"/>
+                            <t t-if="this.state.measureView === 'View 2'"
+                                t-call="kpi.sheet.view.type.2"/>
+                            <t t-if="this.state.measureView === 'no_view'"
+                                t-call="kpi.sheet.view.type.3"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row py-2 p-5 cy_analytics_kpi_config" t-ref="this.kpi_config">
+            <div
+                class="cy_analytics_view_type_container_sheet d-flex justify-content-center align-items-center gap-4 pb-5">
+                <div class="form-check">
+                    <div class="d-flex align-items-center cy_analytics_view_type_button cursor-pointer"
+                        t-attf-class="view_type-button_{{ this.state.measureView === 'View 1' ? 'selected' : 'normal' }}"
+                        t-on-click="() => this.setKpiView('View 1')">
+                        <input class="form-check-input d-none cy_analytics_checkbox"
+                            type="radio"
+                            name="measuringView"
+                            id="view1" value="View 1"
+                            t-model.proxy="this.state.measureView"></input>
+                        <div class="cy_analytics_checkbox_view_holder">
+                            <div
+                                t-attf-class="ri-circle-{{this.state.measureView === 'View 1' ? 'fill' : 'line' }}"></div>
+                            <div class="form-check-label cy_analytics_graph_name"
+                                for="view1">
+                                View 1
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-check">
+                    <div class="d-flex align-items-center cy_analytics_view_type_button cursor-pointer"
+                        t-on-click="() => this.setKpiView('View 2')"
+                        t-attf-class="view_type-button_{{ this.state.measureView === 'View 2' ? 'selected' : 'normal' }}">
+                        <input class="form-check-input d-none cy_analytics_checkbox"
+                            type="radio"
+                            name="measuringView"
+                            id="view2"
+                            value="View 2"
+                            t-model.proxy="this.state.measureView"></input>
+                        <div class="cy_analytics_checkbox_view_holder">
+                            <div
+                                t-attf-class="ri-circle-{{this.state.measureView === 'View 2' ? 'fill' : 'line' }}"></div>
+                            <div class="form-check-label cy_analytics_graph_name"
+                                for="view2">
+                                View 2
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="col-12 mb-2 position-relative cy_analytics_kpi_icon_container">
+                    <label for="inputAddress"
+                        class="form-label  cy-modal-form_label">Icon
+                    </label>
+                    <div class="cy_analytics_kpi_icon_selection_button_container position-relative">
+                        <div
+                            class="cy_analytics_sidebar_input d-flex align-items-center gap-2 cursor-pointer cy_analytics_icon_field_trigger"
+                            t-on-click="this.onClickKpiIcon"
+                            style="cursor:pointer;">
+                            <i t-att-class="this.state.iconDefault"
+                                style="font-size:16px; flex-shrink:0;" />
+                            <span class="text-truncate flex-grow-1"
+                                style="font-size:14px; opacity:0.75;"
+                                t-out="this.state.iconDefault" />
+                            <i class="ri-arrow-down-s-line"
+                                style="font-size:16px; flex-shrink:0; opacity:0.5;" />
+                        </div>
+                        <!-- The icon list is only rendered while the picker is open. -->
+                        <div class="cy_analytics_icon_selection_box position-absolute"
+                            t-att-class="{'show': this.state.iconPickerOpen}">
+                            <div t-if="this.state.iconPickerOpen" class="modal-content cy-sheet_icon-selectBox">
+                                <div
+                                    class="modal-header cy-sheet_selection-box-head  d-flex align-items-center">
+                                    <h5 class=" cy-sheet_selection-heading-txt">
+                                        Select Icon
+                                    </h5>
+                                    <span id="closeBtn"
+                                        class="cy-icons cy-social_cmnt-closebtn"
+                                        t-on-click="this.onCloseKpiIcon">
+                                        <i class="ri-close-line"></i>
+                                    </span>
+                                </div>
+                                <div class="px-3 pt-2 pb-1">
+                                    <input type="text"
+                                        class="form-control form-control-sm"
+                                        placeholder="Search icons..."
+                                        t-model.proxy="this.state.iconSearch" />
+                                </div>
+                                <div class="modal-body pt-0">
+                                    <ul
+                                        class="d-flex align-items-start gap-3 flex-wrap cy-selection_icon-list py-2"
+                                        style="width: 245px;">
+                                        <li t-foreach="this.IconClass" t-as="icons"
+                                            t-key="icons">
+                                            <div class="cy-icon_box-item cursor-pointer"
+                                                t-on-click="()=> this.selectIcon(icons)">
+                                                <i class="cy-icons"
+                                                    t-att-class="icons"></i>
+                                            </div>
+                                        </li>
+                                        <li t-if="this.hiddenIconCount > 0" class="w-100 text-muted small">
+                                            <t t-out="this.hiddenIconCount"/> more icons match: type in the
+                                            search box to narrow the list.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 cy_analytics_target_value_container d-flex align-items-center mb-2">
+                    <label for="inputAddress"
+                        class="text-nowrap form-label cy-modal-form_label">
+                        KPI Target
+                    </label>
+                    <input t-on-focus="this.onFocusInputKPI"
+                        t-on-change="this.onChangeKPITarget" type="number"
+                        class="cy_analytics_kpi_target_value cy_analytics_sidebar_input" min="0"
+                        placeholder="Target Value" t-model.proxy="this.state.target"></input>
+                </div>
+
+            </div>
+            <div class="col-sm-6">
+                <div class="col-12 mt-1 mb-3 d-flex align-items-center cy_analytics_redirect_to_record">
+                    <div class="d-flex align-items-center w-100">
+                        <label class="form-check-label cy-modal-form_label"
+                            for="flexCheckDefault">
+                            Redirect to Record
+                        </label>
+                        <span class="ms-4 cy_analytics_slider_container">
+                            <label class="switch">
+                                <input type="checkbox"
+                                    t-model.proxy="this.state.redirect"></input>
+                                <span class="slider round"></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-12 mb-2">
+                    <label for="inputAddress"
+                        class="form-label  cy-modal-form_label">Description
+                    </label>
+                    <input class="cy_analytics_sidebar_input"
+                        id="exampleFormControlTextarea1"
+                        rows="8"
+                        t-model.proxy="this.state.description" />
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="kpi.sheet.view.type.1">
+        <div class="cy_analytics_kpi_v2 card-inner-body">
+            <div class="cy_analytics_kpi_v2_header">
+                <div class="cy_analytics_kpi_v2_icon_wrap">
+                    <i t-att-class="this.state.iconDefault" />
+                </div>
+                <span class="cy_analytics_kpi_v2_title" t-out="this.state.name" />
+                <div class="cy_analytics_kpi_v2_header_right">
+                    <div t-if="this.state.description"
+                        class="cy_analytics_kpi_info_container ri-information-line"
+                        t-att-data-tooltip="this.state.description">
+                    </div>
+                    <span class="cy_analytics_kpi_v2_menu">
+                        <t t-call-slot="footer" />
+                    </span>
+                </div>
+            </div>
+            <div class="cy_analytics_kpi_v2_main_row">
+                <span>
+                    <span class="cy_analytics_kpi_v2_value" t-out="this.formatNumber(this.kpiData)" />
+                    <t t-if="this.state.target">
+                        <span class="cy_analytics_kpi_v2_val_sep"> / </span>
+                        <span class="cy_analytics_kpi_v2_metric_val_muted" t-out="this.formatNumber(this.state.target)" />
+                    </t>
+                </span>
+            </div>
+            <t t-if="this.state.target">
+                <div class="cy_analytics_kpi_v2_progress_section">
+                    <div class="cy_analytics_kpi_v2_sparkline">
+                        <t t-foreach="this.sparklineBars" t-as="bar" t-key="bar_index">
+                            <div t-att-class="'cy_analytics_kpi_v2_bar cy_analytics_kpi_v2_bar_' + bar"
+                                t-att-style="'--i:' + bar_index" />
+                        </t>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-1">
+                        <t t-if="this.kpiTarget">
+                            <span class="cy_analytics_kpi_v2_badge"><t t-out="this.kpiTarget" />%</span>
+                        </t>
+                        <div class="cy_analytics_kpi_v2_progress_vals">
+                            <span class="cy_analytics_kpi_v2_metric_val" t-out="this.formatNumber(this.kpiData)" />
+                            <span class="cy_analytics_kpi_v2_val_sep"> / </span>
+                            <span class="cy_analytics_kpi_v2_metric_val_muted"
+                                t-out="this.formatNumber(this.state.target)" />
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+    <t t-name="kpi.sheet.view.type.2">
+        <div class="cy_analytics_kpi_v2 card-inner-body">
+            <div class="d-flex gap-3">
+                <div class="cy_analytics_kpi_v2_t2_icon_wrap cy_analytics_empty_icon_cell cy-empty-icon-accent">
+                    <i t-att-class="this.state.iconDefault" />
+                </div>
+                <div class="d-flex flex-column flex-grow-1 gap-1">
+                    <div class="cy_analytics_kpi_v2_header">
+                        <span class="cy_analytics_kpi_v2_title" t-out="this.state.name" />
+                        <div class="cy_analytics_kpi_v2_header_right">
+                            <div t-if="this.state.description"
+                                class="cy_analytics_kpi_info_container ri-information-line"
+                                t-att-data-tooltip="this.state.description">
+                            </div>
+                            <span class="cy_analytics_kpi_v2_menu">
+                                <t t-call-slot="footer" />
+                            </span>
+                        </div>
+                    </div>
+                    <div class="cy_analytics_kpi_v2_main_row mt-0">
+                        <span>
+                            <span class="cy_analytics_kpi_v2_value" t-out="this.formatNumber(this.kpiData)" />
+                            <t t-if="this.state.target">
+                                <span class="cy_analytics_kpi_v2_val_sep"> / </span>
+                                <span class="cy_analytics_kpi_v2_metric_val_muted"
+                                    t-out="this.formatNumber(this.state.target)" />
+                            </t>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <t t-if="this.state.target">
+                <div class="cy_analytics_kpi_v2_progress_section">
+                    <div class="cy_analytics_progress_container cy_analytics_kpi_v2_hbar_wrap" t-ref="this.ref">
+                        <div class="progress cy_analytics_kpi_progress_bar"
+                            t-attf-style="width: {{this.stylePercentageWidth}}%;"></div>
+                        <div class="cy_analytics_percentage_sheet cy_analytics_kpi_progress_bar_value"
+                            t-att-style="this.progressTooltipStyle">
+                            <span><t t-out="this.kpiTarget" />%</span>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-1">
+                        <span class="cy_analytics_kpi_v2_metric_lbl">Achieved / Target</span>
+                        <div class="cy_analytics_kpi_v2_progress_vals">
+                            <span class="cy_analytics_kpi_v2_metric_val" t-out="this.formatNumber(this.kpiData)" />
+                            <span class="cy_analytics_kpi_v2_val_sep"> / </span>
+                            <span class="cy_analytics_kpi_v2_metric_val_muted"
+                                t-out="this.formatNumber(this.state.target)" />
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+    <t t-name="kpi.sheet.view.type.3">
+        <div
+            class="media d-flex kpi-view-2 justify-content-between align-items-center card-inner-body">
+            <div class="cy_analytics_kpi_content_view">
+                <div class="cy_analytics_kpi_heading_container">
+                    <div class="cy_analytics_kpi_heading_name"
+                        t-out="this.state.name"></div>
+                </div>
+                <div class="cy_analytics_kpi_left_aligned_container">
+                    <div class="cy_analytics_kpi_left_container">
+                        <div class="align-self-center cy_analytics_kpi_icon_size">
+                            <i t-att-class="this.state.iconDefault" class=""></i>
+                        </div>
+                    </div>
+                    <div class="cy_analytics_kpi_middle_container w-100">
+                        <div class="media-body text-right">
+                            <div class="cy_analytics_kpi_structure">
+                                <div class="me-1"
+                                    t-out="this.formatNumber(this.kpiData)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="position-relative">
+                <div class="cy_analytics_description_kpi">
+                    <div t-if="this.state.description"
+                        class="cy_analytics_kpi_info_container ri-information-line">
+                        <div class="cy_analytics_kpi_info_content"
+                            t-out="this.state.description"></div>
+                    </div>
+                    <t t-call-slot="footer"></t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_kitchen_screen,access.kitchen.screen,kitchen.screen,cyllo_pos_kitchen_screen.group_cyllo_pos_kitchen_screen,crud,
+access_kitchen_screen_pos_user,access.kitchen.screen.pos.user,kitchen.screen,point_of_sale.group_pos_user,r,
+access_kitchen_screen_pos_manager,access.kitchen.screen.pos.manager,kitchen.screen,point_of_sale.group_pos_manager,crud,
+kitchen_screen_comp_rule,Kitchen Screen: multi-company,kitchen.screen,,crud,"['|', ('company_id', '=', False),
+            ('company_id', 'in', company_ids)]"
+access_kitchen_screen_stage,access.kitchen.screen.stage,kitchen.screen.stage,cyllo_pos_kitchen_screen.group_cyllo_pos_kitchen_screen,crud,
+access_kitchen_screen_stage_pos_user,access.kitchen.screen.stage.pos.user,kitchen.screen.stage,point_of_sale.group_pos_user,r,
+access_kitchen_screen_stage_pos_manager,access.kitchen.screen.stage.pos.manager,kitchen.screen.stage,point_of_sale.group_pos_manager,crud,
+kitchen_screen_stage_comp_rule,Kitchen Screen Stage: multi-company,kitchen.screen.stage,,crud,"['|', ('company_id', '=', False),
+            ('company_id', 'in', company_ids)]"

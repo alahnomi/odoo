@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="ConfigurationBase">
+        <Dialog contentClass="'cy_workflow_config_modal'">
+            <t t-set-slot="header">
+                <div class="d-flex align-items-center w-100">
+                    <h4 class="mb-0">
+                        <t t-out="this.props.name"/>
+                    </h4>
+                    <div t-if="this.props.display_name" class="ms-2 cy_workflow_mod_info_container">
+                        <i class="ri-information-line cy_workflow_info_icon" t-on-click="this.toggleInfo"/>
+                        <span class="cy_workflow_mod_info_text" t-att-class="{ 'show': this.state.showInfo }">
+                            <t t-out="this.props.display_name"/>
+                        </span>
+                    </div>
+                    <div t-on-click="this.onClose" type="button" class="btn-close" aria-label="Close"/>
+                </div>
+            </t>
+            <div class="cy_workflow_modal_body modal-body py-0" t-ref="this.modalRef" style="overflow: hidden;">
+                <div class="d-none cy_workflow_toast_message text-white" t-ref="this.toastRef"/>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o_save_button"
+                        t-on-click="this.onConfirm">
+                    <t t-out="this.confirmText"/>
+                </button>
+                <button class="btn btn-secondary" t-on-click="this.onDiscard">
+                    <t t-out="this.cancelText"/>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

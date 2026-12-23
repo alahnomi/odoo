@@ -1,0 +1,86 @@
+.cy_workflow_icon_upload_section {
+    margin-top: 1.5rem;
+}
+
+.cy_workflow_icon_preview {
+    width: 48px;
+    height: 48px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #f8f9fa;
+
+    &.cy_workflow_has_icon {
+        border: none;
+    }
+
+    .preview-image {
+        width: 24px;
+        object-fit: contain;
+    }
+
+    [data-icon='image'] {
+        font-size: 24px;
+    }
+}
+
+.cy_workflow_icon_actions {
+    display: flex;
+    align-items: center;
+
+    .btn-danger {
+        border: none !important;
+        font-size: 13px !important;
+    }
+}
+
+/* "Create / Edit Custom Trigger" dialog (opened by the workflow editor). The dialog is
+   rendered in the page-level dialog container, not inside the editor sidebar. */
+.cy_workflow_custom_trigger_modal {
+    .cy_workflow_ct_form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 4px 0 8px;
+    }
+
+    .cy_workflow_ct_label {
+        display: block;
+        margin: 0 0 4px;
+        color: color-mix(in srgb, var(--cy-text, #18181b) 78%, transparent);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    // Name: full-width underlined field, like "Automation Title" in the sidebar
+    input.o_input {
+        display: block;
+        width: 100%;
+        padding: 6px 0 4px;
+        border: 0;
+        border-bottom: 1px solid var(--o-input-border-color, #ced4da);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        outline: none;
+        font-size: 14px;
+
+        &:focus {
+            border-bottom-color: var(--primary, #9ea700);
+            box-shadow: 0 1px 0 0 var(--primary, #9ea700);
+        }
+    }
+
+    // the icon block sits under its own label here
+    .cy_workflow_icon_upload_section {
+        margin-top: 0;
+    }
+
+    .cy_workflow_icon_preview {
+        flex: 0 0 48px;
+        cursor: pointer;
+    }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_analytics.RenameDialog" owl="1">
+        <Dialog title="this.props.title" size="'sm'">
+            <label class="form-label" for="cy_rename_input">Name</label>
+            <input id="cy_rename_input"
+                   type="text"
+                   class="form-control"
+                   t-ref="this.inputRef"
+                   t-model.proxy="this.state.name"
+                   t-on-keydown="this.onKeydown"/>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary"
+                        t-att-disabled="!this.isValid"
+                        t-on-click="this._confirm"><t t-out="this.props.confirmLabel"/></button>
+                <button class="btn btn-secondary"
+                        t-on-click="this._cancel"><t t-out="this.props.cancelLabel"/></button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

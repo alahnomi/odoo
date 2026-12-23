@@ -1,0 +1,32 @@
+<t t-name="SaveLoading">
+    <div class="cy_workflow_o_save_fireworks" t-att-class="{ 'o_animating': this.state.isAnimating }">
+        <div>
+            <div class="cy_workflow_saveLoading_image_container">
+                <t t-if="this.props.image">
+                    <img t-att-src="this.props.image"
+                         alt="Confirmation Image"
+                         class="cy_workflow_confirmation_popup_image cy_workflow_saveLoading_image"/>
+                </t>
+                <t t-elif="this.props.icon">
+                    <i t-att-class="this.props.icon"/>
+                </t>
+                <t t-else="">
+                    <i class="oi oi-filled" data-icon="help"/>
+                </t>
+            </div>
+
+            <div>
+                <h4 class="cy_workflow_saveLoading_message">
+                    <t t-out="this.props.message || 'Building Your workflow'"/>
+                    <div class="cy_workflow_loader_container">
+                        <div class="cy_workflow_loader">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
+                </h4>
+            </div>
+        </div>
+    </div>
+</t>

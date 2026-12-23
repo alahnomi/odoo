@@ -1,0 +1,187 @@
+// =========================================================================
+// Churn Prediction + customer detail — dark theme
+// Loaded through cyllo_web.assets_backend_dark. The light stylesheet drives most
+// colours through CSS variables, so the palette is swapped here and only the
+// hard-coded light colours are overridden one by one.
+// =========================================================================
+
+.cy_sale_forcast_background {
+    background: var(--cy-surface-sunken) !important;
+}
+
+.cy_churn_container {
+    --cy-card-bg: var(--cy-surface);
+    --cy-card-border: var(--border-color);
+    --cy-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --cy-text-strong: #f3f4f6;
+    --cy-text-muted: #9aa0ab;
+    --cy-row-border: var(--border-color);
+    --cy-head-bg: var(--cy-surface-muted);
+    color: #e8eaed;
+
+    .cy_sale_forcast_prediction_heading,
+    .cy_churn_main_head {
+        color: #f3f4f6;
+    }
+
+    .cy_churn_daterange_pill {
+        background-color: var(--cy-surface-muted);
+        color: #c9cdd4;
+    }
+
+    // KPI tiles
+    .cy_churn_kpi__icon {
+        background: var(--cy-surface-muted);
+        color: #c9cdd4;
+    }
+
+    .cy_churn_kpi__pill--ok {
+        background: rgba(158, 167, 0, 0.18);
+        color: #cbd44a;
+    }
+
+    .cy_churn_kpi__pill--muted {
+        background: var(--cy-surface-muted);
+        color: #9aa0ab;
+    }
+
+    .cy_churn_kpi__pill--warn {
+        background: rgba(245, 158, 11, 0.16);
+        color: #f5b04c;
+    }
+
+    // Donut card
+    .cy_churn_overall__panel {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy_churn_donut_center__label {
+        color: #9aa0ab;
+    }
+
+    .cy_churn_legend_label {
+        color: #c9cdd4;
+    }
+
+    // Table card
+    .cy_churn_cust_search_bar,
+    .cy_churn_nav_btn {
+        background: var(--cy-surface);
+        color: #e8eaed;
+        border-color: var(--border-color);
+    }
+
+    .cy_churn_cust_search_bar::placeholder,
+    .cy_churn_cust_search_bar input::placeholder {
+        color: #9aa0ab;
+    }
+
+    .cy_churn_nav_btn:hover:not([disabled]) {
+        background-color: var(--cy-surface-muted) !important;
+        border-color: var(--border-color);
+    }
+
+    .cy_churn_table,
+    .cy_churn_predict_table thead tr {
+        background: var(--cy-surface-sunken);
+        scrollbar-color: #4a4f58 transparent;
+    }
+
+    .cy_churn_prdt_thead th {
+        border-bottom-color: var(--border-color) !important;
+        color: #9aa0ab;
+    }
+
+    .cy_churn_predict_table tbody td {
+        border-bottom-color: var(--border-color) !important;
+        color: #e8eaed;
+    }
+
+    .cy_churn_predict_table tbody tr:hover td {
+        background-color: var(--cy-surface-muted);
+    }
+
+    .cy_churn_selected_customer td {
+        background-color: var(--cy-active-bg) !important;
+    }
+
+    .cy_churn_desc_cell {
+        color: #9aa0ab;
+    }
+
+    .cy_churn_risk_progress {
+        background-color: var(--cy-surface-muted) !important;
+    }
+
+    .cy_churn_status_pill--waiting {
+        color: #f5b04c;
+    }
+
+    .cy_churn_status_pill--risk {
+        color: #f0716b;
+    }
+
+    .cy_churn_avatar--1 {
+        background: #3a4012;
+        color: #dfe58a;
+    }
+}
+
+// -------------------------------------------------------------------------
+// Customer detail page
+// -------------------------------------------------------------------------
+
+.cy_churn_customer_container {
+    --cust-bg: var(--cy-surface-sunken);
+    --cust-card: var(--cy-surface);
+    --cust-border: var(--border-color);
+    --cust-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --cust-text: #f3f4f6;
+    --cust-muted: #9aa0ab;
+    --cust-olive-dark: #cbd44a;
+    --cust-olive-soft: rgba(158, 167, 0, 0.2);
+    --cust-ok: #b4c94a;
+    --cust-ok-soft: rgba(158, 167, 0, 0.18);
+    --cust-warn: #f5b04c;
+    --cust-warn-soft: rgba(245, 158, 11, 0.16);
+    --cust-bad: #f0716b;
+    --cust-bad-soft: rgba(240, 113, 107, 0.16);
+    color: #e8eaed;
+
+    .cy_churn_customer_crumb_current,
+    .cy_churn_customer_back {
+        color: #c9cdd4;
+    }
+
+    .cy_churn_customer_back:hover {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy_churn_customer_stat_icon {
+        color: #c9cdd4;
+    }
+
+    .cy_churn_customer_meter {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy_churn_customer_chip {
+        color: #cbd44a;
+    }
+
+    .cy_churn_customer_table,
+    .cy_churn_customer_table thead tr,
+    .cy_churn_customer_table thead th {
+        background: var(--cy-surface-sunken);
+        color: #9aa0ab;
+    }
+
+    .cy_churn_customer_table tbody td {
+        color: #e8eaed;
+        border-color: var(--border-color);
+    }
+
+    .cy_churn_customer_table tbody tr:hover td {
+        background: var(--cy-surface-muted);
+    }
+}

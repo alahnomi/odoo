@@ -1,0 +1,41 @@
+.o_footer ul {
+    margin: 0;
+}
+
+@media (min-width: 992px) {
+    .o_website_sale_checkout .o_total_card {
+        top: 0 !important;
+    }
+}
+
+img[src="/web/static/img/smiling_face.svg"] {
+    content: url("/cyllo_website/static/img/cyllo_smiling_face.svg");
+}
+/*
+ * Website ships `section > *:not(.stretched-link) { position: relative }`. The Cyllo
+ * login page is a <section class="cy_instance">, so that rule (more specific than the
+ * login stylesheet) turned the corner background and the toast container into normal
+ * in-flow boxes: the squares sat above the card and pushed it to the bottom of the page.
+ * Restore the positions defined in cyllo_web's login_page.css.
+ */
+.cy_instance > .cy_instance_bg {
+    position: absolute;
+}
+
+.cy_instance > .cy_toast_container {
+    position: fixed;
+}
+
+/*
+ * Website also sets `.oe_login_form, .oe_signup_form, .oe_reset_password_form
+ * { max-width: 300px; margin: 50px auto }`, which squeezed the Cyllo reset-password form
+ * into a narrow, off-centre column inside the card. The Cyllo pages size their forms
+ * themselves, so neutralise the Website rule inside them.
+ */
+.cy_instance .oe_login_form,
+.cy_instance .oe_signup_form,
+.cy_instance .oe_reset_password_form,
+.cy_authentication .oe_signup_form {
+    max-width: none;
+    margin: 0;
+}

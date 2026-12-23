@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="WarningNode" t-inherit="ConfigurationBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('modal-body')]" position="inside">
+            <Record t-props="this.recordProps" t-slot-scope="data">
+                    <t t-set="cyCapturedRecord" t-value="this.captureRecord(data.record)"/>
+                    <div class="row py-2">
+                        <div class="col-12 mb-3">
+                            <label for="label" class="form-label  cy-modal-form_label">
+                                <span>Label</span>
+                            </label>
+                            <div t-on-change="ev => this.onChangeLabel(ev.target.value)">
+                                <CharField name="'label'" record="data.record" id="'label'"/>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <TypeToggler
+                                options="this.types"
+                                value="this.fieldState.warning_type"
+                                updateValue.bind="(type) => this.handleUpdate(type.value,'warning_type')"
+                                width="20"
+                            />
+                        </div>
+                        <t t-if="this.fieldState.warning_type === 'error'">
+                            <div class="col-12  mb-3">
+                                <label for="warning"
+                                       class="form-label  cy-modal-form_label">
+                                    <span>Warning</span>
+                                </label>
+                                <SelectionField name="'warning'"
+                                                record="data.record"
+                                                id="'warning'"/>
+                            </div>
+                        </t>
+                        <t class="mt-2" t-if="this.fieldState.warning_type === 'notification'">
+                            <div class="col-12 mb-3">
+                                <label for="label" class="form-label  cy-modal-form_label">
+                                    <span>Type</span>
+                                </label>
+                                <CustomDropdown
+                                    options="this.options"
+                                    defaultValue="this.fieldState.notification_type || ''"
+                                    onChange="(value) => this.handleUpdate(value, 'notification_type')"
+                                    placeholder="'Select notification type'"
+                                    searchable="true"
+                                    width="''"
+                                    maxHeight="'70px'"
+                                />
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <label for="label" class="form-label  cy-modal-form_label">
+                                    <span>Title</span>
+                                </label>
+                                <Input value="this.fieldState.notification_title" update="(value) => this.handleUpdate(value, 'notification_title')"/>
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input"
+                                           type="checkbox"
+                                           id="cy-warning-sticky"
+                                           t-att-checked="this.fieldState.notification_sticky"
+                                           t-on-change="(ev) => this.handleUpdate(ev.target.checked, 'notification_sticky')"/>
+                                    <label class="form-check-label" for="cy-warning-sticky">
+                                        Sticky (stays on screen until closed)
+                                    </label>
+                                </div>
+                            </div>
+                        </t>
+                        <div class="col-12  mb-3">
+                            <label for="warning_text"
+                                   class="form-label  cy-modal-form_label">
+                                <span>Warning Text</span>
+                            </label>
+                            <CharField name="'warning_text'"
+                                       record="data.record"
+                                       id="'warning_text'"/>
+                        </div>
+                    </div>
+            </Record>
+        </xpath>
+    </t>
+</templates>

@@ -11,20 +11,7 @@ import { StatementLineCard } from "./components/statement_line_card/statement_li
 import { StatementGroupHeader } from "./components/statement_group_header/statement_group_header";
 import { parseAmountInput, getCurrencySymbolInfo } from "./amount_utils";
 
-/**
- * Renderer of the cyllo_bank_rec_kanban view type: a single, full-width
- * column of StatementLineCard entries - Odoo 19 Enterprise's bank
- * reconciliation layout - with a header banded in above every run of
- * consecutive cards sharing the same account.bank.statement, exactly like
- * Enterprise's own kanban groups imported-statement lines together.
- *
- * Extending the stock KanbanRenderer (the same sanctioned pattern
- * cyllo_accounting already uses for ListRenderer, see
- * static/src/views/list/moveLineView.js) and fully overriding its template
- * means there is no custom view-type plumbing left anywhere in this
- * addon - the model, arch parser and controller are all the stock kanban
- * ones.
- */
+
 export class BankReconciliationKanbanRenderer extends KanbanRenderer {
     static template = "cyllo_accounting.BankReconciliationKanbanRenderer";
     static components = {

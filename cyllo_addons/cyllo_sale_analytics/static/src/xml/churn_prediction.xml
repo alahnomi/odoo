@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="ChurnPredictionDashboard" owl="1">
+        <div class="cy_sale_forcast_main cy_sale_forcast_background h-100 overflow-auto pb-4 cy_churn_container">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 cy_sale_forcast_container cy_churn_header">
+                <div class="cy_sale_forcast_prediction_child">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="cy_sale_forcast_prediction_heading">Churn Prediction Dashboard</span>
+                        <a href="/cyllo_sale_analytics/static/docs/Churn_Prediction_User_Manual.pdf" target="_blank" class="text-success fs-4" title="Documentation">
+                            <i class="ri-question-line"/>
+                        </a>
+                    </div>
+                                <div class="cy_sale_forcast_main_head_container">
+                                    <div class="cy_churn_main_head">
+                                        Based on last
+                                        <t t-out="this.state.numberOfPeriods"/>
+                                        <span t-if="this.state.period == 'Quarter'"> quarters</span>
+                                        <span t-elif="this.state.period == 'Year'"> years</span>
+                                        <span t-elif="this.state.period == 'Month'"> months</span>
+                                        <span t-else=""> half years</span>
+                                    </div>
+                                    <span class="badge rounded-pill cy_churn_daterange_pill"
+                                          t-att-title="'Prediction based on the data from ' + this.state.churnData.start_date + ' to ' + this.state.churnData.end_date">
+                                        <i class="ri-calendar-2-line me-1"/>
+                                        <t t-out="this.state.churnData.start_date"/> – <t t-out="this.state.churnData.end_date"/>
+                                    </span>
+                                </div>
+                </div>
+                <div class="cy_churn_actions d-flex align-items-center flex-wrap gap-2" t-ref="this.actions">
+                    <button class="btn btn-primary cy_sale_forcast_export_dropdown d-flex align-items-center gap-1"
+                            type="button"
+                            t-on-click="() => this.loadChurn(true)">
+                        <span class="ri-refresh-line"/> Recompute
+                    </button>
+                    <button class="btn btn-primary cy_sale_forcast_export_dropdown d-flex align-items-center gap-1"
+                            type="button"
+                            t-ref="this.exportDropdown"
+                            t-on-click="this.exportXLSX">
+                        <span class="ri-upload-line"/>
+                        Export
+                    </button>
+                    <FilterDropdown mainClass="'cy_sale_forcast_dropdown_filters'"
+                                    class="'btn btn-primary cy_sale_forcast_export_dropdown'"
+                                    onClick.bind="this.onChangePeriod"
+                                    name="this.state.labels.filters || 'Filters'"
+                                    display_name="this.state.labels.filters || 'Filters'">
+                        <t t-set-slot="contents">
+                            <div class="col-12">
+                                <label for=""
+                                       class="cy_sale_forcast_marketing_auto_dialog_txt">Number of Periods</label>
+                                <div class="col-12">
+                                    <input type="number"
+                                           t-ref="this.input"
+                                           t-att-value="this.state.numberOfPeriods"
+                                           class="cy_sale_forcast_button_stroke w-100 p-1 cy_sale_forcast_market_modal_selection_box"
+                                           id="inputAddress"
+                                           min="4"
+                                           title="Enter a value greater than or equal to 4"/>
+                                </div>
+                            </div>
+                            <div class="col-12 my-3">
+                                <label for="start-date"
+                                       class="cy_sale_forcast_marketing_auto_dialog_txt">Period</label>
+                                <select id="churn_period" required=""
+                                        class="form-select" t-ref="this.period">
+                                    <option t-att-selected="this.state.period == 'Quarter' ? 'selected': ''"
+                                            value="quarter">Quarter</option>
+                                    <option t-att-selected="this.state.period == 'Year' ? 'selected': ''"
+                                            value="year">Year</option>
+                                    <option t-att-selected="this.state.period == 'Month' ? 'selected': ''"
+                                            value="month">Month</option>
+                                    <option t-att-selected="this.state.period == 'Half Year' ? 'selected': ''"
+                                            value="six_months">Half Year</option>
+                                </select>
+                            </div>
+                            <div class="col-12 my-3">
+                                <label for=""
+                                       class="cy_sale_forcast_marketing_auto_dialog_txt">Period Type</label>
+                                <div data-tooltip-position="left" data-tooltip="Select the period type for data retrieval: If 'Current Date' is selected, data will be taken up to today's date. If 'Financial Year' is selected, data will be taken based on your company's financial year. Data will be taken up to previous year's end date">
+                                    <select id="period_type"
+                                            required=""
+                                            class="form-select"
+                                            t-ref="this.periodType"
+                                            t-att-disabled="!this.state.churnData.is_financial_year">
+                                        <option t-att-selected="this.state.periodType == 'current_date' ? 'selected': ''"
+                                                value="current_date">Current Date</option>
+                                        <option t-if="this.state.churnData.is_financial_year"
+                                                t-att-selected="this.state.periodType == 'financial_year' ? 'selected': ''"
+                                                value="financial_year">Financial Year</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </t>
+                    </FilterDropdown>
+                    <div class="position-relative">
+                        <div class="dropdown">
+                            <button class="btn btn-primary cy_sale_forcast_export_dropdown dropdown-toggle d-flex align-items-center gap-1" type="button" id="configDropdownButton" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+                                <span class="ri-settings-3-line"/> Configuration
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end p-3 cy_churn_config_menu" aria-labelledby="configDropdownButton">
+                                <h6 class="dropdown-header px-0 mb-2 cy_sale_forcast_marketing_auto_dialog_txt cy_churn_config_title">Algorithm Configuration</h6>
+                                <div class="mb-3">
+                                    <label class="form-label mb-1 cy_churn_config_label">Cutoff for Training (%)</label>
+                                    <input type="number" class="form-control" t-model.proxy.number="this.state.config.cutoff" min="1" max="100"/>
+                                </div>
+                                <h6 class="dropdown-header px-0 mt-3 mb-2 cy_sale_forcast_marketing_auto_dialog_txt cy_churn_config_title">Fields &amp; Weightage (%)</h6>
+                                <t t-foreach="this.state.config.fields" t-as="field" t-key="field_index">
+                                    <div class="d-flex gap-2 mb-2 align-items-center">
+                                        <!-- Fixed fields: plain label (no dropdown needed) -->
+                                        <div t-if="field.fixed" class="form-control flex-grow-1 bg-light">
+                                            <t t-out="field.name == 'sale_count' ? 'Sale Count' : (field.name == 'sale_total' ? 'Sale Total' : (field.name == 'recency' ? 'Recency' : field.name))"/>
+                                        </div>
+                                        <!-- Custom fields: dropdown to pick a Sale Order field -->
+                                        <select t-else="" class="form-select flex-grow-1" t-on-change="(e) => this.updateConfigField(field_index, 'name', e.target.value)">
+                                            <t t-foreach="this.state.availableFields || []" t-as="av_field" t-key="av_field.name">
+                                                <option t-att-value="av_field.name" t-att-selected="av_field.name === field.name"><t t-out="av_field.field_description"/></option>
+                                            </t>
+                                        </select>
+                                        <input type="number" class="form-control text-center cy_churn_weight_input" t-att-value="field.weight" t-on-change="(e) => this.updateConfigField(field_index, 'weight', e.target.value)"/>
+                                        <div class="cy_churn_weight_actions">
+                                            <button t-if="!field.fixed" class="btn btn-sm text-danger border-0 p-0" t-on-click="() => this.removeConfigField(field_index)"><i class="ri-delete-bin-line fs-5"/></button>
+                                        </div>
+                                    </div>
+                                </t>
+                                <button class="btn btn-sm btn-link px-0 text-decoration-none" t-on-click="() => this.addConfigField()">+ Add Line</button>
+                                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                                    <button class="btn cy_sale_forcast_btn_green px-3 py-1" t-on-click="(ev) => this.onDiscardConfig(ev)">Discard</button>
+                                    <button class="btn cy_sale_forcast_btn_green px-3 py-1" t-on-click="(ev) => this.onSaveConfig(ev)">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row cy_sale_forcast_container">
+                <div>
+                    <div t-if="this.state.restoring" class="cy_churn_training_overlay">
+                        <div class="d-flex flex-column align-items-center gap-2 text-center px-3">
+                            <div class="cy_sale_forcast_grid_loading_spinner">
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                            </div>
+                            <span class="cy_sale_forcast_sheet_loading_label">Loading…</span>
+                        </div>
+                    </div>
+                    <div t-elif="this.state.loading" class="cy_churn_training_overlay">
+                        <div class="d-flex flex-column align-items-center gap-2 text-center px-3">
+                            <div class="cy_sale_forcast_grid_loading_spinner">
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                                <span class="cy_sale_forcast_grid_loading_dot"/>
+                            </div>
+                            <span class="cy_sale_forcast_sheet_loading_label">Loading…</span>
+                            <span class="text-muted small">Computing churn prediction — this may take a few minutes, consider running it during non-working hours.</span>
+                            <button type="button" class="btn btn-outline-danger btn-sm mt-2 d-inline-flex align-items-center gap-1" t-on-click="this.cancelTraining">
+                                <i class="ri-close-line"/> Cancel Training
+                            </button>
+                        </div>
+                    </div>
+                    <div t-elif="this.state.cancelled"
+                         class="row cy_sale_forcast_empty_data text-center align-items-center justify-content-center h-100 cy_churn_empty_offset">
+                        <div class="d-flex align-items-center justify-content-center flex-column">
+                            <div class="cy_sale_forcast_empty_data_img">
+                                <div><i class="ri-information-line no-data-forbid"/></div>
+                            </div>
+                            <h1 class="cy_demand_predit_head">Training cancelled</h1>
+                            <p class="cy_sale_forcast_empty_text">The churn prediction training was cancelled. Adjust the period or configuration and click <b>Recompute</b> to run it again.</p>
+                        </div>
+                    </div>
+                    <div t-elif="this.state.predictData"
+                         class="row flex-wrap cy_churn_kpi_sale_card_container justify-content-between position-relative">
+                        <div class="col-lg-12 d-flex flex-wrap cy_churn_tile_div justify-content-center">
+                            <div class="col-lg-8 cy_churn_kpi_row">
+                                <div class="cy_churn_kpi_group">
+                                    <!-- ── Total Customers ── -->
+                                    <div class="cy_churn_kpi">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="cy_churn_kpi__main">
+                                                <p class="cy_churn_kpi__label">Total Customers</p>
+                                                <div class="cy_churn_kpi__value">
+                                                    <t t-out="this.formatNumber(this.state.churnData.total_cust)"/>
+                                                    <span class="cy_churn_kpi__unit">Customers</span>
+                                                </div>
+                                            </div>
+                                            <span class="cy_churn_kpi__icon"><i class="ri-group-line"/></span>
+                                        </div>
+                                        <t t-set="status" t-value="this.kpiStatus('total')"/>
+                                        <span t-attf-class="cy_churn_kpi__pill cy_churn_kpi__pill--{{status.muted ? 'muted' : status.tone}}">
+                                            <i t-if="status.arrow" t-att-class="status.arrow"/>
+                                            <i t-elif="status.muted" class="ri-subtract-line"/>
+                                            <i t-else="" class="ri-arrow-right-up-line"/>
+                                            <t t-out="status.text"/>
+                                        </span>
+                                    </div>
+                                    <!-- ── Customers Analyzed ── -->
+                                    <div class="cy_churn_kpi">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="cy_churn_kpi__main">
+                                                <p class="cy_churn_kpi__label">Customers Analyzed</p>
+                                                <div class="cy_churn_kpi__value">
+                                                    <t t-out="this.formatNumber(this.state.churnData.active_cust)"/>
+                                                    <span class="cy_churn_kpi__unit">Analyzed</span>
+                                                </div>
+                                            </div>
+                                            <span class="cy_churn_kpi__icon"><i class="ri-user-follow-line"/></span>
+                                        </div>
+                                        <t t-set="status" t-value="this.kpiStatus('analyzed')"/>
+                                        <span t-attf-class="cy_churn_kpi__pill cy_churn_kpi__pill--{{status.muted ? 'muted' : status.tone}}">
+                                            <i t-if="status.arrow" t-att-class="status.arrow"/>
+                                            <i t-elif="status.muted" class="ri-subtract-line"/>
+                                            <i t-else="" class="ri-arrow-right-up-line"/>
+                                            <t t-out="status.text"/>
+                                        </span>
+                                    </div>
+                                    <!-- ── At-Risk Customers ── -->
+                                    <div class="cy_churn_kpi">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="cy_churn_kpi__main">
+                                                <p class="cy_churn_kpi__label">At-Risk Customers</p>
+                                                <div class="cy_churn_kpi__value">
+                                                    <t t-out="this.state.churnData.churn_perc"/>%
+                                                </div>
+                                            </div>
+                                            <span class="cy_churn_kpi__icon"><i class="ri-user-unfollow-line"/></span>
+                                        </div>
+                                        <t t-set="status" t-value="this.kpiStatus('at_risk')"/>
+                                        <span t-attf-class="cy_churn_kpi__pill cy_churn_kpi__pill--{{status.muted ? 'muted' : status.tone}}">
+                                            <i t-if="status.arrow" t-att-class="status.arrow"/>
+                                            <i t-elif="status.muted" class="ri-subtract-line"/>
+                                            <i t-else="" class="ri-arrow-right-up-line"/>
+                                            <t t-out="status.text"/>
+                                        </span>
+                                    </div>
+                                    <!-- ── Loyal Customers ── -->
+                                    <div class="cy_churn_kpi">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="cy_churn_kpi__main">
+                                                <p class="cy_churn_kpi__label">Loyal Customers</p>
+                                                <div class="cy_churn_kpi__value">
+                                                    <t t-out="this.state.churnData.not_churn_perc"/>%
+                                                </div>
+                                            </div>
+                                            <span class="cy_churn_kpi__icon"><i class="ri-shake-hands-line"/></span>
+                                        </div>
+                                        <t t-set="status" t-value="this.kpiStatus('loyal')"/>
+                                        <span t-attf-class="cy_churn_kpi__pill cy_churn_kpi__pill--{{status.muted ? 'muted' : status.tone}}">
+                                            <i t-if="status.arrow" t-att-class="status.arrow"/>
+                                            <i t-elif="status.muted" class="ri-subtract-line"/>
+                                            <i t-else="" class="ri-arrow-right-up-line"/>
+                                            <t t-out="status.text"/>
+                                        </span>
+                                    </div>
+                                    <!-- ── Waiting Customers ── -->
+                                    <div class="cy_churn_kpi">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="cy_churn_kpi__main">
+                                                <p class="cy_churn_kpi__label">Waiting Customers</p>
+                                                <div class="cy_churn_kpi__value">
+                                                    <t t-out="this.state.churnData.waiting_perc"/>%
+                                                </div>
+                                            </div>
+                                            <span class="cy_churn_kpi__icon"><i class="ri-hourglass-2-line"/></span>
+                                        </div>
+                                        <span class="cy_churn_kpi__pill cy_churn_kpi__pill--muted">
+                                            <i class="ri-subtract-line"/>
+                                            <t t-out="this.waitingCount"/> awaiting history
+                                        </span>
+                                    </div>
+                                    <!-- ── Total Sale Orders ── -->
+                                    <div class="cy_churn_kpi">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="cy_churn_kpi__main">
+                                                <p class="cy_churn_kpi__label">Total Sale Orders</p>
+                                                <div class="cy_churn_kpi__value">
+                                                    <t t-out="this.formatNumber(this.totalOrders)"/>
+                                                    <span class="cy_churn_kpi__unit">Orders</span>
+                                                </div>
+                                            </div>
+                                            <span class="cy_churn_kpi__icon"><i class="ri-shopping-bag-3-line"/></span>
+                                        </div>
+                                        <span class="cy_churn_kpi__pill cy_churn_kpi__pill--ok">
+                                            <i class="ri-arrow-right-up-line"/>
+                                            across <t t-out="this.state.churnData.active_cust"/> customers
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- ── Overall Churn donut card ── -->
+                            <div class="col-lg-4 cy_churn_chart_col cy_churn_chart_col--main">
+                                <div class="cy_churn_overall cy_sale_forcast_card_border_shadow">
+                                    <div class="cy_churn_overall__head d-flex justify-content-between align-items-start">
+                                        <h2 class="cy_churn_overall__title">Overall Churn v/s Not Churn</h2>
+                                    </div>
+                                    <div t-if="this.state.generate" class="cy_churn_overall__panel">
+                                        <div class="cy_churn_donut_wrap position-relative">
+                                            <div class="cy_churn_donut" t-ref="this.donutRef"/>
+                                            <div class="cy_churn_donut_center">
+                                                <span class="cy_churn_donut_center__label">Analyzed</span>
+                                                <span class="cy_churn_donut_center__value"><t t-out="this.formatNumber(this.state.churnData.active_cust)"/></span>
+                                            </div>
+                                        </div>
+                                        <div class="cy_churn_donut_legend">
+                                            <div class="row g-0">
+                                                <t t-foreach="this.churnSegments" t-as="seg" t-key="seg.key">
+                                                    <div class="col-4 cy_churn_legend_cell">
+                                                        <div class="cy_churn_legend_label">
+                                                            <span class="cy_churn_legend_dot" t-attf-style="background: {{seg.color}};"/>
+                                                            <span t-out="seg.label"/>
+                                                        </div>
+                                                        <div class="cy_churn_legend_perc"><t t-out="seg.perc"/>%</div>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                            <div class="row g-0 cy_churn_legend_counts">
+                                                <t t-foreach="this.churnSegments" t-as="seg" t-key="seg.key">
+                                                    <div class="col-4"><t t-out="seg.count"/> customers</div>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 d-flex flex-wrap mb-4 cy_churn_tile_div justify-content-center">
+                            <div class="col-lg-12 cy_churn_table_col">
+                                <div class="cy_churn_table--container h-100 cy_sale_forcast_card_border_shadow">
+                                    <div class="cy_churn_tabl_header__section d-flex justify-content-between align-items-center p-3 cy_sale_forcast_border_btm">
+                                        <h2 class="cy_churn_tile_text cy_sale_forcast_responsive_18px_font">
+                                            Churn Table
+                                        </h2>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <form class="d-flex">
+                                                <div class="cy_churn_partner_search_container d-flex align-items-center px-3 cy_churn_cust_panel">
+                                                    <i class="ri-search-line cy_sale_forcast_icons"/>
+                                                    <input class="form-control cy_churn_cust_search_bar"
+                                                           type="text"
+                                                           placeholder="Search customers..."
+                                                           aria-label="Search"
+                                                           t-on-input="(event) => this.onInputCustomer(event.target.value)"/>
+                                                </div>
+                                            </form>
+                                            <span class="cy_churn_page_label"><t t-out="this.pageLabel"/></span>
+                                            <div class="d-flex gap-2">
+                                                <button class="cy_churn_nav_btn cy_churn_pager"
+                                                        t-att-disabled="!this.hasPrev"
+                                                        t-att-class="{'cy_churn_pager--disabled': !this.hasPrev}"
+                                                        t-on-click="() => this.onClick(-1)">
+                                                    <i class="ri-arrow-left-line"/>
+                                                </button>
+                                                <button class="cy_churn_nav_btn cy_churn_pager"
+                                                        t-att-disabled="!this.hasNext"
+                                                        t-att-class="{'cy_churn_pager--disabled': !this.hasNext}"
+                                                        t-on-click="() => this.onClick(1)">
+                                                    <i class="ri-arrow-right-line cy_sale_forcast_icon"/>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="cy_churn_table" t-on-pointerdown="this.onTablePointerDown">
+                                        <table class="cy_sale_forcast_listView_table cy_churn_predict_table">
+                                            <thead class="cy_sale_forcast_listview_head cy_churn_prdt_thead">
+                                                <tr>
+                                                    <th class="cy_sale_forcast_w_100px text-center">Sl.No</th>
+                                                    <th>Customer</th>
+                                                    <th>Last Purchase</th>
+                                                    <th><t t-out="this.churnLabel('total_sale_orders')"/></th>
+                                                    <th>Total Amount</th>
+                                                    <th>Description</th>
+                                                    <th class="text-start">Churn</th>
+                                                    <th class="text-start cy_churn_col_risk">Risk</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-if="this.state.churnData.cust_wise_details">
+                                                    <t t-foreach="this.state.arr"
+                                                       t-as="cust"
+                                                       t-key="cust_index">
+                                                        <tr t-on-click="() => this.onClickCustomerDetails(cust)"
+                                                            t-if="cust?.custName"
+                                                            t-att-class="this.state.selectedCustomerId === cust.custId
+                                                                             ? 'cy_churn_selected_customer'
+                                                                             : 'cy_sale_forcast_cursor_pointer'">
+                                                            <td class="text-center">
+                                                                <t t-out="cust.index"/>
+                                                            </td>
+                                                            <td>
+                                                                <div class="d-flex align-items-center gap-2">
+                                                                    <span t-attf-class="cy_churn_avatar cy_churn_avatar--{{cust_index % 3}}">
+                                                                        <t t-out="this.custInitials(cust)"/>
+                                                                        <!-- Photo from the partner record; the initials above show
+                                                                             through if the image cannot be loaded. -->
+                                                                        <img class="cy_churn_avatar_img"
+                                                                             t-att-src="'/web/image/res.partner/' + cust.custId + '/image_128'"
+                                                                             t-att-alt="cust.custName"
+                                                                             t-on-error="(ev) => ev.target.classList.add('cy_churn_avatar_img--broken')"/>
+                                                                    </span>
+                                                                    <span class="d-inline-block text-truncate cy_churn_name_cell"
+                                                                          t-att-title="cust.custName">
+                                                                        <t t-out="cust.custName"/>
+                                                                    </span>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <t t-out="cust.last_purchase_date"/>
+                                                            </td>
+                                                            <td>
+                                                                <a href="#" class="cy_churn_orders_chip"
+                                                                   t-on-click.stop.prevent="() => this.onClickFrequency(cust)"
+                                                                   t-att-title="this.churnLabel('total_sale_orders') + ': ' + cust.total_sales">
+                                                                    <t t-out="cust.total_sales"/>
+                                                                    <i class="ri-arrow-right-s-line"/>
+                                                                </a>
+                                                            </td>
+                                                            <td class="cy_churn_amount">
+                                                                <t t-out="this.formatMoney(cust.total_amount)"/>
+                                                            </td>
+                                                            <!-- Explanation -->
+                                                            <td class="text-start">
+                                                                <span t-out="cust.shap_explanation" class="text-muted d-inline-block text-truncate cy_churn_desc_cell" t-att-title="cust.shap_explanation"/>
+                                                            </td>
+                                                            <!-- Churn Status -->
+                                                            <td class="text-start">
+                                                                <span t-attf-class="cy_churn_status_pill cy_churn_status_pill--{{cust.Churn === 'Yes' ? 'risk' : (cust.Churn === 'Waiting' ? 'waiting' : 'ok')}}"
+                                                                      t-att-title="cust.Churn === 'Yes' ? 'Predicted to churn' : (cust.Churn === 'Waiting' ? 'Not enough history yet' : 'Predicted to stay')">
+                                                                    <t t-out="this.churnLabel(cust.Churn)"/>
+                                                                </span>
+                                                            </td>
+                                                            <!-- Risk Percentage -->
+                                                            <td class="cy_churn_col_risk">
+                                                                <div class="d-flex align-items-center gap-2">
+                                                                    <div class="progress cy_churn_risk_progress"
+                                                                         role="progressbar"
+                                                                         t-att-aria-valuenow="this.riskPercent(cust)"
+                                                                         aria-valuemin="0" aria-valuemax="100">
+                                                                        <div class="progress-bar"
+                                                                             t-attf-style="width: {{this.riskPercent(cust)}}%"/>
+                                                                    </div>
+                                                                    <span class="cy_churn_risk_value fw-semibold"><t t-out="this.riskPercent(cust)"/>%</span>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div t-else=""
+                         class="row cy_sale_forcast_empty_data text-center align-items-center justify-content-center h-100 cy_churn_empty_offset">
+                        <div class="d-flex align-items-center justify-content-center flex-column">
+                            <div class="cy_sale_forcast_empty_data_img">
+                                <div><i class="ri-close-circle-fill no-data-forbid"/></div>
+                            </div>
+                            <h1 class="cy_demand_predit_head">No Data for Prediction</h1>
+                            <p class="cy_sale_forcast_empty_text">There should be enough customers and sale orders for prediction.The dataset is too small to perform a meaningful prediction. The model may have limited accuracy due to the small dataset size. Please check with more data.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

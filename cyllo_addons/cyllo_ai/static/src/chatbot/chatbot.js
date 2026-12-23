@@ -1,7 +1,5 @@
 /** @odoo-module **/
 import { Component, markup, onMounted, onWillUnmount, onPatched, onWillStart, onWillUpdateProps, proxy, signal, t, useProps } from "@odoo/owl";
-// Odoo 20 (Owl 3): useLayoutEffect keeps Owl 2's useLayoutEffect(effect, deps) behaviour.
-// Owl 3 components have no render() method: render(component) re-renders.
 import { render, useLayoutEffect } from "@web/owl2/utils";
 import { registry } from "@web/core/registry";
 import { useService, useBus } from "@web/core/utils/hooks";
@@ -268,6 +266,7 @@ export class ChatBot extends Component {
             // CY_AI:NUDGE_CLICKED so the originating module can react. Generic —
             // the chatbot only renders/positions it beside its (draggable) icon.
             nudge: null,           // {label, key}|null
+            nudgeTick: 0,          // bumped to re-measure the owl the bubble hangs from
             // Docked mode: on a "dock context" (a screen registered in the
             // "cyllo_ai.dock_contexts" registry, e.g. the analytics sheet), the
             // EXPANDED chat renders as a flush-right rail instead of the floating
@@ -306,7 +305,15 @@ export class ChatBot extends Component {
             toolMenuOpen: false,
         })
         // Contextual-nudge bus wiring (see state.nudge above).
-        useBus(this.env.bus, "CY_AI:NUDGE", (ev) => { this.state.nudge = ev.detail || null; });
+        useBus(this.env.bus, "CY_AI:NUDGE", (ev) => {
+            this.state.nudge = ev.detail || null;
+            // The navbar owl may not be laid out yet (a full-screen screen is
+            // closing, or the navbar is still being shown): measure it again
+            // once the layout has settled so the bubble sits next to the owl.
+            for (const delay of [150, 600, 1500]) {
+                setTimeout(() => { if (!this.isDestroyed) this.state.nudgeTick++; }, delay);
+            }
+        });
         useBus(this.env.bus, "CY_AI:CLEAR_NUDGE", () => { this.state.nudge = null; });
         // Navbar owl (see static/src/systray): open the floating chat from the
         // systray. ChatBotScreen inherits this listener but is never minimized,
@@ -545,8 +552,6 @@ export class ChatBot extends Component {
         this.chatbotDiv = signal.ref()
         this.messageContainerRef = signal.ref();
         this.onInterruptResponse = this.onInterruptResponse.bind(this);
-        // Odoo 19 dispatches bus notifications by their notification type
-        // (bus_service.subscribe) instead of a single "notification" event.
         this.onConfigChangedBound = this.onConfigChanged.bind(this);
 
         this.sessionRT = proxy({
@@ -1025,7 +1030,11 @@ export class ChatBot extends Component {
         if (this.ui.isSmall) {
             return "";
         }
-        const owl = document.querySelector(".o_menu_systray .cy_ai_systray_owl");
+        this.state.nudgeTick;  // reactive dependency: re-measure when bumped
+        // Prefer an owl that is actually on screen (the navbar one is hidden
+        // on full-screen screens, where the host screen shows its own).
+        const owl = [...document.querySelectorAll(".cy_ai_systray_owl")]
+            .find((el) => el.getBoundingClientRect().width);
         const rect = owl && owl.getBoundingClientRect();
         if (!rect || !rect.width) {
             return "top: 18px; right: 220px;";

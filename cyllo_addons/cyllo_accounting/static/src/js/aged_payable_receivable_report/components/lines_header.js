@@ -16,7 +16,6 @@ export class LinesHeader extends Component {
     setup() {
         this.action = useService('action');
         this.orm = useService('orm');
-        // Odoo 19: "company" service removed; shim backed by `user`.
         this.company = {
             get activeCompanyIds() {
                 return user.activeCompanies.map((c) => c.id);

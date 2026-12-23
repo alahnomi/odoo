@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="FieldTypeDropdown">
+        <!-- Dropdown component that allows selection of field types, displays a tooltip with information, and supports dynamic options -->
+        <div class="cy_workflow_field_type_dropdown_wrapper" t-ref="this.dropdownRef">
+            <div class="dropdown-with-info">
+
+                <Dropdown>
+                    <button type="button"
+                            class="btn btn-primary dropdown-toggle cy_workflow_dropdown_toggler d-flex align-items-center">
+                        <t t-set="currentOption" t-value="this.state.options.find(o => o.label === this.props.currentLabel)"/>
+                        <span t-out="this.props.currentLabel"/>
+                        <div class="cy_workflow_info_toggler">
+                            <i class="ri-information-line "/>
+                            <div class="cy_workflow_tooltip_container">
+                                <span>
+                                    <strong>Fixed:</strong>
+                                    Choose specific values.
+                                </span>
+                                <span>
+                                    <strong>Variable:</strong>
+                                    Use pre-made variables.
+                                </span>
+                                <span>
+                                    <strong>Record:</strong>
+                                    Get values from existing records.
+                                </span>
+                            </div>
+                        </div>
+                    </button>
+                    <t t-set-slot="content">
+                        <t t-foreach="this.state.options" t-as="option" t-key="option.value">
+                            <DropdownItem onSelected="() => this.onOptionSelected(option.value)">
+                                <t t-out="option.label"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+            </div>
+        </div>
+    </t>
+</templates>

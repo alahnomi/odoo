@@ -1,0 +1,177 @@
+// Floor plan canvas: the scrollable board with the tables and the decor elements.
+// Used by the floor screen and by the editor.
+
+.o_fp_canvas {
+    transition: transform 0.2s ease-out;
+
+    .o_fp_canvas_inner {
+        // Tables being linked (drag a table next to another one)
+        &.o_fp_table_linking {
+            .o_fp_table:not(.shadow):not(.link_target) {
+                opacity: 0.65;
+            }
+
+            .o_fp_table.shadow .o_fp_table_number {
+                opacity: 1 !important;
+            }
+        }
+    }
+
+    .empty-floor {
+        color: $cy-fp-text-muted;
+
+        .btn-secondary {
+            border-radius: $cy-fp-radius;
+            border-color: $cy-fp-border;
+            background-color: $cy-fp-surface;
+            color: $cy-fp-text;
+
+            &:hover {
+                border-color: $cy-fp-primary;
+                color: $cy-fp-primary-dark;
+            }
+        }
+    }
+
+    // Shapes (tables and decor elements)
+    .o_fp_shape {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+        touch-action: none;
+        overflow: hidden;
+
+        &.selected {
+            cursor: move;
+        }
+
+        &.circle {
+            border-radius: 50%;
+        }
+
+        &.oval {
+            border-radius: $cy-fp-radius-pill;
+        }
+
+        &.image {
+            overflow: hidden;
+        }
+
+        .text-label {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            pointer-events: none;
+            padding: 5px;
+            word-break: break-word;
+            text-align: center;
+        }
+
+        .o_fp_text_content {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: pre-wrap;
+            line-height: 1.3;
+            width: 100%;
+            overflow: hidden;
+
+            &:focus {
+                outline: none;
+                border: 0;
+            }
+        }
+
+        // Decor with a transparent middle (border only): only the border takes the clicks.
+        &.o_fp_transparent_area {
+            overflow: visible;
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: var(--border-top-offset, 0);
+                left: var(--border-left-offset, 0);
+                right: var(--border-right-offset, 0);
+                bottom: var(--border-bottom-offset, 0);
+                border-radius: var(--border-radius, 0);
+                background: transparent;
+                pointer-events: auto;
+                z-index: 1;
+            }
+        }
+
+        &.line {
+            transform-origin: left center;
+            overflow: visible;
+
+            // Thicker invisible area to make the line easier to grab.
+            &::before {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 0;
+                width: 100%;
+                min-height: 20px;
+                transform: translateY(-50%);
+                z-index: 1;
+                pointer-events: auto;
+            }
+        }
+    }
+
+    // Tables
+    .o_fp_table {
+        border: 3px solid $cy-fp-text;
+        cursor: pointer;
+        color: $cy-fp-text;
+        overflow: visible !important;
+        box-shadow: $cy-fp-shadow-soft;
+
+        &.o_touch_bounce {
+            animation: none;
+        }
+
+        .o_fp_table_number {
+            display: inline-block;
+            transition: transform 0.3s ease-out;
+        }
+
+        .order-count {
+            min-width: 22px;
+            height: 22px;
+            transform: translate(35%, -35%);
+        }
+
+        .table-timer-badge {
+            background-color: rgba($cy-fp-surface, 0.85);
+            color: $cy-fp-text;
+            box-shadow: $cy-fp-shadow-soft;
+        }
+    }
+
+    .o_fp_animate_transition {
+        transition: transform 0.2s ease-out;
+    }
+
+    // Kanban view of the floor (list of cards instead of the plan)
+    .floor-kanban {
+        grid-template-columns: repeat(3, 1fr);
+
+        @include media-breakpoint-up(sm) {
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+
+        .o_fp_table {
+            width: 100%;
+            position: relative;
+            min-height: 120px;
+            border-radius: $cy-fp-radius;
+            margin-bottom: 0 !important;
+        }
+    }
+}

@@ -210,8 +210,6 @@ export class StudioWrapper extends Component {
         this.handleNotebookDetails = this.handleNotebookDetails.bind(this);
         this.handleSmartButtonDetails = this.handleSmartButtonDetails.bind(this);
         this.reload = this.reload.bind(this);
-        // Bind before they are handed to useBus below: Odoo 20's useBus does not
-        // bind the listener, so an unbound one runs with `this` = the EventBus.
         this.handleActivityRemoved = this.handleActivityRemoved.bind(this);
         this.handleSiblingDetails = this.handleSiblingDetails.bind(this);
         this.handleSpanDetails = this.handleSpanDetails.bind(this);

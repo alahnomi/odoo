@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cyllo_sales.UploadRfqButton">
+        <FileUploader
+            multiUpload="true"
+            fileUploadClass="'document_file_uploader'"
+            onUploaded.bind="this.onFileUploaded"
+            onUploadComplete.bind="this.onUploadComplete">
+            <t t-set-slot="toggler">
+                <button type="button" class="btn btn-secondary o_cy_upload_rfq_button">
+                    <i class="fa fa-upload me-1" role="img"/>
+                    Upload RFQ
+                </button>
+            </t>
+        </FileUploader>
+    </t>
+
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_control_panel_main_buttons')]/t[@t-call-slot='control-panel-buttons']" position="after">
+            <UploadRfqButton t-if="this.uploadRfqVisible"/>
+        </xpath>
+    </t>
+
+</templates>

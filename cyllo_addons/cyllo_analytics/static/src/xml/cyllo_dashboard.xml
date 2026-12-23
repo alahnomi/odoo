@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_analytics.CylloDashboard" owl="1">
+
+        <t t-if="this.ui.size > 1">
+            <div t-ref="this.dashboard" class="scroll cy_hide_mobile_screen cy_analytics_dashboard_root" style="width: 100%;">
+                <t t-if="this.state.isPrinting">
+                    <div class="cy_analytics_print_loading_overlay">
+                        <div class="cy_analytics_print_loading_card">
+                            <div class="cy_analytics_grid_loading_spinner">
+                                <span class="cy_analytics_grid_loading_dot"/>
+                                <span class="cy_analytics_grid_loading_dot"/>
+                                <span class="cy_analytics_grid_loading_dot"/>
+                            </div>
+                            <span class="cy_analytics_print_loading_label">Preparing dashboard for print…</span>
+                        </div>
+                    </div>
+                </t>
+                <div class="cy_analytics_dashboard_navbar container-fluid o_pj_dashboard background-image-banner control-panel">
+                    <div class="cy_analytics_dashbd_info d-flex justify-content-center"
+                         style="flex-direction: column; width: 100%; align-items: baseline;">
+                        <div class="d-flex align-items-center">
+                            <div class="heading">
+                                <span class="dashboard-header-title"
+                                      t-out="this.state.name"></span>
+                            </div>
+                        </div>
+                        
+                    </div>
+                <div class="cy_analytics_date_records d-flex justify-content-end align-items-center"
+                     t-on-click="this.closeFilterSidebar"
+                     style="width: 100%;">
+
+                     <button class="btn btn-primary themed-bg"
+                            t-if="this.hasAccess and !this.is_subAction"
+                            t-on-click="this.addGraph"
+                            title="Create New Chart"
+                            data-hotkey="c"
+                            data-tooltip="Create New Chart">
+                        <i class="ri-add-line"></i> Create
+                    </button>
+                    <t t-if="this.state.sources.length > 1">
+                        <div class="nav-item dropdown d-flex"
+                                t-if="!this.is_subAction">
+                            <button class="btn btn-secondary themed-bg dropdown-toggle"
+                                    type="button"
+                                    id="dashboardDropdown"
+                                    role="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    data-tooltip="Select Dashboard"
+                                    t-on-click="this.closeFilter">
+                                <i class="ri-dashboard-line"></i>
+                                <t t-out="this.state.name"></t>
+                            </button>
+                            <ul class="dropdown-menu cy_analytics_dashboard_selection_dropdown"
+                                aria-labelledby="dashboardDropdown"
+                                style="width: fit-content; cursor: pointer;">
+                                <t t-foreach="this.state.sources" t-as="source"
+                                    t-key="source_index">
+                                    <li><a class="dropdown-item"
+                                            t-on-click="()=> this.sourceDashboard(source)">
+                                            <t t-out="source.name"></t>
+                                        </a></li>
+                                </t>
+                            </ul>
+                        </div>
+                    </t>
+
+                    <div class="position-relative d-flex gap-2 cy_analytics_dashboard_tools_systray_primary">
+                        
+                        
+                        <div class="d-flex gap-2 cy-filter-dropdown-container"
+                             t-on-blur="this.onFilterBlur">
+                            <button id="cydialogBtn"
+                                    class="btn btn-secondary themed-bg dropdown-toggle cy-dash-filter-btn cy-churn-filter-btn"
+                                    type="button"
+                                    t-att-title="this.timFrameDisplayName"
+                                    data-tooltip="Apply Filters"
+                                    t-on-click="this.onClickFilter">
+                                <i class="ri-filter-line"></i>
+                                <t t-out="this.filterDateLabel"/>
+                            </button>
+                            <div class="cy-marketing-auto_add-parent-container cy_analytics_filter_toggler"
+                                 t-ref="this.filter_dropdown"
+                                 id="cy-dialogcontainer"
+                                 data-bs-auto-close="true">
+                                <div class="cy-market-dialog-header cy-border-btm" style="padding: 12px 16px;">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="cy-marketing-auto-dialog-head d-flex position-relative cy_analytics_filter_drop_head_text"> Filters
+                                            <div id="custom-tooltip"
+                                                 style="cursor: pointer;">
+                                                <span style="font-size: 10px;"
+                                                    t-att-data-tooltip="this.filterInfo"
+                                                      class="cy_analytics_filter_info">?</span>
+                                            </div>
+                                        </div>
+                                        <i class="ri-close-fill"
+                                           style="cursor: pointer; font-size: 22px;"
+                                           t-on-click="this.onClickFilter"></i>
+                                    </div>
+                                </div>
+                                <form action="" class="p-3">
+                                    <div class="col-12">
+                                        <label for="date"
+                                               style="margin-bottom: 4px;">Period</label>
+                                        <div class="position-relative">
+                                            <select id="time_frames"
+                                                    name="time"
+                                                    t-att-value="this.timFrameState.selected"
+                                                    class="cy_analytics_sidebar_input"
+                                                    style="appearance: none; -webkit-appearance: none; padding-right: 2rem;"
+                                                    t-on-change="(ev) => this.timeFrameChange(ev)">
+                                                <option t-foreach="Object.keys(this.TimeFrame)"
+                                                        t-as="time"
+                                                        t-key="time_index"
+                                                        t-att-value="this.TimeFrame[time]"
+                                                        t-out="this._t(time)"
+                                                        t-attf-style="{{this.TimeFrame[time] === 'custom' and 'display:none;' }}"></option>
+                                            </select>
+                                            <i class="ri-arrow-down-s-line position-absolute"
+                                               style="right: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 16px; opacity: 0.6;"></i>
+                                        </div>
+                                    </div>
+                                    <t t-foreach="this.state.globalFilters"
+                                       t-as="filter" t-key="filter_index">
+                                        <div class="col-12 my-3"
+                                             t-on-click="this.closeFilterSidebar">
+                                            <label style="margin-bottom: 4px; display: block;">
+                                                <t t-out="filter.name"></t>
+                                            </label>
+                                            <t t-if="filter.type == 'datetime'">
+                                                <input type="date"
+                                                       t-attf-id="date_{{filter_index}}"
+                                                       class="cy_analytics_sidebar_input d-block w-100"
+                                                       name="date"
+                                                       t-att-value="this.getDate(filter_index)"
+                                                       t-on-change="(ev) => this.onSelect(ev, filter)"></input>
+                                            </t>
+                                            <t t-if="filter.type == 'many2one'">
+                                                <div class="cy_analytics_d w-100">
+                                                    <div t-if="this.timFrameState[filter.code] and this.timFrameState[filter.code].length"
+                                                         class="cy_analytics_dashboard_tags mb-1">
+                                                        <t t-foreach="this.timFrameState[filter.code]"
+                                                           t-as="rec"
+                                                           t-key="rec.id">
+                                                            <span class="cy_analytics_dashboard_tag"
+                                                                t-att-class="'cy-tag-' + (rec.display_name.split('').reduce((a,c)=>a+c.charCodeAt(0),0) % 11)">
+                                                                <t t-out="rec.display_name" />
+                                                                <i t-on-click="() => this.onRemoveFilter(rec, filter)"
+                                                                   class="ri-close-line" />
+                                                            </span>
+                                                        </t>
+                                                    </div>
+                                                    <div class="cy_analytics_sidebar_widget_input">
+                                                        <Many2XAutocomplete
+                                                                resModel="filter.relation"
+                                                                getDomain.bind="() => this.getDomain(filter)"
+                                                                fieldString="filter.display_name"
+                                                                activeActions="{}"
+                                                                update.bind="(ev) => this.onSelect(ev, filter)"
+                                                                isToMany="true"
+                                                                autoSelect="true" />
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <div class="d-flex gap-2 mt-3 cy_analytics_apply_filter_btn">
+                                        <a href="#"
+                                           class="cy-button-primary-stroke py-2 px-4 cy-active-btn w-100 "
+                                           t-on-click="this.applyFilter"
+                                           data-bs-target="#cy-dialogcontainer">
+                                            Apply Filter
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <Dropdown beforeOpen.bind="this.closeFilter">
+                        <button class="btn btn-secondary themed-bg icon-only dropdown-toggle cy-dropdown-arrow"
+                                data-hotkey="p"
+                                data-tooltip="Print Sheet"
+                                style="cursor: pointer;">
+                                <i class="ri-printer-line"></i>
+                            </button>
+                        <t t-set-slot="content">
+                        
+                        <DropdownItem
+                                onSelected.bind="() => this.exportPDF('p')">
+                            Portrait
+                        </DropdownItem>
+                        <DropdownItem
+                                onSelected.bind="() => this.exportPDF('l')">
+                            Landscape
+                        </DropdownItem>
+                        </t>
+                    </Dropdown>
+
+                    <button class="btn btn-secondary themed-bg icon-only"
+                        t-if="this.hasAccess and !this.is_subAction"
+                        data-hotkey="e"
+                        t-on-click="this.onEdit"
+                        data-tooltip="Edit Layout"
+                        style="cursor: pointer;">
+                        <i class="ri-edit-line"></i>
+                    </button>
+
+                    <div class="cy_analytics_dash_conf" t-on-click="this.closeFilter">
+                        <Dropdown beforeOpen.bind="this.closeFilter">
+                            <button class="btn btn-secondary themed-bg icon-only dropdown-toggle cy-dropdown-arrow"
+                                    data-tooltip="More Options"
+                                    style="cursor: pointer;">
+                                    <i class="ri-more-2-fill"></i>
+                                </button>
+                            <t t-set-slot="content">
+                            
+                            <DropdownItem t-if="this.hasAccess and !this.is_subAction"
+                                          onSelected.bind="this.onConfig">
+                                <i class="ri-settings-4-line"></i>
+                                Configuration
+                            </DropdownItem>
+                            <DropdownItem t-if="this.hasAccess and !this.is_subAction"
+                                          onSelected.bind="this.onAddToMenu">
+                                <i class="ri-menu-add-fill"></i>
+                                Add to Menu
+                            </DropdownItem>
+                            <t t-if="this.id">
+                                <DropdownItem t-if="this.hasAccess and !this.is_subAction"
+                                              onSelected.bind="this.onDelete">
+                                    <i class="ri-delete-bin-4-line"></i>
+                                    Delete
+                                </DropdownItem>
+                            </t>
+                            <DropdownItem t-if="this.hasAccess"
+                                          onSelected.bind="this.onJsonExport">
+                                <i class="ri-braces-line"></i>
+                                Export as JSON
+                            </DropdownItem>
+                            <DropdownItem t-if="this.hasAccess and !this.is_subAction"
+                                          onSelected.bind="this.onShareDashboard">
+                                <i class="ri-share-forward-line"></i>
+                                Share
+                            </DropdownItem>
+                            <DropdownItem onSelected.bind="this.onPresent">
+                                <i class="ri-slideshow-2-line"></i>
+                                Presentation
+                            </DropdownItem>
+                             <Dropdown onOpened.bind="this.fetchThemes">
+                                <button type="button" class="btn dropdown-toggle">
+                                    <i class="ri-palette-line"></i>
+                                    Themes</button>
+                                <t t-set-slot="content">
+                                
+                                <t t-foreach="this.themes" t-as="theme"
+                                   t-key="theme.id">
+                                    <DropdownItem closingMode="'none'"
+                                                  onSelected.bind="() => this.OnSelectTheme(theme.id)">
+                                        <div t-att-id="theme.id">
+                                            <t t-out="theme.name"></t>
+                                            <i t-att-class="this.themeState.currentTheme == theme.name and 'ri-check-line'"
+                                               style="margin-left: 5%;"></i>
+                                        </div>
+                                    </DropdownItem>
+                                </t>
+                                </t>
+                            </Dropdown>
+                            </t>
+                        </Dropdown>
+                    </div>
+                </div>
+            </div>
+            <div class="cy_analytics_dashboard_background cy_analytics_graph_filter justify-content-between position-relative"
+                 t-att-class="this.state.optionClass">
+                  <div t-att-class="{'cy-overlay-visible': !this.edit and this.state.sortedItems.length and (!this.state.gridRevealed or this.state.kpiPending > 0)}"
+                             class="cy_analytics_grid_loading_overlay">
+                            <div class="cy_analytics_grid_loading_spinner">
+                                <span class="cy_analytics_grid_loading_dot"/>
+                                <span class="cy_analytics_grid_loading_dot"/>
+                                <span class="cy_analytics_grid_loading_dot"/>
+                            </div>
+                        </div>
+                <div class="col-12 cy_analytics_dashboard_graph"
+                     t-ref="this.graph">
+                    <div class="cy_analytics_stack_item cy_analytics_dash_card_container"
+                         t-att-style="this.cardContainerStyle"
+                         t-on-click="this.closeFilterSidebar"
+                         t-ref="this.container">
+                       
+                        <t t-if="this.state.showInfo">
+                            <div class="cy_analytics_empty_state_wrapper">
+                                <div class="cy_analytics_empty_state_card">
+                                    <div class="cy_analytics_empty_state_icon_grid">
+                                        <div class="cy_analytics_empty_icon_cell"><i class="ri-bar-chart-2-line"></i></div>
+                                        <div class="cy_analytics_empty_icon_cell cy-empty-icon-accent"><i class="ri-pie-chart-2-line"></i></div>
+                                        <div class="cy_analytics_empty_icon_cell"><i class="ri-line-chart-line"></i></div>
+                                        <div class="cy_analytics_empty_icon_cell cy-empty-icon-accent"><i class="ri-donut-chart-line"></i></div>
+                                        <div class="cy_analytics_empty_icon_cell cy-empty-icon-main"><i class="ri-dashboard-3-line"></i></div>
+                                        <div class="cy_analytics_empty_icon_cell cy-empty-icon-accent"><i class="ri-table-2"></i></div>
+                                        <div class="cy_analytics_empty_icon_cell"><i class="ri-radar-line"></i></div>
+                                        <div class="cy_analytics_empty_icon_cell cy-empty-icon-accent"><i class="ri-bubble-chart-line"></i></div>
+                                        <div class="cy_analytics_empty_icon_cell"><i class="ri-map-2-line"></i></div>
+                                    </div>
+                                    <h2 class="cy_analytics_empty_state_title">Stop guessing. Start visualizing.</h2>
+                                    <p class="cy_analytics_empty_state_sub">
+                                        Add charts, KPIs, and tables to <strong t-out="this.state.name"></strong> to start visualizing your data.
+                                    </p>
+                                    <div class="cy_analytics_empty_state_actions">
+                                        <button class="btn btn-primary themed-bg d-flex align-items-center justify-content-center gap-1"
+                                                t-if="this.hasAccess and !this.is_subAction"
+                                                t-on-click="this.addGraph">
+                                            <i class="ri-add-line"></i>
+                                            Create Chart
+                                        </button>
+                                    </div>
+                                    <div class="cy_analytics_empty_state_steps">
+                                        <div class="cy_analytics_empty_step">
+                                            <span class="cy_analytics_empty_step_num">1</span>
+                                            <span>Click <strong>Create Chart</strong> to add a new visualization</span>
+                                        </div>
+                                        <div class="cy_analytics_empty_step">
+                                            <span class="cy_analytics_empty_step_num">2</span>
+                                            <span>Or go to <strong>Sheets</strong>, open a chart and add it to this dashboard</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-foreach="this.state.sortedItems" t-as="item"
+                           t-key="item.id" t-if="this.container() and this.state.gridReady">
+                            <t t-set="data" t-value="this.computeStyle(item)"></t>
+                            <t t-if="item.type == 'kpi'">
+                                <t t-set="kpi" t-value="this.getKpi(item)"></t>
+                                <KpiSheetChart query="item"
+                                               kpi="kpi"
+                                               style="data.style"
+                                               name="item.name"
+                                               model="kpi.model"
+                                               theme="this.themeState.currentTheme">
+                                    <t t-if="this.hasAccess" t-set-slot="footer">
+                                        <div class="cy_analytics_options_container_tile">
+                                            <Dropdown
+                                                    t-if="item.filter_ids.length">
+                                                <i class="ri-filter-2-line"
+                                                       title="Filter"></i>
+                                                <t t-set-slot="content">
+                                                
+                                                <DropdownItem
+                                                        closingMode="'none'"
+                                                        t-foreach="item.filter_ids"
+                                                        t-as="filter"
+                                                        t-key="filter.id"
+                                                        onSelected.bind="() => this.filterChange(filter, item_index)">
+                                                    <t t-out="filter.name"></t>
+                                                    <i t-att-class="filter.is_active and 'ri-check-line'"
+                                                       style="margin-left: 5%;"></i>
+                                                </DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                            <Dropdown>
+                                                <i class="ri-more-2-fill"></i>
+                                                <t t-set-slot="content">
+                                                
+                                                <DropdownItem
+                                                        t-if="!this.is_subAction"
+                                                        onSelected.bind="() => this.onEditSheet(item)">
+                                                    <i class="ri-edit-circle-line"></i>
+                                                    Edit</DropdownItem>
+                                                <DropdownItem
+                                                        t-if="!this.is_subAction"
+                                                        onSelected.bind="() => this.onEditNote(item)">
+                                                    <i class="ri-sticky-note-line"></i>
+                                                    <t t-if="item.note_html">Edit Note</t>
+                                                    <t t-else="">Add a Note</t>
+                                                </DropdownItem>
+                                                <DropdownItem
+                                                        t-if="kpi.redirect"
+                                                        onSelected.bind="() => this.openRecord(kpi, item)">
+                                                    <i class="ri-arrow-go-forward-line"></i>
+                                                    View Records</DropdownItem>
+                                                <DropdownItem
+                                                        t-if="!this.is_subAction"
+                                                        onSelected.bind="() => this.onDeleteSheet(item)">
+                                                    <i class="ri-delete-bin-4-line"></i>
+                                                    Delete</DropdownItem>
+                                                <DropdownItem
+                                                        t-if="!this.is_subAction"
+                                                        onSelected.bind="() => this.onHideSheet(item)">
+                                                    <i class="ri-rest-time-line"></i>
+                                                    Remove From Dashboard</DropdownItem>
+                                                <DropdownItem
+                                                        t-if="!this.is_subAction"
+                                                        onSelected.bind="() => this.onSetAlert(item)">
+                                                    <i class="ri-notification-3-line"></i>
+                                                    Set Alert</DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                        </div>
+                                    </t>
+                                </KpiSheetChart>
+                            </t>
+                            <t t-elif="item.type == 'table'">
+                                <Table item="item"
+                                       style="data.style"
+                                       toggleClass="'cy_analytics_chart_container_absolute'"
+                                       theme="this.themeState.currentTheme">
+                                    <t t-if="this.hasAccess" t-set-slot="footer">
+                                         <div class="cy_analytics_options_container_tile cy_analytics_graph_option_container cy-table-container">
+                                             <Dropdown
+                                                     t-if="item.filter_ids.length">
+                                                <i class="ri-filter-2-line"
+                                                       title="Filter"></i>
+                                                <t t-set-slot="content">
+                                                
+                                                 <DropdownItem
+                                                         closingMode="'none'"
+                                                         t-foreach="item.filter_ids"
+                                                         t-as="filter"
+                                                         t-key="filter.id"
+                                                         onSelected.bind="() => this.filterChange(filter, item_index)">
+                                                    <t t-out="filter.name"></t>
+                                                     <i t-att-class="filter.is_active and 'ri-check-line'"
+                                                        style="margin-left: 5%;"></i>
+                                                </DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                             <Dropdown>
+                                                 <i class="ri-more-2-fill"></i>
+                                                 <t t-set-slot="content">
+                                                
+                                                 <DropdownItem
+                                                         t-if="!this.is_subAction"
+                                                         onSelected.bind="() => this.onEditSheet(item)">
+                                                    <i class="ri-edit-circle-line"></i>
+                                                     Edit</DropdownItem>
+                                                 <DropdownItem
+                                                         t-if="!this.is_subAction"
+                                                         onSelected.bind="() => this.onEditNote(item)">
+                                                    <i class="ri-sticky-note-line"></i>
+                                                    <t t-if="item.note_html">Edit Note</t>
+                                                    <t t-else="">Add a Note</t>
+                                                 </DropdownItem>
+                                                 <DropdownItem
+                                                         t-if="!this.is_subAction"
+                                                         onSelected.bind="() => this.onDeleteSheet(item)">
+                                                    <i class="ri-delete-bin-4-line"></i>
+                                                     Delete</DropdownItem>
+                                                 <DropdownItem
+                                                         t-if="!this.is_subAction"
+                                                         onSelected.bind="() => this.onHideSheet(item)">
+                                                    <i class="ri-rest-time-line"></i>
+                                                     Remove From Dashboard</DropdownItem>
+                                                 <DropdownItem
+                                                         t-if="!this.is_subAction"
+                                                         onSelected.bind="() => this.onSetAlert(item)">
+                                                     <i class="ri-notification-3-line"></i>
+                                                     Set Alert</DropdownItem>
+                                                 </t>
+                                             </Dropdown>
+                                         </div>
+                                    </t>
+                                </Table>
+                            </t>
+                            <t t-else="">
+                                <GraphTile item="item"
+                                           theme="this.themeState.currentTheme"
+                                           style="data.style"
+                                           toggleClass="data.toggleClass"
+                                           setImage.bind="this.setImage"
+                                           lazyImage="true"
+                                           onAnomalyPointClick.bind="this.onAnomalyPointClick"
+                                           themeColor="this.themeState.theme.theme_color_ids"
+                                           footer="true">
+                                    <t t-set-slot="footer">
+                                        <div class="cy_analytics_options_container_tile cy_analytics_graph_option_container">
+                                             <Dropdown
+                                                     t-if="item.filter_ids.length">
+                                                <i class="ri-filter-2-line"
+                                                       title="Filter"></i>
+                                                <t t-set-slot="content">
+                                                
+                                                 <DropdownItem
+                                                         closingMode="'none'"
+                                                         t-foreach="item.filter_ids"
+                                                         t-as="filter"
+                                                         t-key="filter.id"
+                                                         onSelected.bind="() => this.filterChange(filter, item_index)">
+                                                    <t t-out="filter.name"></t>
+                                                     <i t-att-class="filter.is_active and 'ri-check-line'"
+                                                        style="margin-left: 5%;"></i>
+                                                </DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                            <Dropdown>
+                                                <i class="ri-more-2-fill"></i>
+                                                <t t-set-slot="content">
+                                                
+                                                <DropdownItem
+                                                        t-if="this.hasAccess and !this.is_subAction"
+                                                        onSelected.bind="() => this.onEditSheet(item)">
+                                                    <i class="ri-edit-circle-line"></i>
+                                                    Edit</DropdownItem>
+                                                <DropdownItem
+                                                        t-if="this.hasAccess and !this.is_subAction"
+                                                        onSelected.bind="() => this.onEditNote(item)">
+                                                    <i class="ri-sticky-note-line"></i>
+                                                    <t t-if="item.note_html">Edit Note</t>
+                                                    <t t-else="">Add a Note</t>
+                                                </DropdownItem>
+                                                <DropdownItem
+                                                        t-if="this.hasAccess and !this.is_subAction"
+                                                        onSelected.bind="() => this.onDeleteSheet(item)">
+                                                    <i class="ri-delete-bin-4-line"></i>
+                                                    Delete</DropdownItem>
+                                                <DropdownItem
+                                                        t-if="this.hasAccess and !this.is_subAction"
+                                                        onSelected.bind="() => this.onHideSheet(item)">
+                                                    <i class="ri-rest-time-line"></i>
+                                                    Remove From Dashboard</DropdownItem>
+                                                <DropdownItem
+                                                        t-if="this.hasAccess and !this.is_subAction"
+                                                        onSelected.bind="() => this.onSetAlert(item)">
+                                                    <i class="ri-notification-3-line"></i>
+                                                    Set Alert</DropdownItem>
+                                                <DropdownItem
+                                                        onSelected.bind="() => this.exportAsPNG(item)">
+                                                    <i class="ri-image-add-line"></i>
+                                                    Export as PNG</DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                        </div>
+                                    </t>
+                                    <t t-set-slot="ai-footer">
+                                        <div class="cy_analytics_ai_header_icon"
+                                             t-on-click.stop="() => this.explainWithAI(item)"
+                                             data-tooltip="Cyllo AI Insights">
+                                            <dotlottie-player
+                                                src="https://lottie.host/a67f0b6e-2baa-4912-9609-68750eb652ca/oDZqiBaV7g.json"
+                                                background="transparent"
+                                                speed="1"
+                                                style="width: 28px; height: 28px"
+                                                hover=""
+                                            />
+                                        </div>
+                                    </t>
+                                </GraphTile>
+                            </t>
+                        </t>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </t>
+        <t t-else="">
+            <!-- 17 leaves this empty and relies on cyllo_web's screen-block service
+                 (cy_screen_block_service.js / cyllo_screen_block.scss), which the 19
+                 cyllo_web does not have yet - so the message stays until it is ported. -->
+            <div t-ref="this.dashboard"
+                 class="cy_hide_mobile_screen d-flex justify-content-center align-items-center">
+                <h3>
+                    The dashboard is not supported in smaller devices yet.
+                </h3>
+            </div>
+        </t>
+    </t>
+
+    <!-- The note dialog lives here rather than in a file of its own:
+         a new name in the manifest is only read when the server
+         restarts, and this file is already listed. -->
+    <t t-name="cyllo_analytics.NoteDialog" owl="1">
+        <Dialog title="this.props.sheetName ? this.props.sheetName + ' — Note' : 'Note'"
+                size="'lg'"
+                contentClass="'cy-note-dialog'">
+            <!-- The wrapper carries resize:both in CSS, so the author can make
+                 the editor as tall as the note needs. -->
+            <!-- Naming the context on the dialog itself: a note only makes
+                 sense against the filters it was written under, and without
+                 this the author cannot tell which one they are editing. -->
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div class="text-muted small cy-note-context">
+                    <i class="oi oi-filled me-1" data-icon="filter_alt"/><t t-out="this.filterSummary"/>
+                    <t t-if="this.state.savedOn">
+                        &#183; last saved <t t-out="this.state.savedOn"/>
+                    </t>
+                </div>
+                <!-- Only when there is something behind it. A link that opens
+                     an empty list is worse than no link. -->
+                <button t-if="this.state.history.length"
+                        class="btn btn-link btn-sm p-0 text-nowrap cy_analytics_note_history_toggle"
+                        t-on-click="this.toggleHistory">
+                    <i class="oi me-1" data-icon="history"/>
+                    <t t-if="this.state.showHistory">Hide all notes</t>
+                    <t t-else="">See all notes (<t t-out="this.state.history.length"/>)</t>
+                </button>
+            </div>
+            <t t-if="this.state.showHistory">
+                <div class="cy_analytics_note_history mb-2">
+                    <t t-foreach="this.state.history" t-as="entry" t-key="entry.id">
+                        <div class="cy_analytics_note_history_item"
+                             t-att-class="{'cy_analytics_note_history_item_current': entry.is_current}">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div class="small text-muted cy-note-history-context">
+                                    <i class="oi oi-filled me-1" data-icon="filter_alt"/><t t-out="entry.filter_summary"/>
+                                    <t t-if="entry.dashboard">
+                                        &#183; <t t-out="entry.dashboard"/>
+                                    </t>
+                                    <span t-if="entry.is_current"
+                                          class="badge text-bg-secondary ms-1">editing</span>
+                                </div>
+                                <!-- When it was written, top right of the note
+                                     it belongs to, so a reader scanning the
+                                     list runs their eye down one column. -->
+                                <div class="small text-muted text-end text-nowrap cy-note-history-time">
+                                    <div>added <t t-out="entry.added_on"/></div>
+                                    <div t-if="entry.edited_on">edited <t t-out="entry.edited_on"/></div>
+                                </div>
+                            </div>
+                            <div class="cy_analytics_note_history_body" t-out="entry.markup"/>
+                        </div>
+                    </t>
+                </div>
+            </t>
+            <div class="cy_analytics_note_editor_wrap">
+                <!-- Bold, italic, bullets: the whole of what a note needs.
+                     Buttons use mousedown so the click never steals the
+                     selection the command is about to act on. -->
+                <div class="cy_analytics_note_toolbar">
+                    <button type="button" title="Bold"
+                            t-on-mousedown.prevent="() => this.format('bold')">
+                        <i class="oi" data-icon="format_bold"/>
+                    </button>
+                    <button type="button" title="Italic"
+                            t-on-mousedown.prevent="() => this.format('italic')">
+                        <i class="oi" data-icon="format_italic"/>
+                    </button>
+                    <button type="button" title="Bullet list"
+                            t-on-mousedown.prevent="() => this.format('insertUnorderedList')">
+                        <i class="oi" data-icon="format_list_bulleted"/>
+                    </button>
+                </div>
+                <div class="cy_analytics_note_editor_content" t-ref="this.editorRef"
+                     contenteditable="true" placeholder="Write your note…"/>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary"
+                        t-att-disabled="this.state.saving"
+                        t-on-click="this.onSave">
+                    <t t-if="this.state.saving">Saving…</t>
+                    <t t-else="">Save</t>
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">
+                    Discard
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

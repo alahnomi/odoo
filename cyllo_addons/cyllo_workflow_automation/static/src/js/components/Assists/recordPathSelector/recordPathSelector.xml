@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="RecordPathSelector">
+        <!-- Main container for the record path selector component, allowing users to select a record and a corresponding field path. -->
+        <div class="cy_workflow_record_path_selector d-flex align-items-end">
+            <div t-attf-style="{{this.state.selectedRecord ? 'width:48%': 'width:100%'}}">
+                <Select
+                        value="this.state.selectedRecord"
+                        options="this.options"
+                        update.bind="this.handleUpdateRecord"
+                />
+            </div>
+            <span t-if="this.state.selectedRecord" style="width:2%">&gt;</span>
+            <div t-if="this.state.selectedRecord and this.state.model" style="width:50%">
+                <ModelFieldSelector
+                        readonly="false"
+                        path="this.state.path"
+                        resModel="this.state.model.model"
+                        update.bind="this.updatePath"
+                        filter.bind="this.filterFields"
+                        showSearchInput="true"
+                        allowEmpty="true"
+                />
+            </div>
+        </div>
+    </t>
+</templates>

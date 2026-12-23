@@ -1,0 +1,110 @@
+// =========================================================================
+// Mirrors xml/drag_n_drop.xml.
+// =========================================================================
+
+/* ── DropZone row layout ── */
+
+.cy_analytics_sheet_dropzone_container {
+    display: flex;
+    background: #fff;
+    border: 2px dashed #DFDFDF;
+    border-radius: 12px;
+    transition: border-color 0.15s ease;
+    min-height: 44px;
+}
+
+.cy_analytics_sheet_dropzone_row {
+    flex: 1;
+}
+
+.cy_analytics_sheet_dropzone_area {
+    width: 100%;
+    height: 100%;
+    min-height: 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 8px
+}
+
+.cy_analytics_sheet_dropzone_label {
+    flex-shrink: 0;
+    background: #f4f4f4;
+    border-radius: 10px 0 0 10px;
+    padding: 16px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #444;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+}
+
+/* ── Drag chip ── */
+
+.cy_analytics_sheet_drag_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px 10px;
+    padding-right: 18px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+    cursor: grab;
+    white-space: nowrap;
+    width: 100%;
+    background: #f4f4f4;
+}
+
+.cy_analytics_sheet_dropzone_area .cy_analytics_sheet_drag_chip {
+    min-width: 0;
+    width: auto;
+    padding-right: 10px;
+}
+
+.cy_analytics_sheet_drag_handle {
+    font-size: 16px;
+    color: #333;
+    cursor: grab;
+}
+
+.cy_analytics_sheet_dropzone_area .cy_analytics_sheet_drag_chip .cy_analytics_sheet_drag_handle {
+    display: inline-flex;
+    cursor: grab;
+}
+
+.cy_analytics_sheet_drag_chip_label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cy_analytics_sheet_drag_chip_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0 2px;
+    cursor: pointer;
+    color: #999;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.cy_analytics_sheet_drag_chip_btn:hover {
+    color: #333;
+}
+
+.cy_analytics_sheet_drag_chip_remove:hover {
+    color: #c00;
+}
+

@@ -1,0 +1,154 @@
+.cy_workflow_main_nav .cy_workflow_nav_bar {
+    --cy-wf-nav-fg: var(--cy-text-soft, #3f3f46);
+    --cy-wf-nav-muted: var(--cy-text-muted, #71717a);
+    --cy-wf-nav-hover: var(--cy-active-bg, #f4f4f5);
+    --cy-wf-nav-border: var(--border-color, #e5e5e5);
+    --cy-wf-nav-surface: var(--cy-surface, #ffffff);
+    --cy-wf-nav-accent: var(--primary, #9ea700);
+
+    height: 46px;
+    padding: 0 1rem 0 0.75rem;
+    background: var(--cy-wf-nav-surface);
+    font-family: "Inter", sans-serif;
+    font-size: 13.5px;
+
+    .cy_workflow_nav_left {
+        min-width: 0;
+        gap: 0.75rem;
+    }
+
+    .cy_workflow_nav_right {
+        flex: 0 0 auto;
+        gap: 0.5rem;
+        white-space: nowrap;
+    }
+
+    // breadcrumb: ‹ Automations
+    .cy_workflow_nav_breadcrumb {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .cy_workflow_crumb_back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.125rem;
+        margin: 0;
+        padding: 0.3125rem 0.5rem 0.3125rem 0.25rem;
+        border-radius: 6px;
+        color: var(--cy-wf-nav-muted);
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        > i {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--cy-wf-nav-hover);
+            color: var(--cy-wf-nav-fg);
+        }
+    }
+
+    .cy_workflow_nav_divider {
+        flex: 0 0 auto;
+        width: 1px;
+        height: 22px;
+        background: var(--cy-wf-nav-border);
+    }
+
+    // flat buttons: transparent, icon + label, soft fill on hover
+    .cy_workflow_nav_actions {
+        gap: 0.25rem;
+
+        .btn {
+            --btn-bg: transparent;
+            --btn-hover-bg: var(--cy-wf-nav-hover);
+            --btn-active-bg: var(--cy-wf-nav-hover);
+            --btn-disabled-bg: transparent;
+            --btn-color: var(--cy-wf-nav-fg);
+            --btn-hover-color: var(--cy-wf-nav-fg);
+            --btn-active-color: var(--cy-wf-nav-fg);
+            --btn-border-width: 0;
+            --btn-border-color: transparent;
+            --btn-hover-border-color: transparent;
+            --btn-active-border-color: transparent;
+            --btn-disabled-border-color: transparent;
+            --btn-box-shadow: none;
+            --btn-border-radius: 6px;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 30px;
+            padding: 0 10px 0 8px;
+            line-height: 1.2;
+            box-shadow: none;
+            transform: none;
+
+            > i {
+                padding: 0;
+                font-size: 15px;
+                line-height: 1;
+            }
+
+            // primary action (Test Workflow / Save): accent colour, bold
+            &.btn-primary {
+                --btn-color: color-mix(in srgb, var(--cy-wf-nav-accent) 82%, var(--cy-text, #18181b));
+                --btn-hover-color: color-mix(in srgb, var(--cy-wf-nav-accent) 82%, var(--cy-text, #18181b));
+                --btn-active-color: color-mix(in srgb, var(--cy-wf-nav-accent) 82%, var(--cy-text, #18181b));
+                font-weight: 600;
+            }
+
+            // Reusable (on)
+            &.cy_workflow_nav_toggled {
+                --btn-bg: color-mix(in srgb, var(--cy-wf-nav-accent) 14%, transparent);
+                --btn-hover-bg: color-mix(in srgb, var(--cy-wf-nav-accent) 22%, transparent);
+                --btn-color: color-mix(in srgb, var(--cy-wf-nav-accent) 82%, var(--cy-text, #18181b));
+                --btn-hover-color: color-mix(in srgb, var(--cy-wf-nav-accent) 82%, var(--cy-text, #18181b));
+            }
+
+            // undo / redo
+            &.cy_workflow_nav_icon_only {
+                justify-content: center;
+                width: 30px;
+                padding: 0;
+            }
+        }
+    }
+
+    // pager (WorkPager): muted counter, ghost prev / next
+    .cy_workflow_aligned_icons {
+        gap: 0.25rem;
+        margin-left: 0.25rem;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px !important; // the component sets an inline height
+            padding: 0 !important;
+            border-radius: 6px;
+            color: var(--cy-wf-nav-muted);
+            font-size: 18px;
+            line-height: 1;
+            transition: background-color 0.15s ease, color 0.15s ease;
+
+            &:hover {
+                background-color: var(--cy-wf-nav-hover);
+                color: var(--cy-wf-nav-fg);
+            }
+        }
+    }
+
+    .cy_workflow_page_count {
+        color: var(--cy-wf-nav-muted);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+    }
+}

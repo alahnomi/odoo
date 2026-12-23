@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Website systray (My Website, Published, mobile preview, New, Edit).
+         cyllo_web replaces the stock web.NavBar systray loop with its own
+         <SystrayMenu/>, which reads the regular "systray" registry only. The
+         Website controls live in the separate "website_systray" registry and
+         are exposed through NavBar.systrayItems (patched by website). Render
+         the stock loop while the website editor is active so those controls
+         are available again; keep the Cyllo tray in the regular backend. -->
+    <t t-name="cyllo_website.NavBarWebsiteSystray"
+       t-inherit="web.NavBar"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_menu_systray')]" position="replace">
+            <div class="o_menu_systray d-flex flex-shrink-0 ms-auto bg-inherit" role="menu"
+                 t-attf-class="{{ this.cylloWebsiteSystrayActive ? 'o_website_systray' : '' }}">
+                <t t-if="this.cylloWebsiteSystrayActive">
+                    <t t-foreach="this.systrayItems" t-as="item" t-key="item.key">
+                        <div t-att-data-index="item.index"/>
+                        <ErrorHandler onError="error => this.handleItemError(error, item)">
+                            <t t-component="item.Component" t-props="item.props"/>
+                        </ErrorHandler>
+                    </t>
+                </t>
+                <SystrayMenu t-else=""/>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

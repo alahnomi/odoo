@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_analytics.MenuDialog" owl="1">
+        <Dialog size="'md'" title="'Add To Menu'">
+            <t t-set-slot="header">
+                <h4 class="modal-title">Add To Menu
+                    <div class="cy_analytics_field_tooltip cy_analytics_add_menu_field_tooltip">
+                        <span class="cy_analytics_add_menu_info_icon cy_analytics_add_menu_info">?</span>
+                    </div>
+                    <div class="cy_analytics_tooltip_content justify-content-around modal_background cy_analytics_add_menu_tooltip_content">
+                        The dashboard menu will be displayed as a sub-menu
+                        of the selected parent menu with the given name.
+                    </div>
+                </h4>
+                <button type="button" class="btn-close" aria-label="Close" tabindex="-1" t-on-click="this._cancel"/>
+            </t>
+            <Record t-props="this.recordProps" t-slot-scope="data">
+                <form class="p-2 cy_analytics_dash_conf_form">
+                    <div class="row py-2">
+                        <div class="col-12 mb-3 px-2" t-on-input="this.onNameInput">
+                            <label for="name" class="form-label cy-modal-form_label">Name</label>
+                            <CharField name="'name'"
+                                       record="data.record"
+                                       id="'name'"/>
+                        </div>
+                        <div class="col-12 mb-3 px-2 mt-2">
+                            <label class="form-label cy-modal-form_label">App (Top-Level Menu)</label>
+                            <SelectMenu
+                                choices="this.appChoices"
+                                value="this.state.selectedAppId || undefined"
+                                onSelect.bind="this.onSelectApp"
+                                class="'w-100'"
+                            >
+                                <t t-if="this.state.selectedAppId" t-out="this.appChoices.find(c => c.value === this.state.selectedAppId)?.label || ''"/>
+                                <span t-else="" class="text-muted">Select an App...</span>
+                            </SelectMenu>
+                        </div>
+                        <div class="col-12 px-2" t-if="this.state.selectedAppId">
+                            <label class="form-label cy-modal-form_label">Menu Position</label>
+                            <div class="text-muted small mb-2">Drag the "New Menu" pill and drop it in the desired location.</div>
+                            <div class="menu-tree-container p-3 rounded cy_analytics_add_menu_tree_container">
+                                <div t-if="!this.state.isDropped" class="d-flex justify-content-center mb-4">
+                                    <div class="draggable-new-menu shadow cy_analytics_add_menu_draggable_pill"
+                                         draggable="true"
+                                         t-on-dragstart="this.onDragStartNewMenu"
+                                         t-on-dragend="this.onDragEndNewMenu">
+                                        <i class="ri-drag-move-2-fill me-2"/> <t t-out="data.record.data.name || 'New Dashboard Menu'"/>
+                                    </div>
+                                </div>
+                                <t t-if="this.state.appTree">
+                                    <MenuTreeNode node="this.state.appTree" level="0" parentId="this.state.appTree.id" comp="this"/>
+                                </t>
+                                <div t-else="" class="text-center text-muted py-4">Loading menu structure...</div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </Record>
+            <t t-set-slot="footer">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <div class="text-muted small px-3">
+                        <t t-if="this.state.targetParentId">
+                            Will be added under: <strong><t t-out="this.state.targetParentName"/></strong> (Sequence: <t t-out="this.state.targetSequence"/>)
+                        </t>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary themed-bg"
+                                t-on-click="this.handleConfirm"
+                                t-att-disabled="!this.state.targetParentId">Confirm</button>
+                        <button class="btn btn-secondary"
+                                t-on-click="this._cancel">Cancel</button>
+                    </div>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+    <!-- Recursive Sub-Template for Menu Tree -->
+    <t t-name="cyllo_analytics.MenuTreeNode" owl="1">
+        <div class="menu-tree-node" t-att-style="'margin-left: ' + (this.props.level * 25) + 'px;'">
+            <!-- Drop zone before this item (disabled for the root app node) -->
+            <div t-if="!this.props.node.isTemp and this.props.level > 0" class="drop-zone-indicator cy_analytics_add_menu_drop_zone"
+                 t-att-data-parent-id="this.props.parentId"
+                 t-att-data-before-seq="this.props.node.sequence"
+                 t-att-data-before-id="this.props.node.id"
+                 t-on-dragover="this.onDragOver"
+                 t-on-dragleave="this.onDragLeave"
+                 t-on-drop="this.onDrop"></div>
+
+            <div class="menu-item p-2 rounded shadow-sm d-flex align-items-center"
+                 t-att-class="{
+                     'is-temp-node': this.props.node.isTemp,
+                     'drop-into-zone': !this.props.node.isTemp
+                 }"
+                 t-att-draggable="this.props.node.isTemp ? 'true' : 'false'"
+                 t-on-dragstart="this.onDragStartNewMenu"
+                 t-on-dragend="this.onDragEndNewMenu"
+                 t-att-data-into-parent-id="!this.props.node.isTemp ? this.props.node.id : null"
+                 t-att-data-into-parent-name="!this.props.node.isTemp ? this.props.node.name : null"
+                 t-on-dragover="this.onDragOverInto"
+                 t-on-dragleave="this.onDragLeaveInto"
+                 t-on-drop="this.onDropInto"
+                 t-att-style="this.props.node.isTemp ? 'background: #aabc14 !important; color: white !important; cursor: grab;' : 'transition: border 0.3s ease;'">
+
+                <t t-if="this.props.node.isTemp">
+                    <i class="ri-drag-move-2-fill me-2 text-white"/>
+                    <span class="fw-medium text-white"><t t-out="this.props.node.name"/></span>
+                </t>
+                <t t-else="">
+                    <i class="ri-folder-2-line text-muted me-2" t-if="this.props.node.children and this.props.node.children.length > 0"/>
+                    <i class="ri-file-list-3-line text-muted me-2" t-else=""/>
+                    <span class="fw-medium text-dark"><t t-out="this.props.node.name"/></span>
+                </t>
+            </div>
+            <!-- Children -->
+            <t t-if="this.props.node.children and this.props.node.children.length > 0">
+                <div class="cy_analytics_children_container mt-1">
+                    <t t-foreach="this.props.node.children" t-as="child" t-key="child.id">
+                        <MenuTreeNode node="child" level="this.props.level + 1" parentId="this.props.node.id" comp="this.props.comp" isLast="child_last"/>
+                    </t>
+                </div>
+            </t>
+            <!-- Drop zone after the LAST item in a list (handled at the parent level, disabled for level 0) -->
+            <t t-if="this.props.isLast and !this.props.node.isTemp and this.props.level > 0">
+                 <div class="drop-zone-indicator cy_analytics_add_menu_drop_zone"
+                      t-att-data-parent-id="this.props.parentId"
+                      t-att-data-after-seq="this.props.node.sequence"
+                      t-att-data-after-id="this.props.node.id"
+                      t-on-dragover="this.onDragOver"
+                      t-on-dragleave="this.onDragLeave"
+                      t-on-drop="this.onDrop"></div>
+            </t>
+        </div>
+    </t>
+</templates>

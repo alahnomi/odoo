@@ -17,6 +17,7 @@ gevent==24.11.1 ; sys_platform != 'win32' and python_version >= '3.13'  # (Trixi
 greenlet==3.0.3 ; sys_platform != 'win32' and python_version >= '3.12' and python_version < '3.13' # (Noble)
 greenlet==3.1.1 ; sys_platform != 'win32' and python_version >= '3.13' and python_version < '3.14'  # (Trixie)
 greenlet==3.3.2 ; sys_platform != 'win32' and python_version >= '3.14'  # (Resolute)
+holidays==0.111
 h11==0.16.0  # packaged as 0.14.0~1 on debian/ubuntu, ~1 is a CVE patch, 0.16.0 has the patch.
 idna==3.6 ; python_version >= '3.12'
 Jinja2==3.1.2 ; python_version > '3.10'
@@ -35,6 +36,7 @@ Pillow==10.2.0 ; python_version >= '3.12' and python_version < '3.13'  # (Noble)
 Pillow==11.1.0 ; python_version >= '3.13' and python_version < '3.14'  # (Trixie)
 Pillow==12.1.1 ; python_version >= '3.14'  # (Resolute)
 polib==1.1.1
+prophet==1.6.0
 psutil==5.9.8 ; python_version >= '3.12' # (Noble) Mostly to have a wheel package
 psycopg2==2.9.9 ; python_version >= '3.12' and python_version < '3.13' # (Noble)
 psycopg2==2.9.10 ; python_version >= '3.13' # (Trixie)
@@ -55,7 +57,10 @@ qrcode==7.4.2 ; python_version >= '3.11'
 reportlab==4.1.0 ; python_version >= '3.12' # (Noble) Mostly to have a wheel package
 requests==2.31.0 ; python_version >= '3.11' # (Noble)
 rjsmin==1.2.0 ; python_version >= '3.11'
-rl-renderPM==4.0.3 ; sys_platform == 'win32' and python_version >= '3.12'  # Needed by reportlab 4.1.0 but included in deb package
+rl-renderPM==4.0.3 ; python_version >= '3.12'  # Needed by reportlab 4.1.0 to render barcodes (picking PDFs); deb package ships it on Debian/Ubuntu
+scikit-learn==1.10.0
+statsmodels==0.15.0
+tiktoken==0.14.0
 tzdata; sys_platform == 'win32'  # no version pinning to keep it updated, assume *nix have tzdata (it's a dep of python on debian, fedora, and arch)
 urllib3==2.0.7  ; python_version >= '3.12'  # (Noble) Compatibility with cryptography
 vobject==0.9.6.1 ; python_version < '3.14'

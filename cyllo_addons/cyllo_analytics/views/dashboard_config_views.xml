@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dashboard_config_kanban" model="ir.ui.view">
+        <field name="name">view.dashboard.config.kanban</field>
+        <field name="model">dashboard.config</field>
+        <field name="arch" type="xml">
+            <kanban string="Cyllo Analytic Dashboard" js_class="cy_analytics_kanban" class="cy_analytics_kanban"
+                    quick_create="false" records_draggable="false" archivable="false"
+                    group_create="false" group_edit="false" group_delete="false"
+                    import="false" export_xlsx="false">
+                <field name="write_date"/>
+                <templates>
+                    <t t-name="card" class="cy_analytics_card">
+                        <div class="cy_analytics_card_image">
+                            <field name="image_512" widget="image" readonly="1" alt="Dashboard"/>
+                        </div>
+                        <div class="cy_analytics_card_name"><field name="name"/></div>
+                    </t>
+                    <t t-name="menu">
+                        <widget name="cy_analytics_rename"/>
+                        <a role="menuitem" type="delete" class="dropdown-item">
+                            <i class="ri-delete-bin-line me-2"/>Delete
+                        </a>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_dashboard_config_form" model="ir.ui.view">
+        <field name="name">view.dashboard.config.form</field>
+        <field name="model">dashboard.config</field>
+        <field name="arch" type="xml">
+            <form string="Analytic Dashboard">
+                <header>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Dashboard Name..." readonly="context.get('hide_access_rights')"/>
+                        </h1>
+                    </div>
+                    <notebook>
+                        <page name="sheets" string="Sheets" invisible="context.get('hide_access_rights')">
+                            <field name="sheet_ids"/>
+                        </page>
+                        <page name="access" string="Access Rights" invisible="context.get('hide_access_rights')">
+                            <group>
+                                <field name="user_ids" widget="many2many_tags"/>
+                                <field name="group_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                        <page name="sharing" string="Public Sharing">
+                            <div class="mb-3">
+                                <button name="generate_share_link" string="Generate New Sharing Link" 
+                                        type="object" class="btn-primary" icon="add"/>
+                            </div>
+                            <separator string="Active Sharing Links"/>
+                            <field name="share_link_ids" nolabel="1" colspan="2"
+                                   domain="['&amp;', ('is_active', '=', True), '|', ('expiry_date', '=', False), ('expiry_date', '&gt;', context_today().strftime('%Y-%m-%d %H:%M:%S'))]"
+                                   context="{'default_dashboard_id': id}">
+                            <!-- 19 evaluates a field's context against the RECORD's own
+                                 fields, so active_id no longer resolves here and view
+                                 validation rejects it ("field active_id does not exist in
+                                 model dashboard.config"). `id` is the same value on a
+                                 saved form and is what core uses, e.g.
+                                 account/views/partner_view.xml default_partner_id. -->
+                                <list editable="top" create="0">
+                                    <field name="access_url" widget="CopyClipboardChar" string="Share URL" readonly="1"/>
+                                    <field name="expiry_date" string="Expiries on"/>
+                                    <field name="is_active" widget="boolean_toggle" string="Status"/>
+                                    <button name="revoke" string="Revoke" type="object" icon="close" title="Revoke Link" class="text-danger" invisible="not is_active"/>
+                                </list>
+                            </field>
+                            <div class="oe_grey">
+                                Note: Revoked or expired links will not be accessible to external users.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for dashboard templates -->
+    <record id="action_view_templates" model="ir.actions.act_window">
+        <field name="name">Analytic Dashboard</field>
+        <field name="res_model">dashboard.config</field>
+        <field name="view_mode">kanban,form</field>
+    </record>
+
+    <!-- Root menu -->
+    <menuitem groups="group_cyllo_analytics_user"
+              id="menu_cyllo_analytics_root"
+              web_icon="cyllo_analytics,static/description/cyllo_analytics.svg"
+              name="Cyllo Analytics"/>
+
+    <!-- Configuration menu -->
+    <menuitem id="menu_configuration"
+              name="Configuration"
+              sequence="100"
+              parent="cyllo_analytics.menu_cyllo_analytics_root"
+              groups="cyllo_analytics.group_cyllo_analytics_admin"/>
+
+    <!-- Templates submenu -->
+    <menuitem id="menu_templates"
+              name="Templates"
+              parent="menu_cyllo_analytics_root"
+              action="action_view_templates"/>
+</odoo>

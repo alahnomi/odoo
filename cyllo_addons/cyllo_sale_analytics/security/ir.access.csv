@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_algo_config,algo.config,algo.config,cyllo_analytics.group_cyllo_analytics_admin,crud,
+access_algo_config_line,algo.config.line,algo.config.line,cyllo_analytics.group_cyllo_analytics_admin,crud,
+access_algo_config_user,algo.config.user,algo.config,base.group_user,r,
+access_algo_config_line_user,algo.config.line.user,algo.config.line,base.group_user,r,
+access_sale_forecast_result_user,sale.forecast.result,sale.forecast.result,base.group_user,crud,
+access_churn_prediction_result_user,churn.prediction.result,churn.prediction.result,base.group_user,crud,

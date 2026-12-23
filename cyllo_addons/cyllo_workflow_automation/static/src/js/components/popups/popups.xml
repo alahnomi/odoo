@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_workflow_automation.ConfirmationPopup" owl="1">
+    <div t-if="this.state.isOpen" class="cy_workflow_confirmation_popup" t-att-class="{ 'cy_workflow_closing': this.state.isClosing }" t-ref="this.popupRef">
+        <div class="cy_workflow_confirmation_popup_backdrop" t-on-click="this.onCancel"/>
+        <div class="cy_workflow_confirmation_popup_content">
+            <t t-if="this.props.lottie">
+                <div class="lottie-container d-flex justify-content-center">
+                    <LottieAnimation src="this.props.lottiePath"
+                                     style="'width: 80px; height: auto; max-width: 200px;'"
+                                     loop="true"
+                    />
+                </div>
+            </t>
+            <div t-else="" class="cy_workflow_confirmation_popup_icon">
+                    <t t-if="this.props.image">
+                        <img t-att-src="this.props.image" alt="Confirmation Image" class="cy_workflow_confirmation_popup_image"/>
+                    </t>
+                        <t t-elif="this.props.icon">
+                        <i t-att-class="this.props.icon"/>
+                    </t>
+                        <t t-else="">
+                        <i class="oi oi-filled" data-icon="help"/>
+                    </t>
+            </div>
+            <h2 class="cy_workflow_confirmation_popup_title"><t t-out="this.props.title"/></h2>
+            <p class="cy_workflow_confirmation_popup_message"><t t-out="this.props.message"/></p>
+            <div class="cy_workflow_confirmation_popup_footer">
+                <button t-if="this.props.showCancel" class="btn btn-secondary cy_workflow_confirmation_popup_btn" t-on-click="this.onCancel">
+                    <t t-out="this.props.cancelText || 'Cancel'"/>
+                </button>
+                <button t-if="this.props.showConfirm" class="btn btn-primary cy_workflow_confirmation_popup_btn" t-on-click="this.onConfirm">
+                    <t t-out="this.props.confirmText || 'Confirm'"/>
+                </button>
+            </div>
+        </div>
+    </div>
+</t>
+</templates>

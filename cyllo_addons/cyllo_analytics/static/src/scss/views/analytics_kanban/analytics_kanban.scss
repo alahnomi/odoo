@@ -1,0 +1,80 @@
+// =========================================================================
+// Dashboards / Sheets galleries (kanban, js_class="cy_analytics_kanban").
+// Mirrors views/dashboard_config_views.xml and views/dashboard_sheet.xml.
+// Colours come from Odoo's theme variables, so dark mode needs no overrides.
+// =========================================================================
+
+.cy_analytics_kanban {
+    // Responsive grid of equal cards instead of kanban's stretching flex row.
+    // `d-flex` on the renderer is !important, hence the !important here.
+    .o_kanban_renderer.o_kanban_ungrouped {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1rem;
+        align-content: start;
+        padding: 1rem;
+
+        .o_kanban_ghost {
+            display: none;
+        }
+
+        .o_kanban_record.cy_analytics_card {
+            width: auto;
+            margin: 0;
+            padding: 0.6rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: transparent;
+            cursor: pointer;
+            transition: border-color 0.15s ease;
+
+            &:hover {
+                border-color: var(--primary, #9ea700);
+            }
+        }
+    }
+
+    .cy_analytics_card_image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        aspect-ratio: 34 / 27;
+        overflow: hidden;
+
+        // The image field wraps its <img> in inline-block divs; make the whole chain fill the box.
+        // (d-inline-block is !important, hence the !important here.)
+        .o_field_widget,
+        .o_field_widget > div {
+            display: block !important;
+            width: 100%;
+            height: 100%;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; // never crop a chart thumbnail
+            transition: transform 0.3s ease-in-out;
+        }
+    }
+
+    .cy_analytics_card:hover .cy_analytics_card_image img {
+        transform: scale(1.1);
+    }
+
+    .cy_analytics_card_name {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--body-color);
+        font-size: 13px;
+        font-weight: 500;
+        text-align: center;
+    }
+}

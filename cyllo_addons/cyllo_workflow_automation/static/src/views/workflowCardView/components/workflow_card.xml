@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="WorkflowCard" owl="1">
+        <div t-on-click="this.openView"
+             t-att-class="'cy_workflow_auto_card' + (!this.isActive ? ' cy_workflow_auto_card_inactive' : '') + (this.state.menuOpen ? ' cy_workflow_auto_card_menu_open' : '')"
+             style="cursor: pointer; position: relative;">
+            <div class="cy_workflow_auto_card_inner">
+                <div class="cy_workflow_auto_card_more" t-ref="this.moreRef" t-on-click.stop="">
+                    <button class="cy_workflow_auto_card_more_button"
+                            t-att-class="this.state.menuOpen ? 'cy_workflow_auto_card_more_button cy_workflow_auto_card_more_button_hidden' : 'cy_workflow_auto_card_more_button'"
+                            t-on-click.prevent.stop="this.toggleMenu"
+                            title="More actions"
+                            aria-label="More actions">
+                        <i class="ri-more-2-fill"/>
+                    </button>
+                    <t t-if="this.state.menuOpen">
+                        <div class="cy_workflow_auto_card_more_menu">
+                            <button class="cy_workflow_auto_card_more_item"
+                                    t-on-click.prevent.stop="this.onClickRename">
+                                <i class="ri-edit-line"/>
+                                <span>Rename</span>
+                            </button>
+                            <button class="cy_workflow_auto_card_more_item cy_workflow_auto_card_more_item_danger"
+                                    t-on-click.prevent.stop="this.onClickDelete">
+                                <i class="ri-delete-bin-line"/>
+                                <span>Delete</span>
+                            </button>
+                            <button class="cy_workflow_auto_card_more_item"
+                                    t-on-click.prevent.stop="this.toggleActive">
+                                <i t-att-class="this.isActive ? 'ri-pause-circle-line' : 'ri-play-circle-line'"/>
+                                <span>
+                                    <t t-if="this.isActive">Deactivate</t>
+                                    <t t-else="">Activate</t>
+                                </span>
+                            </button>
+                        </div>
+                    </t>
+                </div>
+               <t t-if="this.WorkflowCard.is_record_saved">
+                    <div class="cy_workflow_auto_card_contents">
+                        <div class="cy_workflow_kanban_flow_container_vertical">
+                            <div style="position: relative;">
+                                <!-- Box 1 -->
+                                <div class="d-flex" style="">
+                                    <div class="cy_workflow_kanban_flow_box0">
+                                        <t t-if="this.modelName">
+                                            <t t-out="this.modelName"/>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <!-- Box 2 -->
+                                <div class="d-flex" style="">
+                                    <div class="cy_workflow_kanban_flow_box1">
+                                        <t t-if="this.triggerNames and this.triggerNames.length">
+                                            <t t-out="this.triggerNames.join(', ')"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-out="'Trigger Block'"/>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <!-- Box 3 -->
+                                <div class="cy_workflow_kanban_flow_box2" style="">
+                                    <t t-out="'Builtin Blocks'"/>
+                                </div>
+                                <div class="cy_workflow_work_auto_left_card">
+                                    <img src="/cyllo_workflow_automation/static/src/img/cardArrow/Arrow 10-10 sahid3.svg"
+                                         style="height: 63px;width:70px"/>
+                                </div>
+                                <div class="cy_workflow_work_auto_right_card">
+                                    <img src="/cyllo_workflow_automation/static/src/img/cardArrow/Arrow 10-10 sahid3.svg"
+                                         style="height: 63px;width:70px"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <div class="cy_workflow_auto_card_image">
+                            <img t-att-src="this.Image" alt="Card image"/>
+                        </div>
+                    </div>
+                </t>
+                <div class="cy_workflow_auto_card_content">
+                    <t t-if="this.isReusable">
+                        <div class="cy_workflow_auto_card_reusable_badge"
+                             t-att-title="'Generic Reusable: works with any model'">
+                            <span class="cy_workflow_reusable_pill cy_workflow_reusable_pill_generic">
+                                <i class="ri-global-line"/>
+                                Generic
+                            </span>
+                        </div>
+                    </t>
+                    <h3 class="cy_workflow_auto_card_title" t-out="this.WorkflowCard.name"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

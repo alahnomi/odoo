@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="VariableDetails">
+        <!-- Main layout container for the variable details component -->
+        <div class="cy_workflow_variable_details_layout">
+
+            <!-- Header section containing a back button and the variable name -->
+            <header class="cy_workflow_variable_header">
+                <!-- Back button with an icon, triggering the `onBack` method when clicked -->
+                <button class="cy_workflow_btn-back" t-on-click="this.onBack">
+                    <i class="ri-arrow-left-line"/>
+                    Back
+                </button>
+                <!-- Display the variable name from the `props.variable` object -->
+                <span class="cy_workflow_variable_title" t-out="this.props.variable.variable_name"/>
+            </header>
+
+            <!-- Body section of the variable details -->
+            <section class="cy_workflow_variable_body">
+                <div class="cy_workflow_info_grid">
+
+                    <!-- First information item: Type of the variable -->
+                    <div class="cy_workflow_info_item">
+                        <div class="cy_workflow_info_card_icon">
+                            <i class="ri-code-line"/>
+                        </div>
+                        <div class="cy_workflow_info_content">
+                            <div class="cy_workflow_info_label">Type</div>
+                            <!-- Display the type of the variable from `props.variable.variable_type` -->
+                            <div class="cy_workflow_info_value" t-out="this.props.variable.variable_type"/>
+                        </div>
+                    </div>
+
+                    <!-- Second information item: Scope of the variable -->
+                    <div class="cy_workflow_info_item">
+                        <div class="cy_workflow_info_card_icon">
+                            <i class="ri-focus-3-line"/>
+                        </div>
+                        <div class="cy_workflow_info_content">
+                            <div class="cy_workflow_info_label">Scope</div>
+
+                            <!-- If the scope exists, display the scope details -->
+                            <div t-if="this.props.scope" class="cy_workflow_variable_usage_node_item">
+                                <!-- Display the scope icon dynamically based on the scope class -->
+                                <img class="cy_workflow_variable_usage_icon" t-att-src="this.getIconSrc(this.props.scope.class)"/>
+                                <!-- Display the scope name -->
+                                <span class="cy_workflow_variable_usage_name" t-out="this.props.scope.data.name"/>
+                                <!-- Search icon, triggers the `handleClickFind` method to locate the scope -->
+                                <i class="ri-search-line" t-on-click="() => this.handleClickFind(this.props.scope)"/>
+                            </div>
+
+                            <!-- If no specific scope, show "Global Scope" as default -->
+                            <span t-else="">Global Scope</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section showing nodes where the variable is used -->
+                <div t-if="this.props.usedNodes.length > 0" class="cy_workflow_variable_usage">
+                    <span class="cy_workflow_variable_usage_heading">Usage</span>
+                    <div class="cy_workflow_variable_usage_nodes">
+                        <!-- Iterate through `usedNodes` and display each node where the variable is used -->
+                        <t t-foreach="this.props.usedNodes" t-as="node" t-key="node.id">
+                            <div class="cy_workflow_variable_usage_node_item">
+                                <!-- Display the node icon dynamically based on the node class -->
+                                <img class="cy_workflow_variable_usage_icon" t-att-src="this.getIconSrc(node.class)"/>
+                                <!-- Display the node name -->
+                                <span class="cy_workflow_variable_usage_name" t-out="node.data.name"/>
+                                <!-- Search icon, triggers the `handleClickFind` method to locate the node -->
+                                <i class="ri-search-line" t-on-click="() => this.handleClickFind(node)"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer section with edit and delete buttons -->
+            <footer t-if="this.props.variable.delete" class="cy_workflow_variable_footer">
+                <!-- Edit button, triggers the `onEdit` method -->
+                <button class="btn btn-edit" t-on-click="this.onEdit">Edit</button>
+                <!-- Delete button, triggers the `onDelete` method -->
+                <button class="btn cy_workflow_btn_delete" t-on-click="this.onDelete">Delete</button>
+            </footer>
+        </div>
+    </t>
+</templates>

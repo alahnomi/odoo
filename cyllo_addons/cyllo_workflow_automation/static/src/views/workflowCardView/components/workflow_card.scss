@@ -1,0 +1,219 @@
+.cy_workflow_kanban_flow_container_vertical {
+    height: 180px;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    z-index: 1;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease-in-out;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+/* Style for the boxes in the flow */
+
+.cy_workflow_kanban_flow_box0 {
+    width: 101px;
+    height: 40px;
+    background-color: #f0f0f0;
+    border: 0 solid #333;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    margin-top: 3px;
+    margin-left: 14px;
+    text-align: center;
+}
+
+.cy_workflow_kanban_flow_box1 {
+    width: 101px;
+    height: 40px;
+    background-color: #f0f0f0;
+    border: 0 solid #333;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.cy_workflow_kanban_flow_box2 {
+    width: 101px;
+    height: 40px;
+    background-color: #f0f0f0;
+    border: 0 solid #333;
+    display: flex;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    /* Subtle shadow */
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    margin-left: 11px;
+    text-align: center;
+}
+/* Style for the lines connecting the boxes */
+
+.cy_workflow_kanban_flow_line_vertical {
+    width: 1px;
+    height: 28px;
+    background-color: #c8c8c8;
+}
+
+.cy_workflow_auto_card_contents {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 10px 0;
+}
+
+.cy_workflow_arrow {
+    width: 2px;
+    height: 40px;
+    background-color: black;
+    margin: 0 auto;
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: -4px;
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 10px solid black;
+    }
+}
+
+.cy_workflow_work_auto_left_card {
+    padding: 12px 0 11px 12px;
+    vertical-align: middle;
+    position: absolute;
+    left: 70%;
+    transform: rotate(180deg) scaleX(-1);
+    top: 6%;
+}
+
+.cy_workflow_work_auto_right_card {
+    padding: 12px 0 11px 12px;
+    transform: rotate(180deg);
+    vertical-align: middle;
+    position: absolute;
+    right: 71%;
+    bottom: 4%;
+
+    .img {
+        height: 63px;
+        width: 70px;
+    }
+}
+
+.cy_workflow_work_auto_left_card {
+    .img {
+        height: 63px;
+        width: 70px;
+    }
+}
+// ── Active / Inactive toggle pill ──────────────────────────────────────────
+
+.cy_workflow_auto_card_status_toggle {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    z-index: 10;
+}
+
+.cy_workflow_status_pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.15s ease;
+
+    &:hover {
+        filter: brightness(0.9);
+        transform: scale(1.05);
+    }
+}
+
+.cy_workflow_status_pill_active {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.cy_workflow_status_pill_inactive {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+// ── Inactive card dimming ────────────────────────────────────────────────
+
+.cy_workflow_auto_card_inactive {
+    opacity: 0.55;
+    filter: grayscale(40%);
+
+    &:hover {
+        opacity: 0.75;
+    }
+}
+// ── Reusable / Generic badge ─────────────────────────────────────────────
+
+.cy_workflow_auto_card_reusable_badge {
+    position: static;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 8px;
+    z-index: 1;
+}
+
+.cy_workflow_reusable_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 20px;
+    letter-spacing: 0.2px;
+}
+
+.cy_workflow_reusable_pill_model {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.cy_workflow_reusable_pill_generic {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffc107;
+}

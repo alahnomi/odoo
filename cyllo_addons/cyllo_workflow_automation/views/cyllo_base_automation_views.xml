@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+	<record id="cyllo_workflow_automation_menu_actions" model="ir.actions.client">
+    	<field name="name">Workflow Automation</field>
+    	<field name="tag">automation_view</field>
+        <field name="target">current</field>
+        <field name="path">workflow-automation</field>
+    </record>
+</odoo>

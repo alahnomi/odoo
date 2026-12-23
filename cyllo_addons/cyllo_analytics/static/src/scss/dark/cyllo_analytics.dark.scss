@@ -1,0 +1,693 @@
+// =========================================================================
+// Cyllo Analytics — dark theme
+// Loaded through cyllo_web.assets_backend_dark. Depending on which modules are
+// installed this file can be compiled before or after the light analytics
+// stylesheets, so a rule that has to beat a light !important rule needs its own
+// extra specificity rather than relying on load order (see cyllo_sheet.dark.scss).
+// The dashboard theme JS writes the --dashboard-* values inline on :root, so the
+// dark palette has to win with !important.
+//
+// Backgrounds and borders use the shared dark tokens from cyllo_web (the same
+// ones the home dashboard follows), so this screen tracks the theme instead of
+// carrying its own copy of the colors:
+//   --border-color          borders, dividers
+//   --cy-surface            cards, panels, popovers, dialogs
+//   --cy-surface-muted      chips, icon cells, hover rows
+//   --cy-surface-sunken     the page behind the cards
+//   --cy-active-bg          hover / active fills
+//
+// Input borders use --border-color lightened one step (there is no shared token
+// for that). It is derived at runtime rather than from cyllo_web's SCSS variables
+// because this file is compiled before them in the dark bundle.
+// =========================================================================
+
+// Input / toolbar-button border: --border-color lightened one step.
+$cy-analytics-border-strong: color-mix(in srgb, var(--border-color) 93%, #fff);
+
+:root {
+    --dashboard-text-color: #e8eaed !important;
+    --dashboard-background-color: var(--cy-surface-sunken) !important;
+    --dashboard-modal-background-color: var(--cy-surface) !important;
+    --dashboard--body-header-background-color: var(--cy-surface) !important;
+    --dashboard-header-title-color: #e8eaed !important;
+}
+
+.cy_analytics_dashboard_navbar,
+.cy_analytics_dashboard_graph,
+.cy_analytics_dashboard_background {
+    background-color: var(--cy-surface-sunken) !important;
+    color: #e8eaed;
+    color-scheme: dark;
+}
+
+/* -------------------------------------------------------------------------
+   Dashboard toolbar
+   ------------------------------------------------------------------------- */
+
+.cy_analytics_dashboard_navbar {
+    border-color: var(--border-color) !important;
+
+    .dashboard-header-title {
+        color: #e8eaed !important;
+    }
+
+    .info-content {
+        border-color: var(--dashboard-primary-color, #9ea700);
+        background: rgba(185, 207, 71, 0.12);
+        color: #c9cdd4;
+    }
+
+    .cy-menu_icon,
+    .cy-icons,
+    .border-box-tools,
+    .border-box-tools i {
+        color: #c9cdd4 !important;
+    }
+
+    .cy-menu_icon:hover,
+    .cy-icons:hover {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_add_graph {
+        background: rgba(185, 207, 71, 0.14) !important;
+    }
+
+    .cy_analytics_add_graph:hover {
+        background: rgba(185, 207, 71, 0.24) !important;
+    }
+}
+
+/* Date/dashboard picker dropdown (Bootstrap renders it in place) */
+.cy_analytics_dashboard_selection_dropdown {
+    background-color: var(--cy-surface) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+
+    .dropdown-item {
+        color: #e8eaed !important;
+
+        &:hover,
+        &:focus {
+            background-color: var(--cy-active-bg) !important;
+            color: #ffffff !important;
+        }
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Empty dashboard state
+   ------------------------------------------------------------------------- */
+
+.cy_analytics_empty_state_card {
+    background: var(--cy-surface) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45) !important;
+    color: #e8eaed;
+}
+
+.cy_analytics_empty_state_title {
+    color: #e8eaed !important;
+}
+
+.cy_analytics_empty_state_sub,
+.cy_analytics_empty_step {
+    color: #9aa0ab !important;
+}
+
+.cy_analytics_empty_state_sub strong,
+.cy_analytics_empty_step strong {
+    color: #c9cdd4;
+}
+
+.cy_analytics_empty_state_steps {
+    border-top-color: var(--border-color) !important;
+}
+
+.cy_analytics_empty_step_num {
+    background: var(--cy-surface-muted) !important;
+    color: var(--dashboard-primary-color, #b9cf47) !important;
+}
+
+.cy_analytics_empty_icon_cell {
+    background: var(--cy-surface-muted) !important;
+    color: #9aa0ab !important;
+}
+
+.cy_analytics_empty_icon_cell.cy-empty-icon-accent {
+    background: transparent !important;
+    color: var(--dashboard-primary-color, #b9cf47) !important;
+
+    &::before {
+        opacity: 0.16;
+    }
+}
+
+.cy_analytics_empty_icon_cell.cy-empty-icon-main {
+    background: var(--dashboard-primary-color, #9ea700) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* -------------------------------------------------------------------------
+   Filter popover
+   ------------------------------------------------------------------------- */
+
+.cy-marketing-auto_add-parent-container {
+    background: var(--cy-surface) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+    color: #e8eaed;
+    color-scheme: dark;
+
+    .cy-market-dialog-header,
+    .cy-border-btm {
+        border-color: var(--border-color) !important;
+    }
+
+    .cy-marketing-auto-dialog-head,
+    .cy_analytics_filter_drop_head_text,
+    label {
+        color: #e8eaed;
+    }
+
+    // Light rules force these labels to #000/#212529 with higher specificity.
+    .cy_analytics_date_records label,
+    .o_pj_dashboard .cy_analytics_date_records .date-inputs label,
+    form label {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_filter_info {
+        background: var(--cy-active-bg);
+        color: #c9cdd4;
+    }
+
+    .cy_analytics_sidebar_input,
+    input,
+    select,
+    textarea {
+        background: transparent !important;
+        border-color: $cy-analytics-border-strong !important;
+        color: #e8eaed !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #6f7480 !important;
+    }
+
+    select option {
+        background: var(--cy-surface);
+        color: #e8eaed;
+    }
+
+    .cy_analytics_sidebar_widget_input,
+    .cy_analytics_sidebar_widget_input .o-autocomplete--input,
+    .cy_analytics_sidebar_widget_input input[type="number"] {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_dashboard_tag {
+        color: var(--cy-surface);
+    }
+
+    .cy-button-primary-stroke {
+        color: var(--cy-surface) !important;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Chart/KPI/table cards
+   (also applied to the chart preview of the sheet editor, which renders the
+   same tiles)
+   ------------------------------------------------------------------------- */
+
+.cy_analytics_dashboard_graph,
+.cy_analytics_sheet_preview_container {
+    .card,
+    .card-body,
+    .cy_analytics_tile,
+    .cy_analytics_tile_o,
+    .cy_analytics_dashboard_chart,
+    .cy_analytics_chart_container_absolute,
+    .cy_analytics_background_color_class,
+    .cy_db_presentation_select,
+    .cy_analytics_edit_border,
+    .cy_analytics_table_card {
+        background-color: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+        color: #e8eaed;
+    }
+
+    .cy_analytics_header {
+        border-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_title,
+    .cy_analytics_churn_tile_text,
+    .cy_analytics_kpi_heading_name {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_header .cy_analytics_graph_option_container,
+    .cy_analytics_header .cy_analytics_options_container_tile .o-dropdown,
+    .cy_analytics_kpi_v2_header .cy_analytics_options_container_tile {
+        button.dropdown-toggle:hover,
+        button.dropdown-toggle:focus {
+            background-color: var(--cy-active-bg) !important;
+        }
+    }
+
+    .cy_analytics_ai_header_icon,
+    .cy_analytics_options_container_tile > i.o-dropdown.dropdown-toggle,
+    .cy_analytics_kpi_info_container {
+        &:hover,
+        &:focus {
+            background-color: var(--cy-active-bg) !important;
+        }
+    }
+
+    .cy_analytics_table_nav_button_container i,
+    .cy_analytics_table_header {
+        color: #e8eaed;
+    }
+}
+
+/* Chart helpers */
+.cy_analytics_dashboard_graph,
+.cy_analytics_sheet_preview_container {
+    .cy_analytics_gt_color_guide {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+        color: #e8eaed;
+    }
+
+    .cy_analytics_gt_color_guide_title,
+    .cy_analytics_gt_color_swatch_label {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_gt_color_guide_close {
+        color: #9aa0ab !important;
+    }
+
+    .cy_analytics_gt_palette_btn {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_zoom_pct {
+        background: color-mix(in srgb, var(--cy-surface) 92%, transparent) !important;
+        border-color: var(--border-color) !important;
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_zoom_pill {
+        background: color-mix(in srgb, var(--cy-surface) 88%, transparent) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_zoom_btn {
+        color: #c9cdd4 !important;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.08) !important;
+            color: #ffffff !important;
+        }
+
+        &:active {
+            background: rgba(255, 255, 255, 0.14) !important;
+        }
+    }
+
+    .cy_analytics_zoom_divider {
+        background: var(--border-color) !important;
+    }
+
+    .cy_analytics_graph_annotation {
+        background-color: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+        color: #e8eaed;
+    }
+
+    .cy_analytics_gt_anomaly_loading {
+        color: #9aa0ab;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   KPI cards
+   ------------------------------------------------------------------------- */
+
+.cy_analytics_dashboard_graph,
+.cy_analytics_sheet_preview_container {
+    .cy_analytics_kpi_v2_title,
+    .cy_analytics_kpi_v2_value {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_kpi_v2_metric_lbl,
+    .cy_analytics_kpi_v2_metric_val_muted,
+    .cy_analytics_kpi_v2_val_sep {
+        color: #9aa0ab !important;
+    }
+
+    .cy_analytics_kpi_v2_metric_val {
+        color: #c9cdd4 !important;
+    }
+
+    .cy_analytics_kpi_v2_bar_muted {
+        background: color-mix(in srgb, var(--border-color) 95%, #fff) !important;
+    }
+
+    .cy_analytics_progress_container {
+        background-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_kpi_info_content {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+        color: #e8eaed;
+    }
+
+    .cy_analytics_kpi_v2_t2_icon_wrap::before {
+        opacity: 0.16;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Table tiles
+   ------------------------------------------------------------------------- */
+
+.cy_analytics_dashboard_graph,
+.cy_analytics_sheet_preview_container {
+    .cy_analytics_table_card,
+    .cy_analytics_churn_table_container,
+    .cy_analytics_churn_prdt_thead,
+    .cy_analytics_listview_head {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_list_view_table tbody td {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_list_view_table tbody tr {
+        border-bottom-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_list_view_table tbody tr:nth-child(even),
+    .cy_analytics_churn_predict_table tbody tr:nth-child(even) {
+        background: color-mix(in srgb, var(--cy-surface-muted) 40%, var(--cy-surface)) !important;
+    }
+
+    .cy_analytics_list_view_table tbody tr:hover {
+        background: var(--cy-surface-muted) !important;
+    }
+
+    .cy_analytics_listview_head th {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_churn_nav_btn {
+        background-color: var(--cy-surface-muted) !important;
+        border-color: var(--border-color) !important;
+        color: #c9cdd4 !important;
+        box-shadow: none !important;
+
+        &:hover {
+            background-color: var(--cy-active-bg) !important;
+            color: #ffffff !important;
+        }
+    }
+
+    .cy_analytics_col_toggle_btn {
+        color: #9aa0ab !important;
+
+        &:hover {
+            background: var(--cy-active-bg) !important;
+            color: #e8eaed !important;
+        }
+    }
+
+    .cy_analytics_col_panel {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .cy_analytics_col_panel_header {
+        border-color: var(--border-color) !important;
+        color: #9aa0ab !important;
+    }
+
+    .cy_analytics_col_panel_item {
+        color: #e8eaed !important;
+
+        &:hover {
+            background: var(--cy-active-bg) !important;
+        }
+    }
+
+    .cy_analytics_sort_idle {
+        color: #6f7480 !important;
+    }
+
+    .cy_analytics_sort_active {
+        color: #e8eaed !important;
+    }
+
+    .cy_analytics_col_unchecked {
+        color: #5f6570 !important;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Loading/printing overlays and notes
+   ------------------------------------------------------------------------- */
+
+.cy_analytics_grid_loading_overlay {
+    background: var(--cy-surface-sunken) !important;
+}
+
+.cy_analytics_print_loading_card {
+    background: var(--cy-surface) !important;
+    border: 1px solid var(--border-color);
+}
+
+.cy_analytics_print_loading_label {
+    color: #c9cdd4 !important;
+}
+
+.cy_analytics_note_editor_wrap {
+    background: var(--cy-surface) !important;
+    border-color: var(--border-color) !important;
+    color: #e8eaed;
+}
+
+.cy_analytics_note_history {
+    background: color-mix(in srgb, var(--cy-surface-muted) 40%, var(--cy-surface)) !important;
+    border-color: var(--border-color) !important;
+}
+
+.cy_analytics_note_history_item,
+.cy_analytics_note_toolbar {
+    border-color: var(--border-color) !important;
+}
+
+.cy_analytics_note_history_item_current {
+    background: rgba(185, 207, 71, 0.14) !important;
+}
+
+.cy_analytics_note_toolbar button {
+    color: #c9cdd4;
+
+    &:hover {
+        background: var(--cy-active-bg);
+        border-color: $cy-analytics-border-strong;
+    }
+}
+
+.cy_analytics_note_editor_content:empty::before {
+    color: #6f7480 !important;
+}
+
+/* -------------------------------------------------------------------------
+   Dashboard edit grid
+   ------------------------------------------------------------------------- */
+
+.cy_analytics_edit_grid_items .cy_analytics_grid_stack_item {
+    background-color: color-mix(in srgb, var(--cy-surface-muted) 40%, var(--cy-surface)) !important;
+    background-image:
+        linear-gradient(var(--cy-surface-sunken) 8px, transparent 8px),
+        linear-gradient(90deg, var(--cy-surface-sunken) 8px, transparent 8px);
+}
+
+/* -------------------------------------------------------------------------
+   Presentation preview
+   ------------------------------------------------------------------------- */
+
+.cy_presentation_preview {
+    background-color: var(--cy-surface-sunken) !important;
+    color: #e8eaed;
+
+    .chart-container-div {
+        background-color: var(--cy-surface-sunken) !important;
+    }
+
+    .title_presentation,
+    .cy_presentation_back,
+    .presentation-label,
+    .no-data-message {
+        color: #e8eaed !important;
+    }
+}
+
+/* Presentation player: title slide and slide headings inherit the reveal.js
+   theme colour, which is dark on dark here. */
+.cy_presentation_view .reveal {
+    --r-main-color: #e8eaed;
+    --r-heading-color: #ffffff;
+    color: #e8eaed;
+
+    .cy-title-slide h2,
+    .cy-title-slide p,
+    .cy-deck-heading h2,
+    .cy-deck-heading p {
+        color: #e8eaed;
+    }
+
+    .cy-title-slide h2,
+    .cy-deck-heading h2 {
+        color: #ffffff;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Add To Menu dialog (menu position picker)
+   ------------------------------------------------------------------------- */
+
+.cy_analytics_add_menu_info_icon {
+    color: #e8eaed;
+}
+
+.cy_analytics_add_menu_tooltip_content {
+    background-color: var(--cy-surface) !important;
+    color: #e8eaed;
+}
+
+.cy_analytics_add_menu_tree_container {
+    background: var(--cy-surface-sunken) !important;
+    border-color: var(--border-color) !important;
+
+    .menu-item:not(.is-temp-node) {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+
+        .text-dark {
+            color: #e8eaed !important;
+        }
+
+        .text-muted {
+            color: #9aa0ab !important;
+        }
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Presentation editor (Presentation menu → open a deck)
+   ------------------------------------------------------------------------- */
+
+.cy-pe-root {
+    background: var(--cy-surface-sunken) !important;
+    color: #e8eaed;
+    color-scheme: dark;
+
+    .cy-pe-topbar,
+    .cy-pe-rail {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    .cy-pe-title,
+    .cy-pe-heading,
+    .cy-pe-slide,
+    .cy-pe-slide-name,
+    .cy-pe-slide-no,
+    .cy-pe-rail-add,
+    .cy-pe-text,
+    .cy-pe-picker-row {
+        color: #e8eaed;
+    }
+
+    .cy-pe-slide-no,
+    .cy-pe-saved,
+    .cy-pe-rail-head,
+    .cy-pe-subheading,
+    .cy-pe-head-label,
+    .cy-pe-fmt-btn,
+    .cy-pe-picker-title,
+    .cy-pe-remove {
+        color: #9aa0ab !important;
+    }
+
+    .cy-pe-title:hover,
+    .cy-pe-title:focus,
+    .cy-pe-heading:hover,
+    .cy-pe-heading:focus,
+    .cy-pe-subheading:hover,
+    .cy-pe-subheading:focus {
+        border-color: var(--border-color);
+        background: var(--cy-surface);
+    }
+
+    .cy-pe-slide:hover,
+    .cy-pe-picker-row:hover,
+    .cy-pe-fmt-btn:hover {
+        background: var(--cy-surface-muted);
+        color: #e8eaed !important;
+    }
+
+    .cy-pe-slide-active {
+        background: var(--cy-active-bg);
+    }
+
+    .cy-pe-canvas {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    }
+
+    .cy-pe-item .grid-stack-item-content {
+        background: var(--cy-surface);
+        border-color: var(--border-color);
+    }
+
+    .cy-pe-head {
+        background: var(--cy-surface-muted);
+        border-color: var(--border-color);
+    }
+
+    .cy-pe-remove,
+    .cy-pe-head-tools {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy-pe-note {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy-pe-picker {
+        background: var(--cy-surface);
+        border-color: var(--border-color);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .cy-pe-slide-tools button {
+        color: #9aa0ab;
+    }
+
+    .cy-pe-slide-tools button:hover {
+        color: #e8eaed;
+    }
+}

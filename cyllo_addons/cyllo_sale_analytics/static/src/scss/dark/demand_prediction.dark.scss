@@ -1,0 +1,131 @@
+// =========================================================================
+// Demand Prediction — dark theme
+// Loaded through cyllo_web.assets_backend_dark. The light stylesheet drives most
+// colours through the --d-* variables on .cy_demand_container, so they are
+// swapped here; the remaining hard-coded light colours are overridden below.
+// =========================================================================
+
+.cy_demand_container {
+    --d-bg: var(--cy-surface-sunken);
+    --d-card: var(--cy-surface);
+    --d-border: var(--border-color);
+    --d-text: #f3f4f6;
+    --d-strong: #f3f4f6;
+    --d-muted: #9aa0ab;
+    --d-faint: #7f8590;
+    --d-olive: #b9c52e;
+    --d-olive-deep: #cbd44a;
+    --d-olive-soft: rgba(158, 167, 0, 0.18);
+    --d-red: #f0716b;
+    --d-red-deep: #f0716b;
+    --d-tint: var(--cy-surface-muted);
+    --d-line: var(--border-color);
+    color: #e8eaed;
+    color-scheme: dark;
+
+    .cy_demand_datepill {
+        border-color: var(--border-color);
+        color: #c9cdd4;
+    }
+
+    .cy_demand_search:focus-within {
+        background: var(--cy-surface);
+        border-color: #9ea700;
+    }
+
+    .cy_demand_search_input::placeholder {
+        color: #7f8590;
+    }
+
+    .cy_demand_prodlist::-webkit-scrollbar-thumb,
+    .cy_demand_table_scroll::-webkit-scrollbar-thumb {
+        background: #4a4f58;
+    }
+
+    .cy_demand_table_scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .cy_demand_prod:hover {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy_demand_prod--active {
+        border-color: rgba(158, 167, 0, 0.5);
+    }
+
+    .cy_demand_prod--active .cy_demand_prod_name {
+        color: #dfe58a;
+    }
+
+    .cy_demand_prod_avatar_img {
+        background: #ffffff;
+    }
+
+    .cy_demand_prod_delta.cy_demand_is_up {
+        background: rgba(143, 214, 138, 0.16);
+        color: #8fd68a;
+    }
+
+    .cy_demand_prod_delta.cy_demand_is_down {
+        background: rgba(240, 113, 107, 0.16);
+    }
+
+    .cy_demand_prod_delta.cy_demand_is_new {
+        background: rgba(120, 144, 190, 0.18);
+        color: #a9bbdc;
+    }
+
+    .cy_demand_kpi_sub.cy_demand_is_up {
+        color: #8fd68a;
+    }
+
+    .cy_demand_skeleton_avatar,
+    .cy_demand_skeleton_line {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy_demand_legend {
+        color: #9aa0ab;
+    }
+
+    .cy_demand_segmented {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy_demand_table thead th {
+        border-bottom-color: var(--border-color);
+    }
+
+    .cy_demand_table tbody th,
+    .cy_demand_table tbody td {
+        color: #e8eaed;
+    }
+
+    .cy_demand_table .cy_demand_is_forecast {
+        background: var(--cy-surface-muted);
+    }
+
+    .cy_demand_empty_icon {
+        color: #6b7280;
+    }
+}
+
+.cy_demand_prediction_head th,
+.cy_sale_forcast_table_mainhead_row th {
+    background-color: var(--cy-surface-muted) !important;
+}
+
+.cy_demand_prediction_table_list th,
+.cy_demand_prediction_table_list td {
+    border-color: var(--border-color);
+}
+
+.cy_demand_prdt_main_container .cy_sale_forcast_search {
+    background-color: var(--cy-surface-muted);
+}
+
+.cy_demand_predict_btn:hover,
+.cy_demand_predict_btn.active {
+    background-color: var(--cy-surface-muted);
+}

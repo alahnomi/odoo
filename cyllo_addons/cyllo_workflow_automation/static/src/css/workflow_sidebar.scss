@@ -1,0 +1,460 @@
+/* ── Workflow editor sidebar ────────────────────────────────────────────
+   Same look as the Analytics sheet editor sidebar (cyllo_analytics
+   .cy_analytics_sheet_unified_sidebar): a floating, rounded, bordered card on the
+   light page background, with two equal tabs - muted when inactive, dark and bold
+   with an accent underline when active.
+
+   The tabs used to be `position: fixed` with a hard-coded 318px width, and the
+   content was pushed down by a hard-coded 59px; neither works inside a card that
+   has margins, so the card is now a flex column: the head keeps its height and only
+   the content below it scrolls.
+   Loaded after node_style.scss / work_auto.scss so these rules win. */
+
+// the page behind the card: same grey as the canvas (#drawflow, node_style.scss)
+.cy_workflow_main.cy_workflow_automation {
+    background: #f5f6f8;
+
+    // The canvas spans the full width of the editor and the sidebar card floats over
+    // its left side (both sit in the first grid row; the sidebar is stacked above).
+    // The editor already copes with the overlap: fit-to-view pads the view by the part
+    // of the canvas the sidebar covers (`leftOcclusion` in workflow_automation.js).
+    .cy_workflow_flow_diagram {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .cy_workflow_sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        z-index: 5;
+
+        --cy-wf-side-border: var(--border-color, #e5e7eb);
+        --cy-wf-side-muted: var(--cy-text-muted, #71717a);
+        --cy-wf-side-text: var(--cy-text, #18181b);
+        --cy-wf-side-accent: var(--primary, #9ea700);
+
+        // The card itself does not scroll: the head (title + tabs) keeps its height and
+        // only the content below it (Blocks / Variables) scrolls, with its own scrollbar.
+        display: flex;
+        flex-direction: column;
+        height: calc(100% - 24px);
+        margin: 16px 0 16px 16px;
+        overflow: hidden;
+        border: 1px solid var(--cy-wf-side-border);
+        border-radius: 12px;
+        background: var(--cy-surface, #ffffff);
+
+        .cy_workflow_sidebar_head {
+            flex: 0 0 auto;
+            background: var(--cy-surface, #ffffff);
+        }
+
+        .cy_workflow_tab_content,
+        .cy_workflow_section_variable {
+            flex: 1 1 0;
+            min-height: 0;
+            margin-top: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: transparent;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background-color: rgba(0, 0, 0, 0.2);
+                border-radius: 3px;
+
+                &:hover {
+                    background-color: rgba(0, 0, 0, 0.4);
+                }
+            }
+        }
+
+        // "Automation Title": bold label over an underlined input (Analytics "Sheet Title")
+        .cy_workflow_sidebar_title {
+            padding: 16px;
+
+            .cy_workflow_sidebar_title_label {
+                display: block;
+                margin: 0;
+                color: color-mix(in srgb, var(--cy-wf-side-text) 78%, transparent);
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 1.4;
+            }
+
+            .cy_workflow_o_input {
+                display: block;
+                width: 100%;
+                height: auto;
+                padding: 6px 0 4px;
+                border: 0;
+                // neutral underline, same colour as the other Odoo / analytics inputs
+                border-bottom: 1px solid var(--o-input-border-color, #ced4da);
+                border-radius: 0;
+                background: transparent;
+                color: var(--cy-wf-side-text);
+                font-size: 14px;
+                box-shadow: none;
+                transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+                // accent underline on focus, thickened without shifting the layout
+                &:focus {
+                    padding: 6px 0 4px;
+                    border: 0;
+                    border-bottom: 1px solid var(--cy-wf-side-accent);
+                    background: transparent;
+                    outline: none;
+                }
+            }
+        }
+
+        // tabs
+        .cy_workflow_w_nav.cy_workflow_w_nav_tabs2 {
+            position: static;
+            display: flex;
+            width: auto;
+            background: transparent;
+            border-top: 1px solid var(--cy-wf-side-border);
+            border-bottom: 1px solid var(--cy-wf-side-border);
+            box-shadow: none;
+
+            .cy_workflow_w_nav_item {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+
+            .cy_workflow_w_nav_link {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 48px;
+                padding: 0;
+                border: 0 !important;
+                background: transparent;
+                color: var(--cy-wf-side-muted);
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: color 0.15s ease;
+
+                // underline of the active tab: full tab width, flush with the divider
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: -1px;
+                    height: 2px;
+                    border-radius: 0;
+                    background: transparent;
+                    transition: background-color 0.15s ease;
+                }
+
+                &:hover:not(.active) {
+                    background: transparent;
+                    color: color-mix(in srgb, var(--cy-wf-side-text) 75%, transparent);
+                }
+
+                &.active {
+                    background: transparent;
+                    color: var(--cy-wf-side-text);
+
+                    &::after {
+                        background: var(--cy-wf-side-accent);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* ── Block groups (accordion) ───────────────────────────────────────────
+   Analytics-style rows: plain white, a thin divider between rows, normal-case label
+   and a dark chevron (› collapsed, ⌄ open). The group icons stay.
+
+   The old look (tinted rows, 4px accent edge, uppercase) is spread over three
+   stylesheets, some of it keyed on `:has(#trigger_blocks)` etc., which carries id
+   specificity - the selectors below are written to be at least as specific, so no
+   `!important` is needed for the surfaces. */
+$cy-wf-group-headers: (
+    "#accordion .cy_workflow_w_card:is(:has(#trigger_blocks), :has(#orm-blocks), :has(#logic-blocks), :has(#functional-blocks)) .cy_workflow_w_card_header",
+    "#accordion .cy_workflow_w_card_header",
+    ".cy_workflow_w_card_header.cy_workflow_trigger_panel"
+);
+
+.cy_workflow_main.cy_workflow_automation .cy_workflow_sidebar {
+    // divider under every group (its header and, when open, its blocks)
+    #accordion .cy_workflow_w_card {
+        border: 0;
+        border-bottom: 1px solid var(--cy-wf-side-border);
+        border-radius: 0;
+        background: transparent;
+    }
+
+    @each $header in $cy-wf-group-headers {
+        #{$header} {
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            filter: none;
+            cursor: pointer;
+
+            .cy_workflow_work_btn.btn,
+            .btn-link {
+                padding: 16px;
+                color: var(--cy-wf-side-text) !important;
+                font-size: 14px;
+                font-weight: 400;
+                letter-spacing: 0;
+                text-transform: none;
+            }
+
+            [data-icon='keyboard_arrow_down'] {
+                color: var(--cy-wf-side-text);
+                font-size: 18px;
+            }
+        }
+
+        #{$header}:hover {
+            background: var(--cy-active-bg, #f4f4f5);
+            filter: none;
+        }
+    }
+
+    // the custom-trigger panels sit outside #accordion: give them their own divider
+    .cy_workflow_w_card_header.cy_workflow_trigger_panel {
+        border-bottom: 1px solid var(--cy-wf-side-border);
+    }
+}
+
+/* ── Model picker (sidebar head, between the title and the tabs) ─────────
+   It used to sit inside the Blocks tab; the rules keyed on `.cy_workflow_tab_content`
+   (cursor / borderless input) are repeated here for its new place. The look of the
+   box itself comes from node_style.scss (`.cy_workflow_sidebar .cy_workflow_select`). */
+.cy_workflow_main.cy_workflow_automation .cy_workflow_sidebar {
+    .cy_workflow_sidebar_model {
+        padding: 0 16px 16px;
+
+        // same label style as "Automation Title"
+        .cy-modal-form_label {
+            display: block;
+            margin: 0 0 6px;
+            color: color-mix(in srgb, var(--cy-wf-side-text) 78%, transparent);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+
+            h6 {
+                margin: 0;
+                color: inherit;
+                font-size: inherit;
+                font-weight: inherit;
+            }
+        }
+
+        .cy_workflow_select {
+            cursor: grabbing;
+
+            .o_input {
+                border: none;
+            }
+
+            &.cy_workflow_unSelectable .o_input {
+                pointer-events: none;
+            }
+
+            // Same look as the "Automation Title" field: flat, neutral underline,
+            // accent underline on focus (replaces the boxed, rounded picker of node_style.scss)
+            &.form-control {
+                min-height: 0;
+                padding: 6px 0 4px;
+                border: 0;
+                border-bottom: 1px solid var(--o-input-border-color, #ced4da);
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
+                font-size: 14px;
+                transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+                input.o_input,
+                .o-autocomplete--input {
+                    height: auto;
+                    min-height: 0;
+                    padding: 0;
+                    color: var(--cy-wf-side-text);
+                    font-size: 14px;
+                    line-height: 1.5;
+
+                    &::placeholder {
+                        line-height: 1.5;
+                    }
+                }
+
+                &:hover {
+                    border-bottom-color: var(--o-input-border-color, #ced4da);
+                }
+
+                &:focus-within {
+                    border-bottom-color: var(--cy-wf-side-accent);
+                    box-shadow: 0 1px 0 0 var(--cy-wf-side-accent);
+                }
+
+                // "pick a model first" cue: same neutral underline as the title, tinted
+                // by a soft pulse of the accent colour
+                &.cy_workflow_glowing_border {
+                    border: 0;
+                    border-bottom: 1px solid var(--o-input-border-color, #ced4da);
+                    animation: cy-wf-underline-pulse 1.5s infinite;
+                }
+            }
+        }
+    }
+}
+
+@keyframes cy-wf-underline-pulse {
+    0%,
+    100% {
+        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--primary, #9ea700) 0%, transparent);
+    }
+
+    50% {
+        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--primary, #9ea700) 75%, transparent);
+    }
+}
+
+/* ── Block tiles (the draggable cards inside each group) ─────────────────
+   Same card as the Analytics chart-type picker (cyllo_analytics
+   .cy_analytics_sheet_chart_type_item): surface background, 1px neutral border,
+   10px radius, a plain 28px icon above a 12px medium label, and a border tinted
+   with the accent on hover. Replaces the cream gradient, the olive border, the
+   icon-in-a-circle and the hover accent bar of node_style.scss / work_auto.scss.
+   Dragging, the disabled state and the dashed "Create Trigger" tile are kept. */
+.cy_workflow_main.cy_workflow_automation .cy_workflow_sidebar #accordion .cy_workflow_sidebar_btn {
+    gap: 8px;
+    padding: 16px;
+    // every tile keeps the same size (node_style.scss pinned the rows to 94px); 84px fits
+    // the icon plus a two-line label such as "On Field Change"
+    grid-auto-rows: 84px;
+
+    .cy_workflow_collapse_btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 100%;
+        min-height: 0;
+        padding: 10px 6px 8px;
+        overflow: hidden;
+        background: var(--cy-surface, #ffffff);
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 10px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        color: var(--cy-text-soft, #555555);
+        transform: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
+        // no hover accent bar
+        &::after {
+            content: none;
+        }
+
+        // plain icon: no circle, no tint
+        img,
+        .cy_workflow_action-icon,
+        > i {
+            flex: 0 0 28px;
+            box-sizing: border-box;
+            width: 28px;
+            height: 28px;
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
+            background: transparent;
+            object-fit: contain;
+            transform: none;
+        }
+
+        > i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cy-text-soft, #555555);
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        p {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            color: var(--cy-text-soft, #555555);
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        &:hover {
+            background: var(--cy-surface, #ffffff);
+            border-color: color-mix(in srgb, var(--cy-wf-side-accent) 45%, var(--border-color, #e5e7eb));
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transform: none;
+
+            img,
+            .cy_workflow_action-icon,
+            > i {
+                background: transparent;
+                transform: none;
+            }
+        }
+
+        &:active {
+            transform: none;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+    }
+
+    // "Create Trigger": same card, dashed outline
+    #cy_w_cr_trigger {
+        border: 1px dashed var(--cy-wf-side-accent) !important;
+        background: transparent;
+        box-shadow: none;
+    }
+}
+
+/* Create Trigger keeps the accent colour */
+.cy_workflow_main.cy_workflow_automation .cy_workflow_sidebar #accordion #cy_w_cr_trigger > i {
+    color: var(--cy-wf-side-accent);
+}
+
+/* Block group title icons (Remix, same size as the title text) */
+.cy_workflow_main.cy_workflow_automation .cy_workflow_sidebar #accordion .cy_workflow_w_card_header .cy_workflow_work_btn span > i {
+    flex: 0 0 auto;
+    font-size: 19px;
+    line-height: 1;
+    color: var(--cy-text-soft, #4d5057);
+}
+
+/* A new trigger line joining its model (see animateConnectionJoin): the arrowhead
+   fades in once the line has been drawn. */
+#drawflow .connection.cy_workflow_connection_joining .cy_workflow_flow_arrow_head {
+    opacity: 0;
+}
+
+#drawflow .connection .cy_workflow_flow_arrow_head {
+    transition: opacity 0.25s ease;
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="Number">
+        <input type="number"
+               t-model.proxy="this.state.value"
+               t-att-class="this.props.className"
+               t-on-change="this.setFormattedValue"/>
+    </t>
+</templates>

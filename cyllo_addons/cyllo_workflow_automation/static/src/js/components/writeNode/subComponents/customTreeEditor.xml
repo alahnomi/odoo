@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_workflow_automation.CustomTreeEditor">
+        <div class="o_tree_editor w-100" aria-atomic="true" t-att-class="className">
+            <div class="o_tree_editor_node d-flex flex-column gap-2">
+                <t t-foreach="this.tree" t-as="branch" t-key="branch_index">
+                    <t t-call="cyllo_workflow_automation.CustomTreeEditor.condition" node="branch"/>
+                </t>
+                    <div class="o_tree_editor_row d-flex align-items-center">
+                        <a href="#" role="button" t-on-click="this.createNode">
+                            <t t-call-slot="newButton">
+                                <span>New</span>
+                            </t>
+                        </a>
+                    </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="cyllo_workflow_automation.CustomTreeEditor.condition">
+        <div class="o_tree_editor_condition d-flex flex-grow-1 align-items-end gap-2">
+            <t t-set="info" t-value="this.props.getPathEditorInfo(node)" />
+            <t t-call="cyllo_workflow_automation.TreeEditor.Editor"
+                _classes="'col col-md-4 pe-0'"
+                info="info"
+                value="node.path"
+                update="(path, info) => this.updatePath(node, path, info)">
+            </t>
+            <t t-set="value" t-value="node.value" />
+            <t t-call="cyllo_workflow_automation.TreeEditor.Editor"
+                _classes="'col ps-0 overflow-hidden'"
+                info="this.getValueEditorInfo(node)"
+                value="value"
+                update="(value) => this.updateLeafValue(node,value)">
+            </t>
+            <t t-call="cyllo_workflow_automation.TreeEditor.Controls" branch="node"/>
+        </div>
+    </t>
+    <t t-name="cyllo_workflow_automation.TreeEditor.Controls">
+        <div class="o_tree_editor_node_control_panel d-flex" role="toolbar" aria-label="Domain node">
+            <button
+                    class="btn px-2 fs-4"
+                    role="button"
+                    title="Add New Rule"
+                    aria-label="Add New Rule"
+                    t-on-click="() => this.createNode(branch)"
+
+            >
+                <i class="oi" data-icon="add" />
+            </button>
+            <button
+                class="btn btn-link px-2 text-danger fs-4"
+                role="button"
+                title="Delete node"
+                aria-label="Delete node"
+                t-on-click="() => this.deleteNode(branch)"
+
+            >
+                <i class="oi oi-filled" data-icon="delete" />
+            </button>
+            <FieldTypeDropdown
+                currentLabel="this.getDropdownLabel(node.selectionType)"
+                onSelected="(type) => this.toggleIncludeVariable(type, node)"
+            />
+        </div>
+    </t>
+
+    <t t-name="cyllo_workflow_automation.TreeEditor.Editor">
+        <div t-attf-class="o_tree_editor_editor #{_classes}">
+            <t t-component="info.component" t-props="info.extractProps({ value, update })" />
+        </div>
+    </t>
+</templates>

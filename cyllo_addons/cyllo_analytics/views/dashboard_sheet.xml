@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_dashboard_sheet_kanban" model="ir.ui.view">
+        <field name="name">view.dashboard.sheet.kanban</field>
+        <field name="model">dashboard.sheet</field>
+        <field name="arch" type="xml">
+            <kanban string="Dashboard Sheet" js_class="cy_analytics_kanban" class="cy_analytics_kanban"
+                    quick_create="false" records_draggable="false" archivable="false"
+                    group_create="false" group_edit="false" group_delete="false"
+                    import="false" export_xlsx="false">
+                <field name="write_date"/>
+                <templates>
+                    <t t-name="card" class="cy_analytics_card">
+                        <div class="cy_analytics_card_image">
+                            <field name="image_512" widget="image" readonly="1" alt="Sheet"/>
+                        </div>
+                        <div class="cy_analytics_card_name"><field name="name"/></div>
+                    </t>
+                    <t t-name="menu">
+                        <widget name="cy_analytics_rename"/>
+                        <a role="menuitem" type="delete" class="dropdown-item">
+                            <i class="ri-delete-bin-line me-2"/>Delete
+                        </a>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="cyllo_dashboard_sheet" model="ir.actions.client">
+        <field name="name">Cyllo Sheet</field>
+        <field name="tag">cy_analytic_sheet</field>
+        <field name="target">fullscreen</field>
+        <field name="path">cyllo-sheet</field>
+    </record>
+
+    <record id="action_view_sheets" model="ir.actions.act_window">
+        <field name="name">Dashboard Sheet</field>
+        <field name="res_model">dashboard.sheet</field>
+        <field name="view_mode">kanban,form</field>
+    </record>
+
+    <!-- Menu: Sheets under Cyllo Analytics -->
+    <menuitem id="menu_sheets"
+        name="Sheets"
+        parent="menu_cyllo_analytics_root"
+        action="action_view_sheets"
+        groups="cyllo_analytics.group_cyllo_analytics_admin"
+        sequence="10" />
+
+    <!-- Menu: Preset Management under Configuration -->
+    <menuitem id="menu_presets"
+        name="Preset Management"
+        parent="cyllo_analytics.menu_configuration"
+        action="action_calculation_preset"
+        groups="cyllo_analytics.group_cyllo_analytics_admin"
+        sequence="20" />
+
+
+</odoo>

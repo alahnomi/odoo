@@ -1,0 +1,942 @@
+/*
+ * Uniform canvas node design.
+ *
+ * Every node (including Condition and Try Catch) is the same fixed-size
+ * rounded card: coloured icon badge, title + category subtitle, and the
+ * settings / delete icons. Ports sit on the left/right edges.
+ * Loaded after the Drawflow library css, so selectors are prefixed with
+ * #drawflow to win over its element/class rules.
+ */
+$cy-node-w: 224px;
+$cy-node-h: 64px;
+$cy-node-radius: 12px;
+$cy-node-accent: #9ea700;
+$cy-node-border: #e3e7ee;
+$cy-node-text: #2f3a52;
+$cy-port: 18px;
+$cy-badge-default: #6b7280;
+$cy-badge-colors: (
+    model: #1f5b4a,
+    trigger: #e08a00,
+    builtin: #6d3df0,
+    logic: #0d9488,
+    functional: #2563eb,
+);
+
+#drawflow {
+    .drawflow-node {
+        display: flex;
+        align-items: stretch;
+        width: $cy-node-w;
+        height: $cy-node-h;
+        min-height: $cy-node-h;
+        padding: 0;
+        box-sizing: border-box;
+        transform: none;
+        border: 1px solid $cy-node-border;
+        border-radius: $cy-node-radius;
+        background: #fff;
+        color: $cy-node-text;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.08);
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+        &.Condition,
+        &.Try.Catch {
+            width: $cy-node-w;
+            height: $cy-node-h;
+            transform: none;
+            background: #fff;
+        }
+
+        &:hover {
+            border-color: rgba($cy-node-accent, 0.6);
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08), 0 8px 20px rgba(15, 23, 42, 0.12);
+        }
+
+        &.selected,
+        &.Condition.selected {
+            background: #fff;
+            border-color: $cy-node-accent;
+            box-shadow: 0 0 0 3px rgba($cy-node-accent, 0.22), 0 8px 20px rgba(15, 23, 42, 0.12);
+        }
+
+        .drawflow_content_node,
+        &.Condition .drawflow_content_node {
+            width: 100%;
+            height: 100%;
+            transform: none;
+            background: transparent;
+        }
+
+        .cy_workflow_node_container {
+            width: 100%;
+            height: 100%;
+        }
+
+        // ---- body: icon tile + title -------------------------------------
+
+        .cy_workflow_title_box,
+        &.Condition .cy_workflow_title_box {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            width: 100%;
+            height: 100%;
+            padding: 12px 16px 12px 12px;
+            background: transparent;
+            border: 0;
+            border-radius: $cy-node-radius;
+            color: $cy-node-text;
+            line-height: 1.2;
+        }
+
+        &.selected .cy_workflow_title_box {
+            color: $cy-node-text;
+        }
+
+        // coloured badge with a white icon; the colour is the node's category
+        .cy_workflow_w_auto_node_icon {
+            flex: 0 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin: 0;
+            border-radius: 10px;
+            background: $cy-badge-default;
+            color: #fff;
+
+            i {
+                font-size: 20px;
+                line-height: 1;
+            }
+
+            @each $category, $color in $cy-badge-colors {
+                &.cy_workflow_node_cat_#{$category} {
+                    background: $color;
+                }
+            }
+        }
+
+        // title + category subtitle
+
+        .cy_workflow_node_text {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+            gap: 2px;
+        }
+
+        .cy_workflow_node_title {
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: $cy-node-text;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .cy_workflow_node_subtitle {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #7b8498;
+            font-size: 12px;
+            line-height: 1.2;
+        }
+
+        // settings / delete: small outline icons, always visible
+
+        .cy_workflow_node_actions {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .cy_workflow_node_action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            color: $cy-node-text;
+            cursor: pointer;
+            transition: color 0.15s ease;
+
+            i {
+                font-size: 17px;
+                line-height: 1;
+            }
+
+            &:hover {
+                color: $cy-node-accent;
+                // the line icon turns into its solid (fill) twin of the Remix icon font
+                i.ri-settings-3-line::before {
+                    content: "\f0e5"; // ri-settings-3-fill
+                }
+            }
+
+            &.cy_workflow_node_action_delete:hover {
+                color: #dc2626;
+
+                i.ri-delete-bin-line::before {
+                    content: "\ec29"; // ri-delete-bin-fill
+                }
+            }
+        }
+
+        // ---- ports ---------------------------------------------------------
+
+        .input,
+        .output {
+            position: absolute;
+            width: $cy-port;
+            height: $cy-port;
+            margin: 0;
+            border: 2px solid #fff !important;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px #cfd5e1;
+            transition: transform 0.15s ease;
+
+            &:hover {
+                transform: scale(1.2);
+            }
+        }
+
+        .input,
+        &.Condition .input_1 {
+            left: -($cy-port / 2);
+            top: calc(50% - #{$cy-port / 2});
+            background: #4caf50;
+        }
+
+        .output,
+        &.Condition .output_1,
+        &.Condition .output_2,
+        &.Condition .output_3,
+        &.Try.Catch .output_1,
+        &.Try.Catch .output_2,
+        &.Try.Catch .output_3 {
+            right: -($cy-port / 2);
+            left: auto;
+            bottom: auto;
+            top: calc(50% - #{$cy-port / 2});
+            background: #f44336;
+        }
+
+        // three-way nodes: spread the branches evenly along the right edge
+
+        &.Condition,
+        &.Try.Catch {
+            .output_1 {
+                top: calc(22% - #{$cy-port / 2});
+                background: #28a745 !important;
+            }
+
+            .output_2 {
+                top: calc(50% - #{$cy-port / 2});
+                background: #ef4444 !important;
+            }
+
+            .output_3 {
+                top: calc(78% - #{$cy-port / 2});
+                background: #b47706 !important;
+            }
+        }
+
+        // ---- floating helpers: same anchoring for every node -----------------------
+
+        .cy_workflow_info_node,
+        &.Condition .cy_workflow_info_node {
+            top: -34px;
+            left: 0;
+            transform: none;
+        }
+
+        .cy_workflow_validation_tooltip,
+        &.Condition .cy_workflow_validation_tooltip {
+            top: -44px;
+            left: 0;
+        }
+
+        .cy_workflow_condition_tooltip_container {
+            left: calc(100% + 18px) !important;
+            right: auto !important;
+            top: 50% !important;
+            transform: translateY(-50%);
+        }
+
+        // ---- run / test states: one outline style for all node shapes --------------
+
+        &.cy_workflow_test_running,
+        &.Condition.cy_workflow_test_running {
+            border-color: rgba(34, 197, 94, 0.85);
+            box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.22), 0 8px 24px rgba(34, 197, 94, 0.18);
+            filter: none;
+        }
+
+        &.Condition.cy_workflow_test_running::after {
+            content: "";
+        }
+
+        &.cy_workflow_test_success,
+        &.Condition.cy_workflow_test_success {
+            border: 2px solid #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15), 0 4px 14px rgba(15, 23, 42, 0.1);
+        }
+
+        &.cy_workflow_test_warning,
+        &.Condition.cy_workflow_test_warning {
+            border: 2px solid #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15), 0 4px 14px rgba(15, 23, 42, 0.1);
+        }
+
+        &.cy_workflow_test_error,
+        &.Condition.cy_workflow_test_error {
+            border: 2px solid #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15), 0 4px 14px rgba(15, 23, 42, 0.1);
+        }
+
+        // the card background stays white; the outline alone carries the state
+
+        &.cy_workflow_test_warning .cy_workflow_node_container .cy_workflow_title_box,
+        &.cy_workflow_test_error .cy_workflow_node_container .cy_workflow_title_box {
+            background: transparent;
+        }
+    }
+
+    // ---- connection lines: dashed ------------------------------------------------
+
+    .connection {
+        .main-path {
+            stroke-width: 2.5px;
+            stroke-linecap: butt;
+            stroke-dasharray: 9 6;
+        }
+
+        // a clicked (selected) line is drawn solid, and on top of the other lines
+        // (z-index 1 > the lines' 0, and still below the node cards' 2)
+        &:not(.cy_workflow_test_flow_active) .main-path.selected {
+            stroke-dasharray: none;
+        }
+
+        &:has(.main-path.selected) {
+            z-index: 1;
+        }
+
+        // keep the moving-dash animation used while testing a workflow
+
+        &.cy_workflow_test_flow_active .main-path {
+            stroke-linecap: round;
+            stroke-dasharray: 8 10;
+        }
+
+        // ---- arrowhead drawn by JS at the end of each connection ---------------------------
+
+        .cy_workflow_flow_arrow_head {
+            fill: #374151;
+            stroke: #374151;
+            stroke-width: 1px;
+            stroke-linejoin: round;
+            pointer-events: none;
+        }
+    }
+}
+
+// ---- dark mode -------------------------------------------------------------
+
+[data-darkreader-scheme="dark"] #drawflow .drawflow-node {
+    background: #2c2b1f !important;
+    border-color: #4a4838;
+
+    .cy_workflow_title_box {
+        background: transparent !important;
+        color: #e6e3d6;
+    }
+
+    .cy_workflow_node_title {
+        color: #e6e3d6;
+    }
+
+    .cy_workflow_node_subtitle {
+        color: #a39f8d;
+    }
+
+    .cy_workflow_node_action {
+        color: #e6e3d6;
+    }
+}
+
+// ---- sidebar block palette: every block tile is the same size ---------------
+
+#accordion {
+    .cy_workflow_sidebar_btn {
+        grid-auto-rows: 94px;
+
+        .cy_workflow_collapse_btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 94px;
+            min-width: 0;
+            padding: 8px 6px;
+            box-sizing: border-box;
+
+            img,
+            .cy_workflow_action-icon {
+                flex: 0 0 18px;
+                width: 18px;
+                height: 18px;
+                margin: 0;
+                object-fit: contain;
+            }
+
+            >i {
+                flex: 0 0 18px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+                line-height: 18px;
+            }
+
+            p {
+                width: 100%;
+                margin: 0;
+                font-size: 11px;
+                line-height: 1.2;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+            }
+        }
+    }
+}
+
+/* ===========================================================================
+ * Editor chrome polish: top-right toolbar, left sidebar, zoom controls
+ * ========================================================================= */
+$cy-accent: #9ea700;
+$cy-accent-soft: rgba(158, 167, 0, 0.12);
+$cy-line: #e6e8ee;
+$cy-ink: #2f3a52;
+$cy-muted: #6b7280;
+// ---- top-right toolbar ------------------------------------------------------
+
+.cy_workflow_draw_board_controls {
+    .cy_workflow_work_save_container {
+        align-items: center;
+
+        >.d-flex {
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px !important;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 10px;
+            box-shadow: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease,
+                color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+            i {
+                font-size: 15px !important;
+                padding: 0 !important;
+            }
+
+            &:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+            }
+
+            &:active {
+                transform: translateY(0);
+                box-shadow: none;
+            }
+        }
+
+        // undo / redo / clear
+
+        .btn-secondary {
+            background: #f1f3f7;
+            border: 1px solid transparent;
+            color: $cy-ink;
+
+            &:hover {
+                background: #e7eaf1;
+                color: $cy-ink;
+            }
+
+            // undo/redo are icon-only: keep them square
+
+            &:not(:has(div)) {
+                width: 36px;
+                padding: 0;
+            }
+        }
+
+        // reusable (off)
+
+        .btn-outline-secondary {
+            background: #fff;
+            border: 1px solid #d5d9e2;
+            color: $cy-ink;
+
+            &:hover {
+                background: #f7f8fb;
+                border-color: #b9bfcc;
+                color: $cy-ink;
+            }
+        }
+
+        // reusable (on)
+
+        .btn-success {
+            background: $cy-accent-soft;
+            border: 1px solid rgba($cy-accent, 0.55);
+            color: darken($cy-accent, 14%);
+
+            &:hover {
+                background: rgba($cy-accent, 0.2);
+                color: darken($cy-accent, 18%);
+            }
+        }
+
+        // test workflow
+
+        .btn-outline-primary {
+            background: #fff;
+            border: 1px solid $cy-accent;
+            color: darken($cy-accent, 10%);
+
+            &:hover {
+                background: $cy-accent;
+                color: #fff;
+            }
+        }
+
+        // save
+
+        .btn-primary {
+            background: $cy-accent;
+            border: 1px solid $cy-accent;
+            color: #fff;
+
+            &:hover {
+                background: darken($cy-accent, 6%);
+                border-color: darken($cy-accent, 6%);
+            }
+        }
+    }
+}
+
+// ---- left sidebar -----------------------------------------------------------
+
+.cy_workflow_sidebar {
+    background: #fff;
+    // tabs
+
+    .cy_workflow_w_nav {
+        &.cy_workflow_w_nav_tabs2 {
+            border-bottom: 1px solid $cy-line;
+            box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+
+            .cy_workflow_w_nav_link {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 52px;
+                padding: 0;
+                border: 0 !important;
+                color: $cy-muted;
+                transition: color 0.15s ease, background-color 0.15s ease;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 20%;
+                    right: 20%;
+                    bottom: 0;
+                    height: 3px;
+                    border-radius: 3px 3px 0 0;
+                    background: transparent;
+                    transition: background-color 0.15s ease;
+                }
+
+                &:hover {
+                    color: $cy-ink;
+                    background: #f8f9fc;
+                }
+
+                &.active {
+                    color: darken($cy-accent, 8%);
+
+                    &::after {
+                        background: $cy-accent;
+                    }
+                }
+            }
+        }
+    }
+
+    // model picker
+
+    .cy_workflow_select {
+        &.form-control {
+            border: 1px solid #dde1ea;
+            border-radius: 10px;
+            background: #f9fafc;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            // keep the autocomplete wrapper and its input vertically centred
+
+            .o_field_many2one_selection,
+            .o-autocomplete,
+            .o_input_dropdown {
+                width: 100%;
+                display: flex;
+                align-items: center;
+            }
+
+            input.o_input,
+            .o-autocomplete--input {
+                height: 100%;
+                min-height: 38px;
+                padding: 0;
+                line-height: 38px;
+                border: 0;
+                background: transparent;
+                box-shadow: none;
+
+                &::placeholder {
+                    line-height: 38px;
+                }
+            }
+
+            &:hover {
+                border-color: #c5cad6;
+            }
+
+            &:focus-within {
+                border-color: $cy-accent;
+                box-shadow: 0 0 0 3px $cy-accent-soft;
+            }
+        }
+    }
+
+    // section headers
+
+    #accordion {
+        .cy_workflow_w_card_header {
+            background: #f6f7ea;
+            border: 0;
+            border-top: 1px solid #e9ebd2;
+            border-bottom: 1px solid #e9ebd2;
+            transition: background-color 0.15s ease;
+
+            &:hover {
+                background: #eff1d6;
+            }
+
+            .cy_workflow_work_btn {
+                &.btn {
+                    padding: 11px 16px;
+                }
+            }
+
+            [data-icon='keyboard_arrow_down'] {
+                color: $cy-muted;
+            }
+        }
+
+        // block tiles: rounded card, icon in a soft circle, accent bar on hover
+
+        .cy_workflow_sidebar_btn {
+            gap: 12px;
+
+            .cy_workflow_collapse_btn {
+                position: relative;
+                overflow: hidden;
+                height: 94px;
+                gap: 7px;
+                padding: 10px 6px 10px;
+                background: linear-gradient(180deg, #ffffff 0%, #f8f9ef 100%);
+                border: 1px solid #e3e6c4;
+                border-radius: 16px;
+                box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+                color: $cy-ink;
+                transition: transform 0.18s ease, box-shadow 0.18s ease,
+                    border-color 0.18s ease, background 0.18s ease;
+                // accent bar that grows in on hover
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 50%;
+                    bottom: 0;
+                    width: 0;
+                    height: 3px;
+                    border-radius: 3px 3px 0 0;
+                    background: $cy-accent;
+                    transform: translateX(-50%);
+                    transition: width 0.2s ease;
+                }
+
+                // icon sits in a soft circle
+
+                img,
+                .cy_workflow_action-icon,
+                >i {
+                    flex: 0 0 34px;
+                    box-sizing: border-box;
+                    width: 34px;
+                    height: 34px;
+                    padding: 8px;
+                    border-radius: 50%;
+                    background: $cy-accent-soft;
+                    transition: background-color 0.18s ease, transform 0.18s ease;
+                }
+
+                >i {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 0;
+                    color: darken($cy-accent, 12%);
+                }
+
+                &:hover {
+                    transform: translateY(-3px);
+                    border-color: rgba($cy-accent, 0.6);
+                    background: linear-gradient(180deg, #ffffff 0%, #f3f6dc 100%);
+                    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+
+                    &::after {
+                        width: 46%;
+                    }
+
+                    img,
+                    .cy_workflow_action-icon,
+                    >i {
+                        background: rgba($cy-accent, 0.22);
+                        transform: scale(1.06);
+                    }
+                }
+
+                &:active {
+                    transform: translateY(0);
+                    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.1);
+                }
+
+                p {
+                    color: $cy-ink;
+                    line-height: 1.35;
+                    padding-bottom: 1px;
+                    // keep descenders (g, y) from being clipped
+                }
+            }
+
+            // "Create Trigger": dashed outline, no fill
+
+            #cy_w_cr_trigger {
+                border: 1px dashed $cy-accent !important;
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    }
+}
+
+// ---- zoom / lock controls (bottom-right) ------------------------------------
+
+.cy_workflow_zoom_controls {
+    background: #fff;
+    border: 1px solid $cy-line;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+
+    .cy_workflow_zoom_button {
+        width: 38px;
+        height: 38px;
+        color: $cy-ink;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        i {
+            color: inherit !important;
+            font-size: 18px;
+        }
+
+        &:hover {
+            background: $cy-accent-soft;
+            color: darken($cy-accent, 12%);
+        }
+    }
+
+    .cy_workflow_divider {
+        height: 1px;
+        margin: 0 8px;
+        background: $cy-line;
+    }
+
+    .cy_workflow_zoom_percent {
+        width: 38px;
+        height: 28px;
+        color: $cy-muted;
+    }
+}
+
+.cy_workflow_btn_lock {
+    border: 1px solid $cy-line;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+    color: $cy-ink;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+        background: $cy-accent-soft;
+        color: darken($cy-accent, 12%);
+    }
+}
+
+/* ===========================================================================
+ * Colour system: one tone per block group, tinted canvas, accented nodes
+ * ========================================================================= */
+
+#trigger_blocks {
+    --cy-tone: #9ea700;
+    --cy-tone-soft: rgba(158, 167, 0, 0.14);
+    --cy-tone-wash: #fafbf0;
+}
+
+#orm-blocks {
+    --cy-tone: #9ea700;
+    --cy-tone-soft: rgba(158, 167, 0, 0.14);
+    --cy-tone-wash: #fafbf0;
+}
+
+#logic-blocks {
+    --cy-tone: #9ea700;
+    --cy-tone-soft: rgba(158, 167, 0, 0.14);
+    --cy-tone-wash: #fafbf0;
+}
+
+#functional-blocks {
+    --cy-tone: #9ea700;
+    --cy-tone-soft: rgba(158, 167, 0, 0.14);
+    --cy-tone-wash: #fafbf0;
+}
+
+// block tiles take the colour of their group
+
+.cy_workflow_sidebar {
+    #accordion {
+        .cy_workflow_sidebar_btn {
+            .cy_workflow_collapse_btn {
+                background: linear-gradient(180deg, #ffffff 0%, var(--cy-tone-wash, #f8f9ef) 100%);
+                border-color: var(--cy-tone-soft, #e3e6c4);
+
+                &::after {
+                    background: var(--cy-tone, #9ea700);
+                }
+
+                img,
+                .cy_workflow_action-icon,
+                >i {
+                    background: var(--cy-tone-soft, rgba(158, 167, 0, 0.12));
+                }
+
+                >i {
+                    color: var(--cy-tone, #9ea700);
+                }
+
+                &:hover {
+                    border-color: var(--cy-tone, #9ea700);
+                    background: linear-gradient(180deg, #ffffff 0%, var(--cy-tone-soft, #f3f6dc) 100%);
+
+                    img,
+                    .cy_workflow_action-icon,
+                    >i {
+                        background: var(--cy-tone-soft, rgba(158, 167, 0, 0.22));
+                    }
+                }
+            }
+        }
+
+        #cy_w_cr_trigger {
+            border-color: var(--cy-tone, #9ea700) !important;
+        }
+
+        // group headers: coloured edge + matching wash
+
+        .cy_workflow_w_card {
+            &:has(#trigger_blocks) .cy_workflow_w_card_header {
+                border-left: 4px solid #9ea700;
+                background: #f7f8ea;
+            }
+
+            &:has(#orm-blocks) .cy_workflow_w_card_header {
+                border-left: 4px solid #9ea700;
+                background: #f7f8ea;
+            }
+
+            &:has(#logic-blocks) .cy_workflow_w_card_header {
+                border-left: 4px solid #9ea700;
+                background: #f7f8ea;
+            }
+
+            &:has(#functional-blocks) .cy_workflow_w_card_header {
+                border-left: 4px solid #9ea700;
+                background: #f7f8ea;
+            }
+
+            .cy_workflow_w_card_header {
+                &:hover {
+                    filter: brightness(0.97);
+                }
+            }
+        }
+    }
+}
+
+// canvas: soft dotted grid
+
+#drawflow {
+    background-color: #f5f6f8;
+    background-image: radial-gradient(circle, #cfd4de 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+    scrollbar-width: none;
+    // nodes: the category colour lives on the icon badge, no accent edge on the card
+
+    .drawflow-node {
+        overflow: visible;
+    }
+}
+
+// sidebar surface
+
+.cy_workflow_sidebar,
+.cy_workflow_sidebar .cy_workflow_tab_content {
+    background: #fcfcfa;
+}

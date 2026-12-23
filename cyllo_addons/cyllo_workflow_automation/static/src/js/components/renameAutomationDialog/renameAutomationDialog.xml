@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="RenameAutomationDialog">
+        <Dialog contentClass="'cy_workflow_rename_automation_modal'">
+            <t t-set-slot="header">
+                <div class="d-flex align-items-center w-100">
+                    <h4 class="mb-0">
+                        <t t-out="this.props.title || 'Rename Automation'"/>
+                    </h4>
+                    <div t-on-click="this.onDiscard" type="button" class="btn-close ms-auto" aria-label="Close"/>
+                </div>
+            </t>
+            <div class="modal-body py-3">
+                <label class="form-label cy_workflow_rename_automation_label">Automation Name</label>
+                <input type="text"
+                       class="form-control cy_workflow_rename_automation_input"
+                       t-att-value="this.state.name"
+                       t-on-input="this.onInput"
+                       t-on-keydown="this.onKeydown"
+                       placeholder="Enter automation name"
+                       autofocus="autofocus"/>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o_save_button"
+                        t-att-disabled="this.confirmDisabled"
+                        t-on-click="this.onConfirm">
+                    <t t-out="'Save'"/>
+                </button>
+                <button class="btn btn-secondary" t-on-click="this.onDiscard">
+                    <t t-out="'Cancel'"/>
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

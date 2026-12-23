@@ -1,0 +1,667 @@
+// =========================================================================
+// Dashboard page. Mirrors xml/cyllo_dashboard.xml plus the templates that extend it:
+// xml/edit_dashboard.xml (t-inherit) and xml/filter_dropdown.xml.
+// =========================================================================
+
+.cy_analytics_dashboard_navbar .cy-menu_icon:hover {
+    opacity: 1;
+}
+
+.cy_analytics_dashboard_navbar .o-dropdown button.dropdown-toggle.dropdown-item::after,
+.cy_analytics_dashboard_navbar .o-dropdown button.dropdown-toggle.dropdown-item::before {
+    position: absolute;
+    top: 50% !important;
+    left: auto;
+    bottom: auto;
+    right: 16px;
+    transform: translate(0%, -50%) !important;
+}
+
+.cy_analytics_dashboard_graph {
+    .cy_analytics_table_card button {
+        top: -25px !important;
+        right: 20px !important;
+    }
+}
+
+.cy_analytics_date_records label {
+    color: #000;
+}
+
+.o_pj_dashboard .cy_analytics_date_records .date-inputs label {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    font-family: "Inter", sans-serif;
+}
+
+.grid-stack-item .dropdown-content a {
+    color: #495057 !important;
+    padding: 0 !important;
+}
+
+.cy_analytics_edit_elem.card canvas {
+    cursor: grab;
+}
+
+.grid-stack-item>.ui-resizable-se {
+    right: 17px !important;
+    bottom: 15px !important;
+    z-index: 100 !important;
+}
+
+.cy-marketing-auto_add-parent-container {
+    inset: 8px 0px auto auto !important;
+    z-index: 1000 !important;
+}
+
+.reveal .slides section {
+    height: 100%;
+}
+
+.o_pj_dashboard .cy-button-primary-stroke.collapsed::after {
+    transform: scaleY(1);
+}
+
+.cy_analytics_opacity_d {
+    opacity: 0.7;
+}
+
+.o_pj_dashboard .cy_analytics_date_records h2 {
+    margin-bottom: unset;
+}
+
+.cy-market-activity-btn::after {
+    margin-left: 7.4px;
+}
+
+/* Fallback for --gs-item-margin-* vars that GridStack sets via JS on the
+   container's inline style. If JS hasn't run yet (or vars don't cascade),
+   these ensure .grid-stack-item-content keeps its 4px insets (matching MARGIN). */
+.cy_analytics_edit_grid_items .grid-stack>.grid-stack-item>.grid-stack-item-content {
+    top: var(--gs-item-margin-top, 4px);
+    right: var(--gs-item-margin-right, 4px);
+    bottom: var(--gs-item-margin-bottom, 4px);
+    left: var(--gs-item-margin-left, 4px);
+}
+
+.cy_analytics_grid_stack_item .cy_analytics_table_card.card {
+    margin-top: 0px !important;
+}
+
+.cy_analytics_filter_toggler {
+    display: none;
+}
+
+.cy-churn-filter-btn {
+    text-shadow: none;
+    font-weight: 500;
+}
+
+.cy-button-primary-stroke:focus {
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    border-color: #2A3779;
+}
+
+/* --- Navbar --- */
+
+.cy_analytics_dashboard_navbar {
+    background: #FAFAFA;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    .cy_analytics_dashbd_info {
+        gap: 8px;
+    }
+
+    .dashboard-header-title {
+        letter-spacing: -0.4px;
+        color: var(--body-color);
+        line-height: 1;
+        padding-left: 4px;
+        font-weight: 500;
+        font-size: 18px;
+    }
+
+    .info-content {
+        height: 26px;
+        font-size: 11.5px;
+        padding: 0 10px;
+        border-radius: 30px;
+        border: 1.5px solid var(--primary, #9ea700);
+        background: rgba(158, 167, 0, 0.05);
+        color: #444;
+        gap: 5px;
+        white-space: nowrap;
+
+        i {
+            color: var(--primary, #9ea700);
+            font-size: 12px !important;
+        }
+    }
+
+    .cy_analytics_dashboard_tools_systray_primary {
+        gap: 8px;
+        align-items: center;
+    }
+
+    button i {
+        font-size: 18px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* --- Navbar: Search icon box --- */
+
+/* --- Navbar: Icon-only tool buttons (print, presentation, more) --- */
+
+.cy_analytics_dashboard_navbar .border-box-tools {
+    background: transparent !important;
+    padding: 0 !important;
+    height: auto !important;
+    gap: 6px;
+    display: flex;
+    align-items: center;
+}
+
+/* --- End Navbar --- */
+
+/* --- Dashboard styles --- */
+
+// The dashboard fills the space the action is given, instead of sizing the graph
+// with `100dvh - <header>`. That calc assumed a 60px header; the real one is 46px,
+// so the graph stopped ~14px short of the window bottom, and it would overflow
+// whenever something else (e.g. the test-database banner) takes room above it.
+// Chain: .o_action_manager -> root (this) -> navbar (own height) + background -> graph.
+.cy_analytics_dashboard_root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+
+    > .cy_analytics_dashboard_navbar {
+        flex: 0 0 auto;
+    }
+
+    > .cy_analytics_dashboard_background {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.cy_analytics_dashboard_graph {
+    padding: 0 10px 10px;
+    transition: width 0.5s, height 0.5s, background-color 0.5s;
+    background: #fafafa;
+    position: relative;
+    overflow-y: auto;
+    // Scrolls sideways when the viewport is narrower than the grid's min-width
+    // (.cy_analytics_dash_card_container).
+    overflow-x: auto;
+}
+
+// Takes the rest of the background. Scoped so it beats Bootstrap's `.col-12`
+// (`flex: 0 0 auto`) whatever the bundle order. `auto` basis + `min-height: 0`: it
+// grows to fill, shrinks into a scrollbar, and still sizes to its content if the
+// dashboard is ever mounted in a parent without a definite height.
+.cy_analytics_dashboard_background > .cy_analytics_dashboard_graph {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Empty state redesign */
+
+.cy_analytics_grid_loading_overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--o-view-background-color, #f9f9f9);
+    pointer-events: none;
+}
+
+.cy_analytics_grid_loading_overlay.cy-overlay-visible {
+    display: flex;
+    pointer-events: auto;
+}
+
+.cy_analytics_grid_loading_spinner {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.cy_analytics_grid_loading_dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--dashboard-primary-color, #aabc14);
+    animation: cy-grid-dot-bounce 1.2s infinite ease-in-out;
+}
+
+.cy_analytics_grid_loading_dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.cy_analytics_grid_loading_dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.cy_analytics_grid_loading_dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.cy_analytics_print_loading_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cy_analytics_print_loading_card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 28px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.cy_analytics_print_loading_label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+    letter-spacing: 0.2px;
+}
+
+.cy_analytics_empty_state_wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 40px 20px;
+}
+
+.cy_analytics_empty_state_card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+    background: #fff;
+    border: 0.5px solid var(--border-color);
+    border-radius: 16px;
+    padding: 40px 36px 36px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.cy_analytics_empty_state_icon_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    grid-template-rows: repeat(3, 52px);
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.cy_analytics_empty_state_title {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1a1d23;
+    margin: 0 0 10px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.cy_analytics_empty_state_sub {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0 0 28px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.cy_analytics_empty_state_actions {
+    margin-bottom: 28px;
+}
+
+.cy_analytics_empty_state_steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    border-top: 1px solid #f0f1f3;
+    padding-top: 20px;
+}
+
+.cy_analytics_empty_step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    font-size: 13px;
+    color: #6b7280;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    line-height: 1.5;
+}
+
+.cy_analytics_empty_step_num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #f4f6f9;
+    color: var(--dashboard-primary-color, #9ea700);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+/* Tile options */
+
+.cy_analytics_dashboard_graph {
+    .cy_analytics_options_container_tile {
+        display: flex;
+        width: 100%;
+        gap: 5px;
+        position: relative;
+        align-items: center;
+    }
+
+    .cy_analytics_graph_option_container {
+        justify-content: flex-end;
+        padding-right: 2px;
+        background: transparent;
+        position: absolute;
+        height: 24px;
+        font-size: 18px;
+        top: 9px;
+        right: 15px;
+    }
+}
+
+.cy_analytics_ai_header_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+
+    img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+        pointer-events: none;
+    }
+
+    &:focus,
+    &:hover {
+        background-color: #eeeeee;
+    }
+}
+
+.cy_analytics_dashboard_selection_dropdown {
+    overflow: auto;
+    width: 100%;
+    transform: translateY(45px) !important;
+    background-color: var(--dashboard-modal-background-color);
+}
+
+.cy_analytics_filter_drop_head_text {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.cy_analytics_dashboard_tools_systray_primary button {
+    font-size: 14px;
+    padding: 5px 10px;
+}
+
+/* --- List Views --- */
+
+.cy_analytics_apply_filter_btn {
+    text-align: center;
+}
+
+/* --- Sheet notes --- */
+
+/* The editor box in the note dialog. resize:both lets the author grow it to
+   whatever the note needs; min-height keeps it usable when first opened. */
+.cy_analytics_note_editor_wrap {
+    resize: both;
+    overflow: auto;
+    min-height: 240px;
+    min-width: 280px;
+    width: 100%;
+    border: 1px solid var(--border-color, #dfdfdf);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #fff;
+}
+
+/* The list of every note on this chart, opened from "See all notes". Capped
+   and scrolling: the point is to glance over what has been said before, not to
+   push the editor off the bottom of the dialog. */
+.cy_analytics_note_history {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color, #dfdfdf);
+    border-radius: 6px;
+    background: #fbfbfb;
+}
+
+.cy_analytics_note_history_item {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-color, #ededed);
+}
+
+.cy_analytics_note_history_item:last-child {
+    border-bottom: none;
+}
+
+/* The one open in the editor above, marked so the reader is not left matching
+   the list against their own memory. */
+.cy_analytics_note_history_item_current {
+    background: #fff8e1;
+}
+
+.cy_analytics_note_history_body {
+    margin-top: 4px;
+    font-size: 13px;
+    /* A note can be long; the list shows enough to recognise it by. */
+    max-height: 96px;
+    overflow: hidden;
+
+    > *:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.cy_analytics_note_history_toggle {
+    text-decoration: none;
+}
+
+.cy_analytics_note_editor_content {
+    min-height: 200px;
+    outline: none;
+}
+
+/* Reveal centres and shrink-wraps a slide's contents; a note slide is a
+   two-pane layout that has to fill the stage instead. */
+.cy-note-slide {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    top: 0 !important;
+    padding: 0 !important;
+}
+
+/* The presentation slide: chart, divider, note. The column track is set
+   inline from note_ratio so the divider can move it without a re-render.
+   Both panes are full height by way of the stretch default. */
+.cy-note-split {
+    display: grid;
+    /* THREE tracks, because there are three children: chart, divider, note.
+       With two, the divider took the second column and the note wrapped onto
+       a second row underneath the chart. */
+    grid-template-columns: 60% 10px 1fr;
+    align-items: stretch;
+    gap: 0;
+    height: 100%;
+    width: 100%;
+}
+
+/* The chart pane scrolls sideways when the chart is wider than its column -
+   which noteChartStyle arranges when there are more categories than fit. The
+   bar is hidden on purpose: wheel, trackpad, touch and keyboard all still
+   scroll it, but a visible bar under a slide would be noise on a projector. */
+.cy-note-chart {
+    min-width: 0;   /* a grid child defaults to min-content, which would let
+                       the chart refuse to shrink and overflow the slide */
+    min-height: 0;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* legacy Edge */
+}
+
+.cy-note-chart::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.cy-note-divider {
+    width: 10px;
+    cursor: col-resize;
+    align-self: stretch;
+    background: transparent;
+    border-left: 1px solid var(--border-color, #e3e3e3);
+    transition: border-color 0.15s;
+}
+
+.cy-note-divider:hover,
+.cy-note-divider:active {
+    border-left-color: var(--dashboard-primary-color, #9ea700);
+}
+
+.cy-note-body {
+    min-width: 0;
+    height: 100%;
+    overflow: auto;
+    padding: 8px 4px 8px 18px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+/* Reveal.js centres and scales slide text; notes read as a document, so the
+   inherited display rules are reset for the note pane only. */
+.cy-note-body h1,
+.cy-note-body h2,
+.cy-note-body h3 {
+    text-align: left;
+    text-transform: none;
+    margin: 0 0 8px;
+}
+
+.cy-note-body ul,
+.cy-note-body ol {
+    display: block;
+    margin: 0 0 8px 1.1em;
+}
+
+.cy-note-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* The little toolbar above the note editor. This version has no rich editor
+   an OWL dialog can host, so the note is a contenteditable with three
+   commands; the styling keeps it looking like part of the box rather than a
+   browser default. */
+.cy_analytics_note_toolbar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border-color, #ededed);
+    padding-bottom: 6px;
+
+    button {
+        border: 1px solid transparent;
+        background: transparent;
+        border-radius: 4px;
+        width: 26px;
+        height: 26px;
+        color: #555;
+    }
+
+    button:hover {
+        background: #f1f1f1;
+        border-color: var(--border-color, #dfdfdf);
+    }
+}
+
+.cy_analytics_note_editor_content {
+    min-height: 180px;
+    outline: none;
+}
+
+.cy_analytics_note_editor_content:empty:before {
+    content: attr(placeholder);
+    color: #b0b0b0;
+}
+
+/* Hide the GridStack container while it initializes WITHOUT touching its inline
+   style. Using t-att-style here would make OWL rewrite the style attribute on
+   editLoading change and wipe the --gs-* vars / dot-grid background that GridStack
+   and fetchData set imperatively. A class keeps those inline styles intact. */
+
+.cy_analytics_grid_stack_item.cy-grid-initializing {
+    visibility: hidden;
+}
+
+.cy_analytics_grid_stack_item {
+    min-height: 72vh !important;
+    padding: 12px;
+}
+
+.cy_analytics_edit_grid_items {
+    background-color: transparent;
+
+    .cy_analytics_grid_stack_item {
+        background-color: #edf0f9;
+        background-image:
+            linear-gradient(#fafafa 8px, transparent 8px),
+            linear-gradient(90deg, #fafafa 8px, transparent 8px);
+        background-position: -4px -4px;
+    }
+}
+
+.cy_analytics_padding_filter_heading {
+    padding: 14px 16px;
+
+    .cy-marketing-auto-dialog-head {
+        font-size: 18px;
+        font-weight: 600;
+    }
+}

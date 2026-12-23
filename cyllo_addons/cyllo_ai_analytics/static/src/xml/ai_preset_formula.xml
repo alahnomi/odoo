@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_ai_analytics.PresetAiFormulaButton">
+        <button type="button" class="cy-ai-formula-btn" t-on-click="this.onAiFormula"
+                data-tooltip="Make your text into a formula"
+                aria-label="Make your text into a formula">
+            <i class="ri-sparkling-2-line"/>
+        </button>
+    </t>
+
+    <t t-name="cyllo_ai_analytics.PresetAiFormulaNote">
+        <div t-if="this.state.aiNote" class="cy-ai-formula-note">
+            <div class="cy-ai-formula-note-head">
+                <i class="ri-sparkling-2-line"/>
+                <span>Written by Cyllo AI</span>
+            </div>
+            <div t-if="this.state.aiNote.explanation" class="cy-ai-formula-note-text" t-out="this.state.aiNote.explanation"/>
+            <div t-if="this.state.aiNote.preview" class="cy-ai-formula-note-line">
+                <b>Preview:</b>
+                <span t-out="this.aiPreviewValues(this.state.aiNote.preview)"/>
+                <span> → </span>
+                <b t-if="this.state.aiNote.preview.result !== null and this.state.aiNote.preview.result !== undefined" t-out="this.state.aiNote.preview.result"/>
+                <span t-else="" class="text-muted">cannot be worked out on these numbers</span>
+            </div>
+            <div t-if="this.state.aiNote.mapped.length" class="cy-ai-formula-note-line">
+                <b>Fields:</b>
+                <t t-foreach="this.state.aiNote.mapped" t-as="m" t-key="m.name">
+                    <span class="cy-ai-formula-chip">
+                        <t t-out="m.name"/> → <t t-out="m.label"/><t t-if="m.aggregate"> (<t t-out="m.aggregate"/>)</t>
+                    </span>
+                </t>
+                <span t-if="this.state.aiNote.pendingMapping" class="text-muted">filled in after you save the preset</span>
+            </div>
+        </div>
+    </t>
+
+    <t t-inherit="PresetApplyDialog" t-inherit-mode="extension">
+        <xpath expr="//textarea[@t-on-input='this.onFormulaChange'][contains(@class, 'cy_analytics_sidebar_input')]" position="replace">
+            <div class="cy-ai-formula-field">$0<t t-call="cyllo_ai_analytics.PresetAiFormulaButton"/></div>
+            <t t-call="cyllo_ai_analytics.PresetAiFormulaNote"/>
+        </xpath>
+        <xpath expr="//textarea[@t-on-input='this.onFormulaChange'][contains(@class, 'cy-button-stroke')]" position="replace">
+            <div class="cy-ai-formula-field">$0<t t-call="cyllo_ai_analytics.PresetAiFormulaButton"/></div>
+            <t t-call="cyllo_ai_analytics.PresetAiFormulaNote"/>
+        </xpath>
+    </t>
+</templates>

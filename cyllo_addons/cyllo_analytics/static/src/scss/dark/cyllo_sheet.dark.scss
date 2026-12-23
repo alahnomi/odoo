@@ -1,0 +1,468 @@
+// =========================================================================
+// Cyllo Analytics — sheet editor, dark theme (/cyllo/analytics/cyllo-sheet)
+// Mirrors xml/cyllo_sheet.scss, xml/drag_n_drop.scss, js/sheet_filter and the
+// preset dialog. Loaded through cyllo_web.assets_backend_dark right after
+// cyllo_analytics.dark.scss, so it wins over the light sheet styles (most of
+// which are !important).
+//
+// Same tokens as the dashboard and the home module (all from cyllo_web):
+//   --border-color      borders, dividers, dashed drop zones
+//   --cy-surface        page, nav bar, sidebar, panels, popovers
+//   --cy-surface-muted  tiles, chips, section headers, inputs
+//   --cy-surface-sunken the chart canvas
+//   --cy-active-bg      hover / pressed fills
+//   --cy-text, -soft, -secondary, -muted   text, from strongest to faintest
+//
+// Only CSS variables are used here: this file is compiled before cyllo_web's
+// SCSS variables in the dark bundle, so none of them are visible at this point.
+// =========================================================================
+
+$sd-border-strong: color-mix(in srgb, var(--border-color) 93%, #fff);
+$sd-danger: #ff8f8f;
+$sd-danger-bg: color-mix(in srgb, #ff6b6b 14%, var(--cy-surface));
+$sd-danger-border: color-mix(in srgb, #ff6b6b 35%, transparent);
+$sd-warning: #f9aa4f;
+$sd-warning-bg: color-mix(in srgb, #f9aa4f 14%, var(--cy-surface));
+$sd-warning-border: color-mix(in srgb, #f9aa4f 35%, transparent);
+
+// Everything below sits under :root. In the dark bundle this file can be compiled
+// before OR after the light analytics rules (it depends on which modules are
+// installed), and the light sheet rules are mostly !important. One extra level of
+// specificity makes these overrides win either way, instead of by load order.
+:root {
+    /* -------------------------------------------------------------------------
+       Page, nav bar, loading / saving overlays
+       ------------------------------------------------------------------------- */
+
+    .cy_analytics_sheet_root {
+        color: var(--cy-text);
+        color-scheme: dark;
+    }
+
+    .cy_analytics_sheet_root .cy_analytics_sheet_nav_bar {
+        // the header bar is driven by its own variables (see xml/cyllo_sheet.scss)
+        --cy-sheet-nav-fg: var(--cy-text-soft);
+        --cy-sheet-nav-muted: var(--cy-text-muted);
+        --cy-sheet-nav-hover: var(--cy-active-bg);
+        --cy-sheet-nav-border: var(--border-color);
+        --cy-sheet-nav-surface: var(--cy-surface);
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+        box-shadow: none;
+    }
+
+    .cy_analytics_sheet_root .cy_analytics_sheet_nav_bar .cy_analytics_sheet_action_danger {
+        &:hover,
+        &:focus,
+        &:focus-visible {
+            background-color: $sd-danger-bg !important;
+            border-color: $sd-danger-border !important;
+            color: $sd-danger !important;
+        }
+    }
+
+    .cy_analytics_sheet_loading_overlay {
+        background: var(--cy-surface-sunken) !important;
+    }
+
+    .cy_analytics_sheet_loading_label,
+    .cy_analytics_sheet_saving_label {
+        color: var(--cy-text-muted) !important;
+    }
+
+    .cy_analytics_sheet_saving_card {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    /* -------------------------------------------------------------------------
+       Sidebar: tabs, accordions, search, field inputs
+       ------------------------------------------------------------------------- */
+
+    .cy_analytics_sheet_sidebar_tabs .nav-link {
+        background-color: transparent !important;
+        color: var(--cy-text-muted) !important;
+        border-color: transparent !important;
+
+        &:hover:not(.active) {
+            color: var(--cy-text-soft) !important;
+        }
+
+        &.active {
+            color: var(--cy-text) !important;
+            border-color: var(--cy-accent) !important;
+        }
+    }
+
+    .cy_analytics_sheet_root {
+        .accordion-item > .accordion-header > .accordion-button {
+            background-color: var(--cy-surface-muted) !important;
+            color: var(--cy-text) !important;
+
+            &:hover {
+                background-color: var(--cy-active-bg) !important;
+            }
+        }
+
+        .accordion-item,
+        .accordion-body {
+            background-color: transparent;
+            border-color: var(--border-color) !important;
+        }
+
+        .card-header,
+        .cy-navitem-list:not(.cy_analytics_sheet_action) {
+            color: var(--cy-text-soft) !important;
+        }
+
+        .cy-navitem-list:not(.cy_analytics_sheet_action):hover,
+        .cy-navitem-list:not(.cy_analytics_sheet_action):focus-visible {
+            background-color: var(--cy-active-bg) !important;
+            color: var(--cy-text) !important;
+        }
+
+        .cy_analytics_sheet_search {
+            background-color: var(--cy-surface-muted) !important;
+
+            input {
+                color: var(--cy-text) !important;
+            }
+
+            .cy_analytics_sheet_search_icon {
+                color: var(--cy-text-soft) !important;
+            }
+        }
+    }
+
+    .cy_analytics_sheet_templates_search_icon {
+        background-color: var(--cy-surface) !important;
+    }
+
+    .cy_analytics_sheet_template_title,
+    .cy_analytics_sheet_options_mapping_label {
+        color: var(--cy-text-soft) !important;
+    }
+
+    .cy_analytics_sheet_root .cy_analytics_sheet_options_empty_hint,
+    .cy_analytics_sheet_options_empty_hint {
+        color: var(--cy-text-muted) !important;
+    }
+
+    .cy_analytics_sidebar_widget_input .o-autocomplete--input,
+    .cy_analytics_sidebar_widget_input input[type="number"],
+    .cy-kpi_modal-container .o-autocomplete--input,
+    .cy_analytics_alert_ac .o-autocomplete--input,
+    .cy_analytics_sheet_preset_search_container .o-autocomplete--input.o_input,
+    .cy_analytics_sheet_variable_autocomplete_container .o-autocomplete--input.o_input {
+        background-color: transparent !important;
+        color: var(--cy-text) !important;
+    }
+
+    .cy_analytics_dash_conf_form input.o_input,
+    .cy_analytics_sheet_filter_name_input,
+    .cy_analytics_sheet_options_mapping_input,
+    .cy_analytics_sheet_options_mapping_color_input {
+        border-bottom-color: $sd-border-strong !important;
+    }
+
+    .cy_analytics_sheet_options_mapping_input {
+        color: var(--cy-text) !important;
+    }
+
+    .cy_analytics_sheet_preset_search_container {
+        .o-autocomplete--input {
+            border-color: var(--border-color) !important;
+        }
+
+        .o-autocomplete--dropdown-menu {
+            background: var(--cy-surface) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        .o-autocomplete--dropdown-item {
+            &:hover,
+            &.focus {
+                background-color: var(--cy-active-bg) !important;
+            }
+
+            &.selected {
+                background-color: var(--cy-active-soft) !important;
+            }
+        }
+    }
+
+    .cy_analytics_sheet_variable_autocomplete_container .o-autocomplete--dropdown-menu {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    /* KPI "View 1 / View 2" switcher and the icon picker */
+    .cy_analytics_view_type_button:not(.view_type-button_selected) {
+        border-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_graph_name {
+        color: var(--cy-text) !important;
+    }
+
+    .cy_analytics_icon_field_trigger,
+    .cy_analytics_icon_field_trigger span {
+        color: var(--cy-text) !important;
+    }
+
+    /* -------------------------------------------------------------------------
+       Odoo-style tag chips (Dashboards, Tables, filter values): pastel on light,
+       a tint of the same hue on the dark surface.
+       ------------------------------------------------------------------------- */
+
+    $sd-tag-palette: (
+        #0070a8,
+        #1a7a3a,
+        #856200,
+        #6229c3,
+        #b31c1c,
+        #b84c00,
+        #007a65,
+        #9e0069,
+        #2b47b8,
+        #7a4f00,
+        #3a6e00
+    );
+
+    @each $sd-fg in $sd-tag-palette {
+        $sd-i: index($sd-tag-palette, $sd-fg);
+
+        .cy_analytics_sheet_root .o_tag:nth-child(11n+#{$sd-i}),
+        .cy_analytics_sheet_root .cy_analytics_dashboard_tag:nth-child(11n+#{$sd-i}),
+        .cy_analytics_sheet_preset_apply_body .o_tag:nth-child(11n+#{$sd-i}),
+        .cy_analytics_sheet_condition_container_dialog .o_tag:nth-child(11n+#{$sd-i}) {
+            background: color-mix(in srgb, $sd-fg 30%, var(--cy-surface)) !important;
+            color: color-mix(in srgb, $sd-fg 40%, #fff) !important;
+        }
+    }
+
+    /* -------------------------------------------------------------------------
+       Chart-type strip
+       ------------------------------------------------------------------------- */
+
+    .cy_analytics_sheet_chart_type_strip {
+        border-color: var(--border-color) !important;
+    }
+
+    // Cards: raised one step off the page. The :hover / .active rules repeat the
+    // light ones' states with the dark accent, so they win over them by specificity.
+    .cy_analytics_sheet_chart_type_item {
+        background: var(--cy-surface-muted);
+        border-color: var(--border-color);
+        box-shadow: none;
+
+        &:hover {
+            border-color: color-mix(in srgb, var(--cy-accent) 45%, var(--border-color));
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        &.active {
+            border-color: var(--cy-accent);
+            background: color-mix(in srgb, var(--cy-accent) 10%, var(--cy-surface-muted));
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--cy-accent) 28%, transparent);
+
+            .cy_analytics_sheet_chart_type_name {
+                color: var(--cy-text);
+            }
+        }
+    }
+
+    .cy_analytics_sheet_chart_type_icon {
+        // The icons are dark line art on a transparent background: flip the
+        // lightness and keep the hues so they stay readable on the dark card.
+        img {
+            filter: invert(0.88) hue-rotate(180deg);
+        }
+    }
+
+    .cy_analytics_sheet_chart_type_name {
+        color: var(--cy-text-soft);
+    }
+
+    /* -------------------------------------------------------------------------
+       Builder: drop zones, drag chips, builder / query switch
+       ------------------------------------------------------------------------- */
+
+    .cy_analytics_sheet_dropzone_container {
+        background: var(--cy-surface) !important;
+        border-color: var(--border-color) !important;
+
+        &.highlight {
+            border-color: color-mix(in srgb, var(--cy-accent) 70%, #fff) !important;
+        }
+    }
+
+    .cy_analytics_sheet_dropzone_label {
+        background: var(--cy-surface-muted) !important;
+        color: var(--cy-text-soft) !important;
+    }
+
+    .cy_analytics_sheet_dropzone_area {
+        border-color: var(--border-color) !important;
+
+        &.highlight {
+            border-color: color-mix(in srgb, var(--cy-accent) 70%, #fff) !important;
+        }
+    }
+
+    .cy_analytics_sheet_drag_chip {
+        background: var(--cy-surface-muted) !important;
+        color: var(--cy-text) !important;
+
+        .cy_analytics_sheet_drag_chip_badge {
+            color: var(--cy-text) !important;
+        }
+    }
+
+    .cy_analytics_sheet_drag_handle,
+    .cy_analytics_sheet_drag_chip_btn:hover {
+        color: var(--cy-text) !important;
+    }
+
+    .cy_analytics_sheet_drag_chip_remove:hover,
+    .cy_analytics_sheet_options_filter_del:hover,
+    .cy_analytics_sheet_mapping_chip_del:hover {
+        color: $sd-danger !important;
+    }
+
+    // --cy-active-bg is only a hover fill (#24261b): as an off track it all but
+    // disappears on the dark surface, so the off track is a lifted grey instead.
+    .cy_analytics_sheet_pill_toggle {
+        background: color-mix(in srgb, var(--cy-text) 26%, var(--cy-surface)) !important;
+
+        &.cy-pill-toggle-on {
+            background: var(--cy-accent) !important;
+        }
+
+        // Light knob on the grey off track; dark knob on the bright accent track
+        // (a light one is only ~1.5:1 against #c3cc1a).
+        .cy_analytics_sheet_pill_thumb {
+            background: var(--cy-text);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+        }
+
+        &.cy-pill-toggle-on .cy_analytics_sheet_pill_thumb {
+            background: var(--cy-surface);
+        }
+    }
+
+    .cy_analytics_sheet_root .slider,
+    .cy_analytics_sheet_root .slider.round {
+        background-color: var(--cy-active-bg) !important;
+    }
+
+    .cy-toggle-label {
+        color: var(--cy-text-muted) !important;
+
+        &.cy-toggle-label-active {
+            color: var(--cy-text) !important;
+        }
+    }
+
+    /* -------------------------------------------------------------------------
+       Options tab: filters, global-filter cards, value mappings, anomaly colours
+       ------------------------------------------------------------------------- */
+
+    .cy_analytics_sheet_options_filter_item,
+    .cy_analytics_sheet_options_filter_item.active,
+    .cy_analytics_sheet_mapping_chip {
+        background: var(--cy-surface-muted) !important;
+        border-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_sheet_filter_cb {
+        background: var(--cy-surface) !important;
+        border-color: $sd-border-strong !important;
+    }
+
+    .cy_analytics_sheet_options_filter_btn,
+    .cy_analytics_sheet_options_gf_card .ri-arrow-right-s-line,
+    .cy_analytics_sheet_gf_modal_header .ri-close-line,
+    .cy_analytics_sheet_options_gf_label,
+    .cy_analytics_sheet_sensitivity_endpoints,
+    .cy_analytics_sheet_anomaly_loading,
+    .cy_analytics_sheet_anomaly_count {
+        color: var(--cy-text-muted) !important;
+    }
+
+    .cy_analytics_sheet_options_filter_btn:hover,
+    .cy_analytics_sheet_mapping_chip_btn:hover,
+    .cy_analytics_sheet_options_gf_name,
+    .cy_analytics_sheet_mapping_chip_label,
+    .cy_analytics_sheet_anomaly_toggle_label,
+    .cy_analytics_sheet_anomaly_sensitivity_label,
+    .cy_analytics_sheet_anomaly_color_row {
+        color: var(--cy-text) !important;
+    }
+
+    .cy_analytics_sheet_anomaly_color_input {
+        border-color: $sd-border-strong !important;
+    }
+
+    .cy_analytics_sheet_anomaly_message {
+        color: $sd-warning !important;
+    }
+
+    /* Field list (tables picked in the sidebar) */
+    .cy_analytics_sheet_field_selection_list .cy_analytics_sheet_field_item {
+        &:hover {
+            background-color: var(--cy-active-bg) !important;
+            border-left-color: color-mix(in srgb, var(--cy-accent) 45%, transparent) !important;
+        }
+
+        &.cy-field-selected {
+            background-color: var(--cy-active-soft) !important;
+        }
+    }
+
+    /* -------------------------------------------------------------------------
+       Preset dialog
+       ------------------------------------------------------------------------- */
+
+    .cy_analytics_sheet_alert_primary {
+        color: var(--cy-accent-strong) !important;
+
+        code {
+            background: var(--cy-active-soft) !important;
+            color: var(--cy-text-soft) !important;
+        }
+    }
+
+    .cy_analytics_sheet_preset_var_type_badge {
+        background: var(--cy-active-bg) !important;
+    }
+
+    .cy_analytics_sheet_preset_template_notice {
+        background: $sd-warning-bg !important;
+        border-color: $sd-warning-border !important;
+        color: $sd-warning !important;
+    }
+
+    /* -------------------------------------------------------------------------
+       Chart preview: tables rendered inside the sheet editor
+       (KPI / table tiles reuse the dashboard rules, see cyllo_analytics.dark.scss)
+       ------------------------------------------------------------------------- */
+
+    /* SQL editor (vendored CodeMirror) */
+    .cy_analytics_sheet_root .CodeMirror-gutters {
+        border-right-color: var(--border-color) !important;
+    }
+
+    .cy_analytics_sheet_root .cy_analytics_sheet_preview_container {
+        .cy_analytics_table_card {
+            background: var(--cy-surface) !important;
+            background-color: var(--cy-surface) !important;
+            border-color: var(--border-color) !important;
+            color: var(--cy-text) !important;
+        }
+
+        .badge.rounded-pill {
+            background-color: var(--cy-active-soft) !important;
+        }
+    }
+}

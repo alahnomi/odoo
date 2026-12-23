@@ -1,0 +1,27 @@
+/* Owl launcher in the sheet builder top bar (mirrors the navbar owl). */
+.cy_ai_systray_owl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-inline-end: 6px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.cy_ai_systray_owl:hover,
+.cy_ai_systray_owl:focus-visible {
+    background-color: rgba(0, 0, 0, 0.06);
+    outline: none;
+}
+
+.cy_ai_systray_owl dotlottie-player {
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+}

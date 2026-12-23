@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="cyllo_ai_analytics.QuickDashboardWidget">
+        <div class="cy-ai-qd">
+
+            <!-- Selected tables as pills (shown once any are picked) -->
+            <div t-if="this.state.models.length" class="cy-ai-qd-pills">
+                <t t-foreach="this.state.models" t-as="m" t-key="m.model">
+                    <span class="cy-ai-qd-pill">
+                        <t t-out="m.name"/>
+                        <i t-if="this.state.step === 'pick' or this.state.step === 'proposing'"
+                           class="oi" data-icon="close" t-on-click="() => this.onRemoveModel(m.model)"/>
+                    </span>
+                </t>
+            </div>
+
+            <!-- Step 1: pick table(s) -->
+            <t t-if="this.state.step === 'pick' or this.state.step === 'proposing'">
+                <div class="cy-ai-qd-row">
+                    <label class="cy-ai-qd-label">Table</label>
+                    <div class="cy-ai-qd-picker">
+                        <Many2XAutocomplete resModel="'ir.model'" getDomain.bind="this.getDomain"
+                            fieldString="'Table'" activeActions="{}"
+                            update.bind="this.onSelectModel"/>
+                    </div>
+                </div>
+                <button class="cy-ai-qd-btn"
+                        t-att-disabled="!this.state.models.length or this.state.step === 'proposing'"
+                        t-on-click="() => this.onGenerate()">
+                    <t t-if="this.state.step === 'proposing'">
+                        <i class="oi oi-spin me-1" data-icon="progress_activity"/>Generating…
+                    </t>
+                    <t t-else="">
+                        <i class="oi me-1" data-icon="wand_stars"/>Generate charts
+                    </t>
+                </button>
+            </t>
+
+            <!-- Step 2: review + create (charts grouped by table) -->
+            <t t-if="this.state.step === 'review' or this.state.step === 'creating'">
+                <div class="cy-ai-qd-hint">Pick the charts for your dashboard:</div>
+                <t t-foreach="this.state.groups" t-as="group" t-key="group.model">
+                    <div class="cy-ai-qd-group-name" t-out="group.name"/>
+                    <t t-foreach="group.cards" t-as="card" t-key="card.id">
+                        <label class="cy-ai-qd-card">
+                            <input type="checkbox" t-model.proxy="this.state.selected[card.id]"/>
+                            <span class="cy-ai-qd-card-body">
+                                <span class="cy-ai-qd-card-title" t-out="card.title"/>
+                                <span class="cy-ai-qd-chips">
+                                    <span class="cy-ai-chip" t-out="card.dimension.label"/>
+                                    <span class="cy-ai-chip cy-ai-chip-measure" t-out="card.measure.label"/>
+                                </span>
+                                <span class="cy-ai-qd-type-row">
+                                    <span class="cy-ai-qd-type-label">Chart</span>
+                                    <select class="cy-ai-qd-type" t-model.proxy="card.chart_type"
+                                            t-on-click.stop="() => {}">
+                                        <t t-foreach="card.allowed_chart_types" t-as="ct" t-key="ct">
+                                            <option t-att-value="ct" t-out="ct"/>
+                                        </t>
+                                    </select>
+                                </span>
+                            </span>
+                        </label>
+                    </t>
+                </t>
+                <div class="cy-ai-qd-row">
+                    <label class="cy-ai-qd-label">Name</label>
+                    <input type="text" class="cy-ai-qd-name" t-model.proxy="this.state.name"
+                           placeholder="Dashboard name"/>
+                </div>
+                <button class="cy-ai-qd-btn"
+                        t-att-disabled="!this.checkedPicks.length or !this.state.name.trim() or this.state.step === 'creating'"
+                        t-on-click="() => this.onCreate()">
+                    <t t-if="this.state.step === 'creating'">
+                        <i class="oi oi-spin me-1" data-icon="progress_activity"/>Creating…
+                    </t>
+                    <t t-else="">
+                        <i class="oi me-1" data-icon="check"/>Create dashboard
+                    </t>
+                </button>
+            </t>
+
+            <!-- Step 3: done -->
+            <t t-if="this.state.step === 'done'">
+                <div class="cy-ai-qd-done">
+                    <i class="oi oi-filled me-1" data-icon="check_circle"/>
+                    Created <b t-out="this.state.dashboard.name"/> with
+                    <t t-out="this.state.dashboard.chart_count"/> chart(s).
+                </div>
+                <button class="cy-ai-qd-btn" t-on-click="() => this.openDashboard()">
+                    <i class="oi me-1" data-icon="open_in_new"/>Open dashboard
+                </button>
+            </t>
+
+            <div t-if="this.state.error" class="cy-ai-qd-error" t-out="this.state.error"/>
+        </div>
+    </t>
+
+</templates>

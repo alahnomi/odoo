@@ -1,0 +1,239 @@
+// =========================================================================
+// Mirrors xml/kpi_sheet.xml.
+// =========================================================================
+
+.percentage::after {
+    background-color: var(--dashboard-primary-color);
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: var(--left-percentage, 50%);
+    transform: translateX(-50%) rotate(45deg);
+    height: 10px;
+    width: 10px;
+    z-index: -1;
+}
+
+.cy_analytics_kpi_config .cy_analytics_target_value_container .cy_analytics_kpi_target_value {
+    flex: 1;
+}
+
+.cy_analytics_view_type_container_sheet div.ri-circle-fill {
+    color: rgb(158, 167, 0)
+}
+
+.cy_analytics_percentage_sheet {
+    background-color: var(--primary);
+    border-radius: 20px;
+    color: #fff;
+    font-size: 10px;
+    padding: 4px 6px;
+    font-weight: 600;
+    position: absolute;
+    transform: translateX(-50%);
+    width: fit-content;
+    text-align: center;
+    border: 1px solid;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.14);
+}
+
+.cy_analytics_kpi_info_content {
+    display: none;
+    position: absolute;
+    top: 5px;
+    border: 1px solid #dfdfdf;
+    background: white;
+    border-radius: 4px;
+    max-width: 200px;
+    right: 20px;
+    padding: 8px;
+    font-family: sans-serif;
+    z-index: 1;
+}
+
+.cy_analytics_kpi_info_container {
+    display: flex;
+    position: relative;
+    justify-content: flex-end;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.cy_analytics_kpi_info_container:hover .cy_analytics_kpi_info_content {
+    display: block;
+}
+
+.cy_analytics_checkbox {
+    width: 0.8em;
+    height: 0.8em;
+    margin-top: 0.35em;
+    margin-left: -1em;
+}
+
+.cy_analytics_kpi_info_container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+
+    &:hover,
+    &:focus {
+        background-color: #eeeeee;
+        box-shadow: none;
+        outline: none;
+    }
+}
+
+.cy-sheet_icon-selectBox {
+    border: none;
+    -webkit-box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.cy-sheet_selection-box-head {
+    padding: 0.5rem 1rem;
+}
+
+.cy-sheet_selection-heading-txt {
+    font-size: 1rem;
+    color: #222222;
+    font-weight: 500;
+    margin-bottom: 0px;
+}
+
+.cy-selection_icon-list {
+    list-style: none;
+    padding-left: 0px;
+}
+
+.cy-sheet_icon-selectBox {
+    border: none;
+    -webkit-box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.cy-icon_box-item {
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+
+    &:hover {
+        background-color: #f4f4f4;
+    }
+}
+
+.cy_analytics_kpi_config {
+    .cy_analytics_kpi_icon_container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px 0;
+    }
+
+    .cy_analytics_kpi_icon_selection_button_container {
+        flex: 1
+    }
+}
+
+.cy_analytics_view_type_container_sheet {
+    padding: 4px 0;
+
+    .cy_analytics_view_type_button {
+        width: 6rem;
+        border-radius: 4px;
+    }
+
+    .cy_analytics_checkbox_view_holder {
+        display: flex;
+        align-items: center;
+        padding: 2px 8px;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .view_type-button_normal {
+        border: 1px solid #dfdfdf;
+    }
+
+    .view_type-button_selected {
+        border: 1px solid rgb(158, 167, 0) !important;
+    }
+}
+
+.cy_analytics_card_with_ratio {
+    position: relative;
+
+    .cy_analytics_card_content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.cy_analytics_kpi_icon_size {
+    font-size: 50px;
+}
+
+.cy_analytics_kpi_card_main_container {
+    width: 500px;
+}
+
+.cy_analytics_kpi_structure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cy_analytics_kpi_middle_container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cy_analytics_kpi_heading_name {
+    font-size: 16px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    height: 24px;
+}
+
+.cy_analytics_kpi_structure div {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.cy_analytics_kpi_left_aligned_container {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+}
+
+.cy_analytics_kpi_heading_container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cy_analytics_kpi_content_view {
+    width: 74%;
+}
+
+.cy_analytics_kpi_left_container i {
+    color: var(--primary)
+}
+
+.cy_analytics_description_kpi {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cy_analytics_description_kpi .cy_analytics_kpi_info_content {
+    color: black;
+}

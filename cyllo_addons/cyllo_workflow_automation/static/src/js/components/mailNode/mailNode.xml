@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="MailNode" t-inherit="ConfigurationBase" t-inherit-mode="primary">
+        <xpath expr="//Dialog" position="attributes">
+            <attribute name="size">'xl'</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('modal-body')]" position="inside">
+            <div class="cy_workflow_auto_form">
+                <!-- Label -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label for="from-subject" class="form-label cy-modal-form_label">Label</label>
+                    </div>
+                    <input type="text"
+                           class="o_input"
+                           autocomplete="off"
+                           placeholder="Label"
+                           t-on-focusout="(ev) => this.setLabel(ev.target.value)"
+                           t-att-value="this.getLabel"
+                    />
+                </div>
+                <div class="row mb-3 align-items-end">
+                    <div class="col-md-6 cy_workflow_variable_toggle">
+                        <label for="record" class="form-label cy-modal-form_label">Choose Record</label>
+                        <CustomDropdown
+                                options="this.getRecords"
+                                defaultValue="this.getModel"
+                                onChange="(value) => this.updateObject(value)"
+                                placeholder="'Select a record...'"
+                                searchable="true"
+                                width="''"
+                                maxHeight="'70px'"
+                        />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="variable" class="form-label cy-modal-form_label">Choose your mail template</label>
+                        <div class="d-flex align-items-end gap-2">
+                            <div class="flex-grow-1">
+                                <Many2XAutocomplete
+                                        resModel="'mail.template'"
+                                        getDomain.bind="this.getDomain"
+                                        fieldString="'Mail templates'"
+                                        activeActions="{create: true, createEdit: true}"
+                                        update.bind="this.onSelectMail"
+                                        value="this.getTemplate"
+                                />
+                            </div>
+                            <button t-if="this.fieldState.mail_template?.id"
+                                    type="button"
+                                    class="btn btn-sm btn-outline-primary flex-shrink-0"
+                                    title="Edit the selected template (recipients, subject, body)"
+                                    t-on-click="this.onEditTemplate">
+                                <i class="oi oi-filled me-1" data-icon="edit"/> Edit Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

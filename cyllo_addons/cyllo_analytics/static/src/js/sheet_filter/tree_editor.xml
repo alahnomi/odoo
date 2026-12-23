@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <!--
+        Sheet filter tree editor.
+        Inherits web.TreeEditor so all domain logic (addNewCondition,
+        updateConnector, getPathEditorInfo, getOperatorEditorInfo,
+        getDefaultCondition, ancestors handling, readonly descriptions,
+        sub-tree support, ...) always stays in sync with the Odoo core API.
+        Only the header label is extended to show the model name.
+        The "in_period" value editor is customized in tree_editor.js.
+    -->
+    <t t-name="cyllo_analytics.TreeEditor"
+       t-inherit="web.TreeEditor"
+       t-inherit-mode="primary">
+        <xpath expr="//span[contains(text(), 'of the following rules')]" position="replace">
+            <span>of the following rules for </span>
+            <span class="ms-1 cy_analytics_sheet_font_highlight_model" t-out="this.props.modelName"/>
+            <span>:</span>
+        </xpath>
+    </t>
+</templates>

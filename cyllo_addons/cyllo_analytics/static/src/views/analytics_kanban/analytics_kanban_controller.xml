@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Extra control-panel buttons of the analytics kanban galleries. Rendered in the
+         controller's own context, so `showImport` / `onClickImport` are its members. -->
+    <t t-name="cyllo_analytics.AnalyticsKanbanView.Buttons">
+        <!-- The core New button (canCreate is limited to analytics admins). -->
+        <t t-call="web.KanbanView.Buttons"/>
+        <button t-if="this.showImport"
+                type="button"
+                class="btn btn-secondary cy-import-link"
+                t-on-click="this.onClickImport">
+            <i class="ri-download-line"/>
+            <span>Import</span>
+        </button>
+    </t>
+</templates>

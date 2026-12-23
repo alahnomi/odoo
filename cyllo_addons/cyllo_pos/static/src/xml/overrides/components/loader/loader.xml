@@ -4,7 +4,7 @@
     <t t-name="cy_pos_loader" t-inherit="point_of_sale.Loader" t-inherit-mode="extension">
         <xpath expr="//*[local-name()='svg']" position="replace">
             <img class="pos-loader-logo cy-pos-loader-logo"
-                 src="/cyllo_base/static/src/img/Logo.svg" alt="Cyllo Logo"/>
+                 src="/cyllo_base/static/src/icons/pos.svg" alt="Cyllo Logo"/>
         </xpath>
     </t>
 </templates>

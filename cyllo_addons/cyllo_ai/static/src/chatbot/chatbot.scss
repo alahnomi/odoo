@@ -796,14 +796,20 @@
         cursor: default;
     }
 
+    /* Wraps instead of overlapping when the panel is narrow (docked chat):
+       the left group takes the space it needs and the model/mic group keeps
+       its own size and drops to the next row if both cannot fit. */
     .cy_ai_input_bottom_bar {
         display: flex;
+        flex-wrap: wrap;
         align-items: end;
         gap: var(--cy-ai-space-2);
     }
 
     .cy_ai_input_bar_left {
         display: flex;
+        flex: 1 1 auto;
+        flex-wrap: wrap;
         align-items: center;
         gap: var(--cy-ai-space-3);
         min-width: 0;
@@ -811,6 +817,7 @@
 
     .cy_ai_input_bar_right {
         display: flex;
+        flex: 0 0 auto;
         align-items: center;
         gap: var(--cy-ai-space-1);
         margin-left: auto;

@@ -1,0 +1,1004 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="CylloSheet" owl="1">
+        <div t-ref="this.sheet" class="cy_analytics_sheet_root w-100">
+            <div class="cy_analytics_sheet_loading_overlay"
+                t-att-class="{'cy-overlay-hidden': !this.state.loading, 'cy-sheet-loading-blur': this.state.savingMode}">
+                <t t-if="this.state.savingMode">
+                    <div class="cy_analytics_sheet_saving_card">
+                        <i class="ri-loader-4-line cy_analytics_sheet_saving_icon"/>
+                        <span class="cy_analytics_sheet_saving_label">Saving…</span>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="cy_analytics_grid_loading_spinner">
+                        <span class="cy_analytics_grid_loading_dot"/>
+                        <span class="cy_analytics_grid_loading_dot"/>
+                        <span class="cy_analytics_grid_loading_dot"/>
+                    </div>
+                    <span class="cy_analytics_sheet_loading_label">Loading…</span>
+                </t>
+            </div>
+            <!-- The nav bar keeps its own height (scss); the body below takes the rest of
+                 the root, which fills the action area. Don't size the body with a
+                 100dvh - <header> calc: it goes stale whenever the header changes. -->
+            <!-- isDirty once per render (it is read three times below). -->
+            <t t-set="sheetIsDirty" t-value="this.isDirty"/>
+            <div class="d-flex align-items-center cy_analytics_sheet_nav_bar">
+                <div
+                    class="col cy-main-sectionhead d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center cy_analytics_sheet_nav_left">
+                        <nav class="cy_analytics_sheet_breadcrumb" aria-label="Breadcrumb">
+                            <a href="#"
+                                class="cy_analytics_sheet_template_title cy_analytics_sheet_crumb_back"
+                                title="Back to Sheets"
+                                t-on-click.prevent="this.goBack">
+                                <i class="ri-arrow-left-s-line"/>
+                                <span>Sheets</span>
+                            </a>
+                        </nav>
+                        <span class="cy_analytics_sheet_nav_divider"/>
+                        <div class="control-panel d-flex">
+                            <button type="button" class="btn btn-primary save_button"
+                                t-if="sheetIsDirty" t-on-click="this.onSave">
+                                <i class="ri-save-line"/>
+                                <span>Save</span>
+                            </button>
+                            <button type="button" class="btn btn-secondary"
+                                t-if="sheetIsDirty" t-on-click="this.onClickDiscard">
+                                <i class="ri-close-line"/>
+                                <span>Discard</span>
+                            </button>
+                            <!-- Unsaved changes: only Save / Discard. Otherwise: New / Duplicate / Delete. -->
+                            <t t-if="!sheetIsDirty">
+                                <button type="button" class="btn btn-secondary cy_analytics_sheet_action"
+                                    t-if="this.id" t-on-click="this.onClickNew">
+                                    <i class="ri-add-large-line"/>
+                                    <span>New</span>
+                                </button>
+                                <button type="button" class="btn btn-secondary cy_analytics_sheet_action"
+                                    t-if="this.state.id"
+                                    t-on-click="this.onClickDuplicate">
+                                    <i class="ri-file-copy-line"/>
+                                    <span>Duplicate</span>
+                                </button>
+                                <button type="button"
+                                    class="btn btn-secondary cy_analytics_sheet_action cy_analytics_sheet_action_danger cy_analytics_sheet_on_delete_sheet"
+                                    t-if="this.state.id"
+                                    t-on-click="this.onDelete">
+                                    <i class="ri-delete-bin-line"/>
+                                    <span>Delete</span>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+                    <div t-if="this.id" class="cy_analytics_sheet_pager">
+                        <span class="cy_analytics_sheet_pager_value">
+                            <t t-out="this.navState.recordValue"/> / <t
+                                t-out="this.navState.allRecords.length"/>
+                        </span>
+                        <div class="cy_analytics_sheet_pager_group" role="group" aria-label="Pager">
+                            <button type="button" class="cy_analytics_sheet_pager_btn"
+                                title="Previous"
+                                t-on-click="() => this.changeRecord('bwd')">
+                                <i class="ri-arrow-left-s-line"/>
+                            </button>
+                            <button type="button" class="cy_analytics_sheet_pager_btn"
+                                title="Next"
+                                t-on-click="() => this.changeRecord('fwd')">
+                                <i class="ri-arrow-right-s-line"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex cy_analytics_sheet_body">
+                <div class="sidebar cy_analytics_sheet_unified_sidebar">
+                    <!-- Sheet Title -->
+                    <div class="cy_analytics_sheet_sidebar_field_group">
+                        <label class="o_form_label fw-bold d-block" for="cy_sheet_name">Sheet Title</label>
+                        <div class="o_field_widget o_field_char o_required_modifier w-100">
+                            <input id="cy_sheet_name" type="text" class="o_input w-100"
+                                t-model.proxy="this.state.name"
+                                name="sheet_name"
+                                autocomplete="off"
+                                maxlength="32"
+                                required=""/>
+                        </div>
+                    </div>
+
+                    <!-- Sheet / Options tabs -->
+                    <ul class="nav cy_analytics_sheet_sidebar_tabs" id="cy-sidebar-maintabs"
+                        role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="cy-tab-sheet-main"
+                                data-bs-toggle="tab" data-bs-target="#cy-pane-sheet-main"
+                                type="button" role="tab">Sheet
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="cy-tab-options-main"
+                                data-bs-toggle="tab" data-bs-target="#cy-pane-options-main"
+                                type="button" role="tab">Options
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content cy_analytics_sheet_sidebar_tab_content"
+                        id="cy-sidebar-tabcontent">
+                        <!-- Sheet tab: Dimension / Measure / Presets -->
+                        <div class="tab-pane fade show active cy_analytics_sheet_sidebar_sheet_pane"
+                            id="cy-pane-sheet-main" role="tabpanel">
+                            <div class="accordion accordion-flush" id="fieldListAccordion">
+
+                                <!-- Configurations -->
+                                <div
+                                    class="accordion-item bg-transparent cy_analytics_sheet_config_section">
+                                    <h2 class="accordion-header" id="headingConfigurations">
+                                        <button
+                                            class="accordion-button shadow-none bg-transparent px-3 py-3 text-dark cy_analytics_sheet_config_accordion_btn"
+                                            type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseConfigurations"
+                                            aria-expanded="true"
+                                            aria-controls="collapseConfigurations"> Setup <i
+                                                class="ri-arrow-down-s-line ms-auto cy_analytics_sheet_accordion_caret"/>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseConfigurations"
+                                        class="accordion-collapse collapse show"
+                                        data-bs-parent="#fieldListAccordion"
+                                        aria-labelledby="headingConfigurations">
+                                        <div class="accordion-body">
+                                            <div class="cy_analytics_sheet_sidebar_field_group">
+                                                <label class="o_form_label fw-bold d-block"
+                                                    for="cy_sheet_dashboards">Dashboards
+                                                </label>
+                                                <div class="o_field_widget o_field_many2many_tags w-100"
+                                                    t-att-title="!this.state.configs.length and 'Connect Your Dashboards here'">
+                                                    <div class="o_field_tags o_tags_input o_input d-inline-flex flex-wrap gap-1 mw-100 w-100">
+                                                        <TagsList tags="this.dashboardTags" tagLimit="1000" t-slot-scope="tag"><BadgeTag text="tag.text" onDelete="tag.onDelete"/></TagsList>
+                                                        <div class="o_field_many2many_selection d-inline-flex w-100">
+                                                            <Many2XAutocomplete
+                                                                id="'cy_sheet_dashboards'"
+                                                                resModel="'dashboard.config'"
+                                                                getDomain.bind="this.dashboardDomain"
+                                                                fieldString="'Dashboard'"
+                                                                activeActions="{}"
+                                                                isToMany="true"
+                                                                update.bind="this.onDashboardSelect"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="cy_analytics_sheet_sidebar_field_group">
+                                                <ModelViewer models="this.state.models"
+                                                    setModel="this.setModel"
+                                                    checkHasLink="this.checkHasLink"/>
+                                            </div>
+
+                                            <div class="cy_analytics_sheet_sidebar_field_group">
+                                                <label class="o_form_label fw-bold d-block"
+                                                    title="Limits the number of records used. Set to 0 for no limit.">
+                                                    Limit <sup class="cursor-pointer"
+                                                        style="color: var(--primary);">?
+                                                    </sup>
+                                                </label>
+                                                <div class="o_field_widget o_field_integer w-100">
+                                                    <Number setValue="(val) => this.state.limit = val"
+                                                        value="this.state.limit"
+                                                        className="'o_input w-100'"
+                                                        negative="false"
+                                                        decimal="false"/>
+                                                </div>
+                                            </div>
+
+                                            <div t-if="this.hasMonetary"
+                                                class="cy_analytics_sheet_sidebar_field_group">
+                                                <label class="o_form_label fw-bold d-block"
+                                                    for="cy_sheet_currency"
+                                                    title="Set currency rate in settings to get precise result">
+                                                    Currency
+                                                </label>
+                                                <div class="o_field_widget o_field_many2one w-100">
+                                                    <Many2One id="'cy_sheet_currency'"
+                                                        relation="'res.currency'"
+                                                        string="'Currency'"
+                                                        cssClass="'w-100'"
+                                                        value="this.state.currency || false"
+                                                        domain="() => []"
+                                                        canOpen="false"
+                                                        canCreate="false"
+                                                        canCreateEdit="false"
+                                                        canQuickCreate="false"
+                                                        canWrite="false"
+                                                        update="(value) => this.setCurrency(value)"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <t
+                                    t-if="!['kpi','gauge'].includes(this.state.selectedType[1].toLowerCase())">
+                                    <div class="accordion-item bg-transparent dimensions"
+                                        t-if="this.state.models.length">
+                                        <h2 class="accordion-header" id="headingDimension">
+                                            <button
+                                                class="accordion-button shadow-none bg-transparent px-3 py-3 text-dark cy_analytics_sheet_config_accordion_btn"
+                                                type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#collapseDimension"
+                                                aria-expanded="false"
+                                                aria-controls="collapseDimension"> Dimensions <i
+                                                    class="ri-arrow-down-s-line ms-auto cy_analytics_sheet_accordion_caret"/>
+                                            </button>
+                                        </h2>
+                                        <div id="collapseDimension"
+                                            class="accordion-collapse collapse"
+                                            data-bs-parent="#fieldListAccordion"
+                                            aria-labelledby="headingDimension">
+                                            <div class="accordion-body">
+                                                <FieldList t-if="this.state.models.length"
+                                                    mode="'dimension'"
+                                                    data="this.dimensions"
+                                                    limit="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <div class="accordion-item bg-transparent measures"
+                                    t-if="this.state.models.length">
+                                    <h2 class="accordion-header" id="headingMeasure">
+                                        <button
+                                            class="accordion-button shadow-none bg-transparent px-3 py-3 text-dark cy_analytics_sheet_config_accordion_btn"
+                                            type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseMeasure"
+                                            aria-expanded="false"
+                                            aria-controls="collapseMeasure"> Measures <i
+                                                class="ri-arrow-down-s-line ms-auto cy_analytics_sheet_accordion_caret"/>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseMeasure"
+                                        class="accordion-collapse collapse"
+                                        data-bs-parent="#fieldListAccordion"
+                                        aria-labelledby="headingMeasure">
+                                        <div class="accordion-body">
+                                            <FieldList t-if="this.state.models.length"
+                                                mode="'measure'" data="this.measures"
+                                                limit="5"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="accordion-item bg-transparent cy_analytics_sheet_presets_sidebar_section"
+                                    t-if="this.state.models.length">
+                                    <h2 class="accordion-header" id="headingPresets">
+                                        <button
+                                            class="accordion-button shadow-none bg-transparent px-3 py-3 text-dark cy_analytics_sheet_config_accordion_btn"
+                                            type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapsePresets"
+                                            aria-expanded="false"
+                                            aria-controls="collapsePresets"> Presets <i
+                                                class="ri-arrow-down-s-line ms-auto cy_analytics_sheet_accordion_caret"/>
+                                        </button>
+                                    </h2>
+                                    <div id="collapsePresets"
+                                        class="accordion-collapse collapse"
+                                        data-bs-parent="#fieldListAccordion"
+                                        aria-labelledby="headingPresets">
+                                        <div class="accordion-body">
+                                            <div>
+                                                <FieldList t-if="this.state.models.length"
+                                                    mode="'presets'" data="this.presetItems"
+                                                    onEditItem="this.onEditPresetTemplate"
+                                                    onRemoveItem="this.onDeletePresetTemplate"
+                                                    limit="5"/>
+                                                <div t-if="this.state.models.length"
+                                                    class="mt-2 text-center">
+                                                    <button class="btn btn-primary w-100 mb-4"
+                                                        t-on-click="this.onAddPreset">
+                                                        <i class="ri-add-line me-1"/>Add Preset </button>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Options tab -->
+                        <div class="tab-pane fade cy_analytics_sheet_sidebar_options_pane"
+                            id="cy-pane-options-main" role="tabpanel">
+                            <div class="accordion accordion-flush" id="optionsAccordion">
+
+                                <!-- Sheet Filter -->
+                                <div class="accordion-item bg-transparent border-0">
+                                    <h2 class="accordion-header" id="headingSheetFilter">
+                                        <button
+                                            class="accordion-button shadow-none bg-transparent px-3 py-3 text-dark cy_analytics_sheet_config_accordion_btn"
+                                            type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseSheetFilter"
+                                            aria-expanded="true"
+                                            aria-controls="collapseSheetFilter"> Sheet Filter <i
+                                                class="ri-arrow-down-s-line ms-auto cy_analytics_sheet_accordion_caret"/>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseSheetFilter"
+                                        class="accordion-collapse collapse show"
+                                        data-bs-parent="#optionsAccordion"
+                                        aria-labelledby="headingSheetFilter">
+                                        <div class="accordion-body p-3">
+                                            <div t-if="!this.query_data.where.length"
+                                                class="cy_analytics_sheet_options_empty_hint">
+                                                No filters added yet.
+                                            </div>
+                                            <t t-foreach="this.query_data.where" t-as="where"
+                                                t-key="where_index">
+                                                <div class="cy_analytics_sheet_options_filter_item"
+                                                    t-att-class="where.active ? 'active' : ''"
+                                                    t-on-click="() => this.updateWhere(where)">
+                                                    <span
+                                                        t-att-class="'cy_analytics_sheet_filter_cb' + (where.active ? ' cy-filter-cb-checked' : '')">
+                                                        <i class="ri-check-line" t-if="where.active"/>
+                                                    </span>
+                                                    <span
+                                                        class="cy_analytics_sheet_options_filter_name"
+                                                        t-out="where.name"/>
+                                                    <div class="d-flex gap-1">
+                                                        <button
+                                                            class="cy_analytics_sheet_options_filter_btn"
+                                                            t-on-click.stop.prevent="() => this.onClickEditFilter(where)"
+                                                            title="Edit">
+                                                            <i class="ri-pencil-line"/>
+                                                        </button>
+                                                        <button
+                                                            class="cy_analytics_sheet_options_filter_btn cy_analytics_sheet_options_filter_del"
+                                                            t-on-click.stop.prevent="() => this.onClickDeleteFilter(where_index, where.id)"
+                                                            title="Delete">
+                                                            <i class="ri-close-line"/>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                            <button t-on-click="this.onFilterClick"
+                                                class="btn btn-primary w-100 mt-1 mb-2">
+                                                <i class="ri-add-line me-1"/>Add Filter </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Global Filter -->
+                                <div class="accordion-item bg-transparent border-0">
+                                    <h2 class="accordion-header" id="headingGlobalFilter">
+                                        <button
+                                            class="accordion-button shadow-none bg-transparent px-3 py-3 text-dark cy_analytics_sheet_config_accordion_btn"
+                                            type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseGlobalFilter"
+                                            aria-expanded="false"
+                                            aria-controls="collapseGlobalFilter"> Global Filter <i
+                                                class="ri-arrow-down-s-line ms-auto cy_analytics_sheet_accordion_caret"/>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseGlobalFilter"
+                                        class="accordion-collapse collapse"
+                                        data-bs-parent="#optionsAccordion"
+                                        aria-labelledby="headingGlobalFilter">
+                                        <div class="accordion-body p-3 d-flex flex-column gap-3">
+                                            <t t-if="this.state.fields.length and this.state.configs.length">
+                                                <t t-foreach="Object.keys(this.state.globalFilters)"
+                                                    t-as="key" t-key="key_index">
+                                                    <div class="cy-options-gf-group"
+                                                        t-att-data-gfkey="key"
+                                                        t-on-click="this.onFilterGroupCardClick"
+                                                        style="cursor:pointer;">
+                                                        <div
+                                                            class="cy_analytics_sheet_options_gf_card d-flex align-items-center justify-content-between">
+                                                            <span
+                                                                class="cy_analytics_sheet_options_gf_label fw-semibold"
+                                                                t-out="key"/>
+                                                            <i class="ri-arrow-right-s-line"/>
+                                                        </div>
+                                                    </div>
+                                                </t>
+                                            </t>
+                                            <div t-if="!this.state.configs.length"
+                                                class="cy_analytics_sheet_options_empty_hint">
+                                                Connect a dashboard to use global filters.
+                                            </div>
+                                            <div
+                                                t-if="this.state.configs.length and !this.state.fields.length"
+                                                class="cy_analytics_sheet_options_empty_hint">
+                                                <i class="ri-table-line me-1"/>Select a table to
+                                                configure global filters. </div>
+
+                                            <!-- Filter Group Modal -->
+                                            <t t-if="this.state.activeFilterGroup">
+                                                <div class="cy_analytics_sheet_gf_modal_backdrop"
+                                                    t-on-click="this.closeFilterGroupModal"/>
+                                                <div class="cy_analytics_sheet_gf_modal card shadow"
+                                                    t-attf-style="top:{{this.state.filterModalPos.top}}px; left:{{this.state.filterModalPos.left}}px;">
+                                                    <div
+                                                        class="cy_analytics_sheet_gf_modal_header d-flex align-items-center justify-content-between px-3 py-2">
+                                                        <span class="fw-semibold"
+                                                            t-out="this.state.activeFilterGroup"/>
+                                                        <button class="btn btn-sm btn-link p-0"
+                                                            t-on-click="this.closeFilterGroupModal">
+                                                            <i class="ri-close-line"/>
+                                                        </button>
+                                                    </div>
+                                                    <div class="cy-gf-modal-body px-3 pb-3 pt-2">
+                                                        <t
+                                                            t-foreach="this.state.globalFilters[this.state.activeFilterGroup]"
+                                                            t-as="filter" t-key="filter_index">
+                                                            <div
+                                                                class="d-flex flex-column gap-1 mb-3">
+                                                                <span
+                                                                    class="cy_analytics_sheet_options_gf_name"
+                                                                    t-out="filter.name"/>
+                                                                <t t-set="options"
+                                                                    t-value="this.getGlobalFilters(filter.type, filter.relation)"/>
+                                                                <t t-set="defaultOption"
+                                                                    t-value="this.getDefaultOption(options, filter)"/>
+                                                                <FieldAutoCompleteGlobal
+                                                                    value="defaultOption"
+                                                                    options="options"
+                                                                    filter="filter.id"
+                                                                    placeholder="'Fields'"
+                                                                    onClick="this.onOptionClick"/>
+                                                            </div>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Color Mapping -->
+                                <div class="accordion-item bg-transparent border-0"
+                                    t-if="this.supportsColorMapping">
+                                    <h2 class="accordion-header" id="headingColorMapping">
+                                        <button
+                                            class="accordion-button shadow-none bg-transparent px-3 py-3 text-dark cy_analytics_sheet_config_accordion_btn"
+                                            type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseColorMapping"
+                                            aria-expanded="false"
+                                            aria-controls="collapseColorMapping"> Color Mapping <i
+                                                class="ri-arrow-down-s-line ms-auto cy_analytics_sheet_accordion_caret"/>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseColorMapping"
+                                        class="accordion-collapse collapse"
+                                        data-bs-parent="#optionsAccordion"
+                                        aria-labelledby="headingColorMapping">
+                                        <div class="accordion-body p-3">
+                                            <div
+                                                t-if="!this.query_data.color_mappings.filter(m => !m._point_label).length"
+                                                class="cy_analytics_sheet_options_empty_hint">
+                                                No color mappings added yet.
+                                            </div>
+                                            <t t-foreach="this.query_data.color_mappings" t-as="mapping"
+                                                t-key="mapping_index">
+                                                <t t-if="!mapping._point_label">
+                                                    <div class="cy_analytics_sheet_mapping_chip">
+                                                        <span
+                                                            class="cy_analytics_sheet_mapping_chip_dot"
+                                                            t-attf-style="background:{{mapping.color}};"/>
+                                                        <span
+                                                            class="cy_analytics_sheet_mapping_chip_label">
+                                                            <t
+                                                                t-out="this.getMeasureLabel(mapping.measure_alias)"/>
+                                                            <span
+                                                                class="cy_analytics_sheet_mapping_chip_range">
+                                                                (<t
+                                                                    t-out="mapping.min_value"/> – <t
+                                                                    t-out="mapping.max_value || '∞'"/>
+                                                                ) </span>
+                                                        </span>
+                                                        <button
+                                                            class="cy_analytics_sheet_mapping_chip_btn"
+                                                            t-on-click="() => this.openMappingEdit(mapping_index)"
+                                                            title="Edit">
+                                                            <i class="ri-pencil-line"/>
+                                                        </button>
+                                                        <button
+                                                            class="cy_analytics_sheet_mapping_chip_btn cy_analytics_sheet_mapping_chip_del"
+                                                            t-on-click="() => this.removeColorMapping(mapping_index)"
+                                                            title="Remove">
+                                                            <i class="ri-close-line"/>
+                                                        </button>
+                                                    </div>
+                                                </t>
+                                            </t>
+                                            <button t-on-click="this.addColorMapping"
+                                                class="btn btn-primary w-100 mt-2">
+                                                <i class="ri-add-line me-1"/>Add Mapping </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Anomaly: independent of state.models, since detection only
+                                     needs a dimension + measure (true for any chart, including
+                                     sheets authored as raw/custom SQL with no table selected). -->
+                                <div class="accordion-item bg-transparent border-0"
+                                    t-if="this.supportsAnomalyDetection">
+                                    <h2 class="accordion-header" id="headingAnomaly">
+                                        <button
+                                            class="accordion-button shadow-none bg-transparent px-3 py-3 text-dark cy_analytics_sheet_config_accordion_btn"
+                                            type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseAnomaly"
+                                            aria-expanded="false"
+                                            aria-controls="collapseAnomaly">
+                                            <i class="ri-radar-2-line me-1"/>Anomaly <i
+                                                class="ri-arrow-down-s-line ms-auto cy_analytics_sheet_accordion_caret"/>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseAnomaly"
+                                        class="accordion-collapse collapse"
+                                        data-bs-parent="#optionsAccordion"
+                                        aria-labelledby="headingAnomaly">
+                                        <div class="accordion-body p-3">
+                                            <div t-if="!this.state.anomalyDataSufficient"
+                                                class="cy_analytics_sheet_anomaly_message">
+                                                <i class="ri-error-warning-line me-1"/>
+                                                <span>Not enough data points on this chart to detect
+                                                    anomalies (at least <t t-out="this.minAnomalyPoints"/>
+                                                    are needed).</span>
+                                            </div>
+                                            <t t-if="this.state.anomalyDataSufficient">
+                                                <div class="cy_analytics_sheet_anomaly_toggle_row">
+                                                    <input
+                                                        class="cy_analytics_sheet_anomaly_checkbox"
+                                                        type="checkbox"
+                                                        id="anomalyDetectionTogglePreset"
+                                                        t-att-checked="this.query_data.anomaly_detection_enabled"
+                                                        t-att-disabled="this.state.anomalyLoading"
+                                                        t-on-change="this.toggleAnomalyDetection"/>
+                                                    <label
+                                                        class="cy_analytics_sheet_anomaly_toggle_label"
+                                                        for="anomalyDetectionTogglePreset">Detect
+                                                        Anomalies
+                                                    </label>
+                                                </div>
+                                                <div t-if="this.query_data.anomaly_detection_enabled"
+                                                    class="cy_analytics_sheet_anomaly_color_row">
+                                                    <label for="anomalyColorPicker">Anomaly Color</label>
+                                                    <input type="color" id="anomalyColorPicker"
+                                                        class="cy_analytics_sheet_anomaly_color_input"
+                                                        t-att-value="this.query_data.anomaly_color"
+                                                        t-on-change="this.onAnomalyColorChange"/>
+                                                </div>
+                                                <div t-if="this.query_data.anomaly_detection_enabled"
+                                                    class="cy_analytics_sheet_anomaly_sensitivity">
+                                                    <div
+                                                        class="d-flex justify-content-between cy_analytics_sheet_anomaly_sensitivity_label">
+                                                        <span>Sensitivity</span>
+                                                        <span
+                                                            class="cy_analytics_sheet_anomaly_sensitivity_value"
+                                                            t-out="this.query_data.anomaly_sensitivity.toFixed(1)"/>
+                                                    </div>
+                                                    <input type="range"
+                                                        class="form-range cy_analytics_sheet_sensitivity_slider"
+                                                        min="2" max="5" step="0.1"
+                                                        t-att-value="this.query_data.anomaly_sensitivity"
+                                                        t-att-disabled="this.state.anomalyLoading"
+                                                        t-on-input="this.onAnomalySensitivityInput"
+                                                        t-on-change="this.onAnomalySensitivityChange"/>
+                                                    <div
+                                                        class="cy_analytics_sheet_sensitivity_endpoints">
+                                                        <span>More sensitive</span>
+                                                        <span>Stricter</span>
+                                                    </div>
+                                                    <div t-if="this.state.anomalyLoading"
+                                                        class="cy_analytics_sheet_anomaly_loading cy_analytics_sheet_anomaly_loading_inline">
+                                                        <i
+                                                            class="ri-loader-4-line cy_analytics_sheet_anomaly_loading_icon me-1"/>
+                                                        Recalculating…
+                                                    </div>
+                                                    <div t-else=""
+                                                        class="cy_analytics_sheet_anomaly_count">
+                                                        <t t-out="this.state.anomalyCount"/> anomaly
+                                                        point<t t-if="this.state.anomalyCount != 1">s</t>
+                                                        at this sensitivity </div>
+                                                </div>
+                                                <div
+                                                    t-if="!this.state.anomalyLoading and this.state.anomalyMessage"
+                                                    class="cy_analytics_sheet_anomaly_message">
+                                                    <i class="ri-information-line me-1"/>
+                                                    <span t-out="this.state.anomalyMessage"/>
+                                                </div>
+                                                <div class="cy_analytics_sheet_options_empty_hint">
+                                                    Flags statistically unusual points on this
+                                                    chart. Click a flagged point for an AI
+                                                    explanation.
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main" style="flex: 1; min-width: 0; overflow: hidden;">
+                    <div class="cy_analytics_sheet_preview_container">
+                        <!-- <div class="cy-note-hint-sidebar">
+                            <i class="ri-information-line" style="color: #4CAF50; font-size: 16px;" />
+                            <span>Tip: Double click on any chart point to add an independent
+                                business context note.</span>
+                        </div> -->
+
+                        <div class="cy_analytics_sheet_graph_container">
+                            <div class="cy_analytics_sheet_kpi_sheet cy_analytics_sheet_kpi_parent mb-2"
+                                t-att-class="{'d-flex': !this.ChartData.generate}"
+                                t-if="this.state.selectedType[1] == 'kpi'">
+                                <KpiSheet t-if="this.ChartData.generate"
+                                    query="this.ChartData"
+                                    onUpdate="this.onUpdate"
+                                    kpi="this.state.kpiValue"
+                                    name="this.state.name"
+                                    model="this.state.models"
+                                    query_data="this.query_data">
+                                </KpiSheet>
+                            </div>
+                            <div class="pb-3 cy_analytics_sheet_table_sheet"
+                                t-elif="this.state.selectedType[1] == 'table'">
+                                <Table t-if="this.ChartData.generate"
+                                    data="this.ChartData.data"/>
+                            </div>
+                            <div class="graph" t-else="">
+                                <GraphTile t-if="this.ChartData.generate"
+                                    value="this.ChartData.data"
+                                    style="this.style"
+                                    setImage="this.setImage"
+                                    lazyImage="true"
+                                    onChartPointClick="this.onChartPointClick"
+                                    onAnomalyPointClick="this.onAnomalyPointClick"
+                                    itemId="this.state.id || undefined"
+                                    showNoteHint="true"
+                                    isCreator="true"
+                                    name="this.state.name"
+                                    themeColor="this.state.themeColors"/>
+                            </div>
+                            <div class="d-flex justify-content-center"
+                                t-if="this.state.false_linking and !this.ChartData.generate">
+                                <div
+                                    class="info-panel cy_analytics_sheet_dropzone_warning_panel mb-3"
+                                    style="width: auto;">
+                                    <div>
+                                        <i class="ri-information-line me-1"/>
+                                        <span>Data fetched is empty. Some unused
+                                            tables are still connected.
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chart type strip: one horizontal row between the chart preview
+                             and the builder. -->
+                        <div class="cy_analytics_sheet_chart_type_strip">
+                            <t t-foreach="this.state.sheetTypes" t-as="type" t-key="type_index">
+                                <div class="cy_analytics_sheet_chart_type_item"
+                                    t-att-class="type.id == this.state.selectedType[0] ? 'active' : ''"
+                                    t-att-data-tooltip="type.name[0].toUpperCase() + type.name.slice(1)"
+                                    t-on-click="() => this.onClickSheetType([type.id, type.ttype])">
+                                    <div class="cy_analytics_sheet_chart_type_icon">
+                                        <img t-attf-src="data:image/png;base64,#{type.image}"
+                                            alt=""
+                                            class="cy_analytics_sheet_img"/>
+                                    </div>
+                                    <span class="cy_analytics_sheet_chart_type_name">
+                                        <t t-out="type.name[0].toUpperCase() + type.name.slice(1)"/>
+                                    </span>
+                                </div>
+                            </t>
+                        </div>
+
+                        <div class="d-flex flex-column gap-2 m-3 mt-0">
+                            <div
+                                class="d-flex align-items-center justify-content-between gap-2 mt-1 mb-2 px-1">
+                                <div>
+                                    <span class="h4">
+                                        <t t-if="this.state.toggleQuery">Query</t>
+                                        <t t-else="">Builder</t>
+                                    </span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="cy-toggle-label"
+                                        t-att-class="{'cy-toggle-label-active': !this.state.toggleQuery}">
+                                        Builder
+                                    </span>
+                                    <button type="button"
+                                        class="cy_analytics_sheet_pill_toggle"
+                                        t-att-class="{'cy-pill-toggle-on': this.state.toggleQuery}"
+                                        t-on-click="this.onToggleQuery"
+                                        aria-label="Toggle query/builder">
+                                        <span class="cy_analytics_sheet_pill_thumb"/>
+                                    </button>
+                                    <span class="cy-toggle-label"
+                                        t-att-class="{'cy-toggle-label-active': this.state.toggleQuery}">
+                                        Query
+                                    </span>
+
+                                </div>
+                            </div>
+
+                            <t t-set="axisData" t-value="this.getAxisData"/>
+                            <t t-if="this.state.toggleQuery">
+                                <div class="col-lg-7 w-auto">
+                                    <div class="cy_analytics_sheet_query_container">
+                                        <SQLEditor value="this.state.query" theme="'lesser-dark'"
+                                            onBlur="this.onQueryChange"/>
+                                    </div>
+                                </div>
+                            </t>
+                            <t t-else="!state.toggleQuery">
+                                <DropZone t-if="axisData.xLimit > 0"
+                                    axis="'x'"
+                                    string="'X axis'"
+                                    category="'main'"
+                                    limit="axisData.xLimit"
+                                    type="axisData.xType"
+                                    children="axisData.x"/>
+                                <DropZone t-if="axisData.yLimit > 0"
+                                    axis="'y'"
+                                    string="'Y axis'"
+                                    category="'main'"
+                                    limit="axisData.yLimit"
+                                    type="axisData.yType"
+                                    children="axisData.y"/>
+                                <DropZone t-if="this.axis.group"
+                                    string="'Group By'"
+                                    category="'groupBy'"
+                                    limit="5"
+                                    type="'groupBy'"
+                                    children="this.query_data.groupBy"/>
+                                <DropZone string="'Order By'"
+                                    category="'orderBy'"
+                                    limit="1"
+                                    type="'orderBy'"
+                                    children="this.query_data.orderBy"/>
+                            </t>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="FieldList" owl="1">
+        <div class="field_list d-flex">
+            <div>
+                <div class="card-header">
+                    <t t-out="(this.props.title or this.props.mode).toUpperCase()"/>
+                    <div class="cy_analytics_field_tooltip"
+                        style="cursor: pointer;">
+                        <span style="font-size: 9px;" class="cy_analytics_filter_info">?
+                        </span>
+                    </div>
+                    <div
+                        class="cy_analytics_tooltip_content justify-content-around modal_background"
+                        style="background-color: #fff;">
+                        <ul style="padding-left: 13px;">
+                            <t t-if="this.props.mode == 'dimension'">
+                                <li style="font-size: 0.8rem; font-weight: 400;">
+                                    A dimension refers to a qualitative
+                                    attribute or category used to categorize and
+                                    organize data. Dimensions are typically
+                                    non-numeric fields that provide context to
+                                    the measures in the database.Examples of
+                                    dimensions in Cyllo could include "Product
+                                    Category," "Customer Type," or "Location."
+                                </li>
+                            </t>
+                            <t t-if="this.props.mode == 'measure'">
+                                <li style="font-size: 0.8rem; font-weight: 400;">
+                                    A measure in a Cyllo database represents a
+                                    quantitative, numeric value that can be
+                                    subjected to mathematical operations or
+                                    statistical analysis. Measures are fields
+                                    that store numerical data, such as
+                                    quantities, amounts, or other numeric
+                                    indicators related to business processes.
+                                    Examples of measures in Cyllo may include
+                                    "Total Sales Amount," "Quantity Sold," or
+                                    "Average Unit Price."
+                                </li>
+                            </t>
+                            <t t-if="this.props.mode == 'presets'">
+                                <li style="font-size: 0.8rem; font-weight: 400;">
+                                    Presets are custom-defined formulas and
+                                    calculations that can be reused across your
+                                    analysis. They allow for complex math,
+                                    combining multiple fields, and defining
+                                    specific logic that isn't directly available
+                                    as a standard field in the database.
+                                </li>
+                                <li style="font-size: 0.8rem; font-weight: 400;">
+                                    Items labelled Template already have their
+                                    variables mapped to fields: drop one on
+                                    Measures and it is added as is. Use the
+                                    pencil to change its saved field values.
+                                    Save a template from Apply Preset with
+                                    Save as Template.
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                </div>
+                <div class="d-flex mt-3 mb-1">
+                    <div class="cy_analytics_sheet_search cy_analytics_sheet_templates_search_icon">
+                        <i
+                            class="ri-search-line cy_analytics_sheet_search_icon cy_analytics_sheet_font"/>
+                        <input class="form-control cy-custom-search cy_analytics_sheet_font"
+                            type="search" placeholder=" Search"
+                            t-model.proxy="this.state.search"
+                            t-on-input="this.applySearch"
+                            aria-label="Search"/>
+                    </div>
+                </div>
+            </div>
+            <div class="cy_analytics_sheet_selection_box">
+                <t t-foreach="this.view.items" t-as="item" t-key="item.key">
+                    <t t-set="field" t-value="item.field"/>
+                    <t t-set="column"
+                        t-value="field.column || (field.model.table + '.' + field.name)"/>
+                    <DragItem is_json="field.is_json" column="column"
+                        draggable="'true'" type="this.props.mode == 'presets' ? 'measure' : this.props.mode"
+                        value="field.label"
+                        field_type="field.field_type"
+                        relation="field.model.relation"
+                        isPreset="field.isPreset"
+                        rawFormula="field.rawFormula"
+                        variables="field.variables"
+                        variable_configs="field.variable_configs"
+                        calculation_type="field.calculation_type"
+                        aggregate_func="field.aggregate_func"
+                        preset_id="field.preset_id"
+                        monetaryInBase="field.monetaryInBase"
+                        badge="field.badge"
+                        onEditPreset="this.props.onEditItem and field.can_edit ? () => this.props.onEditItem(field) : undefined"
+                        onRemove="this.props.onRemoveItem and field.can_edit ? () => this.props.onRemoveItem(field) : undefined"
+                        alias="field.name"/>
+                </t>
+                <div t-if="this.view.hidden > 0" class="text-muted small px-2 py-1">
+                    <t t-out="this.view.hidden"/> more fields are not listed: use the search to narrow the list.
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="ModelViewer" owl="1">
+        <div>
+            <label class="o_form_label fw-bold d-block" for="cy_sheet_tables">Tables <sup
+                    class="cursor-pointer"
+                    style="color: var(--primary);"
+                    title="Choose one or more tables. Tables will be linked using relational fields. All fields will be grouped into measures and dimensions.">
+                ?
+                </sup>
+            </label>
+            <div class="o_field_widget o_field_many2many_tags w-100">
+                <div class="o_field_tags o_tags_input o_input d-inline-flex flex-wrap gap-1 mw-100 w-100">
+                    <TagsList tags="this.tableTags" tagLimit="1000" t-slot-scope="tag"><BadgeTag text="tag.text" tooltip="tag.title" onDelete="tag.onDelete"/></TagsList>
+                    <div t-if="this.state.can_select" class="o_field_many2many_selection d-inline-flex w-100">
+                        <Many2XAutocomplete id="'cy_sheet_tables'"
+                            resModel="'ir.model'" getDomain.bind="this.getDomain"
+                            fieldString="'Models'"
+                            activeActions="{}"
+                            isToMany="true"
+                            update.bind="this.onSelect"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="LinkSelectDialog">
+        <Dialog size="'md'" title="this.props.title">
+            <t t-set-slot="header">
+                <div class="d-flex w-100">
+                    <h4>Link Model</h4>
+                    <div t-on-click="this.props.close" type="button"
+                        class="btn-close" aria-label="Close"/>
+                </div>
+            </t>
+            <div class="d-flex m-2" t-foreach="this.fields" t-as="field"
+                t-key="field_index">
+                <span class="badge rounded text-white"
+                    t-on-click="() => this.setSelected(field_index, field)"
+                    t-attf-style="background-color: {{field_index === this.state.index ? '#893448' : '#EAEBEC'}};
+                       color: {{field_index !== this.state.index ? '#893448 !important' : '#FFF !important'}}"
+                    t-if="field.linked_by" t-out="field.linked_by.string"/>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="this.confirm">
+                    Link
+                </button>
+                <button class="btn btn-primary" t-on-click="this.props.close">
+                    close
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="ColorMappingDialog" owl="1">
+        <Dialog size="'md'" title="'Color Mapping'">
+            <div class="p-3 d-flex flex-column gap-3">
+                <div class="cy_analytics_sheet_options_mapping_field">
+                    <span class="cy_analytics_sheet_options_mapping_label">Measure</span>
+                    <select
+                        class="cy_analytics_sheet_options_mapping_input cy_analytics_sheet_options_mapping_select"
+                        t-on-change="(ev) => this.update('measure_alias', ev.target.value)">
+                        <t t-foreach="this.props.measures" t-as="msr" t-key="msr.alias">
+                            <option t-att-value="msr.alias"
+                                t-att-selected="this.state.measure_alias == msr.alias">
+                                <t t-out="msr.value"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <div class="cy_analytics_sheet_options_mapping_field">
+                    <span class="cy_analytics_sheet_options_mapping_label">Min</span>
+                    <input type="number" class="cy_analytics_sheet_options_mapping_input"
+                        t-att-value="this.state.min_value"
+                        t-on-change="(ev) => this.update('min_value', ev.target.value)"/>
+                </div>
+                <div class="cy_analytics_sheet_options_mapping_field">
+                    <span class="cy_analytics_sheet_options_mapping_label">Max</span>
+                    <input type="text" class="cy_analytics_sheet_options_mapping_input"
+                        t-att-value="this.state.max_value"
+                        t-on-change="(ev) => this.update('max_value', ev.target.value)"
+                        placeholder="∞"/>
+                </div>
+                <div class="cy_analytics_sheet_options_mapping_field">
+                    <span class="cy_analytics_sheet_options_mapping_label">Color</span>
+                    <input type="color" class="cy_analytics_sheet_options_mapping_color_input"
+                        t-att-value="this.state.color"
+                        t-on-change="(ev) => this.update('color', ev.target.value)"/>
+                </div>
+                <div class="cy_analytics_sheet_options_mapping_field">
+                    <span class="cy_analytics_sheet_options_mapping_label">Indicator</span>
+                    <input type="text" class="cy_analytics_sheet_options_mapping_input"
+                        t-att-value="this.state.indicator"
+                        t-on-change="(ev) => this.update('indicator', ev.target.value)"
+                        placeholder="Label"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.props.close()">Done</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="ChartNoteDialog">
+        <Dialog size="'md'" title="'Add Context Note'">
+            <div class="p-3">
+                <div class="mb-3">
+                    <label class="form-label">Measure</label>
+                    <input type="text" class="form-control" t-att-value="this.props.measureName"
+                        readonly="1" disabled="1"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Value</label>
+                    <input type="text" class="form-control" t-att-value="this.props.value" readonly="1"
+                        disabled="1"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Note Context</label>
+                    <textarea class="form-control" t-model.proxy="this.state.note" rows="3"
+                        placeholder="Enter reason or context..."></textarea>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="this._onSave">Save Context</button>
+                <button class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

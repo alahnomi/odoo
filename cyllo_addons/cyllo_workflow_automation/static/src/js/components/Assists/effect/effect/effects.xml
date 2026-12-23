@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="SaveConfetti">
+        <div class="cy_workflow_o_save_confetti" t-att-class="{ 'o_animating': this.state.isAnimating }">
+            <div class="cy_workflow_o_save_checkmark">
+                <t t-if="this.props.isLocked">
+                    <t t-if="this.props.isLocked">
+                        <div class="cy_workflow_locked_container">
+                            <span class="cy_workflow_locked_text" t-out="this.props.message"/>
+                            <i t-attf-class="{{this.props.icon}} cy_workflow_locked_icon"/>
+                        </div>
+                    </t>
+                </t>
+                <t t-else="">
+                    <svg viewBox="0 0 52 52">
+                        <circle class="cy_workflow_checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="cy_workflow_checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                    <div t-if="!this.props.isLocked" class="cy_workflow_o_save_message">
+                        <t t-out="this.props.message"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="SaveFireworks">
+        <div class="cy_workflow_o_save_fireworks" t-att-class="{ 'o_animating': this.state.isAnimating }">
+            <div class="cy_workflow_o_fireworks_container">
+                <t t-foreach="this.state.fireworks" t-as="firework" t-key="firework.id">
+                    <div class="cy_workflow_firework"
+                         t-attf-style="left: {{firework.left}}; top: {{firework.top}}; --size: {{firework.size}}px; --delay: {{firework.delay}}s;">
+                    </div>
+                </t>
+                <t t-foreach="this.state.stars" t-as="star" t-key="star.id">
+                    <div class="cy_workflow_star"
+                         t-attf-style="left: {{star.left}}; top: {{star.top}}; --size: {{star.size}}px; --delay: {{star.delay}}s;">
+                    </div>
+                </t>
+            </div>
+            <div class="cy_workflow_o_save_icon">
+                <svg viewBox="0 0 24 24" width="100" height="100">
+                    <path d="M20.285 2l-11.285 11.567-5.286-5.011-3.714 3.716 9 8.728 15-15.285z" fill="#ffffff"/>
+                </svg>
+            </div>
+            <div class="cy_workflow_o_save_message">
+                <t t-out="this.props.message"/>
+            </div>
+        </div>
+    </t>
+    <t t-name="BuildMessage">
+        <div class="cy_workflow_o_save_fireworks" t-att-class="{ 'o_animating': this.state.isAnimating }">
+            <div class="cy_workflow_o_fireworks_container cy_workflow_confirmation_popup_icon">
+                <t t-if="this.props.image">
+                    <img t-att-src="this.props.image"
+                         alt="Confirmation Image"
+                         class="cy_workflow_confirmation_popup_image"/>
+                </t>
+                <t t-elif="this.props.icon">
+                    <i t-att-class="this.props.icon"/>
+                </t>
+                <t t-else="">
+                    <i class="oi oi-filled" data-icon="help"/>
+                </t>
+                <p class="cy_workflow_confirmation_popup_message">
+                    <t t-out="this.props.message || 'Building Your workflow'"/>
+                </p>
+            </div>
+        </div>
+    </t>
+</templates>

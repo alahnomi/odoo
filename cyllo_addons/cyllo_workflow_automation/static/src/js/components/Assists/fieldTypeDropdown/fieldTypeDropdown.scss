@@ -1,0 +1,61 @@
+// tooltip
+
+.cy_workflow_info_toggler {
+    margin-left: 5px;
+
+    &:hover .cy_workflow_tooltip_container {
+        display:block;
+    }
+}
+
+.cy_workflow_tooltip_container {
+    position: absolute;
+    text-align: left;
+    right: -5%;
+    top: -391%;
+    width: max-content;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 17px 7px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    max-width: 300px;
+    z-index: 1000;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+    display:none;
+
+    span {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #333;
+        line-height: 1.4;
+        position: relative;
+        padding-left: 25px;
+    }
+
+    span:last-child {
+        margin-bottom: 0;
+    }
+
+    span::before {
+        content: '•';
+        position: absolute;
+        left: 10px;
+        color: #4a90e2;
+        font-size: 18px;
+        top: -2px;
+    }
+
+    span:nth-child(1)::before {
+        color: #9ea700;
+    }
+
+    span:nth-child(2)::before {
+        color: #9ea700;
+    }
+
+    span:nth-child(3)::before {
+        color: #9ea700;
+    }
+}

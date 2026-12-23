@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="PresentationSelectionMode">
+        <div class="cy_presentation cy_presentation_preview w-100"
+             t-ref="this.presentationRef"
+             t-att-style="this.isNoData ? 'overflow: hidden;': ''"
+             style="position: relative;">
+            <div class="container-fluid o_pj_dashboard  control-panel"
+                 style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="title_presentation position-relative d-flex gap-1 justify-content: space-between; align-items: center;"
+                     style="width: 25%;">
+                    <i class="ri-arrow-left-s-line cy_presentation_back cursor-pointer"
+                       t-on-click="this.goBack"
+                       title="Go Back"/>
+                    <h3 class="my-0 ps-0 title_presentation">Presentation Preview
+                        <div class="presentation-tooltip"
+                             style="cursor: pointer; width: 16px;"
+                             t-on-mouseenter="this.showHelp">
+                            <span style="font-size: 12px;"
+                                  class="cy_analytics_filter_info">?</span>
+                        </div>
+                        <div class="cy_analytics_tooltip_content presentation-tooltip-info justify-content-around modal_background"
+                             style="">
+                            <span class="title_presentation"
+                                  t-out="this.filterContent"
+                                  style="text-align: center; padding: unset;"/>
+                            <div class="demo_video d-flex justify-content-center"
+                                 style="margin-bottom: 10px;">
+                                  <img t-if="this.state.helpLoaded"
+                                       src="/cyllo_analytics/static/src/img/presentation_help.gif"
+                                       class="presentation_helper"/>
+                            </div>
+                        </div>
+                    </h3>
+                </div>
+                <div class="save d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="btn btn-primary themed-bg cursor-pointer"
+                             data-hotkey="a"
+                             t-on-click="() => this.handlePresentation(this.state.autoSlide ? 'play' : 'start')">
+                            <i class="ri-play-line" style="font-size: 18px;"></i>
+                            <label class="present-btn-text cursor-pointer">
+                                <t t-if="this.state.autoSlide">Play</t>
+                                <t t-else="">Start</t>
+                            </label>
+                        </div>
+                        <div class="btn-group">
+                        <button class="btn btn-secondary themed-bg icon-only"
+                                type="button"
+                                id=""
+                                data-bs-toggle="dropdown"
+                                data-bs-auto-close="outside"
+                                aria-expanded="false">
+                                <i class="ri-more-2-fill"></i>
+                        </button>
+                        <div class="dropdown-menu slide-tools-extra mt-2">
+                            <form class="pt-2 px-3 pb-3">
+                                <div class="cy-market-dialog-header cy-border-btm">
+                                    <h2 class="cy-marketing-auto-dialog-head present-tool-tip-header">Settings</h2>
+                                </div>
+                                <div class="form-group d-flex justify-content-between align-items-center mt-2">
+                                    <label class="form-check-label cy-modal-form_label presentation-label"
+                                            style="color: unset !important;">Auto Slide</label>
+                                    <span class="ms-2 cy_analytics_slider_container">
+                                        <label class="switch">
+                                            <input type="checkbox"
+                                                   t-model.proxy="this.state.autoSlide"/>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </span>
+                                </div>
+                                <div t-if="this.state.autoSlide"
+                                        id="slideDuration"
+                                        class="mt-1 slideDuration">
+                                    <label for="slideDuration">Slide Duration (Seconds)</label>
+                                    <input class="px-2 mt-1 cy_analytics_sidebar_input"
+                                            type="number"
+                                            min="3"
+                                            name="slideDuration"
+                                            t-att-value="this.state.autoSlideTime"
+                                            t-on-change="this.onSlideDurationChange"/>
+                                </div>
+                                <br t-if="this.state.autoSlide"/>
+                                <div class="form-group mt-1">
+                                    <div id="titlePageDetails"
+                                            class="titlePageDetails mt-2">
+                                        <label for="heading"
+                                                title="Heading shown on the title page of the presentation">Heading</label>
+                                        <input class="px-1 mt-1 cy_analytics_sidebar_input"
+                                                type="text"
+                                                name="heading"
+                                                title="Heading shown on the title page of the presentation"
+                                                t-model.proxy="this.state.heading"
+                                                t-on-blur="this.addHeading"/>
+                                        <label for="subheading"
+                                                class="mt-2"
+                                                title="Subheading shown below the heading on the title page of the presentation">Subheading</label>
+                                        <input class="px-1 mt-1 cy_analytics_sidebar_input"
+                                                type="text"
+                                                name="subheading"
+                                                title="Subheading shown below the heading on the title page of the presentation"
+                                                t-model.proxy="this.state.subheading"/>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <t t-set="dataVal"
+               t-value="this.ChartData.data.filter(item => item.data.length).length"/>
+            <div
+                 t-attf-class="{{dataVal lt 6 ? 'h-100' : ''}}"
+                 class="chart-container-div d-flex justify-content-center">
+                <div class="row d-flex container-fluid">
+                    <div class="col-12">
+                        <div class="card-collection" t-ref="this.collectionRef">
+                            <t t-foreach="this.ChartData.data"
+                               t-as="data"
+                               t-key="data_index"
+                               t-if="data.data.length">
+                                <div t-if="data.type == 'kpi'"
+                                     t-attf-id="elem_{{ data.id }}"
+                                     class="card cp mr-1 mt-1 cy_analytics_tile cy_db_presentation_select"
+                                     t-attf-style="width: {{ this.style.width }} height: {{ this.style.height }}"
+                                     t-on-click.prevent.stop="(ev) => this.onClickChart(ev, true, false)">
+                                    <KpiSheetChart query="data"
+                                                   kpi="this.kpiFor(data)"
+                                                   name="data.name"
+                                                   theme="this.themeState.currentTheme"
+                                                   editSheet="true"/>
+                                </div>
+                                <GraphTile
+                                        t-elif="data.type != 'kpi' and data.type != 'table'"
+                                        value="data"
+                                        theme="this.themeState.currentTheme"
+                                        themeColor="this.themeState.theme.theme_color_ids"
+                                        onClickChart.bind="this.onClickChart"
+                                        style="this.style"
+                                        toggleClass="'cy_db_presentation_select'"
+                                        width="this.style.width"/>
+                                <Table t-elif="data.type == 'table'"
+                                       onClickTable.bind="this.onClickChart"
+                                       data="data"
+                                       style="this.style"
+                                       theme="this.themeState.currentTheme"
+                                       toggleClass="'cy_db_presentation_select'"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <t t-if="this.isNoData">
+                <t t-call="PresentationNoData"/>
+            </t>
+        </div>
+    </t>
+    <t t-name="PresentationNoData">
+        <div class="no-data-container">
+            <div class="no-data-icon"><i class="ri-close-circle-fill"/></div>
+            <div class="no-data-message">
+                <h1>No data available at this moment.</h1>
+            </div>
+        </div>
+    </t>
+</templates>

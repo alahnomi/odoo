@@ -134,11 +134,7 @@ class TestProjectTask(TestProjectProductBase):
         self.assertEqual(vals['task_id'], self.task.id)
 
     def test_catalog_values_contain_project(self):
-        """Catalog values link the quotation to the task's project.
-
-        In Odoo 19 sale.order no longer has analytic_account_id; the project's
-        analytic distribution is referenced through project_id instead.
-        """
+        """Catalog values link the quotation to the task's project."""
         vals = self.task._get_product_catalog_sale_order_values(self.partner)
         self.assertEqual(vals['project_id'], self.project.id)
 

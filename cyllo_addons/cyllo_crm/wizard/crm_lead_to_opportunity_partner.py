@@ -29,8 +29,7 @@ class crmLeadToOpportunity(models.TransientModel):
 
     @api.depends('lead_tomerge_ids')
     def _compute_cy_single_lead(self):
-        """The compare step merges the duplicates of one lead (as the Odoo 19
-        single-lead wizard did); converting several leads keeps the stock flow."""
+        """The compare step merges the duplicates of one lead converting several leads keeps the stock flow."""
         for wizard in self:
             wizard.cy_single_lead = len(wizard.lead_tomerge_ids) == 1
 

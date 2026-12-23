@@ -1,0 +1,178 @@
+.cy_workflow_test_result_panel {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 18px;
+    z-index: 8;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(17, 24, 39, 0.08);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+    animation: cy-test-panel-in 220ms ease-out;
+
+    &.cy_workflow_is_success {
+        border-color: rgba(34, 197, 94, 0.28);
+    }
+
+    &.cy_workflow_is_warning {
+        border-color: rgba(245, 158, 11, 0.38);
+    }
+
+    &.cy_workflow_is_error {
+        border-color: rgba(239, 68, 68, 0.28);
+    }
+}
+
+.cy_workflow_test_result_panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.cy_workflow_test_result_panel__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cy_workflow_test_result_panel__title {
+    font-weight: 700;
+    color: #172033;
+}
+
+.cy_workflow_test_result_panel__summary {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    color: #5d6780;
+}
+
+.cy_workflow_test_result_panel__minimize {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(17, 24, 39, 0.08);
+    border-radius: 999px;
+    background: #ffffff;
+    color: #172033;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+
+    &:hover {
+        background: #f8fafc;
+        border-color: rgba(17, 24, 39, 0.16);
+    }
+
+    &:active {
+        transform: scale(0.96);
+    }
+}
+
+.cy_workflow_test_result_panel {
+    &.cy_workflow_is_minimized {
+        width: calc(100% - 48px);
+        max-width: 420px;
+        right: auto;
+    }
+
+    &.cy_workflow_is_minimized .cy_workflow_test_result_panel__header {
+        margin-bottom: 0;
+    }
+}
+
+.cy_workflow_test_result_panel__body {
+    display: grid;
+    gap: 8px;
+    max-height: 180px;
+    overflow: auto;
+}
+
+.cy_workflow_test_result_panel__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 12px;
+
+    &.cy_workflow_is_success {
+        background: rgba(220, 252, 231, 0.8);
+    }
+
+    &.cy_workflow_is_warning {
+        background: rgba(254, 249, 195, 0.9);
+    }
+
+    &.cy_workflow_is_error {
+        background: rgba(254, 226, 226, 0.9);
+    }
+}
+
+.cy_workflow_test_result_panel__item_label {
+    font-weight: 600;
+    color: #172033;
+}
+
+.cy_workflow_test_result_panel__item_message {
+    color: #4b5563;
+}
+
+@keyframes cy-test-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .cy_workflow_test_result_panel {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 14px;
+
+        &.cy_workflow_is_minimized {
+            width: auto;
+        }
+    }
+
+    .cy_workflow_test_result_panel__header,
+    .cy_workflow_test_result_panel__item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cy_workflow_test_result_panel__actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* The sidebar card (320px column + 16px margins) floats over the left of the
+   canvas, so a panel spanning the whole canvas ran underneath it and read as a
+   full-width bar at the very bottom. Start it where the sidebar ends and keep it
+   a compact card that scrolls instead of growing over the canvas. */
+.cy_workflow_main.cy_workflow_automation .cy_workflow_test_result_panel {
+    left: calc(320px + 32px);
+    right: 24px;
+    max-height: 38%;
+    display: flex;
+    flex-direction: column;
+
+    .cy_workflow_test_result_panel__body {
+        min-height: 0;
+        overflow-y: auto;
+    }
+}

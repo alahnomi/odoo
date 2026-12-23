@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="GraphTile">
+        <div t-attf-id="elem_{{ this.state.rec_id }}"
+             t-att-class="this.props.toggleClass"
+             class="card cp mr-1 mt-1 align-items-stretch cy_analytics_tile cy_analytics_dashboard_chart"
+             t-att-style="(this.props.width ? 'width: ' + this.props.width + ';' : '') + (this.state.cardStyle ? ' ' + this.state.cardStyle : '')"
+             t-on-click.prevent.stop="this.onClickChart"
+             t-on-dblclick="this.onDblClickChart">
+            <div t-if="this.props.item?.name || this.props.value?.name || this.state.name"
+                 class="cy_analytics_header"
+                 t-att-class="{'cy-creator-mode': this.props.isCreator}">
+                <div class="cy_analytics_title" t-out="this.props.name || this.props.item?.name || this.props.value?.name || this.state.name"></div>
+                <div class="position-relative d-flex align-items-center gap-1">
+                    <t t-if="this.state.hasData" t-call-slot="ai-footer"/>
+                    <t t-if="this.props.footer" t-call-slot="footer"></t>
+                </div>
+            </div>
+            <div t-ref="this.rootRef" class="cy_analytics_gt_chart_root" t-att-style="this.state.style || ''"></div>
+
+            <div t-if="this.state.anomalyScoring" class="cy_analytics_gt_anomaly_loading">
+                <span class="cy_analytics_gt_anomaly_spinner"/>
+                Checking for anomalies…
+            </div>
+
+            <!-- Inline Annotation Overlay — appears on double-click of a chart point -->
+            <t t-if="this.state.showAnnotation">
+                <div class="position-absolute bg-white border cy_analytics_graph_annotation shadow rounded p-3 cy_analytics_gt_annotation_overlay">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-bold cy_analytics_gt_annotation_label" t-out="this.state.annotationLabel"/>
+                    </div>
+                    <textarea class="form-control cy_analytics_sidebar_input form-control-sm mb-2 cy_analytics_gt_annotation_textarea"
+                              rows="3"
+                              placeholder="Type your context / insight here..."
+                              t-model.proxy="this.state.annotationNote"
+                              t-on-click.stop="() => {}"/>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button class="btn btn-sm btn-secondary" t-on-click.stop="this.closeAnnotation">Cancel</button>
+                        <button class="btn btn-sm btn-primary" t-on-click.stop="this.saveAnnotation">
+                            <i class="oi me-1" data-icon="save"/>Save Note
+                        </button>
+                    </div>
+                </div>
+            </t>
+
+
+            <!-- Color Reference Panel -->
+            <t t-if="this.state.showColorGuide">
+                <div class="position-absolute border rounded p-2 cy_analytics_gt_color_guide">
+                    <div class="fw-bold mb-2 border-bottom pb-1 d-flex justify-content-between align-items-center cy_analytics_gt_color_guide_title">
+                        <span>Color Reference</span>
+                        <i class="oi cp cy_analytics_gt_color_guide_close" data-icon="close" t-on-click.stop="this.toggleColorGuide"/>
+                    </div>
+                    <t t-set="all_mappings" t-value="this.props.value?.color_mappings || this.props.item?.color_mappings || []"/>
+                    <t t-foreach="all_mappings" t-as="m" t-key="m_index">
+                         <div class="d-flex align-items-center mb-1 py-1">
+                             <div class="cy_analytics_gt_color_swatch" t-attf-style="background: {{m.color}};"></div>
+                             <div class="text-truncate cy_analytics_gt_color_swatch_label">
+                                 <t t-out="m.measure_alias"/>: <t t-out="m.min_value"/>-<t t-out="m.max_value || '+'"/>
+                             </div>
+                         </div>
+                    </t>
+                </div>
+            </t>
+
+            <!-- Floating Palette Button -->
+            <div class="cy_analytics_gt_palette_btn_wrapper">
+                <t t-if="this.props.value?.color_mappings?.length or this.props.item?.color_mappings?.length">
+                    <button t-on-click.stop="this.toggleColorGuide" class="btn cy_analytics_gt_palette_btn">
+                        <i class="ri-sip-line cy_analytics_gt_palette_icon"/>
+                    </button>
+                </t>
+            </div>
+
+            <t t-if="this.state.hasData and this.showZoom" t-call-slot="zoom-footer">
+                <div class="cy_analytics_zoom_widget" t-att-class="{ 'cy-zoom-widget--dark': this.props.isDarkMode }">
+                    <div t-if="this.state.showZoom" class="cy_analytics_zoom_pct">
+                        <t t-out="this.state.zoom"/>%
+                    </div>
+                    <div class="cy_analytics_zoom_pill">
+                        <button class="cy_analytics_zoom_btn" t-on-click.stop="() => this.zoom('in')" title="Zoom in">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
+                                <path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <div class="cy_analytics_zoom_divider"/>
+                        <button class="cy_analytics_zoom_btn" t-on-click.stop="() => this.zoom('out')" title="Zoom out">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
+                                <path d="M1 5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

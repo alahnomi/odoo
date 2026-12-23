@@ -1,0 +1,73 @@
+// variable_item.scss
+
+.cy_workflow_variable_item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s ease;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    &:hover {
+        background-color: #f8f9fa;
+    }
+
+    .cy_workflow_variable_info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cy_workflow_variable_name {
+        font-weight: 600;
+        font-size: 14px;
+        color: #333333;
+        margin-bottom: 2px;
+    }
+
+    .cy_workflow_variable_type {
+        font-size: 12px;
+        color: #666666;
+        text-transform: uppercase;
+    }
+
+    .cy_workflow_variable_actions {
+        display: flex;
+        align-items: center;
+    }
+
+    .cy_workflow_variable_action_btn {
+        background: none;
+        border: none;
+        color: #6c757d;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+        margin-left: 4px;
+
+        &:hover {
+            background-color: rgba(108, 117, 125, 0.1);
+        }
+
+        &.cy_workflow_edit_btn:hover {
+            color: #28a745;
+        }
+
+        &.cy_workflow_delete_btn:hover {
+            color: #dc3545;
+        }
+
+        &.cy_workflow_details_btn {
+            color: #007bff;
+        }
+
+        i {
+            font-size: 14px;
+        }
+    }
+}

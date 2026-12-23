@@ -819,8 +819,6 @@ class ChatbotTools(models.AbstractModel):
             if model not in self.env:
                 continue
             field = self.env[model]._fields.get(column)
-            # Mirror the ORM's own field-group check. Odoo 19 removed
-            # Model.user_has_groups(); core now goes through the user record.
             if field is not None and field.groups and not self.env.su \
                     and not self.env.user.has_groups(field.groups):
                 raise AccessError(
@@ -970,15 +968,6 @@ Output JSON only — no explanations or text outside the structure.
                                           "model; skipping ACL", table)
                             continue
                         model_obj = env_scoped[model]
-                        # Odoo 19:
-                        #  * check_access_rights() is deprecated -> check_access(),
-                        #    same raise-on-denial semantics.
-                        #  * _apply_ir_rules() is gone. Record rules now ride on
-                        #    the Query returned by _search() (bypass_access
-                        #    defaults to False), so constrain the generated query
-                        #    to the ids this user may actually read.
-                        #  * _flush_search() is gone -> flush_model(), so pending
-                        #    writes are visible to the raw SQL below.
                         model_obj.check_access("read")
                         rule_query = model_obj._search([])
                         query.add_where(SQL(
@@ -1278,10 +1267,9 @@ Output JSON only — no explanations or text outside the structure.
                 "filter was too narrow, retry including every completed state.")
 
     def _legacy_read_group(self, Model, domain, fields, groupby, orderby=None, limit=None):
-        """Odoo 19 ``read_group(domain, fields, groupby, lazy=False)`` results,
-        built on Odoo 20's ``formatted_read_group`` (``read_group`` now returns
-        tuples). Same shape as before: group values (a date group as its
-        label), ``__count``, then each aggregate keyed by its field name."""
+        """Build grouped records using formatted_read_group while maintaining the
+        expected structure: group values (a date group as its label),``__count``, and
+            each aggregate keyed by its field name."""
         groupby = list(groupby or [])
         group_names = [g.split(':')[0] for g in groupby]
         aggregates = [f for f in fields or []
@@ -1811,7 +1799,6 @@ Output JSON only — no explanations or text outside the structure.
             if rec.exists() and not rec.share:
                 return rec, None
         if user:
-            # Odoo 19 renamed name_search's `args` parameter to `domain`.
             hits = Users.name_search(user, domain=internal, limit=2)
             if hits:
                 return Users.browse(hits[0][0]), None
@@ -1957,7 +1944,6 @@ Output JSON only — no explanations or text outside the structure.
         rec, err = self._resolve_partner(partner_id, partner)
         if err:
             return {"error": err}
-        # Odoo 19 removed res.partner.mobile; the single `phone` field carries it.
         number = rec.phone
         if not number:
             return {"error": f"'{rec.display_name}' has no phone number on file."}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Owl launcher in the sheet builder's top bar (the navbar is hidden there). -->
+    <t t-inherit="CylloSheet" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('cy_analytics_sheet_pager')]/span[hasclass('cy_analytics_sheet_pager_value')]" position="before">
+            <AiSystray/>
+        </xpath>
+    </t>
+</templates>

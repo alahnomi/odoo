@@ -1,0 +1,88 @@
+// =========================================================================
+// Sheet/dashboard table rendering. Mirrors js/table/table.js (inline template).
+// =========================================================================
+
+.reveal {
+    .cy_analytics_listview_head th.o_list_record_selector {
+        padding: 0.8rem 0rem;
+    }
+
+    .cy_analytics_churn_predict_table tr th:first-child {
+        padding-left: 1rem !important;
+    }
+}
+
+.cy_analytics_th_sortable:hover .cy_analytics_sort_idle {
+    opacity: 1;
+}
+
+/* --- End Table sort arrow --- */
+/* --- Table column visibility panel --- */
+.cy_analytics_list_view_table th.cy-col-th-toggle {
+    width: 32px;
+    min-width: 32px;
+    padding: 0 4px !important;
+    text-align: center;
+    vertical-align: middle;
+    border-left: 0.5px solid var(--border-color);
+}
+
+.cy_analytics_col_panel_item i {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.cy_analytics_list_view_table {
+    tbody {
+        td {
+            padding: 0.8rem 0.5rem;
+            font-size: 14px;
+            color: #222222;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 190px;
+        }
+
+        tr {
+            border-bottom: 1px solid #dfdfdf;
+        }
+    }
+}
+
+.scroll .cy_analytics_table_card .cy_analytics_list_view_table tbody tr,
+.cy_presentation .cy_analytics_table_card .cy_analytics_list_view_table tbody tr {
+    border-bottom: 0.5px solid var(--border-color);
+}
+
+.scroll .cy_analytics_table_card tbody tr:hover,
+.cy_presentation .cy_analytics_table_card tbody tr:hover {
+    background-color: var(--dashboard-background-color) !important;
+    opacity: 80%;
+}
+
+.cy_analytics_churn_predict_table tr th:first-child {
+    text-align: left;
+    padding-left: 1.4rem;
+}
+
+.cy_analytics_listview_head th:first-child {
+    text-align: center;
+}
+
+.cy_analytics_scrollable_table .o-dropdown button {
+    background: none;
+}
+
+.cy_analytics_churn_table_container .cy_analytics_list_view_table tbody td {
+    padding: 0.4rem 0.5rem;
+}
+
+.cy_analytics_churn_tabl_header_section .cy-icons {
+    font-size: 13px !important;
+}
+
+.cy_analytics_list_view_table tbody tr:hover {
+    background: #eef2ef;
+    cursor: pointer;
+}

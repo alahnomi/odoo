@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="DragItem" owl="1">
+        <div class="cy_analytics_sheet_drag_chip" t-att-data-type="this.props.type"
+             t-att-draggable="this.props.draggable"
+             t-attf-class="{{this.props.type}} {{this.state.isDragging ? 'dragging' : ''}}"
+             t-att-value="this.props.value"
+             t-att-data-field_type="this.props.field_type"
+             t-att-data-column="this.props.column"
+             t-att-data-is_preset="this.props.isPreset ? 'true' : 'false'"
+             t-att-data-raw_formula="this.props.rawFormula"
+             t-att-data-variables="this.props.variables"
+             t-att-data-variable_configs="this.props.variable_configs"
+             t-att-data-calculation_type="this.props.calculationType || this.props.calculation_type"
+             t-att-data-aggregate_func="this.props.aggregate_func"
+             t-att-data-preset_id="this.props.preset_id"
+             t-att-data-monetary_in_base="this.props.monetaryInBase"
+             t-att-data-alias="this.props.alias"
+             t-on-dragstart="e => this.setDragging(e, true)"
+             t-on-dragend="e => this.setDragging(e, false)">
+            <i class="ri-draggable cy_analytics_sheet_drag_handle" />
+            <span class="cy_analytics_sheet_drag_chip_label" t-att-title="this.props.badge ? this.props.value : undefined"><t t-out="this.props.value"/></span>
+            <span t-if="this.props.badge" class="cy_analytics_sheet_drag_chip_badge" t-out="this.props.badge"/>
+            <t t-if="this.props.options">
+                <Dropdown>
+                    <i class="ri-more-2-fill cy_analytics_sheet_drag_chip_btn" />
+                    <t t-set-slot="content">
+                    
+                    <DropdownItem t-foreach="this.options" t-as="option"
+                                  t-key="option_index"
+                                  onSelected.bind="() => this.props.setOptionValue(option, this.mode)">
+                        <t t-out="option"/>
+                    </DropdownItem>
+                    </t>
+                </Dropdown>
+            </t>
+            <button t-if="this.props.onEditPreset" class="cy_analytics_sheet_drag_chip_btn"
+                    t-on-click="this.props.onEditPreset"
+                    title="Edit Preset">
+                <i class="ri-pencil-line" />
+            </button>
+            <button t-if="this.props.onToggleSort" class="cy_analytics_sheet_drag_chip_btn"
+                    t-on-click="this.props.onToggleSort"
+                    title="Toggle Sort Direction">
+                <i t-attf-class="{{this.props.sort_desc ? 'ri-sort-desc' : 'ri-sort-asc'}}" />
+            </button>
+            <button t-if="this.props.onRemove" class="cy_analytics_sheet_drag_chip_btn cy_analytics_sheet_drag_chip_remove"
+                    t-on-click="this.props.onRemove">
+                <i class="ri-close-line" />
+            </button>
+        </div>
+    </t>
+    <t t-name="DropZone" owl="1">
+        <div t-if="this.props.show" t-attf-class="cy_analytics_sheet_dropzone_container {{this.state.type}}-drop-zone {{this.state.highlight}}">
+            <div class="cy_analytics_sheet_dropzone_label"><span t-out="this.translatedString"/></div>
+            <div class="cy_analytics_sheet_dropzone_row">
+                <div t-ref="this.ref"
+                    class="cy_analytics_sheet_dropzone_area"
+                    t-att-data-limit="this.state.limit"
+                    t-on-dragover="this.onDragOver"
+                    t-on-dragleave="this.onDragLeave"
+                    t-on-drop="this.onItemDrop">
+                    
+                    <t t-foreach="this.state.children"
+                    t-as="dropItem"
+                    t-key="dropItem_index">
+                        <t t-if="this.state.type == 'measure'">
+                            <DragItem t-props="dropItem"
+                                    draggable="'true'"
+                                    placedInZone="true"
+                                    sourceCategory="this.props.category"
+                                    sourceAxis="this.props.axis || ''"
+                                    sourceType="this.state.type"
+                                    onRemove="() => this.onItemRemove(dropItem_index, this.state.type)"
+                                    onEditPreset="dropItem.isPreset ? () => this.editPreset(dropItem_index) : undefined"
+                                    options="!dropItem.calculation_type || dropItem.calculation_type !== 'aggregate'"
+                                    setOptionValue.bind="(val, mode) => this.setFunctions(val, mode, dropItem_index)"/>
+                        </t>
+                        <t t-elif="this.state.type == 'dimension' and ['date', 'datetime'].includes(dropItem.field_type)">
+                            <DragItem t-props="dropItem"
+                                    draggable="'true'"
+                                    placedInZone="true"
+                                    sourceCategory="this.props.category"
+                                    sourceAxis="this.props.axis || ''"
+                                    sourceType="this.state.type"
+                                    onRemove="() => this.onItemRemove(dropItem_index, this.state.type)"
+                                    options="true"
+                                    setOptionValue.bind="(val, mode) => this.setDateGroupBy(val, mode, dropItem_index)"/>
+                        </t>
+                        <t t-else="">
+                            <DragItem t-props="dropItem"
+                                    draggable="'true'"
+                                    placedInZone="true"
+                                    sourceCategory="this.props.category"
+                                    sourceAxis="this.props.axis || ''"
+                                    sourceType="this.state.type"
+                                    onRemove="() => this.onItemRemove(dropItem_index, this.state.type)"
+                                    onToggleSort="this.state.type == 'orderBy' ? () => this.onToggleSort(dropItem_index) : undefined"
+                                    sort_desc="dropItem.sort_desc"
+                                    options="false"
+                                    setOptionValue.bind="(val, mode) => {}"/>
+                        </t>
+                    </t>
+                    <div t-if="this.props.info.condition" class="info-panel"
+                        t-att-class="this.props.info.className">
+                        <div class="px-2">
+                            <i class="ri-information-line me-1" />
+                            <span t-out="this.props.info.message" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </t>
+</templates>

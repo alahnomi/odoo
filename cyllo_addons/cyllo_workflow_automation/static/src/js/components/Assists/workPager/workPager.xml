@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="WorkPager">
+        <div class="cy_workflow_aligned_icons ">
+            <a class="ri-arrow-left-s-line cy-navigation-icon px-1"
+               style="height: 33px;"
+               aria-label="Previous" data-tooltip="Previous" tabindex="-1"
+               t-att-data-hotkey="'p'"
+               t-on-click.stop="() => this.navigate(-1)"/>
+            <span class="cy_workflow_page_count">
+                <span t-if="!this.state.isEdit" t-on-click="this.currentClick">
+                    <t t-out="this.currentRecordNumber"/>
+                </span>
+                <input t-if="this.state.isEdit" type="text" style="text-align:center" t-att-value="this.currentRecordNumber"
+                       t-ref="this.inputRef" t-on-focusout="this.handleClickOutside"
+                       class="o_pager_value o_input d-inline-block w-auto mb-n1" size="1"/>
+                of
+                <t class="fc-unselectable" t-out="this.recordLength"/>
+            </span>
+
+            <a class="ri-arrow-right-s-line cy-navigation-icon px-1"
+               aria-label="Next" data-tooltip="Next" tabindex="-1"
+               t-att-data-hotkey="'n'"
+               t-on-click.stop="() => this.navigate(1)"/>
+        </div>
+    </t>
+</templates>

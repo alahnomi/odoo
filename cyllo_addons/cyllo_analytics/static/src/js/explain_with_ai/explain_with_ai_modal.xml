@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ExplainAIModal" owl="1">
+        <Dialog size="'xl'" footer="false" contentClass="'explain-ai-modal'">
+            <t t-set-slot="header">
+                <t t-if="this.fullscreen">
+                    <button class="oi btn text" data-icon="west"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                            t-on-click="this.dismiss"/>
+                </t>
+                <div class="modal-title ai-heading-gradient text-break explain-ai-modal-text">
+                    <div>
+                        <span class="ri-bard-line"/>
+                        <span class="ms-1">AI Insights</span>
+                    </div>
+                </div>
+                <t t-if="!this.fullscreen">
+                    <button type="button"
+                            class="btn close-icon-modal ri-close-line"
+                            aria-label="Close"
+                            tabindex="-1"
+                            t-on-click="this.dismiss"/>
+                </t>
+            </t>
+            <div class="d-flex flex-column flex-lg-row p-2 explain-ai-child-container"
+                 t-ref="this.rootRef">
+                  <div class="col-12 col-lg-5 ai-analytics-graph-container">
+                    <GraphTile t-if="this.state.data"
+                               value="this.chartProps"
+                               theme="this.props.currentTheme"
+                               reRender="false"
+                               themeColor="this.props.theme.theme_color_ids"
+                               setImage.bind="this.setImage"
+                               lazyImage="true"
+                               style="this.style"
+                               isDarkMode="this.props.isDarkMode"/>
+                </div>
+                <div class="col-12 col-lg-7 ai-chat-panel">
+                    <div class="text-area ai-chat-mode-text">
+                        <t t-if="this.state.chatMode">
+                            <div class="d-flex flex-column justify-content-between w-100 h-100">
+                                <div class="ai-chat-thread">
+                                    <ChatThread
+                                            t-foreach="this.chatHistory.activeChats"
+                                            t-as="chat"
+                                            t-key="chat_index"
+                                            chat="chat"/>
+                                    <div class="proxy-bottom"/>
+                                </div>
+                            </div>
+                        </t>
+                        <div t-else=""
+                             class="d-flex justify-content-start ai-explain-group">
+                            <div class="ai-chat-avatar"><span class="ri-bard-line" /></div>
+                            <div class="explain-text-container">
+                                <div t-if="!this.state.explanation"
+                                     class="loading-chat px-1 pt-1">
+                                    <span class="loading__dot"/>
+                                    <span class="loading__dot"/>
+                                    <span class="loading__dot"/>
+                                </div>
+                                <p class="text px-3"
+                                   t-out="this.parseExplain(this.state.explainByLetter)"/>
+                                <div t-if="this.state.apiError and this.state.settingsAction"
+                                     class="d-flex justify-content-start align-items-center px-3">
+                                    <button class="btn btn-primary"
+                                            type="button"
+                                            t-on-click="this.goToSettings">
+                                        Settings
+                                    </button>
+                                </div>
+                                <div t-if="this.state.cut lt 100"
+                                     class="ai-explain-size-warn px-3">
+                                    <div class="ri-error-warning-line"/>
+                                    <div>Due to the size of the data, the analysis provided by the AI model reflects approximately the last
+                                        <t t-out="this.state.cut"/>% of the full
+                                        dataset.
+                                    </div>
+                                </div>
+                                <div t-if="this.state.explanation and !this.state.apiError"
+                                     class="explain-footer ai-tools-container px-3"
+                                     style="margin-left: auto;position:relative;"
+                                     t-ref="this.messageRef">
+                                     <div class="ai-heading-gradient cursor-pointer m-2"
+                                          t-on-click="this.openChatMode">
+                                        <div><i class="ri-bard-line me-1" />Ask
+                                            More...</div>
+                                    </div>
+                                    <div id="messageContainer"/>
+                                    <button class="btn btn-secondary ri-file-copy-line m-1"
+                                            t-on-click="this.copyToClip"/>
+                                    <button class="btn btn-secondary ri-download-2-line m-1"
+                                            t-on-click="this.download"/>
+                                    <button class="btn btn-secondary ri-restart-line retry_btn m-1"
+                                            t-on-click="this.retry">
+                                        <span class="cy-retry w-80px">Regenerate</span>
+                                    </button>
+                                    <button class="btn btn-secondary ri-user-shared-line retry_btn m-1"
+                                            t-on-click="this.shareToUser">
+                                        <span class="cy-retry w-80px">Share</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div t-if="this.state.chatMode" class="chat-container">
+                        <div class="d-flex align-items-end ai-chat-text-area-container">
+                            <textarea placeholder="Type here..."
+                                      t-model.proxy="this.state.chat"
+                                      t-on-keydown="this.handleChatKeydown"
+                                      class="chat-more-ai-analytics"/>
+                            <div class="d-flex justify-content-center align-items-center ai-send-button-div"
+                                 title="Send"
+                                 t-on-click="this.makeResponse">
+                                <i class="ri-send-plane-2-line"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </Dialog>
+    </t>
+</templates>

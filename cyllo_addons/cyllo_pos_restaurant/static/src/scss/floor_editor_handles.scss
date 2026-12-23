@@ -1,0 +1,387 @@
+// Floor plan editor: selection handles (resize / rotate), snap guides and the
+// small action menu shown next to the selected element.
+
+.o_fp_canvas {
+    .o_fp_snap_guides {
+        pointer-events: none;
+        z-index: 999;
+
+        .snap-guide {
+            stroke: $cy-fp-snap-guide;
+            stroke-width: 1;
+            stroke-dasharray: 5, 5;
+        }
+    }
+
+    .o_fp_handles {
+        border-color: inherit;
+        z-index: 1000;
+        pointer-events: none;
+
+        > .o_fp_handle {
+            pointer-events: auto;
+            position: absolute;
+
+            &:hover,
+            &:active {
+                .o_fp_handle_indicator {
+                    outline-color: $cy-fp-handle-accent;
+                }
+            }
+
+            &.o_fp_corner {
+                &:hover,
+                &:active {
+                    transform: scale(1.5);
+                }
+            }
+
+            // Edge handles (a line along the side of the element)
+            &.o_fp_side {
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background: $cy-fp-handle-accent;
+                }
+
+                &.o_fp_side_x::before {
+                    width: $cy-fp-handle-border;
+                    margin: 0 auto;
+                }
+
+                &.o_fp_side_y::before {
+                    height: $cy-fp-handle-border;
+                    margin: auto 0;
+                }
+            }
+
+            &.o_fp_side_y {
+                height: $cy-fp-handle-edge;
+
+                &:active,
+                &:hover {
+                    .o_fp_handle_indicator {
+                        width: $cy-fp-handle-edge * 2;
+                        height: $cy-fp-handle-edge;
+                        outline-offset: -($cy-fp-handle-edge * 0.6);
+                    }
+                }
+            }
+
+            &.o_fp_side_x {
+                width: $cy-fp-handle-edge;
+
+                &:active,
+                &:hover {
+                    .o_fp_handle_indicator {
+                        width: $cy-fp-handle-edge;
+                        height: $cy-fp-handle-edge * 2;
+                        outline-offset: -($cy-fp-handle-edge * 0.6);
+                    }
+                }
+            }
+
+            &.w {
+                inset: $cy-fp-handle-border * -0.5 auto $cy-fp-handle-border * -0.5 $cy-fp-handle-border * -0.5;
+                transform: translateX(-50%);
+                cursor: ew-resize;
+
+                .o_fp_handle_indicator {
+                    inset: $cy-fp-handle-border * 2 0 $cy-fp-handle-border * 2 0;
+                }
+            }
+
+            &.e {
+                inset: $cy-fp-handle-border * -0.5 $cy-fp-handle-border * -0.5 $cy-fp-handle-border * -0.5 auto;
+                transform: translateX(50%);
+                cursor: ew-resize;
+
+                .o_fp_handle_indicator {
+                    inset: $cy-fp-handle-border * 2 0 $cy-fp-handle-border * 2 0;
+                }
+            }
+
+            &.n {
+                inset: $cy-fp-handle-border * -1 $cy-fp-handle-border * -1 auto $cy-fp-handle-border * -1;
+                cursor: ns-resize;
+                transform: translateY(-50%);
+
+                .o_fp_handle_indicator {
+                    inset: $cy-fp-handle-border * 0.5 0 0 0;
+                }
+
+                &::before {
+                    transform: translateY($cy-fp-handle-border * 0.5);
+                }
+            }
+
+            &.s {
+                inset: auto $cy-fp-handle-border * -1 $cy-fp-handle-border * -1 $cy-fp-handle-border * -1;
+                cursor: ns-resize;
+                transform: translateY(50%);
+
+                .o_fp_handle_indicator {
+                    inset: $cy-fp-handle-border * -1 0 0 0;
+                }
+
+                &::before {
+                    transform: translateY($cy-fp-handle-border * -0.5);
+                }
+            }
+
+            &.ne {
+                inset: $cy-fp-handle-border * 0.5 $cy-fp-handle-border * 0.5 auto auto;
+                transform: translate(50%, -50%);
+                cursor: nesw-resize;
+
+                .o_fp_handle_indicator {
+                    inset: $cy-fp-handle-border * -2 0 0 ($cy-fp-handle-edge * -0.5) + $cy-fp-handle-border;
+                }
+            }
+
+            &.se {
+                inset: auto $cy-fp-handle-border * 0.5 $cy-fp-handle-border * 0.5 auto;
+                transform: translate(50%, 50%);
+                cursor: nwse-resize;
+
+                .o_fp_handle_indicator {
+                    inset: $cy-fp-handle-border 0 0 ($cy-fp-handle-edge * -0.5) + $cy-fp-handle-border;
+                }
+            }
+
+            &.sw {
+                inset: auto auto $cy-fp-handle-border * 0.5 $cy-fp-handle-border * -0.5;
+                transform: translate(-50%, 50%);
+                cursor: nesw-resize;
+
+                .o_fp_handle_indicator {
+                    inset: $cy-fp-handle-border 0 0 ($cy-fp-handle-edge * -0.5);
+                }
+            }
+
+            &.nw {
+                inset: $cy-fp-handle-border * 0.5 auto auto $cy-fp-handle-border * -0.5;
+                transform: translate(-50%, -50%);
+                cursor: nwse-resize;
+
+                .o_fp_handle_indicator {
+                    inset: $cy-fp-handle-border * -2 0 0 ($cy-fp-handle-edge * -0.5);
+                }
+            }
+
+            // Handles at the two ends of a line element
+            &.o_fp_line {
+                width: $cy-fp-handle-edge;
+                top: 50%;
+                transform: translateY(-50%);
+
+                &.line_start {
+                    left: 0;
+                    cursor: ew-resize;
+
+                    .o_fp_handle_indicator {
+                        inset: 0 0 0 $cy-fp-handle-edge * -1;
+                    }
+                }
+
+                &.line_end {
+                    right: 0;
+                    cursor: ew-resize;
+
+                    .o_fp_handle_indicator {
+                        inset: 0 $cy-fp-handle-edge * -1 0 0;
+                    }
+                }
+
+                &:hover,
+                &:active {
+                    .o_fp_handle_indicator {
+                        transform: scale(1.4);
+                    }
+                }
+            }
+
+            .o_fp_handle_indicator {
+                position: absolute;
+                display: block;
+                width: $cy-fp-handle-edge;
+                height: $cy-fp-handle-edge;
+                margin: auto;
+                border: solid $cy-fp-handle-border $cy-fp-handle-accent;
+                border-radius: $cy-fp-handle-edge;
+                background: $cy-fp-handle-bg;
+                outline: $cy-fp-handle-line solid $cy-fp-handle-bg;
+                outline-offset: -($cy-fp-handle-edge * 0.5);
+                transition: all 0.2s ease-in-out;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: $cy-fp-handle-edge * -0.5;
+                    display: block;
+                    border-radius: inherit;
+                }
+            }
+        }
+
+        // In strict mode only the round indicator takes the clicks.
+        &.o_fp_strict_mode {
+            > .o_fp_handle {
+                pointer-events: none;
+
+                .o_fp_handle_indicator {
+                    pointer-events: auto;
+                }
+            }
+        }
+
+        // While an action is running, only the indicator of that action stays visible.
+        &.action-move,
+        &.action-rotate {
+            .o_fp_handle .o_fp_handle_indicator {
+                display: none !important;
+            }
+        }
+
+        &.action-move .o_fp_rotation_handle .o_fp_handle_indicator,
+        &.action-resize-line-start .o_fp_rotation_handle .o_fp_handle_indicator,
+        &.action-resize-line-end .o_fp_rotation_handle .o_fp_handle_indicator {
+            display: none !important;
+        }
+
+        &.action-resize-line-start .line_end .o_fp_handle_indicator,
+        &.action-resize-line-end .line_start .o_fp_handle_indicator {
+            display: none !important;
+        }
+
+        $resize-dirs: n, e, s, w, ne, se, sw, nw;
+
+        @each $d in $resize-dirs {
+            &.action-resize-#{$d} {
+                .o_fp_handle:not(.#{$d}) .o_fp_handle_indicator {
+                    display: none !important;
+                }
+
+                .o_fp_rotation_handle .o_fp_handle_indicator {
+                    display: none !important;
+                }
+            }
+        }
+
+        .o_fp_rotation_handle {
+            position: absolute;
+            pointer-events: none;
+            z-index: -1;
+            top: 100%;
+            bottom: auto;
+            left: 50%;
+            transform: translateX(-50%);
+
+            .o_fp_rotation_handle_inner {
+                margin-top: $cy-fp-rotation-distance;
+                padding: 6px;
+                pointer-events: auto;
+                color: $cy-fp-text;
+
+                &:hover,
+                &:active {
+                    .o_fp_handle_indicator {
+                        background: $cy-fp-handle-accent;
+                        color: $cy-fp-handle-bg;
+                        transform: scale(1.4);
+                    }
+                }
+            }
+
+            &[data-position-override="top"] {
+                top: 0;
+                bottom: auto;
+                left: 50%;
+                right: auto;
+                transform: translate(-50%, -100%);
+
+                .o_fp_rotation_handle_inner {
+                    margin: 0;
+                    padding-bottom: $cy-fp-rotation-distance;
+                }
+            }
+
+            &[data-position-override="left"] {
+                left: 0;
+                right: auto;
+                top: 50%;
+                bottom: auto;
+                transform: translate(-100%, -50%);
+
+                .o_fp_rotation_handle_inner {
+                    margin: 0;
+                    padding-right: $cy-fp-rotation-distance;
+                }
+            }
+
+            &[data-position-override="right"] {
+                left: auto;
+                right: 0;
+                top: 50%;
+                bottom: auto;
+                transform: translate(100%, -50%);
+
+                .o_fp_rotation_handle_inner {
+                    margin: 0;
+                    padding-left: $cy-fp-rotation-distance;
+                }
+            }
+
+            .o_fp_handle_indicator {
+                transition: all 0.2s ease-in-out;
+                width: 24px;
+                height: 24px;
+                border-radius: $cy-fp-radius-pill;
+                border: $cy-fp-handle-border solid $cy-fp-handle-accent;
+                background: $cy-fp-handle-bg;
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: grab;
+                z-index: 2;
+            }
+        }
+
+        &.action-rotate .o_fp_rotation_handle .o_fp_handle_indicator {
+            cursor: grabbing;
+        }
+    }
+
+    // Small menu (properties, duplicate, delete) next to the selected element
+    .o_fp_action_menu {
+        position: fixed;
+        z-index: 1001;
+        display: flex;
+        gap: 2px;
+        padding: 4px;
+        background: $cy-fp-surface;
+        border: 1px solid $cy-fp-border;
+        border-radius: $cy-fp-radius;
+        box-shadow: $cy-fp-shadow;
+
+        .btn {
+            --btn-color: #{$cy-fp-text};
+            --btn-hover-color: #{$cy-fp-primary-dark};
+            --btn-active-border-color: transparent;
+            --btn-font-size: 1.09375rem;
+            --btn-padding-x: 0.4375rem;
+            --btn-padding-y: 0.3125rem;
+            --btn-hover-bg: #{$cy-fp-primary-soft};
+            --btn-bg: transparent;
+            border: 0;
+            border-radius: $cy-fp-radius-sm;
+
+            &.active {
+                background-color: $cy-fp-primary-soft;
+                color: $cy-fp-primary-dark;
+            }
+        }
+    }
+}

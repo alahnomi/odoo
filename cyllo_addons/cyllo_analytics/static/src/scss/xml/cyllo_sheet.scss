@@ -1,0 +1,1248 @@
+// =========================================================================
+// Sheet (chart) editor. Mirrors xml/cyllo_sheet.xml and xml/FieldTraversalDialog.xml.
+// =========================================================================
+
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_preview_container .cy_analytics_table_card .cy_analytics_churn_tile_text {
+        color: #000 !important;
+    }
+
+    .badge.rounded-pill .badge {
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+}
+
+.cy_analytics_sheet_preview_container .badge.rounded-pill:first-child {
+    margin-left: 8px;
+}
+
+.cy_analytics_sheet_sidebar_tabs .nav-link:hover:not(.active) {
+    color: #444;
+}
+
+#fieldListAccordion .accordion-item.cy-accordion-open {
+    flex: 1;
+    min-height: 0;
+}
+
+/* Configurations item: fixed height, never flex-grows */
+#fieldListAccordion {
+    .cy_analytics_sheet_config_section {
+        flex-shrink: 0 !important;
+        flex: none !important;
+
+        .accordion-collapse.show {
+            flex: none !important;
+            overflow-y: auto;
+            max-height: 50vh;
+        }
+
+        .accordion-body {
+            flex: none !important;
+            overflow: visible;
+            padding-bottom: 16px;
+        }
+    }
+
+    .field_list {
+        display: flex;
+        flex-direction: column;
+        flex: none;
+    }
+}
+
+.cy_analytics_sheet_preview_container th.o_list_record_selector.o_list_controller.align-middle.pe-1.cursor-pointer {
+    transform: unset !important;
+}
+
+/* .scroll .cy_analytics_table_card .cy_analytics_list_view_table tbody td,
+.cy_presentation .cy_analytics_table_card .cy_analytics_list_view_table tbody td {
+    color: var(--dashboard-text-color);
+} */
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_preview_container {
+        .cy_analytics_table_card {
+            .cy_analytics_list_view_table {
+                tbody {
+                    td {
+                        color: #000;
+                    }
+
+                    tr {
+                        border-bottom: 0.5px solid var(--border-color);
+                    }
+                }
+            }
+
+            tbody tr:hover {
+                background-color: #e7e8e8 !important;
+            }
+        }
+    }
+}
+
+/* .scroll .cy_analytics_table_card .cy_analytics_churn_predict_table tbody tr, */
+/* .cy_presentation .cy_analytics_table_card .cy_analytics_churn_predict_table tbody tr {
+    background: var(--dashboard-background-color);
+} */
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_preview_container {
+        .cy_analytics_table_card {
+            .cy_analytics_churn_predict_table {
+                tbody {
+                    tr {
+                        background: #fff;
+                    }
+
+                    tr {
+                        background: #fff;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* .scroll .cy_analytics_table_card .cy_analytics_listview_head th,
+.cy_presentation .cy_analytics_table_card .cy_analytics_listview_head th {
+    color: var(--dashboard-text-color);
+} */
+.cy_analytics_sheet_root .cy_analytics_sheet_preview_container .cy_analytics_table_card .cy_analytics_listview_head th {
+    color: #000;
+}
+
+.sidebar .dimensions .card-header,
+.sidebar .measures .card-header,
+.sidebar .cy_analytics_sheet_presets_sidebar_section .card-header {
+    display: none !important;
+}
+
+.cy_analytics_sheet_config_accordion_btn.collapsed .cy_analytics_sheet_accordion_caret {
+    transform: rotate(-90deg);
+}
+
+/* --- Field Traversal Dialog Styles --- */
+
+.cy_analytics_sheet_field_selection_list {
+    .cy_analytics_sheet_field_item {
+        transition: all 0.15s ease;
+        border-left: 3px solid transparent;
+    }
+
+    .cy_analytics_sheet_field_item:hover {
+        background-color: #f9f9f0;
+        border-left: 3px solid #ebedb7;
+        padding-left: 12px !important;
+    }
+
+    .cy_analytics_sheet_field_item.cy-field-selected {
+        background-color: #ebedb7 !important;
+        border-left: 3px solid #9ea700;
+        font-weight: 500;
+    }
+}
+
+.cy_analytics_sheet_traversal_nav_btn {
+    transition: transform 0.2s;
+}
+
+.cy_analytics_sheet_traversal_nav_btn:hover {
+    transform: translateX(3px);
+    background-color: #9ea700 !important;
+    color: white !important;
+}
+
+.cy_analytics_sheet_loading_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    background: var(--o-view-background-color, #f9f9f9);
+    opacity: 1;
+    visibility: visible;
+}
+
+.cy_analytics_sheet_loading_overlay.cy-overlay-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.cy_analytics_sheet_loading_label {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    color: var(--cy-text-muted, #6b7280);
+}
+
+.cy_analytics_sheet_loading_overlay.cy-sheet-loading-blur {
+    background: rgba(120, 120, 120, 0.14);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.cy_analytics_sheet_saving_card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 26px 36px;
+    border-radius: 12px;
+    background: var(--o-view-background-color, #ffffff);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+.cy_analytics_sheet_saving_icon {
+    font-size: 34px;
+    line-height: 1;
+    color: var(--dashboard-primary-color, #aabc14);
+    animation: cy-sheet-spin 0.9s linear infinite;
+}
+
+@keyframes cy-sheet-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.cy_analytics_sheet_saving_label {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    color: var(--cy-text-muted, #6b7280);
+}
+
+.cy_analytics_sheet_presets_sidebar_section .cy_analytics_sheet_selection_box {
+    height: 150px !important;
+}
+
+.cy_analytics_sheet_preview_container .o_input_dropdown {
+    width: 30%;
+}
+
+.cy_analytics_sheet_unified_sidebar {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden !important;
+    width: 300px !important;
+    min-width: 240px;
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+    background: var(--cy-surface);
+    height: calc(100% - 32px);
+    margin: auto auto auto 16px;
+    border-radius: 12px;
+}
+
+.cy_analytics_sheet_sidebar_field_group {
+    padding: 16px;
+}
+
+.cy_analytics_sheet_sidebar_tabs {
+    display: flex;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.cy_analytics_sheet_sidebar_tab_content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.cy_analytics_sheet_sidebar_sheet_pane {
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cy_analytics_sheet_sidebar_options_pane {
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sheet filter items */
+
+.cy_analytics_sheet_options_filter_item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.cy_analytics_sheet_options_filter_item:hover {
+    border-color: var(--primary);
+}
+
+.cy_analytics_sheet_filter_cb {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid #ccc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.cy_analytics_sheet_filter_cb.cy-filter-cb-checked {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.cy_analytics_sheet_options_filter_name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.cy_analytics_sheet_options_filter_btn {
+    background: none;
+    border: none;
+    padding: 2px 4px;
+    color: #888;
+    cursor: pointer;
+    border-radius: 4px;
+    line-height: 1;
+    font-size: 16px;
+    transition: color 0.15s;
+}
+
+.cy_analytics_sheet_options_filter_btn:hover {
+    color: #333;
+}
+
+.cy_analytics_sheet_options_filter_del:hover {
+    color: #dc3545;
+}
+
+/* Global filter */
+
+.cy_analytics_sheet_options_gf_label {
+    font-size: 14px;
+    color: #666;
+    letter-spacing: 0.04em;
+}
+
+.cy_analytics_sheet_options_gf_card {
+    border: 1px solid var(--border-color);
+    background: rgba(128, 128, 128, 0.06);
+    transition: background 0.15s;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.cy_analytics_sheet_options_gf_card:hover {
+    border: 1px solid var(--primary);
+}
+
+/* Filter group modal */
+
+.cy_analytics_sheet_gf_modal_backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+}
+
+.cy_analytics_sheet_gf_modal {
+    position: fixed;
+    width: 280px;
+    z-index: 1055;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cy_analytics_sheet_gf_modal_header {
+    border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+    font-size: 13px;
+}
+
+.cy_analytics_sheet_options_gf_name {
+    font-size: 12px;
+    white-space: nowrap;
+    min-width: 60px;
+    color: #444;
+}
+
+/* Color mapping card */
+/* Mapping chip (list view) */
+
+.cy_analytics_sheet_mapping_chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.cy_analytics_sheet_mapping_chip_dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.cy_analytics_sheet_mapping_chip_label {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #333;
+    font-size: 12px;
+}
+
+.cy_analytics_sheet_mapping_chip_range {
+    color: #aaa;
+    font-size: 11px;
+    margin-left: 2px;
+}
+
+.cy_analytics_sheet_mapping_chip_btn {
+    background: none;
+    border: none;
+    padding: 0 3px;
+    font-size: 16px;
+    color: #bbb;
+    cursor: pointer;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.15s;
+}
+
+.cy_analytics_sheet_mapping_chip_btn:hover {
+    color: #555;
+}
+
+.cy_analytics_sheet_mapping_chip_del:hover {
+    color: #e53e3e;
+}
+
+.cy_analytics_sheet_options_mapping_field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.cy_analytics_sheet_options_mapping_label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 3px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.cy_analytics_sheet_options_mapping_input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #d0d0d0;
+    border-radius: 0;
+    padding: 3px 0;
+    font-size: 14px;
+    color: #222;
+    outline: none;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.cy_analytics_sheet_options_mapping_input:focus {
+    border-bottom-color: var(--primary);
+    box-shadow: none;
+}
+
+.cy_analytics_sheet_options_mapping_input::placeholder {
+    color: #bbb;
+}
+
+.cy_analytics_sheet_options_mapping_select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    padding-right: 16px;
+    cursor: pointer;
+}
+
+.cy_analytics_sheet_options_mapping_color_input {
+    width: 48px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid #d0d0d0;
+    border-radius: 0;
+    cursor: pointer;
+    background: transparent;
+    margin-top: 6px;
+}
+
+/* Empty hint */
+
+.cy_analytics_sheet_options_empty_hint {
+    font-size: 11px;
+    color: #aaa;
+    text-align: center;
+    padding: 12px 0;
+}
+
+.cy_analytics_sheet_preview_container {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100%; // the column (.main) is as tall as the editor body
+}
+
+#fieldListAccordion {
+    .accordion-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0 16px;
+
+        .cy_analytics_sheet_sidebar_field_group {
+            padding: 8px 0px;
+        }
+    }
+}
+
+/* Smooth accordion expand/collapse. Bootstrap animates the panel's height from 0
+   to its full content height; the field lists are long and each row is a heavy
+   component, so re-laying-out + repainting the whole list every frame drops frames.
+   `contain` isolates the panel's layout/paint to its subtree and `will-change`
+   lets the browser composite the height change cheaply. */
+/* Isolate layout/paint ONLY while the panel is animating. Bootstrap adds
+   .collapsing for the duration of the height transition and removes it once
+   settled. Applying `contain` permanently turned the body into a containing
+   block AND a paint-clip box for the autocomplete dropdowns inside (they are
+   position:fixed via usePosition), which cropped them. Scoping to .collapsing
+   keeps the animation perf win without clipping any open dropdown. */
+#fieldListAccordion .accordion-collapse.collapsing,
+#optionsAccordion .accordion-collapse.collapsing {
+    will-change: height;
+    contain: layout paint style;
+}
+
+#fieldListAccordion .cy_analytics_sheet_selection_box {
+    height: auto !important;
+    min-height: 60px;
+    overflow: visible;
+}
+
+.cy_analytics_sheet_root .cy_analytics_sheet_graph_container {
+    max-height: 770px;
+    min-height: 350px;
+    height: calc(100dvh - 380px);
+    flex: none;
+    padding: 16px 16px 0 16px;
+}
+
+.cy_analytics_sheet_query_container {
+    height: 240px;
+    overflow: auto;
+}
+
+.cy_analytics_sheet_root {
+    display: flex;
+    flex-direction: column;
+}
+
+.cy_analytics_sheet_root {
+    .sidebar .accordion-item {
+        box-shadow: none !important;
+        border-bottom: 0.5px solid var(--border-color) !important;
+        margin-bottom: 0;
+    }
+
+    .accordion-item>.accordion-header>.accordion-button {
+        border-radius: 0;
+        border: none;
+        padding: 16px !important;
+        font-weight: normal !important;
+
+        &:hover {
+            background-color: #ececec !important;
+        }
+
+    }
+}
+
+/* ── Sheet toolbar actions (New / Save / Discard / Delete / Duplicate) ──
+   Each item is `<a class="nav-link cy-navitem-list"><i class="ri-*"/>Label</a>`:
+   the icon and the bare text node are adjacent with no separator, so without an
+   explicit gap the icon butts against its own label -- and, with the items
+   packed edge to edge, reads as belonging to the PREVIOUS one. `align-items`
+   alone did nothing here because the anchor was never a flex container.
+   Lay the row out explicitly rather than leaning on Bootstrap's .nav-link
+   padding, which is what the spacing used to depend on. */
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_nav_bar .control-panel {
+        gap: 0.25rem;
+        align-items: center;
+    }
+
+    .cy-navitem-list {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.3125rem 0.625rem;
+        border-radius: 4px;
+        color: #505050;
+        white-space: nowrap;
+        text-decoration: none;
+        transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+        >i {
+            font-size: 16px;
+            line-height: 1;
+            flex: 0 0 auto;
+        }
+    }
+}
+
+.cy_analytics_sheet_root .cy-navitem-list:hover,
+.cy_analytics_sheet_root .cy-navitem-list:focus-visible {
+    background-color: #ececec;
+    color: #111111;
+}
+
+/* Separate the "< Sheets" breadcrumb from the action group. */
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_template_title {
+        margin-right: 0.5rem;
+    }
+
+    .card-header {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+        border-bottom: none;
+        background-color: unset;
+        color: #505050;
+        font-weight: 600;
+        font-size: 13px;
+        font-family: "Inter", sans-serif;
+    }
+}
+
+// Chart-type picker: one bordered card per type, icon above the label inside the
+// card. One horizontal row between the chart preview and the builder; it scrolls
+// sideways when the types don't fit.
+// The preview (with the KPI icon picker that opens over the strip) is stacked
+// above the strip, so the picker is not drawn under the chart type cards.
+.cy_analytics_sheet_preview_container {
+    position: relative;
+    z-index: 2;
+}
+
+.cy_analytics_sheet_chart_type_strip {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 16px;
+    gap: 8px;
+    scrollbar-width: none;
+}
+
+.cy_analytics_sheet_chart_type_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    width: 88px;
+    padding: 10px 6px 8px;
+    background: var(--cy-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+        border-color: color-mix(in srgb, var(--primary) 45%, var(--border-color));
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    // After :hover so the selected card keeps its accent border while hovered.
+    &.active {
+        border-color: var(--primary);
+        background: color-mix(in srgb, var(--primary) 6%, var(--cy-surface));
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+
+        .cy_analytics_sheet_chart_type_name {
+            color: var(--cy-text, #1f2323);
+            font-weight: 600;
+        }
+    }
+}
+
+.cy_analytics_sheet_chart_type_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+}
+
+// Scoped under the strip so it beats the global .cy_analytics_sheet_img rule
+// (font-size / 5px left padding) further down.
+.cy_analytics_sheet_chart_type_strip .cy_analytics_sheet_img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    -o-object-fit: contain;
+    object-fit: contain;
+}
+
+.cy_analytics_sheet_chart_type_name {
+    max-width: 100%;
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    text-align: center;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cy_analytics_sheet_pill_toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    border: none;
+    background: #c9ccd1;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.cy_analytics_sheet_pill_toggle.cy-pill-toggle-on {
+    background: var(--o-brand-primary, #aabc14);
+}
+
+.cy_analytics_sheet_pill_thumb {
+    position: absolute;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    // The knob needs a fill of its own: without one it is transparent and shows the
+    // track through it, so only its shadow is visible (a grey ring on a grey track).
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: left 0.2s ease;
+}
+
+.cy_analytics_sheet_pill_toggle.cy-pill-toggle-on .cy_analytics_sheet_pill_thumb {
+    left: 23px;
+}
+
+.cy-toggle-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #999;
+    transition: color 0.15s;
+    user-select: none;
+}
+
+.cy-toggle-label.cy-toggle-label-active {
+    color: #333;
+    font-weight: 600;
+}
+
+.cy_analytics_sheet_selection_box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    scrollbar-width: none;
+    padding: 8px 0 16px 0;
+}
+
+.cy_analytics_sheet_templates_search_icon {
+    background-color: #fff;
+}
+
+.cy_analytics_sheet_font {
+    font-size: 0.8rem;
+}
+
+.cy_analytics_sheet_on_delete_sheet:hover {
+    color: red;
+}
+
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_search {
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background-color: #f4f4f4;
+        display: flex;
+        align-items: center;
+        gap: 0px;
+        padding: 0 10px;
+        flex: 1;
+
+        .cy_analytics_sheet_search_icon {
+            color: #333;
+            font-size: 16px;
+        }
+
+        input {
+            background-color: transparent !important;
+            border: none;
+            outline: none;
+            color: #212529;
+        }
+    }
+}
+
+.cy_analytics_sheet_preview_container table {
+    table-layout: fixed;
+}
+
+.cy_analytics_sheet_template_title {
+    color: #505050;
+}
+
+.cy_analytics_sheet_nav_bar {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 50;
+}
+
+.cy_analytics_sheet_root .cy-custom-search {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.cy_analytics_sheet_kpi_sheet.cy_analytics_sheet_kpi_parent {
+    justify-content: center;
+    align-items: center;
+}
+
+/* Sheet Configuration accordion caret */
+
+.cy_analytics_sheet_config_accordion_btn::after {
+    display: none;
+}
+
+.cy_analytics_sheet_accordion_caret {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+    /* Default: open state — arrow points down */
+    transform: rotate(0deg);
+}
+
+/* Collapsed state — rotate arrow to point right */
+.cy_analytics_sheet_config_accordion_btn[aria-expanded="false"] .cy_analytics_sheet_accordion_caret {
+    transform: rotate(-90deg);
+}
+
+.cy_analytics_sheet_img {
+    font-size: 2.6rem;
+    color: #454745;
+    padding-left: 5px;
+}
+
+/* ── Sheet editor header bar ────────────────────────────────────────────
+   Breadcrumb (Sheets / <sheet name>) · divider · ghost actions · pager.
+   Scoped to the sheet editor so the tile views' .cy-navitem-list buttons
+   keep their own look. */
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_nav_bar {
+        --cy-sheet-nav-fg: #3f3f46;
+        --cy-sheet-nav-muted: #71717a;
+        --cy-sheet-nav-hover: #f4f4f5;
+        --cy-sheet-nav-border: var(--border-color, #e5e5e5);
+        --cy-sheet-nav-surface: #ffffff;
+        padding: 0 1rem 0 0.75rem;
+        background: var(--cy-sheet-nav-surface);
+        font-family: "Inter", sans-serif;
+        font-size: 13.5px;
+        height: 46px;
+    }
+
+    .cy_analytics_sheet_nav_left {
+        min-width: 0;
+        gap: 0.75rem;
+    }
+}
+
+/* Fill the space the action is given (.o_action_manager), whatever the header is
+   tall. Nothing here may hard-code the header height: a `100dvh - <header>` calc went
+   stale when the bar shrank to 46px (leaving a strip under the editor), and it
+   overflows the window whenever something else sits above the action area (e.g. the
+   test-database banner). The nav bar keeps its own height; the body takes the rest. */
+.cy_analytics_sheet_root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+
+    >.cy_analytics_sheet_nav_bar {
+        flex: 0 0 auto;
+    }
+
+    >.cy_analytics_sheet_body {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+}
+
+/* Breadcrumb */
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-width: 0;
+    }
+
+    .cy_analytics_sheet_crumb_back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.125rem;
+        margin: 0;
+        padding: 0.3125rem 0.5rem 0.3125rem 0.25rem;
+        border-radius: 6px;
+        color: var(--cy-sheet-nav-muted);
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        >i {
+            font-size: 18px;
+            line-height: 1;
+        }
+    }
+}
+
+.cy_analytics_sheet_root .cy_analytics_sheet_crumb_back:hover,
+.cy_analytics_sheet_root .cy_analytics_sheet_crumb_back:focus-visible {
+    background-color: var(--cy-sheet-nav-hover);
+    color: var(--cy-sheet-nav-fg);
+}
+
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_nav_divider {
+        flex: 0 0 auto;
+        width: 1px;
+        height: 22px;
+        background: var(--cy-sheet-nav-border);
+    }
+}
+
+/* Actions */
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_nav_bar {
+        .control-panel {
+            gap: 0.25rem;
+        }
+    }
+}
+
+/* Save / Discard / New / Duplicate / Delete: every button in the toolbar is a
+   .btn-primary / .btn-secondary restyled as a ghost button -- transparent,
+   icon + label, Save in the accent colour, soft fill on hover. New / Duplicate / Delete
+   (.cy_analytics_sheet_action) are plain .btn-secondary like Discard, so they take
+   exactly this look and cannot drift from it. Same look as the control-panel buttons in
+   cyllo_web (search/control_panel/control_panel.scss), whose rules are scoped to
+   .o_control_panel -- not rendered by this fullscreen editor -- so they are repeated here
+   on the nav-bar variables (which the dark theme already remaps). */
+.cy_analytics_sheet_root .cy_analytics_sheet_nav_bar .control-panel .btn {
+    --btn-bg: transparent;
+    --btn-hover-bg: var(--cy-sheet-nav-hover);
+    --btn-active-bg: var(--cy-sheet-nav-hover);
+    --btn-disabled-bg: transparent;
+    --btn-color: var(--cy-sheet-nav-fg);
+    --btn-hover-color: var(--cy-sheet-nav-fg);
+    --btn-active-color: var(--cy-sheet-nav-fg);
+    --btn-border-width: 0;
+    --btn-border-color: transparent;
+    --btn-hover-border-color: transparent;
+    --btn-active-border-color: transparent;
+    --btn-disabled-border-color: transparent;
+    --btn-box-shadow: none;
+    --btn-border-radius: 6px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 10px 0 8px;
+    line-height: 1.2;
+
+    >i {
+        font-size: 15px;
+        line-height: 1;
+    }
+
+    &.btn-primary {
+        --btn-color:
+            color-mix(in srgb, var(--primary) 82%, var(--cy-text));
+        --btn-hover-color:
+            color-mix(in srgb, var(--primary) 82%, var(--cy-text));
+        --btn-active-color:
+            color-mix(in srgb, var(--primary) 82%, var(--cy-text));
+        font-weight: 600;
+    }
+}
+
+/* Delete only differs on hover: red fill + label. The icon inherits the colour -- it must
+   not get a fill of its own. */
+.cy_analytics_sheet_root .cy_analytics_sheet_nav_bar .cy_analytics_sheet_action_danger:hover,
+.cy_analytics_sheet_root .cy_analytics_sheet_nav_bar .cy_analytics_sheet_action_danger:focus-visible {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+/* Pager */
+.cy_analytics_sheet_root {
+    .cy_analytics_sheet_pager {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .cy_analytics_sheet_pager_value {
+        color: var(--cy-sheet-nav-muted);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .cy_analytics_sheet_pager_group {
+        display: inline-flex;
+        border: 1px solid var(--cy-sheet-nav-border);
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--cy-sheet-nav-surface);
+    }
+
+    .cy_analytics_sheet_pager_btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--cy-sheet-nav-fg);
+        font-size: 18px;
+        line-height: 1;
+        transition: background-color 0.15s ease;
+
+        +.cy_analytics_sheet_pager_btn {
+            border-left: 1px solid var(--cy-sheet-nav-border);
+        }
+    }
+}
+
+.cy_analytics_sheet_root .cy_analytics_sheet_pager_btn:hover,
+.cy_analytics_sheet_root .cy_analytics_sheet_pager_btn:focus-visible {
+    background-color: var(--cy-sheet-nav-hover);
+}
+
+/* ── Preset templates inside the Presets list ── */
+.cy_analytics_sheet_drag_chip .cy_analytics_sheet_drag_chip_badge {
+    flex: 0 0 auto;
+    margin-left: 2px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--primary, #9ea700) 45%, transparent);
+    background: color-mix(in srgb, var(--primary, #9ea700) 12%, transparent);
+    color: color-mix(in srgb, var(--primary, #9ea700) 70%, #000);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+}
+
+/* ── Notifications while the sheet editor is open ──────────────────────
+   The card is cyllo_base's global notification (.cy-notification) inside
+   Odoo's .o_notification_manager, used by every module. These rules apply
+   only while the sheet editor is on screen (body:has(.cy_analytics_sheet_root)),
+   so other modules keep their notifications as they are.
+   Size is unchanged; the card is pinned to the right edge of the window,
+   lifted with a real shadow and slides in from the right. */
+body:has(.cy_analytics_sheet_root) {
+    .o_notification_manager {
+        position: fixed;
+        top: 72px;
+        /* just below the 60.68px sheet header bar */
+        right: 16px;
+        bottom: auto;
+        left: auto;
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        pointer-events: none;
+        /* the empty strip must not block the page */
+    }
+}
+
+/* ── "Anomaly" accordion section ── */
+.cy_analytics_sheet_anomaly_toggle_row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cy_analytics_sheet_anomaly_checkbox {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--primary, #9ea700);
+    cursor: pointer;
+}
+
+.cy_analytics_sheet_anomaly_checkbox:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.cy_analytics_sheet_anomaly_toggle_label {
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    margin: 0;
+}
+
+.cy_analytics_sheet_anomaly_sensitivity {
+    margin-top: 12px;
+}
+
+.cy_analytics_sheet_anomaly_sensitivity_label {
+    font-size: 12px;
+    color: #333;
+}
+
+.cy_analytics_sheet_anomaly_sensitivity_value {
+    font-weight: 600;
+    color: var(--primary, #9ea700);
+}
+
+.cy_analytics_sheet_sensitivity_slider {
+    width: 100%;
+    accent-color: var(--primary, #9ea700);
+}
+
+.cy_analytics_sheet_sensitivity_slider:disabled {
+    accent-color: #bbb;
+    opacity: 0.6;
+}
+
+.cy_analytics_sheet_sensitivity_endpoints {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #888;
+    margin-top: -4px;
+}
+
+.cy_analytics_sheet_anomaly_loading {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #666;
+    margin-top: 8px;
+}
+
+.cy_analytics_sheet_anomaly_loading_inline {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.cy_analytics_sheet_anomaly_count {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+}
+
+.cy_analytics_sheet_anomaly_color_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #333;
+}
+
+.cy_analytics_sheet_anomaly_color_input {
+    width: 32px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cy_analytics_sheet_anomaly_loading_icon {
+    font-size: 14px;
+    color: var(--primary, #9ea700);
+    animation: cy-sheet-spin 0.9s linear infinite;
+}
+
+.cy_analytics_sheet_anomaly_message {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 12px;
+    color: #b45309;
+    background: rgba(180, 83, 9, 0.08);
+    border: 1px solid rgba(180, 83, 9, 0.25);
+    border-radius: 6px;
+    padding: 6px 8px;
+    margin-top: 8px;
+}

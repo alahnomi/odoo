@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="VariableNode" t-inherit="ConfigurationBase" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('modal-body')]" position="inside">
+            <div class="row py-2">
+                <div class="col-12  mb-3 px-2">
+                    <div class="cy_workflow_variable_input_container">
+                        <label for="variableName" class="form-label  cy-modal-form_label">Variable Name</label>
+                        <div class="cy_workflow_input-wrapper">
+                            <input
+                                    id="variableName"
+                                    class="cy_workflow_variable_input o_input"
+                                    t-ref="this.variableNameRef"
+                                    t-on-input="this.handleInput"
+                                    autocomplete="off"
+                                    t-model.proxy="this.fieldState.variable_name"
+                                    t-attf-class="{{ this.state.errorMessage ? 'is-invalid': ''}} {{this.state.successMessage ? 'is-valid': ''}}"
+                            />
+                            <span t-if="this.state.successMessage" class="cy_workflow_valid_icon">
+                                <i class="ri-check-line"/>
+                            </span>
+                        </div>
+                        <p t-if="this.state.errorMessage"
+                           t-attf-class="cy_workflow_error_message d-flex align-items-end message-animate">
+                            <span class="cy_workflow_error-icon d-flex align-items-end">
+                                <i class="ri-error-warning-line"/>
+                            </span>
+                            <span class="text" t-out="this.state.errorMessage"/>
+                        </p>
+                        <p t-if="this.state.successMessage" t-attf-class="success-message message-animate ">
+                            <span class="success-icon">
+                                <i class="ri-check-line"/>
+                            </span>
+                            <span t-out="this.state.successMessage"/>
+                        </p>
+                    </div>
+
+                </div>
+                <div class="col-12  mb-3 px-2">
+                    <label for="Variable_type"
+                           class="form-label  cy-modal-form_label">
+                        Variable Type
+                    </label>
+
+                    <CustomDropdown
+                            options="this.optionsType"
+                            defaultValue="this.variableType"
+                            onChange="(value) => this.handleUpdateField('type', value)"
+                            placeholder="'Select a type...'"
+                            searchable="true"
+                            width="''"
+                            maxHeight="'70px'"
+                            disabled="this.props.mode === 'edit'"
+                    />
+                    <p t-if="this.props.mode === 'edit'" t-attf-class="cy_workflow_error_message">
+                        <span class="cy_workflow_error-icon d-flex align-items-end">
+                            <i class="ri-error-warning-line"/>
+                        </span>
+                        <span class="text">You can't change the variable type in edit mode.</span>
+                    </p>
+                </div>
+                <!-- Return Type for Python Expressions -->
+                <div t-if="this.fieldState.type === 'code'" class="col-12 mb-3 px-2">
+                    <label for="Variable_return_type"
+                           class="form-label cy-modal-form_label">
+                        Expression Return Type
+                    </label>
+                    <CustomDropdown
+                            options="this.returnTypeOptions"
+                            defaultValue="this.codeReturnType"
+                            onChange="(value) => this.handleUpdateField('code_return_type', value)"
+                            placeholder="'Select return type...'"
+                            searchable="true"
+                            width="''"
+                            maxHeight="'70px'"
+                            disabled="this.props.mode === 'edit'"
+                    />
+                    <p t-if="this.props.mode === 'edit'" t-attf-class="cy_workflow_error_message mt-2 d-flex align-items-end">
+                        <span class="cy_workflow_error-icon d-flex align-items-end">
+                            <i class="ri-error-warning-line"/>
+                        </span>
+                        <span class="text">You can't change the return type in edit mode.</span>
+                    </p>
+                    <p t-if="this.props.errors?.code_return_type || this.state.errors?.code_return_type" t-attf-class="cy_workflow_error_message mt-2 d-flex align-items-end">
+                        <span class="cy_workflow_error-icon d-flex align-items-end">
+                            <i class="ri-error-warning-line"/>
+                        </span>
+                        <span class="text" t-out="this.props.errors?.code_return_type || this.state.errors?.code_return_type"/>
+                    </p>
+                </div>
+                <div t-if="this.fieldState.type" class="col-12  mb-3 px-2">
+                    <label for="Variable_value"
+                           class="form-label  cy-modal-form_label">
+                        Variable Value
+                    </label>
+                    <t t-set="info" t-value="this.getComponent(this.fieldState.type)"/>
+                    <t t-set="update" t-value="(value) => this.updateVariableValue(value)"/>
+                    <t t-component="info.component" t-props="info.extractProps(this.variableValue, update)"/>
+                    <p t-if="this.state.valueErrorMessage" class="cy_workflow_error_message d-flex align-items-end mt-2">
+                        <span class="cy_workflow_error-icon d-flex align-items-end">
+                            <i class="ri-error-warning-line"/>
+                        </span>
+                        <span class="text" t-out="this.state.valueErrorMessage"/>
+                    </p>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>
+

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="cyllo_workflow_automation.VariablePickerDialog">
+        <Dialog title="'Insert Variable'" size="'md'">
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex mb-3">
+                        <div class="flex-grow-1 me-2">
+                            <t t-if="this.state.selectionType === 'variable'">
+                                <VariableSelector
+                                    value="this.state.value"
+                                    update.bind="this.onUpdateValue"
+                                    allVariable="true"
+                                    variables="this.props.variables"
+                                />
+                            </t>
+                            <t t-elif="this.state.selectionType === 'record'">
+                                <RecordPathSelector
+                                    value="this.state.value"
+                                    update.bind="this.onUpdateValue"
+                                    variables="this.recordVariables"
+                                    fieldInfo="this.recordFieldInfo"
+                                />
+                            </t>
+                        </div>
+                        <FieldTypeDropdown 
+                            currentLabel="this.getDropdownLabel(this.state.selectionType)"
+                            onSelected="(type) => this.setSelectionType(type)"
+                            options="this.typeOptions"
+                        />
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="this.onInsert" t-att-disabled="!this.canInsert">Insert</button>
+                <button class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

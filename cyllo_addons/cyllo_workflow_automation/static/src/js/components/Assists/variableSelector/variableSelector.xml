@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="VariableSelector">
+        <Select
+            value="this.state.selectedVariable"
+            options="this.options"
+            update.bind="this.handleUpdateVariable"
+        />
+    </t>
+</templates>

@@ -1,0 +1,313 @@
+// =========================================================================
+// Explain-with-AI chat panel and the AI insight button (was css/ai.scss).
+// Loaded EARLY, before base/common.scss: the template files override it.
+// =========================================================================
+
+.cy_analytics_ai_btn_class {
+    cursor: pointer;
+}
+
+.loading-chat {
+    align-items: center;
+    display: flex;
+    justify-content: start;
+}
+
+.loading__dot {
+    animation: dot ease-in-out 1s infinite;
+    background-color: grey;
+    display: inline-block;
+    height: 6px;
+    margin: 3px;
+    width: 6px;
+
+    &:nth-of-type(2) { animation-delay: 0.2s; }
+    &:nth-of-type(3) { animation-delay: 0.3s; }
+}
+
+@keyframes dot {
+    0%   { background-color: grey; transform: scale(1); }
+    50%  { background-color: $theme-color0; transform: scale(1.3); }
+    100% { background-color: grey; transform: scale(1); }
+}
+
+.ai-heading-gradient {
+    background: linear-gradient(-45deg, #cd2a00, #e73c7e, #00739a, #6a7002);
+    background-size: 400% 400%;
+    animation: ai-gradient 8s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+
+@keyframes ai-gradient {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.explain-ai-modal-text,
+.present-tool-tip-header {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.explain-ai-modal-text,
+.close-icon-modal {
+    color: black;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.explain-ai-modal {
+    border-radius: 10px;
+
+    .modal-header {
+        background: white;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .modal-body {
+        overflow: hidden !important;
+    }
+}
+
+.explain-ai-child-container {
+    .card {
+        border: none;
+    }
+
+    .ai-chat-panel {
+        display: flex;
+        flex-direction: column;
+        height: 64vh;
+        min-width: 0;
+        padding: 0 8px 0 20px;
+        border-left: 1px solid #e6e6e6;
+    }
+
+    @media (max-width: 991.98px) {
+        .ai-chat-panel {
+            height: 55vh;
+            padding: 12px 0 0;
+            border-left: 0;
+            border-top: 1px solid #e6e6e6;
+        }
+    }
+
+    .text-area {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 16px 8px 16px 0;
+    }
+
+    .chat-container {
+        flex: 0 0 auto;
+        padding: 12px 8px 4px 0;
+        border-top: 1px solid #efefef;
+    }
+}
+
+.ai-chat-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ai-explain-group {
+    gap: 10px;
+    align-items: flex-start;
+
+    .chat-text-container {
+        position: relative;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 1px solid #e6e6e6;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        min-width: 0;
+    }
+
+    .ai-assistant-bubble {
+        flex: 1 1 auto;
+        border-top-left-radius: 4px;
+    }
+
+    .ai-user-bubble {
+        background: #f4f5f7;
+        border-top-right-radius: 4px;
+    }
+
+    .explain-text-container {
+        line-height: 1.6;
+
+        ol, ul {
+            padding-left: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        h1, h2, h3, h4, h5 {
+            margin: 16px 0 8px;
+        }
+    }
+
+    &:hover .ai-chat-tools {
+        display: flex;
+    }
+}
+
+.ai-chat-tools {
+    display: none;
+}
+
+.tools-chat-ai-explain {
+    position: absolute;
+    border-radius: 8px;
+    min-width: 80px;
+    padding: 4px;
+    bottom: -14px;
+    right: -14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#copy_text_message {
+    background: #9cf69c;
+    padding: 4px;
+    border-radius: 5px;
+}
+
+/* --- Chat Avatar --- */
+
+.ai-chat-avatar {
+    flex: 0 0 auto;
+
+    span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+        border: 1px solid var(--dashboard-primary-color);
+        border-radius: 50%;
+    }
+
+    span.ri-user-line {
+        color: var(--dashboard-primary-color);
+    }
+
+    span.ri-bard-line {
+        background-color: var(--dashboard-primary-color);
+        color: white;
+    }
+}
+
+/* --- Tools Container --- */
+
+.ai-tools-container .btn:hover {
+    background: var(--dashboard-primary-color) !important;
+    color: white !important;
+}
+
+/* --- Text / Input --- */
+
+.explain-text-container {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+
+    p:last-child {
+        margin: 0;
+    }
+}
+
+.explain-ai-child-container .ai-chat-text-area-container {
+    width: 100%;
+    gap: 8px;
+    padding: 6px 6px 6px 16px;
+    border: 1px solid #dcdcdc;
+    border-radius: 14px !important;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus-within {
+        border-color: var(--dashboard-primary-color);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+}
+
+textarea.chat-more-ai-analytics {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 44px;
+    max-height: 140px;
+    overflow-y: auto;
+    padding: 10px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    border: 0;
+    resize: none;
+    background: transparent;
+    box-shadow: none;
+
+    &:focus {
+        border: none;
+        outline: none;
+    }
+}
+
+.ai-send-button-div {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--dashboard-primary-color);
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+        opacity: 0.85;
+    }
+}
+
+/* --- Graph Container --- */
+
+.ai-analytics-graph-container {
+    height: 64vh;
+    padding-right: 12px;
+    display: flex;
+    align-items: center;
+
+    .cy_analytics_dashboard_chart {
+        width: 100%;
+    }
+
+    .card.cy_analytics_dashboard_chart {
+        margin-top: unset !important;
+    }
+
+    @media (max-width: 991.98px) {
+        height: auto;
+        padding-right: 0;
+    }
+}
+
+/* --- Utilities --- */
+
+.max-width-restrict {
+    max-width: 75%; 
+}
+
+.w-80px {
+    width: 80px; 
+}
+

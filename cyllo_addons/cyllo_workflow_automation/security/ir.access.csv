@@ -1,0 +1,25 @@
+id,name,model_id,group_id/id,operation,domain
+access_work_auto,Work Auto,work.auto,base.group_everyone,r,
+access_work_auto_admin,Work Auto (admin),work.auto,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+workflow_automation_restricted_company_rule,Workflow Automation: multi-company,work.auto,,crud,"
+            [('company_id', 'in', company_ids)]
+        "
+access_work_function,Work function,work.function,base.group_everyone,r,
+access_work_function_admin,Work function (admin),work.function,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+workflow_function_restricted_company_rule,Workflow Function: multi-company,work.function,,crud,"
+            [('company_id', 'in', company_ids + [False])]
+        "
+access_work_function_arg,Work function Arg,work.function.arg,base.group_everyone,r,
+access_work_function_arg_admin,Work function Arg (admin),work.function.arg,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+access_work_process_arg,Work process arg,work.process.arg,base.group_everyone,r,
+access_work_process_arg_admin,Work process arg (admin),work.process.arg,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+access_node_struct, Node Struct,node.struct,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+access_ir_model_workflow,access_ir_model_workflow,ir.model,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+access_ir_model_fields_workflow,access_ir_model_fields_workflow,ir.model.fields,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+access_ir_ui_view_workflow,access_ir_ui_view_workflow,ir.ui.view,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+access_ir_cron_workflow,access_ir_cron_workflow,ir.cron,cyllo_workflow_automation.group_workflow_automation_admin,crud,
+access_ir_actions_report_workflow,access_ir_actions_report_workflow,ir.actions.report,cyllo_workflow_automation.group_workflow_automation_admin,r,
+access_ir_actions_server_workflow,access_ir_actions_server_workflow,ir.actions.server,cyllo_workflow_automation.group_workflow_automation_admin,r,
+access_ir_actions_act_window_workflow,access_ir_actions_act_window_workflow,ir.actions.act_window,cyllo_workflow_automation.group_workflow_automation_admin,r,
+access_ir_attachment_workflow,access_ir_attachment_workflow,ir.attachment,cyllo_workflow_automation.group_workflow_automation_admin,cru,
+access_webhook_response_processor,Webhook Response Processor,webhook.response.processor,base.group_everyone,r,

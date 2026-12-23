@@ -30,9 +30,7 @@ class IrUiView(models.Model):
 
     def _get_view_info(self):
         """Register the custom 'reconcile' view type so that it is exposed
-        through ``session.view_info``. Without this, the JS views registry
-        validation (``type in session.view_info``) rejects the view in
-        Odoo 19."""
+        through ``session.view_info``."""
         return {
             **super()._get_view_info(),
             'reconcile': {'icon': 'ri-dashboard-line'},

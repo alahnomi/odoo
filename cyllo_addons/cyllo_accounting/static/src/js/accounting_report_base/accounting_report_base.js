@@ -71,8 +71,6 @@ export class AccountingReportBase extends Component {
         this.action = useService('action');
         this.ui = useService('ui');
         this.dialog = useService("dialog");
-        // Odoo 19: the "company" service was removed; expose a compatible shim
-        // backed by the `user` object so existing `this.company.*` usages keep working.
         this.company = {
             get activeCompanyIds() {
                 return user.activeCompanies.map((c) => c.id);

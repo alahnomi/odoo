@@ -9,21 +9,7 @@ import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { computeHasOpenBalance } from "../../reconcile_state_utils";
 
-/**
- * The reconciliation action buttons for one statement line, matching Odoo 19
- * Enterprise's bank-reconciliation button set: Set Partner, Set Account,
- * Receivable, Payable, Reconcile (search existing open items), a three-dot
- * "..." reconcile-model menu after the To Check button (only lists models
- * whose own conditions already match this line - see
- * get_available_reconcile_model_per_statement_line), Reset and Delete
- * Transaction - plus cyllo_accounting's own Batch Payment and To Check actions
- * alongside them. There is no separate "Reviewed" toggle - cyllo_accounting's own To
- * Check flag already covers that.
- *
- * Every handler fires one RPC that both computes *and* commits the change
- * immediately (see action_bank_statement_line.py's action_apply_* methods) -
- * there is no separate "Validate" step anywhere in this row.
- */
+
 export class ActionButtonRow extends Component {
     static template = "cyllo_accounting.ActionButtonRow";
     static components = { Dropdown, DropdownItem };

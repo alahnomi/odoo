@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="cyllo_workflow_automation.TestResultPanel">
+        <div t-if="this.props.visible" t-attf-class="cy_workflow_test_result_panel {{this.hasErrors ? 'cy_workflow_is_error' : (this.hasWarnings ? 'cy_workflow_is_warning' : 'cy_workflow_is_success')}} {{this.props.minimized ? 'cy_workflow_is_minimized' : ''}}">
+            <div class="cy_workflow_test_result_panel__header">
+                <div class="cy_workflow_test_result_panel__title">
+                    <t t-if="this.hasErrors">Workflow test found issues</t>
+                    <t t-elif="this.hasWarnings">Tests Passed with Warnings</t>
+                    <t t-else="">All Tests Passed!</t>
+                </div>
+                <div class="cy_workflow_test_result_panel__actions">
+                    <div class="cy_workflow_test_result_panel__summary">
+                        <span><t t-out="this.props.summary?.success || 0"/> passed</span>
+                        <span><t t-out="this.props.summary?.warning || 0"/> warning</span>
+                        <span><t t-out="this.props.summary?.error || 0"/> failed</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="cy_workflow_test_result_panel__minimize"
+                        t-on-click="this.toggleMinimize"
+                        t-att-title="this.props.minimized ? 'Expand panel' : 'Minimize panel'"
+                    >
+                        <i t-if="this.props.minimized" class="ri-add-line"/>
+                        <i t-else="" class="ri-subtract-line"/>
+                    </button>
+                </div>
+            </div>
+            <div t-if="!this.props.minimized" class="cy_workflow_test_result_panel__body">
+                <t t-foreach="this.props.results || []" t-as="item" t-key="item.node_id">
+                    <div t-attf-class="cy_workflow_test_result_panel__item cy_workflow_is_{{item.status}}">
+                        <span class="cy_workflow_test_result_panel__item_label">
+                            <t t-out="item.label || item.name"/>
+                        </span>
+                        <span class="cy_workflow_test_result_panel__item_message">
+                            <t t-out="item.message"/>
+                        </span>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

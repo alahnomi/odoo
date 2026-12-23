@@ -1,0 +1,36 @@
+// = Cyllo Website: website "New" button styles
+// ============================================================================
+// Replacement for website/static/src/systray_items/new_content.scss.
+//
+// The original calls darken() on $o-navbar-background. cyllo_web defines that
+// variable as var(--cy-navbar-bg) so the navbar can follow the light/dark CSS
+// tokens, but Sass color functions cannot operate on a CSS custom property.
+// That made website.assets_editor / web.assets_backend fail to compile.
+//
+// The button is styled with the Cyllo neutral grey here; style.css applies the
+// final Cyllo look (including hover/focus) on top of these Bootstrap values.
+// ============================================================================
+
+.o-website-btn-custo-secondary {
+    @include button-variant(#f2f2f2, #f2f2f2, #212529, #e2e6ea);
+}
+
+.o_new_content_menu_choices {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(5, auto);
+
+    .o_new_content_element_tile {
+        background: $popover-bg;
+        width: 2.5rem;
+        min-width: 2.5rem;
+        aspect-ratio: 1;
+
+        img {
+            width: 1.5rem;
+        }
+    }
+
+    .o_new_content_element:where(:not(:hover, :focus)) .o_uninstalled_module {
+        filter: grayscale(1);
+    }
+}
