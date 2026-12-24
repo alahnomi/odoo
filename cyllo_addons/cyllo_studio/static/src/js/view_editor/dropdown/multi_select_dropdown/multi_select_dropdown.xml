@@ -4,7 +4,9 @@
         <div class="custom-dropdown o-autocomplete" t-ref="this.dropdownRef">
             <div class="d-flex align-items-center o-autocomplete--input o_input input_drop cy-multiselect-trigger"
                  style="cursor:text; flex-wrap:wrap; gap:4px; min-height:23.5px; padding: 2px 0px;">
-                <TagsList tags="this.tags"/>
+                <TagsList tags="this.tags" tagLimit="1000" t-slot-scope="tag">
+                    <BadgeTag text="tag.text" onDelete="tag.onDelete"/>
+                </TagsList>
                 <input
                     type="text"
                     class="cy-multiselect-search"

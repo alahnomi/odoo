@@ -295,7 +295,7 @@ class ChatbotHistory(models.Model):
             [('discuss_channel_id', '=', channel.id)])
         if existing:
             return existing
-        title = self._cyllo_ai_user_title(channel, user) or 'Cyllo AI'
+        title = self._cyllo_ai_user_title(channel, user) or 'dcab AI'
         turns = []
         current = None
         for message in channel.sudo().message_ids.sorted(
@@ -373,7 +373,7 @@ class ChatbotHistory(models.Model):
         if not channel:
             title = (self.title or self._cyllo_ai_legacy_title(self)).strip()
             channel = user._cyllo_ai_create_discuss_chat(
-                title=title or 'Cyllo AI',
+                title=title or 'dcab AI',
                 set_as_current=True,
             )
             if not channel:
@@ -416,7 +416,7 @@ class ChatbotHistory(models.Model):
                 chart = None
         if chart and not answer_text:
             answer_text = self.env._(
-                'Chart generated — open Cyllo AI to view it.')
+                'Chart generated — open dcab AI to view it.')
         if answer_text:
             self._cyllo_ai_post_to_channel(
                 channel, answer_text, partner, user, as_markup=True)
@@ -438,7 +438,7 @@ class ChatbotHistory(models.Model):
         return self.sudo().create({
             'user_id': user.id,
             'session_id': self._cyllo_ai_session_id_for_channel(channel, user),
-            'title': self._cyllo_ai_user_title(channel, user) or 'Cyllo AI',
+            'title': self._cyllo_ai_user_title(channel, user) or 'dcab AI',
             'user_message': user_message or False,
             'response_message': answer_text or False,
             'chart_config': chart_text,

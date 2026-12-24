@@ -99,7 +99,7 @@
                  t-on-dragover="this.onDragOverInto"
                  t-on-dragleave="this.onDragLeaveInto"
                  t-on-drop="this.onDropInto"
-                 t-att-style="this.props.node.isTemp ? 'background: #aabc14 !important; color: white !important; cursor: grab;' : 'transition: border 0.3s ease;'">
+                 t-att-style="this.props.node.isTemp ? 'background: #876BED !important; color: white !important; cursor: grab;' : 'transition: border 0.3s ease;'">
 
                 <t t-if="this.props.node.isTemp">
                     <i class="ri-drag-move-2-fill me-2 text-white"/>

@@ -37,7 +37,7 @@ class HideButtonsTabs(models.Model):
         string='Model',
         required=True,
         ondelete='cascade',
-        help="The target Cyllo model containing the buttons or tabs."
+        help="The target model containing the buttons or tabs."
     )
     button_ids = fields.Many2many(
         'ir.buttons',

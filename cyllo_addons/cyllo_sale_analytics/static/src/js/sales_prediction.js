@@ -783,7 +783,7 @@ export class SalesPredictionDashboard extends Component {
                     let html = `<div class="cy_sale_forcast_tt_title">${date}</div>`;
                     params.forEach(p => {
                         if (p.value === null || p.value === undefined) return;
-                        const color = p.seriesName === 'Historical' ? '#9ea700' : '#ff3333';
+                        const color = p.seriesName === 'Historical' ? '#876BED' : '#ff3333';
                         html += `<div class="cy_sale_forcast_tt_row">`;
                         html += `<span class="cy_sale_forcast_tt_dot" style="background:${color};"></span>`;
                         html += `<span class="cy_sale_forcast_tt_label"><strong>${p.seriesName}:</strong> ${fmt(p.value)}</span></div>`;
@@ -814,7 +814,7 @@ export class SalesPredictionDashboard extends Component {
                 {
                     name: 'Historical',
                     type: 'bar',
-                    itemStyle: { color: '#9ea700' },
+                    itemStyle: { color: '#876BED' },
                     data: allDates.map(d => histKeys.includes(d) ? historicalData[d] : null)
                 },
                 {

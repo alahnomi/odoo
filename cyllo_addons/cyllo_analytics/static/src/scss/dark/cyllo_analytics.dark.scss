@@ -52,7 +52,7 @@ $cy-analytics-border-strong: color-mix(in srgb, var(--border-color) 93%, #fff);
     }
 
     .info-content {
-        border-color: var(--dashboard-primary-color, #9ea700);
+        border-color: var(--dashboard-primary-color, #876BED);
         background: rgba(185, 207, 71, 0.12);
         color: #c9cdd4;
     }
@@ -144,7 +144,7 @@ $cy-analytics-border-strong: color-mix(in srgb, var(--border-color) 93%, #fff);
 }
 
 .cy_analytics_empty_icon_cell.cy-empty-icon-main {
-    background: var(--dashboard-primary-color, #9ea700) !important;
+    background: var(--dashboard-primary-color, #876BED) !important;
     color: #ffffff !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }

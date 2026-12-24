@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo POS Kitchen Screen',
+    'name': 'POS Kitchen Screen',
     'category': 'Point Of Sale',
     'summary': 'POS Kitchen Screen facilitates sending certain orders '
                'automatically to the kitchen.The POS Kitchen Screen allows for'

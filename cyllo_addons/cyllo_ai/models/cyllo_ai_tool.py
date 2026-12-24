@@ -34,7 +34,7 @@ from odoo import _, api, fields, models
 
 class CylloAiTool(models.Model):
     _name = 'cyllo.ai.tool'
-    _description = 'Cyllo AI Tool'
+    _description = 'dcab AI Tool'
     _order = 'module, name'
 
     name = fields.Char(required=True, readonly=True, index=True,
@@ -59,7 +59,7 @@ class CylloAiTool(models.Model):
         'res.groups', 'cyllo_ai_tool_group_rel', 'tool_id', 'group_id',
         string='Allowed Groups',
         help='Only users in one of these groups can have this tool used on '
-             'their behalf. Empty means every Cyllo AI user.')
+             'their behalf. Empty means every dcab AI user.')
     skill_ids = fields.Many2many(
         'cyllo.ai.skill', 'cyllo_ai_skill_tool_rel', 'tool_id', 'skill_id',
         string='Used By Skills')
@@ -224,14 +224,14 @@ class CylloAiTool(models.Model):
 
 class CylloAiToolAccess(models.Model):
     _name = 'cyllo.ai.tool.access'
-    _description = 'Cyllo AI Tool Model Access'
+    _description = 'dcab AI Tool Model Access'
     _order = 'tool_id, model_id'
 
     tool_id = fields.Many2one('cyllo.ai.tool', required=True, ondelete='cascade', index=True)
     model_id = fields.Many2one('ir.model', string='Model', required=True, ondelete='cascade')
     group_ids = fields.Many2many(
         'res.groups', 'cyllo_ai_tool_access_group_rel', 'access_id', 'group_id',
-        string='Groups', help='Empty means every Cyllo AI user.')
+        string='Groups', help='Empty means every dcab AI user.')
     perm_read = fields.Boolean(string='Read', default=True)
     perm_create = fields.Boolean(string='Create')
     perm_write = fields.Boolean(string='Write')

@@ -19,19 +19,7 @@ import { rpc } from "@web/core/network/rpc";
 import { user } from "@web/core/user";
 import { registry } from "@web/core/registry";
 import { StudioExportImportDialog } from "@cyllo_studio/js/navbar/export_import/export_import_dialog";
-
-// Reports that are technical building blocks (label/barcode sheets) rather
-// than user-editable documents. They stay fully functional (Print menu,
-// rendering) but are hidden from the Studio Reports kanban so the list stays
-// focused on real, customizable reports. Matched by report_name (stable
-// across databases). Mirrors the blacklist Odoo's own web_studio applies.
-const STUDIO_REPORT_BLACKLIST = [
-    "product.report_producttemplatelabel_dymo",       // Product Label (PDF)
-    "product.report_producttemplatelabel2x7",          // Product Label 2x7 (PDF)
-    "product.report_producttemplatelabel4x7",          // Product Label 4x7 (PDF)
-    "product.report_producttemplatelabel4x12",         // Product Label 4x12 (PDF)
-    "product.report_producttemplatelabel4x12noprice",  // Product Label 4x12 No Price (PDF)
-];
+import { openStudioReports } from "@cyllo_studio/js/utils/report_action";
 
 /**
  * CylloNavBar extends the standard Odoo NavBar to integrate
@@ -290,7 +278,7 @@ export class CylloNavBar extends NavBar {
      */
     createApp() {
         this.dialogService.add(FirstPage, {
-            title: 'Cyllo Studio',
+            title: 'Studio',
         })
     }
 
@@ -402,7 +390,7 @@ export class CylloNavBar extends NavBar {
             model_id_info = await this.orm.call("ir.model", "cyllo_get_studio_action_acl", [resModel, 'mail.template']);
         } catch (e) {
             console.error("Failed to load email template view info:", e);
-            this.notification.add("Could not load Email Templates. Please update the Cyllo Studio module.", {
+            this.notification.add("Could not load Email Templates. Please update the Studio module.", {
                 title: "Email Templates Unavailable",
                 type: "danger",
             });
@@ -521,33 +509,7 @@ export class CylloNavBar extends NavBar {
         // handleClose() to restore on Exit — no need for a separate
         // report-specific origin record here.
         const { resModel } = this._getBusinessContext();
-        const [modelId, viewId] = await this.orm.call("ir.model", "cyllo_get_studio_action_acl", [resModel, 'ir.actions.report']);
-
-        const action = {
-            name: 'Reports',
-            type: 'ir.actions.act_window',
-            res_model: 'ir.actions.report',
-            target: 'current',
-            // Hard filter (not a removable facet): technical label/barcode
-            // reports never belong in the Studio Reports list, regardless of
-            // the model facet. They remain available in the Print menu.
-            domain: [["report_name", "not in", STUDIO_REPORT_BLACKLIST]],
-            // A form view is required for the kanban's "+ New"/record-open
-            // actions to have somewhere to navigate to — without one they
-            // silently do nothing. `false` uses the model's default form view.
-            views: [[viewId, 'kanban'], [false, 'form']],
-            // No business model to scope to (e.g. opened from the Home
-            // dashboard) — omit the default filter so every report shows.
-            context: resModel ? {
-                default_model: resModel,
-                // Removable default filter (shown as a facet pill) — unlike
-                // a hard action.domain, clearing it lets the user see every
-                // report, not just this model's.
-                search_default_model: resModel,
-            } : {}
-        };
-
-        await this.action.doAction(action);
+        await openStudioReports({ orm: this.orm, action: this.action }, resModel);
         // The breadcrumb itself is (re)derived centrally by the
         // ACTION_MANAGER:UI-UPDATED handler once this doAction resolves.
     }
@@ -654,7 +616,10 @@ export class CylloNavBar extends NavBar {
         // Switching the top-level view (via the view icons) leaves any x2many
         // drill, so the "Parent > Field" breadcrumb must reset.
         this._clearBreadcrumb();
-        this.props.updateState("editButton", false);
+        // Only touch the flag that was asked for. Resetting "editButton" here
+        // ran after the view icons had just set it to true (see
+        // view_selection_dropdown.onViewClicked), so "Edit View" disappeared
+        // after switching views.
         this.props.updateState(attr, value);
     }
     /** Close the studio session and reload the page. */

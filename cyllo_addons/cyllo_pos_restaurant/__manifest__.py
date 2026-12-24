@@ -20,9 +20,9 @@
 #
 #############################################################################
 {
-    'name': "Cyllo POS Restaurant",
+    'name': "POS Restaurant",
     'version': "3.0.0",
-    'summary': 'Cyllo style floor plan editor for the restaurant POS',
+    'summary': 'Floor plan editor for the restaurant POS',
     'description': 'Floor plan editing for the restaurant Point of Sale: '
                    'multiple floors, tables and decor elements (shapes, text, '
                    'images, lines), move / resize / rotate, snapping, undo / redo '

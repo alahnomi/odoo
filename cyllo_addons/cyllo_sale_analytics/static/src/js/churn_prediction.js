@@ -395,7 +395,7 @@ export class ChurnPredictionDashboard extends Component {
             let props = {
                 data: [{ value: this.state.churnData.churn_perc, name: this.churnLabel('at_risk'), itemStyle: { color: '#ff3333' } },
                 { value: this.state.churnData.waiting_perc || 0, name: this.churnLabel('waiting'), itemStyle: { color: '#f9aa4f' } },
-                { value: this.state.churnData.not_churn_perc, name: this.churnLabel('loyal'), itemStyle: { color: '#9ea700' } }],
+                { value: this.state.churnData.not_churn_perc, name: this.churnLabel('loyal'), itemStyle: { color: '#876BED' } }],
                 measures: ['value', 'itemStyle'],
                 dimension: 'name',
                 dimension_axis: 'y',
@@ -478,7 +478,7 @@ export class ChurnPredictionDashboard extends Component {
               perc: Math.round(parseFloat(this.state.churnData?.churn_perc) || 0), count: countOf('Yes') },
             { key: 'waiting', color: '#d9b901', label: this.churnLabel('waiting'),
               perc: Math.round(parseFloat(this.state.churnData?.waiting_perc) || 0), count: countOf('Waiting') },
-            { key: 'loyal', color: '#8a9a00', label: this.churnLabel('loyal'),
+            { key: 'loyal', color: '#7144F0', label: this.churnLabel('loyal'),
               perc: Math.round(parseFloat(this.state.churnData?.not_churn_perc) || 0), count: countOf('No') },
         ];
     }

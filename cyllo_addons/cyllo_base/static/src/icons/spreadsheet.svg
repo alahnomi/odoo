@@ -6,13 +6,13 @@
   <g transform="matrix(1.9837304,0,0,1.9837304,-418.13501,-418.12509)" id="g6">
     <g id="Layer_2" data-name="Layer 2">
       <g id="Layer_1-2" data-name="Layer 1">
-        <path d="M 443.68,253.6 A 37.95,37.95 0 0 0 405.73,215.66 H 253.93 A 37.93,37.93 0 0 0 216,253.6 v 151.79 a 37.93,37.93 0 0 0 37.94,37.95 h 189.74 z" id="path1" style="fill:#868e00;fill-rule:evenodd" />
-        <path d="M 444.25,444.55 H 254.46 v 151.83 a 38,38 0 0 0 38,38 h 151.79 z" id="path2" style="fill-rule:evenodd;fill:#9ea700" />
-        <path d="m 634,292.75 a 38,38 0 0 0 -38,-38 H 444.22 V 444.58 H 634 Z" id="path3" style="fill-rule:evenodd;fill:#9ea700" />
-        <path d="M 634,444.55 H 444.22 v 189.79 h 151.83 a 38,38 0 0 0 38,-38 z" id="path4" style="fill:#868e00;fill-rule:evenodd" />
-        <path d="M 364.07,269.13 269.2,364 A 18.964609,18.964609 0 0 0 296,390.84 L 390.83,296 a 18.95,18.95 0 1 0 -26.76,-26.83 z" id="path5" style="fill-rule:evenodd;fill:#676d00" />
-        <circle cx="367.95999" cy="367.92999" r="18.98" id="circle5" style="fill:#676d00" />
-        <circle cx="292.06" cy="292.03" r="18.98" id="circle6" style="fill:#676d00" />
+        <path d="M 443.68,253.6 A 37.95,37.95 0 0 0 405.73,215.66 H 253.93 A 37.93,37.93 0 0 0 216,253.6 v 151.79 a 37.93,37.93 0 0 0 37.94,37.95 h 189.74 z" id="path1" style="fill:#7c62d9;fill-rule:evenodd" />
+        <path d="M 444.25,444.55 H 254.46 v 151.83 a 38,38 0 0 0 38,38 h 151.79 z" id="path2" style="fill-rule:evenodd;fill:#876bed" />
+        <path d="m 634,292.75 a 38,38 0 0 0 -38,-38 H 444.22 V 444.58 H 634 Z" id="path3" style="fill-rule:evenodd;fill:#876bed" />
+        <path d="M 634,444.55 H 444.22 v 189.79 h 151.83 a 38,38 0 0 0 38,-38 z" id="path4" style="fill:#7c62d9;fill-rule:evenodd" />
+        <path d="M 364.07,269.13 269.2,364 A 18.964609,18.964609 0 0 0 296,390.84 L 390.83,296 a 18.95,18.95 0 1 0 -26.76,-26.83 z" id="path5" style="fill-rule:evenodd;fill:#6d57c0" />
+        <circle cx="367.95999" cy="367.92999" r="18.98" id="circle5" style="fill:#6d57c0" />
+        <circle cx="292.06" cy="292.03" r="18.98" id="circle6" style="fill:#6d57c0" />
       </g>
     </g>
   </g>

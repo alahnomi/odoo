@@ -6,18 +6,18 @@
 // =========================================================================
 
 :root {
-    --cy-barcode-bg: #0c0d09;
+    --cy-barcode-bg: #463F5A;
     --cy-barcode-surface: #11120e;
     --cy-barcode-surface-muted: #1c1e17;
-    --cy-barcode-surface-active: #24261b;
+    --cy-barcode-surface-active: #464059;
     --cy-barcode-border: #2c2e26;
     --cy-barcode-border-strong: #3a3d32;
     --cy-barcode-text: #e8eaed;
     --cy-barcode-text-soft: #c9cdd4;
     --cy-barcode-muted: #9aa0ab;
-    --cy-barcode-accent: #b9cf47;
-    --cy-barcode-accent-strong: #9ea700;
-    --cy-barcode-accent-soft: rgba(185, 207, 71, 0.14);
+    --cy-barcode-accent: #8062D6;
+    --cy-barcode-accent-strong: #876BED;
+    --cy-barcode-accent-soft: rgba(128, 98, 214, 0.14);
     --cy-barcode-shadow: rgba(0, 0, 0, 0.55);
 }
 
@@ -164,7 +164,7 @@
 }
 
 .cy-barcode__btn:hover {
-    background-color: #6f7500 !important;
+    background-color: #6A4FD3 !important;
 }
 
 .cy-barcode_option_skeleton {

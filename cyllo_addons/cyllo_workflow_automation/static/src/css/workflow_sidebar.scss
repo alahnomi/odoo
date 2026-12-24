@@ -33,7 +33,7 @@
         --cy-wf-side-border: var(--border-color, #e5e7eb);
         --cy-wf-side-muted: var(--cy-text-muted, #71717a);
         --cy-wf-side-text: var(--cy-text, #18181b);
-        --cy-wf-side-accent: var(--primary, #9ea700);
+        --cy-wf-side-accent: var(--primary, #876BED);
 
         // The card itself does not scroll: the head (title + tabs) keeps its height and
         // only the content below it (Blocks / Variables) scrolls, with its own scrollbar.
@@ -327,11 +327,11 @@ $cy-wf-group-headers: (
 @keyframes cy-wf-underline-pulse {
     0%,
     100% {
-        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--primary, #9ea700) 0%, transparent);
+        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--primary, #876BED) 0%, transparent);
     }
 
     50% {
-        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--primary, #9ea700) 75%, transparent);
+        box-shadow: 0 1px 0 0 color-mix(in srgb, var(--primary, #876BED) 75%, transparent);
     }
 }
 

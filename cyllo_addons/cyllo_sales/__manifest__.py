@@ -20,10 +20,10 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Merge Quotation',
+    'name': 'Merge Quotation',
     'category': 'Sales ',
     'summary': """This module merge two or more Quotation""",
-    'description': """Cyllo Merge Quotation is a module that allows users to 
+    'description': """Merge Quotation is a module that allows users to 
      merge multiple quotations into a single one by deleting the others""",
     'version': "3.0.0",
     'author': "Cyllo",

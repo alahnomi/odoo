@@ -61,7 +61,7 @@ async function requestCatchMeUp(env, notification, userText, hint) {
     }
     if (!available) {
         notification.add(
-            _t("Catch me up needs Cyllo AI to be configured. Ask an administrator to set it up in Cyllo AI › Configuration."),
+            _t("Catch me up needs dcab AI to be configured. Ask an administrator to set it up in dcab AI › Configuration."),
             { type: "warning" }
         );
         return;

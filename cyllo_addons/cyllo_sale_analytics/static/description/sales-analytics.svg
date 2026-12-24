@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 850">
     <defs>
-        <style>.cls-1{fill:#fff;}.cls-2{fill:#9ea700;}.cls-3{fill:#868e00;}.cls-4{fill:#777d00;}</style>
+        <style>.cls-1{fill:#fff;}.cls-2{fill:#876bed;}.cls-3{fill:#7c62d9;}.cls-4{fill:#745ccc;}</style>
     </defs>
     <g id="Layer_2" data-name="Layer 2">
         <g id="Layer_1-2" data-name="Layer 1">
-            <rect class="cls-1" width="850" height="850" rx="72.61"/>
             <g id="trading_stocks_ascending_bars_up_arrow_graph"
                data-name="trading stocks ascending bars up arrow graph">
                 <path class="cls-2" d="M586.66,331.86l42.8,42.81V629.46h-99.2V378.72Z"/>

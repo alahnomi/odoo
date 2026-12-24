@@ -73,14 +73,14 @@ div[name="reconcile"].o_field_widget.o_field_boolean_toggle .o-checkbox.form-che
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
 
     thead th {
-        background: #f0f0e8 !important;
+        background: #EAE8F0 !important;
         color: #222;
         font-weight: 600;
         padding: 12px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        border-bottom: 2px solid #d0d0c0 !important;
+        border-bottom: 2px solid #C5C2CE !important;
     }
 
     tbody tr td {
@@ -93,7 +93,7 @@ div[name="reconcile"].o_field_widget.o_field_boolean_toggle .o-checkbox.form-che
     }
 
     tbody tr:nth-child(even) td {
-        background: #f8f8f4 !important;
+        background: #F5F4F8 !important;
     }
 }
 
@@ -101,7 +101,7 @@ div[name="reconcile"].o_field_widget.o_field_boolean_toggle .o-checkbox.form-che
 .cy-drop-indicator {
     position: fixed;
     width: 4px;
-    background: #9EA700;
+    background: #876BED;
     border-radius: 2px;
     z-index: 999;
     pointer-events: none;
@@ -115,7 +115,7 @@ div[name="reconcile"].o_field_widget.o_field_boolean_toggle .o-checkbox.form-che
         transform: translateX(-50%);
         width: 12px;
         height: 12px;
-        background: #9EA700;
+        background: #876BED;
         border-radius: 50%;
     }
 
@@ -127,7 +127,7 @@ div[name="reconcile"].o_field_widget.o_field_boolean_toggle .o-checkbox.form-che
         transform: translateX(-50%);
         width: 12px;
         height: 12px;
-        background: #9EA700;
+        background: #876BED;
         border-radius: 50%;
     }
 }
@@ -214,7 +214,7 @@ tbody td.cy-col-dragging {
 .cy-studio .o_list_renderer .o_list_table:has(.cy-thead-list) > thead > tr > th {
     background: #f8f9fa !important;
     border-bottom: 1px solid var(--border-color) !important;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-studio .o_list_renderer .o_list_table:has(.cy-thead-list) > tbody > tr > td {
@@ -223,7 +223,7 @@ tbody td.cy-col-dragging {
 }
 
 .cy-studio .o_list_renderer .o_list_table:has(.cy-thead-list) > tbody > tr:hover > td {
-    background: #f8f9e6 !important;
+    background: #EBE6F9 !important;
 }
 
 /* ============================================================
@@ -246,7 +246,7 @@ body.light-studio-mode .cy-studio .o_list_renderer .o_list_table:has(.cy-thead-l
 body.light-studio-mode .cy-studio .o_list_renderer .o_list_table:has(.cy-thead-list) > thead > tr > th {
     background: #f8f9fa !important;
     border-bottom: 1px solid var(--border-color) !important;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-studio .o_list_renderer .o_list_table:has(.cy-thead-list) > tbody > tr > td {
@@ -255,5 +255,5 @@ body.light-studio-mode .cy-studio .o_list_renderer .o_list_table:has(.cy-thead-l
 }
 
 body.light-studio-mode .cy-studio .o_list_renderer .o_list_table:has(.cy-thead-list) > tbody > tr:hover > td {
-    background: #f8f9e6 !important;
+    background: #EBE6F9 !important;
 }

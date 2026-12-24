@@ -35,8 +35,8 @@ patch(Launchpad.prototype, {
             return "";
         }
         return (
-            "background-image: linear-gradient(rgba(37, 40, 26, 0.28), " +
-            "rgba(37, 40, 26, 0.28)), url('" +
+            "background-image: linear-gradient(rgba(69, 60, 93, 0.28), " +
+            "rgba(69, 60, 93, 0.28)), url('" +
             this.backgroundState.imageUrl +
             "');"
         );

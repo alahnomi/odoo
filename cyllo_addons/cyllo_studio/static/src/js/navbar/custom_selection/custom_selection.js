@@ -25,7 +25,7 @@ export class CustomSelection extends Component {
     props = useProps();
   setup() {
     this.options = [
-      { label: "Primary", value: "btn-primary", color: "#9ea700" },
+      { label: "Primary", value: "btn-primary", color: "#876BED" },
       { label: "Secondary", value: "btn-secondary", color: "#EEEEEE" },
       { label: "Info", value: "btn-info", color: "#0180A5" },
       { label: "Warning", value: "btn-warning", color: "#9a6b01" },

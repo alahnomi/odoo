@@ -43,7 +43,7 @@ class Binary(Binary):
         dbname = request.db
 
         if not dbname:
-            response = Stream.from_path(file_path('cyllo_web/static/src/img/cyllo_logo.svg')).get_response()
+            response = Stream.from_path(file_path('cyllo_web/static/src/img/dcab_logo.png')).get_response()
         else:
             try:
                 attachment = request.env(user=request.session.uid or api.SUPERUSER_ID, su=True)['ir.attachment']
@@ -65,7 +65,7 @@ class Binary(Binary):
                     stream.public = True
                     response = stream.get_response()
                 else:
-                    response = Stream.from_path(file_path('cyllo_web/static/src/img/cyllo_logo.svg')).get_response()
+                    response = Stream.from_path(file_path('cyllo_web/static/src/img/dcab_logo.png')).get_response()
             except Exception:
                 _logger.warning("While retrieving the company logo, using the Odoo logo instead", exc_info=True)
                 response = Stream.from_path(file_path(f'web/static/img/{imgname}{imgext}')).get_response()

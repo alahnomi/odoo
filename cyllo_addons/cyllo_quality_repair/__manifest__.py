@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Quality Repair',
+    'name': 'Quality Repair',
     'summary': 'Bridge module for Quality Checks in Repair',
     'description': "Integrates Quality management with Repair to enable quality checks during repair operations.",
     'version': "3.0.0",

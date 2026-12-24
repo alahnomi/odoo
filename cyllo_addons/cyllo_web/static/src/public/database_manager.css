@@ -1,9 +1,9 @@
 /* Inter and Plus Jakarta Sans are self-hosted: see /cyllo_web/static/fonts/webfonts.css,
    linked before this file in database_manager.qweb.html. */
 :root {
-    --cy-primary: #9EA700;
-    --cy-primary-dark: #7d8400;
-    --cy-text-main: #111111;
+    --cy-primary: #876BED;
+    --cy-primary-dark: #6f52d6;
+    --cy-text-main: #17142A;
     --cy-text-muted: #686B6F;
     --cy-text-light: #505050;
     --cy-border: #e5e7eb;
@@ -17,8 +17,8 @@
 
 
 body {
-    background-color: #f5f5f5 !important;
-    font-family: "Inter", sans-serif;
+    background-color: #F4F1FD !important;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
 }
 
 
@@ -41,7 +41,12 @@ body {
 
 
 .cy_authentication .wrapper .items:nth-child(1) {
-    background-color: #F7F6EE;
+    background-color: #F4F1FD;
+}
+
+.cy_authentication .login_img_wrapper img {
+    width: 120px;
+    height: auto;
 }
 
 .cy_authentication .wrapper .items:nth-child(1) .login_img_wrapper {
@@ -59,7 +64,7 @@ body {
     padding: 40px 36px;
     box-sizing: border-box;
     height: auto;
-    background: url(/cyllo_web/static/src/img/background.png);
+    background: linear-gradient(160deg, #F4F1FD 0%, #E7E0FB 100%);
     background-position-y: bottom;
 }
 
@@ -95,7 +100,7 @@ body {
 .cy_authentication .wrapper .login_accent_bar {
     width: 3px;
     align-self: stretch;
-    background: #A9C23F;
+    background: #876BED;
     border-radius: 0;
     margin-top: 6px;
     min-height: 110px;
@@ -167,7 +172,7 @@ body {
 .cy_authentication .login_form_left .owl-theme .owl-dots .owl-dot.active span,
 .cy_authentication .login_form_left .owl-theme .owl-dots .owl-dot:hover span {
     width: 24px !important;
-    background: #A9C23F !important;
+    background: #876BED !important;
     border-radius: 2px !important;
 }
 
@@ -212,26 +217,26 @@ body {
 .cy_authentication .login_form_right .login_form_right_form .form-control:hover,
 .cy_authentication .login_form_right .login_form_right_form .form-control:focus,
 .cy_authentication .login_form_right .login_form_right_form .form-control:active {
-    border-color: #9EA700;
+    border-color: #876BED;
     outline: none;
     box-shadow: unset;
 }
 
 .cy_authentication .login_form_right .login_form_right_form .form-select:focus,
 .cy_authentication .login_form_right .login_form_right_form .form-select:active {
-    border-color: #9EA700;
+    border-color: #876BED;
     box-shadow: unset;
 }
 
 .cy_authentication .login_form_right .login_form_right_form .forgot {
-    color: #9EA700;
+    color: #876BED;
     font-weight: 600;
     display: block;
 }
 
 .cy_authentication .login_form_right .login_form_right_form .forgot:hover {
     text-decoration: none;
-    color: #8e9600;
+    color: #6f52d6;
 }
 
 .cy_authentication .login_form_right .login_form_right_form .sign_up {
@@ -241,12 +246,12 @@ body {
 }
 
 .cy_authentication .login_form_right .login_form_right_form .sign_up a {
-    color: #9EA700;
+    color: #876BED;
 }
 
 .cy_authentication .login_form_right .login_form_right_form .sign_up a:hover {
     text-decoration: none;
-    color: #8e9600;
+    color: #6f52d6;
 }
 
 
@@ -364,7 +369,7 @@ body {
 
 .cy_database_name:hover {
     font-size: 16px;
-    color: #9ea700;
+    color: #876BED;
     cursor: pointer;
 }
 
@@ -513,7 +518,7 @@ body {
 .cy_input_control:focus {
     box-shadow: inset 1px 1px 5px 0 rgba(0, 0, 0, 0.1) !important;
     transition: all 0.3s linear !important;
-    border: 1px solid #9EA700 !important;
+    border: 1px solid #876BED !important;
     outline: none !important;
 }
 
@@ -529,13 +534,13 @@ body {
 }
 
 .cy_check_box:focus {
-    border: 1px solid #9EA700;
+    border: 1px solid #876BED;
     box-shadow: none;
 }
 
 .cy_check_box:checked {
-    background-color: #9EA700;
-    border: 1px solid #9EA700;
+    background-color: #876BED;
+    border: 1px solid #876BED;
 }
 
 .cy_radio_label {
@@ -571,7 +576,7 @@ select {
 .cy_input_box:active,
 .cy_input_box:focus {
     background: #ffffff !important;
-    outline: 2px solid #9EA700 !important;
+    outline: 2px solid #876BED !important;
     border: none !important;
     box-shadow: unset !important;
 }
@@ -687,14 +692,14 @@ a {
 }
 
 a:hover {
-    color: #9ea700 !important;
+    color: #876BED !important;
     text-decoration: underline;
 }
 
 
 .btn-primary {
-    background-color: #9ea700 !important;
-    color: #fff !important;
+    background-color: #34E19A !important;
+    color: #17142A !important;
     border: none !important;
     border-radius: 8px;
     padding: 12px;
@@ -703,7 +708,8 @@ a:hover {
 }
 
 .btn-primary:hover {
-    background-color: #8b9200 !important;
+    background-color: #22C583 !important;
+    color: #17142A !important;
 }
 
 .btn-secondary {
@@ -816,7 +822,7 @@ a:hover {
 }
 
 .switch_auto_edit input:checked+.slider_auto_edit {
-    background-color: #9EA700;
+    background-color: #876BED;
 }
 
 .switch_auto_edit input:checked+.slider_auto_edit:before {

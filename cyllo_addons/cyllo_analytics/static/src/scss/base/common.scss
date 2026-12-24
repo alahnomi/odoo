@@ -38,8 +38,8 @@
 
 /* --- Navbar: Primary button --- */
 .btn-primary.themed-bg {
-    background: var(--dashboard-primary-color, #9ea700);
-    border-color: var(--dashboard-primary-color, #9ea700);
+    background: var(--dashboard-primary-color, #876BED);
+    border-color: var(--dashboard-primary-color, #876BED);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -78,7 +78,7 @@
 
 .cy_analytics_dashboard_navbar {
     .cy_analytics_add_graph {
-        background: rgba(158, 167, 0, 0.11) !important;
+        background: rgba(135, 107, 237, 0.11) !important;
         border: none !important;
         border-radius: 8px !important;
         width: 36px;
@@ -91,7 +91,7 @@
     }
 
     .cy_analytics_add_graph:hover {
-        background: rgba(158, 167, 0, 0.2) !important;
+        background: rgba(135, 107, 237, 0.2) !important;
     }
 }
 
@@ -131,7 +131,7 @@
 .cy_analytics_empty_icon_cell.cy-empty-icon-accent {
     position: relative;
     background: transparent;
-    color: var(--dashboard-primary-color, #9ea700);
+    color: var(--dashboard-primary-color, #876BED);
     overflow: hidden;
 }
 
@@ -140,12 +140,12 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--dashboard-primary-color, #9ea700);
+    background: var(--dashboard-primary-color, #876BED);
     opacity: 0.12;
 }
 
 .cy_analytics_empty_icon_cell.cy-empty-icon-main {
-    background: var(--dashboard-primary-color, #9ea700);
+    background: var(--dashboard-primary-color, #876BED);
     color: #fff;
     font-size: 26px;
     border-radius: 14px;
@@ -170,13 +170,13 @@
 
 .cy_analytics_sheet_preset_search_container .o-autocomplete--dropdown-item.focus,
 .cy_analytics_sheet_preset_search_container .o-autocomplete--dropdown-item:hover {
-    background-color: #f9f9f0 !important;
-    color: #9ea700 !important;
+    background-color: #FAF8FE !important;
+    color: #876BED !important;
     cursor: pointer;
 }
 
 .cy_analytics_sheet_preset_search_container .o-autocomplete--dropdown-item.selected {
-    background-color: #ebedb7 !important;
+    background-color: #E1D9FA !important;
     font-weight: 600;
 }
 
@@ -191,7 +191,7 @@
     }
 
     .o-autocomplete--input:focus {
-        border-color: #9ea700 !important;
+        border-color: #876BED !important;
     }
 }
 
@@ -242,7 +242,7 @@
 
 .cy_analytics_sheet_preview_container .badge.rounded-pill {
     margin: 0;
-    background-color: #ebedb7;
+    background-color: #E1D9FA;
     padding: 0 8px;
     height: 20px;
 }

@@ -201,13 +201,14 @@ patch(ControlPanel.prototype, {
     },
 
     /**
-     * Whether the "Add button" chip belongs in this control panel.
+     * Whether the "Add button" chip belongs in this control panel (not on forms:
+     * the form header has its own "+").
      */
     get studioCanAddButton() {
         return (
             isStudioMode() &&
             !this.studioIsSearchView &&
-            ["list", "form", "kanban"].includes(this.env.config?.viewType)
+            ["list", "kanban"].includes(this.env.config?.viewType)
         );
     },
 

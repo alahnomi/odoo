@@ -595,7 +595,7 @@
                     <div class="d-flex justify-content-end gap-2">
                         <button class="btn btn-light border px-4" t-on-click="this.closeSaveTemplateDialog">Cancel</button>
                         <button class="btn px-4 text-white"
-                                style="background-color: #9ea700;"
+                                style="background-color: #876BED;"
                                 t-att-disabled="this.state.isSaving"
                                 t-on-click="this.saveAsTemplate">
                             <i t-if="this.state.isSaving" class="fa fa-spinner fa-spin me-1"/>

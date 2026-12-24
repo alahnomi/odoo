@@ -33,12 +33,12 @@
   transition: background 0.15s;
 
   &:hover {
-    background: rgba(158, 167, 0, 0.2);
-    color: #9ea700;
+    background: rgba(131, 92, 242, 0.2);
+    color: #876BED;
   }
 
   &--active {
-    background: rgba(158, 167, 0, 0.35);
-    color: #9ea700;
+    background: rgba(131, 92, 242, 0.35);
+    color: #876BED;
   }
 }

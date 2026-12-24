@@ -53,7 +53,7 @@
                                         <i class="ri-flashlight-line" />
                                     </button>
                                 </span>
-                                <button class="cy_ai_icon_btn" title="Open in Cyllo AI"
+                                <button class="cy_ai_icon_btn" title="Open in dcab AI"
                                     t-on-click="this.openInScreen">
                                     <i class="ri-external-link-line" />
                                 </button>
@@ -546,7 +546,7 @@
                     </div>
                     <a t-if="this.ui.isSmall" t-att-class="'cy_ai_toggle_icon' + (this.state.isDragging ? ' cy_ai_dragging' : '')"
                         type="button" tabindex="0" aria-expanded="false"
-                        title="Open Cyllo AI (drag to move)"
+                        title="Open dcab AI (drag to move)"
                         t-on-pointerdown="this.onIconPointerDown"
                         t-on-pointermove="this.onIconPointerMove"
                         t-on-pointerup="this.onIconPointerUp"

@@ -14,16 +14,16 @@
    --border-color overrode the normal backend's dark theme whenever the Studio
    stylesheets were loaded. Keep them on the Studio document only. */
 body:has(.cy-studio) {
-    --background-color-bg: #25281a;
+    --background-color-bg: #453C5D;
     --text-color: #e2e2e2;
-    --active-text-color: #9EA700;
+    --active-text-color: #876BED;
     --border-color: #d6d9de;
-    --active-border-color: #9EA700;
-    /* --accordion-background-color: #f4f5f3;
+    --active-border-color: #876BED;
+    /* --accordion-background-color: #F4F3F5;
     --accordion-expanded-color: #1f2430; */
-    --input-background-color: #373627;
-    --input-border-color: #4b4934;
-    --checkbox-background-color: #9EA700;
+    --input-background-color: #564E6E;
+    --input-border-color: #746896;
+    --checkbox-background-color: #876BED;
     --checkbox-text-color: #e2e2e2;
 }
 
@@ -108,7 +108,7 @@ body:has(.cy-studio) {
 .cy-tab-pill {
     display: flex;
     flex: 1;
-    background: #373627;
+    background: #564E6E;
     border-radius: 8px;
     padding: 3px;
     gap: 2px;
@@ -143,7 +143,7 @@ body:has(.cy-studio) {
 
 .cy-nav__link.active {
     color: #e2e2e2;
-    background: #46442d;
+    background: #675A8C;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     border-bottom: none;
 }
@@ -155,7 +155,7 @@ body:has(.cy-studio) {
     justify-content: center;
     align-items: center;
     flex: 0;
-    background: #373627;
+    background: #564E6E;
     border-radius: 8px;
     padding: 3px;
     gap: 2px;
@@ -164,7 +164,7 @@ body:has(.cy-studio) {
     cursor: pointer;
 
     &:hover {
-        background-color: #46442d;
+        background-color: #675A8C;
 
         i {
             color: #e2e2e2;
@@ -184,7 +184,7 @@ body:has(.cy-studio) {
     left: 7px;
     width: 30px;
     height: 30px;
-    background: #9ea700;
+    background: #876BED;
     border: none;
     border-radius: 50%;
     display: flex;
@@ -214,7 +214,7 @@ body:has(.cy-studio) {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: #bcbba7;
+    color: #AEAAB9;
     margin-bottom: 8px;
 }
 
@@ -287,7 +287,7 @@ body:has(.cy-studio) {
 }
 
 .cy-studio_accordion[aria-expanded="false"] {
-    border-bottom: 1px solid #46442d;
+    border-bottom: 1px solid #675A8C;
     color: var(--text-color);
     background-color: unset;
 }
@@ -432,7 +432,7 @@ body:has(.cy-studio) {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: #bcbba7;
+    color: #AEAAB9;
     margin-bottom: 6px;
 }
 
@@ -469,7 +469,7 @@ body:has(.cy-studio) {
 .cy-side-menu .form-control:focus,
 .cy-side-menu select:focus,
 .cy-side-menu textarea:focus {
-    border-color: #9ea700 !important;
+    border-color: #876BED !important;
     box-shadow: none !important;
     outline: none !important;
 }
@@ -482,7 +482,7 @@ body:has(.cy-studio) {
 
 .cy-side-menu input::placeholder,
 .cy-side-menu textarea::placeholder {
-    color: #6b6a5a !important;
+    color: #605D68 !important;
 }
 
 /* --- Reset inputs INSIDE dropdown/autocomplete wrappers (already have outer border) --- */
@@ -577,7 +577,7 @@ body:has(.cy-studio) {
     position: absolute;
     cursor: pointer;
     inset: 0;
-    background-color: #46442d;
+    background-color: #675A8C;
     border-radius: 18px;
     border: none !important;
     transition: background-color 0.2s ease;
@@ -597,12 +597,12 @@ body:has(.cy-studio) {
 }
 
 .cy-side-menu .cy-switch input:checked+.cy-slider {
-    background-color: #3a3e00;
+    background-color: #2D0B8E;
 }
 
 .cy-side-menu .cy-switch input:checked+.cy-slider::before {
     transform: translateX(16px);
-    background: #9ea700;
+    background: #876BED;
 }
 
 /* --- Based-on button uniform --- */
@@ -611,10 +611,10 @@ body:has(.cy-studio) {
     align-items: center;
     gap: 4px;
     background: transparent;
-    border: 1px solid #4b4934;
+    border: 1px solid #746896;
     border-radius: 6px;
     padding: 3px 8px;
-    color: #bcbba7;
+    color: #AEAAB9;
     font-size: 11px;
     cursor: pointer;
     white-space: nowrap;
@@ -622,8 +622,8 @@ body:has(.cy-studio) {
 }
 
 .cy-side-menu .cy-basedOn:hover {
-    border-color: #9ea700;
-    color: #9ea700;
+    border-color: #876BED;
+    color: #876BED;
 }
 
 .cy-side-menu .cy-basedOn .fa {
@@ -634,8 +634,8 @@ body:has(.cy-studio) {
 .cy-side-menu .btn.btn-secondary,
 .cy-side-menu button.btn-secondary {
     background: transparent !important;
-    border: 1px solid #4b4934 !important;
-    color: #bcbba7 !important;
+    border: 1px solid #746896 !important;
+    color: #AEAAB9 !important;
     border-radius: 6px !important;
     font-size: 13px !important;
     padding: 7px 16px !important;
@@ -650,8 +650,8 @@ body:has(.cy-studio) {
 }
 
 .cy-side-menu .cy-btn_save {
-    background-color: #9ea700 !important;
-    border: 1px solid #9ea700 !important;
+    background-color: #876BED !important;
+    border: 1px solid #876BED !important;
     color: #fff !important;
     border-radius: 6px !important;
     font-size: 13px !important;
@@ -659,8 +659,8 @@ body:has(.cy-studio) {
 }
 
 .cy-side-menu .cy-btn_save:hover {
-    background-color: #b5be00 !important;
-    border-color: #b5be00 !important;
+    background-color: #825AF2 !important;
+    border-color: #825AF2 !important;
 }
 
 /* --- Accordion section dividers --- */
@@ -723,135 +723,135 @@ body:has(.cy-studio) {
 
 .cy-side-menu {
     --background-color-bg: #ffffff;
-    --active-text-color: #9ea700;
-    --border-color: #e6e6da;
-    --active-border-color: #9ea700;
-    --input-background-color: #f6f6ee;
-    --input-border-color: #e6e6da;
-    --checkbox-background-color: #9ea700;
-    --checkbox-text-color: #2a2a1f;
-    --checkbox-border-color: #c9c9bb;
-    --checkbox-bg-color: #9ea700;
-    --checkbox-checked-text-color: #2a2a1f;
-    --checkbox-indicator-bg-color: #9ea700;
+    --active-text-color: #876BED;
+    --border-color: #DDDAE6;
+    --active-border-color: #876BED;
+    --input-background-color: #F0EEF6;
+    --input-border-color: #DDDAE6;
+    --checkbox-background-color: #876BED;
+    --checkbox-text-color: #474158;
+    --checkbox-border-color: #C0BDC7;
+    --checkbox-bg-color: #876BED;
+    --checkbox-checked-text-color: #474158;
+    --checkbox-indicator-bg-color: #876BED;
     --components-container-bg: transparent;
-    --components-container-color: #9ea700;
-    --cy-components-column-bg: #f6f6ee;
-    --cy-components-column-color: #2a2a1f;
-    --cy-components-span: #e6e6da;
+    --components-container-color: #876BED;
+    --cy-components-column-bg: #F0EEF6;
+    --cy-components-column-color: #474158;
+    --cy-components-span: #DDDAE6;
     --custom-dropdown-bg: #ffffff;
-    --custom-dropdown-border: #e6e6da;
-    --custom-dropdown-color: #2a2a1f;
-    --text-color: #2a2a1f;
-    color: #2a2a1f;
+    --custom-dropdown-border: #DDDAE6;
+    --custom-dropdown-color: #474158;
+    --text-color: #474158;
+    color: #474158;
 }
 
 .cy-side-menu-inner {
     background: #ffffff;
-    color: #2a2a1f;
-    border: 1px solid #e6e6da;
+    color: #474158;
+    border: 1px solid #DDDAE6;
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(27, 28, 17, 0.08);
+    box-shadow: 0 2px 10px rgba(68, 58, 95, 0.08);
 }
 
 .cy-side-menu-inner::-webkit-scrollbar-thumb {
-    background: #dcdcd0;
+    background: #D4D2DA;
     border-radius: 8px;
 }
 
 .cy-side-menu .cy-tab-header {
     background: #ffffff;
-    border-bottom: 1px solid #e6e6da;
+    border-bottom: 1px solid #DDDAE6;
     border-radius: 12px 12px 0 0;
 }
 
 .cy-side-menu .cy-tab-pill {
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
     border-radius: 9px;
     padding: 3px;
 }
 
 .cy-side-menu .cy-nav__link {
-    color: #707060;
+    color: #65626E;
     background: transparent;
     border-radius: 7px;
 }
 
 .cy-side-menu .cy-nav__link:hover {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-nav__link.active {
     color: #ffffff !important;
-    background: #9ea700 !important;
-    box-shadow: 0 1px 3px rgba(27, 28, 17, 0.14);
+    background: #876BED !important;
+    box-shadow: 0 1px 3px rgba(68, 58, 95, 0.14);
 }
 
 .cy-side-menu .cy-close-pill {
     width: 34px;
     min-width: 34px;
     height: 34px;
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
     border-radius: 9px;
 }
 
 .cy-side-menu .cy-close-pill:hover {
-    background-color: #f3f5d5;
+    background-color: #DDD5F5;
 }
 
 .cy-side-menu .cy-close-pill:hover i,
 .cy-side-menu .cy-close-pill i {
-    color: #707060;
+    color: #65626E;
 }
 
 .cy-side-menu .cy-close-pill:hover i {
-    color: #7d8500;
+    color: #531DED;
 }
 
 .cy-side-menu .cy-heading {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-navbar_label,
 .cy-side-menu .cy-overall-label {
-    color: #8a8a78 !important;
+    color: #7E7B87 !important;
 }
 
 .cy-side-menu input::placeholder,
 .cy-side-menu textarea::placeholder {
-    color: #9a9a88 !important;
+    color: #8E8B97 !important;
 }
 
 .cy-side-menu .cy-input[readonly],
 .cy-side-menu input:disabled,
 .cy-side-menu textarea:disabled {
-    color: #9a9a88 !important;
+    color: #8E8B97 !important;
 }
 
 .cy-side-menu .cy-basedOn {
     background: #ffffff;
-    border-color: #e6e6da;
-    color: #707060;
+    border-color: #DDDAE6;
+    color: #65626E;
 }
 
 .cy-side-menu .cy-basedOn:hover {
-    border-color: #9ea700;
-    color: #7d8500;
+    border-color: #876BED;
+    color: #531DED;
 }
 
 .cy-side-menu .cy-studio_accordion,
 .cy-side-menu .cy-studio_accordion[aria-expanded="true"] {
-    border-color: #e6e6da !important;
+    border-color: #DDDAE6 !important;
     background-color: transparent;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-studio_accordion[aria-expanded="false"] {
-    border-bottom-color: #e6e6da;
+    border-bottom-color: #DDDAE6;
     background-color: transparent;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-studio_accordion::after {
@@ -860,16 +860,16 @@ body:has(.cy-studio) {
 }
 
 .cy-side-menu .cy-slider {
-    background-color: #dcdcd0;
+    background-color: #D4D2DA;
 }
 
 .cy-side-menu .cy-slider::before {
     background: #ffffff;
-    box-shadow: 0 1px 3px rgba(27, 28, 17, 0.22);
+    box-shadow: 0 1px 3px rgba(68, 58, 95, 0.22);
 }
 
 .cy-side-menu .cy-switch input:checked+.cy-slider {
-    background-color: #9ea700;
+    background-color: #876BED;
 }
 
 .cy-side-menu .cy-switch input:checked+.cy-slider::before {
@@ -879,26 +879,26 @@ body:has(.cy-studio) {
 .cy-side-menu .btn.btn-secondary,
 .cy-side-menu button.btn-secondary {
     background: #ffffff !important;
-    border: 1px solid #e6e6da !important;
-    color: #2a2a1f !important;
+    border: 1px solid #DDDAE6 !important;
+    color: #474158 !important;
     border-radius: 8px !important;
 }
 
 .cy-side-menu .cy-btn_save {
-    background-color: #9ea700 !important;
-    border-color: #9ea700 !important;
+    background-color: #876BED !important;
+    border-color: #876BED !important;
     color: #ffffff !important;
     border-radius: 8px !important;
 }
 
 .cy-side-menu .cy-btn_save:hover {
-    background-color: #7d8500 !important;
-    border-color: #7d8500 !important;
+    background-color: #531DED !important;
+    border-color: #531DED !important;
 }
 
 .cy-side-menu .cy-cancel_btn {
-    color: #707060 !important;
-    border-color: #e6e6da !important;
+    color: #65626E !important;
+    border-color: #DDDAE6 !important;
     border-radius: 8px !important;
 }
 
@@ -908,15 +908,15 @@ body:has(.cy-studio) {
 }
 
 .cy-side-menu .btn.btn-primary {
-    background-color: #9ea700 !important;
-    border-color: #9ea700 !important;
+    background-color: #876BED !important;
+    border-color: #876BED !important;
     color: #ffffff !important;
     border-radius: 8px !important;
 }
 
 .cy-side-menu .btn.btn-primary:hover {
-    background-color: #7d8500 !important;
-    border-color: #7d8500 !important;
+    background-color: #531DED !important;
+    border-color: #531DED !important;
 }
 
 .cy-side-menu .btn.btn-danger {
@@ -933,12 +933,12 @@ body:has(.cy-studio) {
 }
 
 .cy-side-menu .cy-toggle-label {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-content_box {
     background-color: #ffffff;
-    border-color: #e6e6da;
+    border-color: #DDDAE6;
     border-radius: 8px;
 }
 
@@ -949,135 +949,135 @@ body:has(.cy-studio) {
 
 body.light-studio-mode .cy-side-menu {
     --background-color-bg: #ffffff;
-    --active-text-color: #9ea700;
-    --border-color: #e6e6da;
-    --active-border-color: #9ea700;
-    --input-background-color: #f6f6ee;
-    --input-border-color: #e6e6da;
-    --checkbox-background-color: #9ea700;
-    --checkbox-text-color: #2a2a1f;
-    --checkbox-border-color: #c9c9bb;
-    --checkbox-bg-color: #9ea700;
-    --checkbox-checked-text-color: #2a2a1f;
-    --checkbox-indicator-bg-color: #9ea700;
+    --active-text-color: #876BED;
+    --border-color: #DDDAE6;
+    --active-border-color: #876BED;
+    --input-background-color: #F0EEF6;
+    --input-border-color: #DDDAE6;
+    --checkbox-background-color: #876BED;
+    --checkbox-text-color: #474158;
+    --checkbox-border-color: #C0BDC7;
+    --checkbox-bg-color: #876BED;
+    --checkbox-checked-text-color: #474158;
+    --checkbox-indicator-bg-color: #876BED;
     --components-container-bg: transparent;
-    --components-container-color: #9ea700;
-    --cy-components-column-bg: #f6f6ee;
-    --cy-components-column-color: #2a2a1f;
-    --cy-components-span: #e6e6da;
+    --components-container-color: #876BED;
+    --cy-components-column-bg: #F0EEF6;
+    --cy-components-column-color: #474158;
+    --cy-components-span: #DDDAE6;
     --custom-dropdown-bg: #ffffff;
-    --custom-dropdown-border: #e6e6da;
-    --custom-dropdown-color: #2a2a1f;
-    --text-color: #2a2a1f;
-    color: #2a2a1f;
+    --custom-dropdown-border: #DDDAE6;
+    --custom-dropdown-color: #474158;
+    --text-color: #474158;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu-inner {
     background: #ffffff;
-    color: #2a2a1f;
-    border: 1px solid #e6e6da;
+    color: #474158;
+    border: 1px solid #DDDAE6;
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(27, 28, 17, 0.08);
+    box-shadow: 0 2px 10px rgba(68, 58, 95, 0.08);
 }
 
 body.light-studio-mode .cy-side-menu-inner::-webkit-scrollbar-thumb {
-    background: #dcdcd0;
+    background: #D4D2DA;
     border-radius: 8px;
 }
 
 body.light-studio-mode .cy-side-menu .cy-tab-header {
     background: #ffffff;
-    border-bottom: 1px solid #e6e6da;
+    border-bottom: 1px solid #DDDAE6;
     border-radius: 12px 12px 0 0;
 }
 
 body.light-studio-mode .cy-side-menu .cy-tab-pill {
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
     border-radius: 9px;
     padding: 3px;
 }
 
 body.light-studio-mode .cy-side-menu .cy-nav__link {
-    color: #707060;
+    color: #65626E;
     background: transparent;
     border-radius: 7px;
 }
 
 body.light-studio-mode .cy-side-menu .cy-nav__link:hover {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-nav__link.active {
     color: #ffffff !important;
-    background: #9ea700 !important;
-    box-shadow: 0 1px 3px rgba(27, 28, 17, 0.14);
+    background: #876BED !important;
+    box-shadow: 0 1px 3px rgba(68, 58, 95, 0.14);
 }
 
 body.light-studio-mode .cy-side-menu .cy-close-pill {
     width: 34px;
     min-width: 34px;
     height: 34px;
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
     border-radius: 9px;
 }
 
 body.light-studio-mode .cy-side-menu .cy-close-pill:hover {
-    background-color: #f3f5d5;
+    background-color: #DDD5F5;
 }
 
 body.light-studio-mode .cy-side-menu .cy-close-pill:hover i,
 body.light-studio-mode .cy-side-menu .cy-close-pill i {
-    color: #707060;
+    color: #65626E;
 }
 
 body.light-studio-mode .cy-side-menu .cy-close-pill:hover i {
-    color: #7d8500;
+    color: #531DED;
 }
 
 body.light-studio-mode .cy-side-menu .cy-heading {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-navbar_label,
 body.light-studio-mode .cy-side-menu .cy-overall-label {
-    color: #8a8a78 !important;
+    color: #7E7B87 !important;
 }
 
 body.light-studio-mode .cy-side-menu input::placeholder,
 body.light-studio-mode .cy-side-menu textarea::placeholder {
-    color: #9a9a88 !important;
+    color: #8E8B97 !important;
 }
 
 body.light-studio-mode .cy-side-menu .cy-input[readonly],
 body.light-studio-mode .cy-side-menu input:disabled,
 body.light-studio-mode .cy-side-menu textarea:disabled {
-    color: #9a9a88 !important;
+    color: #8E8B97 !important;
 }
 
 body.light-studio-mode .cy-side-menu .cy-basedOn {
     background: #ffffff;
-    border-color: #e6e6da;
-    color: #707060;
+    border-color: #DDDAE6;
+    color: #65626E;
 }
 
 body.light-studio-mode .cy-side-menu .cy-basedOn:hover {
-    border-color: #9ea700;
-    color: #7d8500;
+    border-color: #876BED;
+    color: #531DED;
 }
 
 body.light-studio-mode .cy-side-menu .cy-studio_accordion,
 body.light-studio-mode .cy-side-menu .cy-studio_accordion[aria-expanded="true"] {
-    border-color: #e6e6da !important;
+    border-color: #DDDAE6 !important;
     background-color: transparent;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-studio_accordion[aria-expanded="false"] {
-    border-bottom-color: #e6e6da;
+    border-bottom-color: #DDDAE6;
     background-color: transparent;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-studio_accordion::after {
@@ -1086,16 +1086,16 @@ body.light-studio-mode .cy-side-menu .cy-studio_accordion::after {
 }
 
 body.light-studio-mode .cy-side-menu .cy-slider {
-    background-color: #dcdcd0;
+    background-color: #D4D2DA;
 }
 
 body.light-studio-mode .cy-side-menu .cy-slider::before {
     background: #ffffff;
-    box-shadow: 0 1px 3px rgba(27, 28, 17, 0.22);
+    box-shadow: 0 1px 3px rgba(68, 58, 95, 0.22);
 }
 
 body.light-studio-mode .cy-side-menu .cy-switch input:checked+.cy-slider {
-    background-color: #9ea700;
+    background-color: #876BED;
 }
 
 body.light-studio-mode .cy-side-menu .cy-switch input:checked+.cy-slider::before {
@@ -1105,26 +1105,26 @@ body.light-studio-mode .cy-side-menu .cy-switch input:checked+.cy-slider::before
 body.light-studio-mode .cy-side-menu .btn.btn-secondary,
 body.light-studio-mode .cy-side-menu button.btn-secondary {
     background: #ffffff !important;
-    border: 1px solid #e6e6da !important;
-    color: #2a2a1f !important;
+    border: 1px solid #DDDAE6 !important;
+    color: #474158 !important;
     border-radius: 8px !important;
 }
 
 body.light-studio-mode .cy-side-menu .cy-btn_save {
-    background-color: #9ea700 !important;
-    border-color: #9ea700 !important;
+    background-color: #876BED !important;
+    border-color: #876BED !important;
     color: #ffffff !important;
     border-radius: 8px !important;
 }
 
 body.light-studio-mode .cy-side-menu .cy-btn_save:hover {
-    background-color: #7d8500 !important;
-    border-color: #7d8500 !important;
+    background-color: #531DED !important;
+    border-color: #531DED !important;
 }
 
 body.light-studio-mode .cy-side-menu .cy-cancel_btn {
-    color: #707060 !important;
-    border-color: #e6e6da !important;
+    color: #65626E !important;
+    border-color: #DDDAE6 !important;
     border-radius: 8px !important;
 }
 
@@ -1134,15 +1134,15 @@ body.light-studio-mode .cy-side-menu .cy-cancel_btn:hover {
 }
 
 body.light-studio-mode .cy-side-menu .btn.btn-primary {
-    background-color: #9ea700 !important;
-    border-color: #9ea700 !important;
+    background-color: #876BED !important;
+    border-color: #876BED !important;
     color: #ffffff !important;
     border-radius: 8px !important;
 }
 
 body.light-studio-mode .cy-side-menu .btn.btn-primary:hover {
-    background-color: #7d8500 !important;
-    border-color: #7d8500 !important;
+    background-color: #531DED !important;
+    border-color: #531DED !important;
 }
 
 body.light-studio-mode .cy-side-menu .btn.btn-danger {
@@ -1159,11 +1159,11 @@ body.light-studio-mode .cy-side-menu .btn.btn-danger:hover {
 }
 
 body.light-studio-mode .cy-side-menu .cy-toggle-label {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-content_box {
     background-color: #ffffff;
-    border-color: #e6e6da;
+    border-color: #DDDAE6;
     border-radius: 8px;
 }

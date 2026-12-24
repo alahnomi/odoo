@@ -65,7 +65,7 @@ class CylloWebManifest(WebManifest):
         digest = hashlib.md5(view.get_combined_arch().encode() + icon).hexdigest()[:12]
         return f'{content}\n// Cyllo offline page: {digest}\n'
 
-    @http.route(['/cyllo/offline', '/odoo/offline'], type='http',
+    @http.route(['/dcab/offline', '/odoo/offline'], type='http',
                 auth='public', methods=['GET'], readonly=True)
     def offline(self):
         return request.render('web.webclient_offline', {

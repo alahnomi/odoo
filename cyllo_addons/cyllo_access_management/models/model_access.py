@@ -38,7 +38,7 @@ class ModelAccess(models.Model):
         string='Model',
         required=True,
         ondelete='cascade',
-        help="The target Cyllo model for access control rules."
+        help="The target model for access control rules."
     )
     is_readonly = fields.Boolean(
         'Read-only',

@@ -38,7 +38,7 @@ patch(WebClient.prototype, {
             // case the onboarding guard dropped it while the cached menus
             // still listed the (now archived) onboarding menu.
             const { pathname } = browser.location;
-            if (["/cyllo", "/cyllo/", "/odoo", "/odoo/"].includes(pathname)) {
+            if (["/dcab", "/dcab/", "/odoo", "/odoo/"].includes(pathname)) {
                 router.current.action = LAUNCHPAD_PATH;
             }
         }

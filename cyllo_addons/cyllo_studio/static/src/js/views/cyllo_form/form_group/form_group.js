@@ -28,7 +28,7 @@
  *  - deleteElement: Remove a form element with Undo/Redo support.
  *  - itemOnDelete: Remove a component programmatically from the server.
  */
-import { proxy, signal, onMounted } from "@odoo/owl";
+import { proxy, signal, onMounted, t } from "@odoo/owl";
 import {
     InnerGroup, OuterGroup
 } from "@web/views/form/form_group/form_group";
@@ -50,9 +50,13 @@ import {
 import { rpc } from "@web/core/network/rpc";
 
 OuterGroup.template = "cyllo_studio.Form.StudioOuterGroup";
+// Core groups only expose the props listed in `propShape`; without this entry
+// the xpath passed by the Studio view compiler is silently dropped.
+OuterGroup.propShape = { ...OuterGroup.propShape, "cy-xpath": t.any().optional() };
 
 export class CylloInnerGroup extends InnerGroup {
     static template = "cyllo_studio.Form.StudioInnerGroup";
+    static propShape = { ...InnerGroup.propShape, "cy-xpath": t.any().optional() };
     setup() {
         super.setup();
         this.rpc = rpc;
@@ -191,7 +195,11 @@ export class CylloInnerGroup extends InnerGroup {
      * Read the xpath now: the dialog is async and the DOM may re-render.
      */
     itemOnDelete(ev) {
-        const path = ev.target.parentElement.parentElement.attributes["cy-xpath"].value;
+        const path = this.props["cy-xpath"];
+        // The compiler stringifies a missing xpath as "null".
+        if (!path || path === "null") {
+            return;
+        }
         this.dialog.add(ConfirmationDialog, {
             title: _t("Remove Column"),
             body: _t(

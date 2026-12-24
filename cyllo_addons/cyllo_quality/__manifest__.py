@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Quality Management',
+    'name': 'Quality Management',
     'category': 'Productivity',
     'summary': """Quality Management""",
     'description': "Module for ensuring quality checks",

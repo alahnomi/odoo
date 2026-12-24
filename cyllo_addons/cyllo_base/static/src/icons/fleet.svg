@@ -6,15 +6,15 @@
   <g transform="matrix(1.8690374,0,0,1.8690374,-369.3409,-378.68607)" id="g7">
     <g id="Layer_2" data-name="Layer 2">
       <g id="Layer_1-2" data-name="Layer 1">
-        <path d="M 588.09,338.53 H 490.34 L 464.2,430 490.34,547.61 h 156.8 v -65.34 l -8.71,-13.07 8.71,-13.07 v -43.78 z" id="path1" style="fill:#9ea700" />
-        <path d="m 607.94,456.13 h 39.2 v 26.14 h -39.2 z" id="path2" style="fill:#9ea700" />
-        <path d="M 202.86,260.13 V 430 L 313.93,438.71 425,430 433.71,345.06 425,260.13 Z" id="path3" style="fill:#9ea700" />
-        <path d="m 425,260.13 h 65.34 V 430 H 425 Z" id="path4" style="fill:#bbc14d" />
-        <path d="M 202.86,430 V 547.61 H 425 L 433.71,488.8 425,430 Z" id="path5" style="fill:#777d00" />
-        <path d="m 425,430 h 65.34 V 547.61 H 425 Z" id="path6" style="fill:#676d00" />
-        <circle cx="307.39001" cy="560.66998" r="39.200001" id="circle6" style="fill:#575c00" />
-        <circle cx="555.66998" cy="560.66998" r="39.200001" id="circle7" style="fill:#575c00" />
-        <path d="m 529.54,364.66 v 52.27 h 87.92 l -41.93,-52.27 z" id="path7" style="fill:#d8dc99" />
+        <path d="M 588.09,338.53 H 490.34 L 464.2,430 490.34,547.61 h 156.8 v -65.34 l -8.71,-13.07 8.71,-13.07 v -43.78 z" id="path1" style="fill:#876bed" />
+        <path d="m 607.94,456.13 h 39.2 v 26.14 h -39.2 z" id="path2" style="fill:#876bed" />
+        <path d="M 202.86,260.13 V 430 L 313.93,438.71 425,430 433.71,345.06 425,260.13 Z" id="path3" style="fill:#876bed" />
+        <path d="m 425,260.13 h 65.34 V 430 H 425 Z" id="path4" style="fill:#ab97f2" />
+        <path d="M 202.86,430 V 547.61 H 425 L 433.71,488.8 425,430 Z" id="path5" style="fill:#745ccc" />
+        <path d="m 425,430 h 65.34 V 547.61 H 425 Z" id="path6" style="fill:#6d57c0" />
+        <circle cx="307.39001" cy="560.66998" r="39.200001" id="circle6" style="fill:#6651b2" />
+        <circle cx="555.66998" cy="560.66998" r="39.200001" id="circle7" style="fill:#6651b2" />
+        <path d="m 529.54,364.66 v 52.27 h 87.92 l -41.93,-52.27 z" id="path7" style="fill:#cfc4f8" />
       </g>
     </g>
   </g>

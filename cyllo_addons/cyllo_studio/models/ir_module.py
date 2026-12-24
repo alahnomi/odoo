@@ -19,7 +19,6 @@
 #    If not, see <http://www.gnu.org/licenses/>.
 #
 #############################################################################
-import base64
 import logging
 from odoo import api, fields, models, modules, _
 from odoo.exceptions import UserError
@@ -71,7 +70,7 @@ class IrModuleModuleStudio(models.Model):
             if not attachment:
                 raise UserError(_("Studio app zip not found to restore the module."))
             self.env['cyllo.studio.export'].sudo()._extract_module_zip(
-                base64.b64decode(attachment.datas)
+                attachment.raw.content
             )
             self.env['ir.module.module'].update_list()
 

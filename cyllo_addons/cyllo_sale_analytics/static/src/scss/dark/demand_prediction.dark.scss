@@ -13,9 +13,9 @@
     --d-strong: #f3f4f6;
     --d-muted: #9aa0ab;
     --d-faint: #7f8590;
-    --d-olive: #b9c52e;
-    --d-olive-deep: #cbd44a;
-    --d-olive-soft: rgba(158, 167, 0, 0.18);
+    --d-olive: #8465DB;
+    --d-olive-deep: #7E5ED9;
+    --d-olive-soft: rgba(131, 92, 242, 0.18);
     --d-red: #f0716b;
     --d-red-deep: #f0716b;
     --d-tint: var(--cy-surface-muted);
@@ -30,7 +30,7 @@
 
     .cy_demand_search:focus-within {
         background: var(--cy-surface);
-        border-color: #9ea700;
+        border-color: #876BED;
     }
 
     .cy_demand_search_input::placeholder {
@@ -51,11 +51,11 @@
     }
 
     .cy_demand_prod--active {
-        border-color: rgba(158, 167, 0, 0.5);
+        border-color: rgba(131, 92, 242, 0.5);
     }
 
     .cy_demand_prod--active .cy_demand_prod_name {
-        color: #dfe58a;
+        color: #A28AE5;
     }
 
     .cy_demand_prod_avatar_img {

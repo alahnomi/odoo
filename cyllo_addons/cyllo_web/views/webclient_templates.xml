@@ -3,7 +3,7 @@
     <template id="web_layout_title" inherit_id="web.layout"
               name="Cyllo Web: page title">
         <xpath expr="//head/title" position="replace">
-            <title t-out="title or 'Cyllo'"/>
+            <title t-out="title or 'dcab'"/>
         </xpath>
     </template>
 
@@ -11,7 +11,7 @@
               name="Cyllo Web: favicon">
         <xpath expr="//head/link[@type='image/x-icon']" position="replace">
             <link type="image/x-icon" rel="shortcut icon"
-                  t-att-href="x_icon or '/cyllo_web/static/src/img/cyllo_favicon.ico'"/>
+                  t-att-href="x_icon or '/cyllo_web/static/src/img/dcab_favicon.ico'"/>
         </xpath>
     </template>
 

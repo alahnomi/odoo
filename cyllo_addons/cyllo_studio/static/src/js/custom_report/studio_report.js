@@ -4,7 +4,7 @@ import { registry } from '@web/core/registry';
 import { Component, signal, onMounted, onWillUnmount, proxy, onWillStart, onPatched, status, useProps } from "@odoo/owl";
 import { StudioFieldSelectorPopover } from "@cyllo_studio/js/studio_field_selector_popover";
 import { useService } from "@web/core/utils/hooks";
-import { loadJS } from "@web/core/assets";
+import { loadBundle } from "@web/core/assets";
 import { usePopover } from "@web/core/popover/popover_hook";
 import { debounce } from "@web/core/utils/timing";
 
@@ -23,6 +23,7 @@ import { BoxMixin } from "@cyllo_studio/js/custom_report/studio_report_box";
 import { SignMixin } from "@cyllo_studio/js/custom_report/studio_report_sign";
 import { RemoveSessions } from "@cyllo_studio/js/root/studio_wrapper";
 import { CylloStudioDropdown } from "@cyllo_studio/js/view_editor/dropdown/CylloStudioDropdown";
+import { openStudioReports } from "@cyllo_studio/js/utils/report_action";
 
 const Sortable = window.Sortable;
 
@@ -169,7 +170,7 @@ export class EditReport extends Component {
         this._isDragging = false;
 
         onWillStart(async () => {
-            await loadJS("/web/static/lib/ace/ace.js");
+            await loadBundle("web.ace_lib");
             // Everything below awaits, and the user can leave the editor (or the
             // action can be superseded) while any of it is in flight - which is
             // likelier than it looks, because the report kanban generates its
@@ -203,7 +204,8 @@ export class EditReport extends Component {
                 if (companies && companies.length > 0) {
                     const co = companies[0];
                     this._companyId = co.id; // store for logo upload
-                    this.state.companyLogo = co.logo || null;
+                    // A binary field is read as {content, size}, not a bare base64 string
+                    this.state.companyLogo = co.logo?.content || null;
                     this.state.companyName = co.name || '';
                     this.state.companyReportFooterText = co.report_footer || '';
                     this.state.companyInfo = this._formatCompanyInfo(co);
@@ -1391,6 +1393,9 @@ export class EditReport extends Component {
                 }
 
                 this.aceEditor = ace.edit(editorEl);
+                // Before setMode: Odoo ships no worker-xml.js, so Ace's syntax
+                // worker fails to load and raises an uncaught error.
+                this.aceEditor.session.setUseWorker(false);
                 this.aceEditor.setTheme("ace/theme/monokai");
                 this.aceEditor.session.setMode("ace/mode/xml");
                 this.aceEditor.setValue(code, -1);
@@ -2241,8 +2246,8 @@ export class EditReport extends Component {
                             <span class="sign-delete-btn fa fa-trash" title="Delete Signature"></span>
                         </div>
                         <div class="sign-content-wrapper" style="pointer-events: none; border: 2px dashed #ccc; width: 100%; height: 100%; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; position: relative;">
-                            <div class="sign-watermark" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.1; font-size: 40px; color: #9ea700;"><i class="fa fa-pencil"></i></div>
-                            <div class="sign-role-badge" style="position: absolute; top: -10px; right: 10px; background: #9ea700; color: white; padding: 2px 6px; font-size: 10px; border-radius: 4px; text-transform: uppercase;">${escapeHtml(defaultCfg.role)}</div>
+                            <div class="sign-watermark" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.1; font-size: 40px; color: #876BED;"><i class="fa fa-pencil"></i></div>
+                            <div class="sign-role-badge" style="position: absolute; top: -10px; right: 10px; background: #876BED; color: white; padding: 2px 6px; font-size: 10px; border-radius: 4px; text-transform: uppercase;">${escapeHtml(defaultCfg.role)}</div>
                             <div class="sign-empty-line" style="border-bottom: 1px solid #333; width: 80%; margin: 10px auto;"></div>
                             <p class="sign-label" style="font-weight: bold; font-size: 14px; margin: 0;">${escapeHtml(defaultCfg.label)}</p>
                         </div>
@@ -2572,8 +2577,8 @@ export class EditReport extends Component {
                             <span class="sign-delete-btn fa fa-trash" title="Delete Signature"></span>
                         </div>
                         <div class="sign-content-wrapper" style="pointer-events: none; border: 2px dashed #ccc; width: 100%; height: 100%; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; position: relative;">
-                            <div class="sign-watermark" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.1; font-size: 40px; color: #9ea700;"><i class="fa fa-pencil"></i></div>
-                            <div class="sign-role-badge" style="position: absolute; top: -10px; right: 10px; background: #9ea700; color: white; padding: 2px 6px; font-size: 10px; border-radius: 4px; text-transform: uppercase;">${escapeHtml(defaultCfg.role)}</div>
+                            <div class="sign-watermark" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.1; font-size: 40px; color: #876BED;"><i class="fa fa-pencil"></i></div>
+                            <div class="sign-role-badge" style="position: absolute; top: -10px; right: 10px; background: #876BED; color: white; padding: 2px 6px; font-size: 10px; border-radius: 4px; text-transform: uppercase;">${escapeHtml(defaultCfg.role)}</div>
                             <div class="sign-empty-line" style="border-bottom: 1px solid #333; width: 80%; margin: 10px auto;"></div>
                             <p class="sign-label" style="font-weight: bold; font-size: 14px; margin: 0;">${escapeHtml(defaultCfg.label)}</p>
                         </div>
@@ -3432,19 +3437,16 @@ export class EditReport extends Component {
         // to do with how the Reports list should be filtered on return.
         const businessModel = sessionStorage.getItem('CyConfigBusinessModel');
 
-        const action = {
-            name: 'Reports',
-            type: 'ir.actions.act_window',
-            res_model: 'ir.actions.report',
-            target: 'current',
-            views: [[false, 'kanban']],
-            context: businessModel ? {
-                default_model: businessModel,
-                search_default_model: businessModel,
-            } : {}
-        };
-
-        component.action.doAction(action);
+        // Going back: return to the Reports list already in the breadcrumb
+        // stack, which keeps its parent ("Quotations") and search filter.
+        const reportsCrumb = [...(component.env.config.breadcrumbs || [])]
+            .reverse().find((crumb) => crumb.name === 'Reports');
+        if (reportsCrumb) {
+            await component.action.restore(reportsCrumb.jsId);
+            return;
+        }
+        // Opened directly (e.g. after a page reload): start a new stack.
+        await openStudioReports({ orm: component.orm, action: component.action }, businessModel, { clearBreadcrumbs: true });
     }
 
     async save_changes(component) {
@@ -4714,8 +4716,8 @@ export class EditReport extends Component {
                     <span class="sign-delete-btn fa fa-trash" title="Delete Signature"></span>
                 </div>
                 <div class="sign-content-wrapper" style="pointer-events: none; border: 2px dashed #ccc; width: 100%; height: 100%; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; position: relative;">
-                    <div class="sign-watermark" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.1; font-size: 40px; color: #9ea700;"><i class="fa fa-pencil"></i></div>
-                    <div class="sign-role-badge" style="position: absolute; top: -10px; right: 10px; background: #9ea700; color: white; padding: 2px 6px; font-size: 10px; border-radius: 4px; text-transform: uppercase;">${role}</div>
+                    <div class="sign-watermark" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.1; font-size: 40px; color: #876BED;"><i class="fa fa-pencil"></i></div>
+                    <div class="sign-role-badge" style="position: absolute; top: -10px; right: 10px; background: #876BED; color: white; padding: 2px 6px; font-size: 10px; border-radius: 4px; text-transform: uppercase;">${role}</div>
                     <div class="sign-empty-line" style="border-bottom: 1px solid #333; width: 80%; margin: 10px auto;"></div>
                     <p class="sign-label" style="font-weight: bold; font-size: 14px; margin: 0;">${labelText}</p>
                 </div>

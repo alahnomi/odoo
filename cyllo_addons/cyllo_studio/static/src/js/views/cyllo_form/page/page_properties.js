@@ -64,7 +64,7 @@ export class PageProperties extends Component {
   }
 
   async loadAllGroups() {
-    const groups = await this.orm.searchRead("res.groups", [], ["id", "full_name"], { limit: 0 });
+    const groups = await this.orm.searchRead("res.groups", [], ["id", "full_name"]);
     this.state.allGroups = Object.fromEntries(groups.map(g => [String(g.id), g.full_name]));
   }
 
@@ -81,16 +81,14 @@ export class PageProperties extends Component {
     const records = await this.orm.searchRead(
       "res.groups",
       [["full_name", "in", xmlIds.map(x => x.replace(/^[\w]+\./, ""))]],
-      ["id"],
-      { limit: 0 }
+      ["id"]
     );
     // Prefer exact match via ir.model.data
     try {
       const dataRecords = await this.orm.searchRead(
         "ir.model.data",
         [["complete_name", "in", xmlIds], ["model", "=", "res.groups"]],
-        ["res_id"],
-        { limit: 0 }
+        ["res_id"]
       );
       if (dataRecords.length) {
         this.state.group_ids = dataRecords.map(r => r.res_id);

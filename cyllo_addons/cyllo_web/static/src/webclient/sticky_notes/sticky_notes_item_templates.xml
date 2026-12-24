@@ -9,7 +9,7 @@
              t-att-style="'position: relative; min-height: ' + (this.props.is_edit ? '260px' : '90px') + '; word-wrap: break-word; background-color: ' + this.state.edit_color">
             <div t-if="this.state.confirmDelete"
                  class="d-flex flex-column align-items-center justify-content-center p-3 text-center"
-                 style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: 16px; z-index: 20; border: 1.5px solid #9ea600;">
+                 style="position: absolute; inset: 0; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: 16px; z-index: 20; border: 1.5px solid #876BED;">
                 <div style="font-size: 13.5px; font-weight: 700; color: #1f2328; margin-bottom: 10px;">
                     Delete this note?
                 </div>
@@ -17,7 +17,7 @@
                     <button class="btn btn-sm" style="background: rgba(255, 255, 255, 0.85); color: #495057; font-size: 12px; padding: 4px 14px; font-weight: 600; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 9px;" t-on-click.stop="this._cancelDelete" type="button">
                         Cancel
                     </button>
-                    <button class="btn btn-sm" style="background-color: #9ea600; color: #ffffff; font-size: 12px; padding: 4px 14px; font-weight: 600; border: none; border-radius: 9px;" t-on-click.stop="() => this._confirmDelete(this.props.id)" type="button">
+                    <button class="btn btn-sm" style="background-color: #876BED; color: #ffffff; font-size: 12px; padding: 4px 14px; font-weight: 600; border: none; border-radius: 9px;" t-on-click.stop="() => this._confirmDelete(this.props.id)" type="button">
                         Delete
                     </button>
                 </div>
@@ -44,14 +44,14 @@
                  t-on-click.stop="() => this._togglePinContext(this.props.id)"
                  t-att-title="this.props.pin_scope === 'record' ? 'Pinned to this record — click to unpin' : (this.props.pin_scope === 'view' ? 'Pinned to this view — click to unpin' : 'Pin to this view or record')"
                  style="position: absolute; top: 8px; right: 50px; cursor: pointer;">
-                <i class="ri-map-pin-line" t-att-style="this.props.pin_scope ? 'font-size: 14px; color: #7c8300;' : 'font-size: 14px; opacity: 0.45;'"/>
+                <i class="ri-map-pin-line" t-att-style="this.props.pin_scope ? 'font-size: 14px; color: #6A4FD3;' : 'font-size: 14px; opacity: 0.45;'"/>
             </div>
 
             <div t-if="!this.props.is_floating and (this.props.show_remove || this.props.is_pinned) and !this.props.is_edit" class="cy_sticky_notes_pin_icon"
                  t-on-click.stop="() => this._pin(this.props.id)"
                  t-att-title="this.props.is_pinned ? 'Pinned to top — click to unpin' : 'Pin to top of list'"
                  style="position: absolute; top: 8px; right: 30px; cursor: pointer;">
-                <i class="ri-pushpin-line" t-att-style="this.props.is_pinned ? 'font-size: 13px; color: #7c8300;' : 'font-size: 13px; opacity: 0.55; transform: rotate(-45deg);'"/>
+                <i class="ri-pushpin-line" t-att-style="this.props.is_pinned ? 'font-size: 13px; color: #6A4FD3;' : 'font-size: 13px; opacity: 0.55; transform: rotate(-45deg);'"/>
             </div>
             <div t-if="this.props.is_edit" class="o_cancel_edit"
                  t-on-click="() => this._cancel_edit(this.props.id)"
@@ -162,7 +162,7 @@
                         </div>
                     </t>
                     <div style="margin-top: 8px; background: rgba(0, 0, 0, 0.08); border-radius: 4px; height: 4px; overflow: hidden;">
-                        <div t-att-style="'height: 4px; border-radius: 4px; background: #9ea600; width: ' + this._checklistProgress() + '%; transition: width 0.3s ease;'"/>
+                        <div t-att-style="'height: 4px; border-radius: 4px; background: #876BED; width: ' + this._checklistProgress() + '%; transition: width 0.3s ease;'"/>
                     </div>
                 </div>
 

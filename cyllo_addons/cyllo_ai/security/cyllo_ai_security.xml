@@ -1,12 +1,12 @@
 <odoo>
     <record id="module_category_cyllo_ai" model="ir.module.category">
-        <field name="name">Cyllo AI</field>
-        <field name="description">Access rights for the Cyllo AI assistant.</field>
+        <field name="name">dcab AI</field>
+        <field name="description">Access rights for the dcab AI assistant.</field>
         <field name="sequence">20</field>
     </record>
 
     <record id="res_groups_privilege_cyllo_ai" model="res.groups.privilege">
-        <field name="name">Cyllo AI</field>
+        <field name="name">dcab AI</field>
         <field name="sequence">20</field>
         <field name="category_id" ref="module_category_cyllo_ai"/>
     </record>

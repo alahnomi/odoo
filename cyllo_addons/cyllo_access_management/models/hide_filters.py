@@ -37,7 +37,7 @@ class HideFiltersTabs(models.Model):
         string='Model',
         required=True,
         ondelete='cascade',
-        help="The target Cyllo model containing the filters or groups."
+        help="The target model containing the filters or groups."
     )
     filter_ids = fields.Many2many(
         'ir.ui.filters',

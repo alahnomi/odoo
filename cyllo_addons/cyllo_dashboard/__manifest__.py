@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Dashboard',
+    'name': 'Dashboard',
     'summary': 'A dashboard featuring details of the current logged in user',
     'description': """
         A dashboard that displays information about the currently logged-in

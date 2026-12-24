@@ -37,7 +37,7 @@
                         <!-- Copy to clipboard -->
                         <button type="button"
                                 class="btn"
-                                style="border: 1px solid #ced4da; color: #9ea700; background: white;"
+                                style="border: 1px solid #ced4da; color: #876BED; background: white;"
                                 title="Copy Secret URL"
                                 t-att-disabled="!this.uiState.secretUrl"
                                 t-on-click="this.copySecretUrl">
@@ -72,7 +72,7 @@
                     <label class="form-label cy-modal-form_label">Method</label>
                     <div class="d-flex flex-wrap gap-2 mb-2">
                         <t t-foreach="this.getMethodOptions" t-as="option" t-key="option.value">
-                            <span t-att-style="this.fieldState.webhook_method === option.value ? 'background-color: #9ea700; color: white; border: 1px solid #9ea700; padding: 4px 12px; font-size: 12px; cursor: pointer;' : 'background-color: transparent; color: #9ea700; border: 1px solid #9ea700; padding: 4px 12px; font-size: 12px; cursor: pointer;'"
+                            <span t-att-style="this.fieldState.webhook_method === option.value ? 'background-color: #876BED; color: white; border: 1px solid #876BED; padding: 4px 12px; font-size: 12px; cursor: pointer;' : 'background-color: transparent; color: #876BED; border: 1px solid #876BED; padding: 4px 12px; font-size: 12px; cursor: pointer;'"
                                   class="badge rounded-pill"
                                   t-on-click="() => this.fieldState.webhook_method = option.value">
                                 <t t-out="option.label"/>
@@ -89,7 +89,7 @@
                         <!-- Copy URL button (UI-only, no fieldState change) -->
                         <button type="button"
                                 class="btn"
-                                style="border: 1px solid #ced4da; color: #9ea700; background: white;"
+                                style="border: 1px solid #ced4da; color: #876BED; background: white;"
                                 title="Copy URL"
                                 t-on-click="this.copyUrl">
                             <t t-if="this.uiState.urlCopied"><i class="ri-check-line"/></t>
@@ -114,7 +114,7 @@
                         <!-- Toggle between raw JSON and visual builder -->
                         <button type="button"
                                 class="btn btn-link btn-sm p-0 text-decoration-none"
-                                style="font-size:12px; color: #9ea700;"
+                                style="font-size:12px; color: #876BED;"
                                 t-on-click="this.toggleHeaderBuilder">
                             <t t-if="this.uiState.headerBuilderOpen">
                                 <i class="ri-code-line me-1"/>Edit as JSON
@@ -159,7 +159,7 @@
                             </t>
                             <button type="button"
                                     class="btn btn-sm mt-1"
-                                    style="border: 1px solid #9ea700; color: #9ea700; background: transparent;"
+                                    style="border: 1px solid #876BED; color: #876BED; background: transparent;"
                                     t-on-click="this.addHeaderRow">
                                 <i class="ri-add-line me-1"/>Add Header
                             </button>
@@ -182,7 +182,7 @@
                         <div class="d-flex flex-wrap align-items-center gap-1">
                             <!-- Selected Tags -->
                             <t t-foreach="this.selectedPayloadTags" t-as="tag" t-key="tag.key">
-                                <span class="badge rounded-pill" style="background:#f5f6e6;color:#9ea700;border:1px solid #9ea700;font-size:11px;font-weight:normal;padding:4px 8px;">
+                                <span class="badge rounded-pill" style="background:#EAE6F6;color:#876BED;border:1px solid #876BED;font-size:11px;font-weight:normal;padding:4px 8px;">
                                     <t t-out="tag.label"/>
                                     <i class="ri-close-line ms-1 cursor-pointer" t-on-click="() => this.removePayloadTag(tag.key)" title="Remove"></i>
                                 </span>
@@ -243,8 +243,8 @@
 
                     <!-- Section header / toggle -->
                     <div class="d-flex align-items-center justify-content-between mb-2"
-                         style="border-bottom: 2px solid #9ea700; padding-bottom: 6px;">
-                        <label class="form-label cy-modal-form_label mb-0" style="font-size:13px; font-weight:600; color:#9ea700;">
+                         style="border-bottom: 2px solid #876BED; padding-bottom: 6px;">
+                        <label class="form-label cy-modal-form_label mb-0" style="font-size:13px; font-weight:600; color:#876BED;">
                             <i class="ri-flashlight-line me-1"/>Response Actions
                             <span class="text-muted ms-1" style="font-size:11px; font-weight:normal;">
                                 — what to do with the API response
@@ -252,7 +252,7 @@
                         </label>
                         <button type="button"
                                 class="btn btn-link btn-sm p-0 text-decoration-none"
-                                style="font-size:12px; color:#9ea700;"
+                                style="font-size:12px; color:#876BED;"
                                 t-on-click="this.toggleResponseActions">
                             <t t-if="this.uiState.responseActionsOpen"><i class="ri-arrow-up-s-line me-1"/>Collapse</t>
                             <t t-else=""><i class="ri-arrow-down-s-line me-1"/>Expand</t>
@@ -262,7 +262,7 @@
                     <t t-if="this.uiState.responseActionsOpen">
 
                         <!-- Quick-tip banner -->
-                        <div class="alert alert-info py-2 px-3 mb-2" style="font-size:11px; background:#f5f6e6; border:1px solid #9ea700; color:#5a5a2a; border-radius:6px;">
+                        <div class="alert alert-info py-2 px-3 mb-2" style="font-size:11px; background:#EAE6F6; border:1px solid #876BED; color:#6F57B1; border-radius:6px;">
                             <i class="ri-lightbulb-line"/> Add one action per field you want to extract from the API response.
                             Use <strong>dot notation</strong> for nested paths, e.g.
                             <code>data.payment_url</code> or <code>links.0.href</code>.
@@ -284,11 +284,11 @@
                                         <!-- Reorder buttons -->
                                         <div class="d-flex flex-column" style="gap:2px; flex-shrink:0;">
                                             <button type="button" class="btn btn-sm p-0 border-0"
-                                                    style="line-height:1; color:#9ea700;"
+                                                    style="line-height:1; color:#876BED;"
                                                     t-on-click="() => this.moveActionUp(act_index)"
                                                     title="Move Up"><i class="ri-arrow-up-s-line"/></button>
                                             <button type="button" class="btn btn-sm p-0 border-0"
-                                                    style="line-height:1; color:#9ea700;"
+                                                    style="line-height:1; color:#876BED;"
                                                     t-on-click="() => this.moveActionDown(act_index)"
                                                     title="Move Down"><i class="ri-arrow-down-s-line"/></button>
                                         </div>
@@ -325,8 +325,8 @@
 
                         <!-- ── Add-action form ─────────────────────────────── -->
                         <t t-if="this.uiState.showAddActionForm">
-                            <div class="border rounded p-3 mb-2" style="background:#f5f6e6; font-size:12px;">
-                                <div class="fw-semibold mb-2" style="color:#5a5a2a; font-size:13px;">
+                            <div class="border rounded p-3 mb-2" style="background:#EAE6F6; font-size:12px;">
+                                <div class="fw-semibold mb-2" style="color:#6F57B1; font-size:13px;">
                                     <t t-if="this.uiState.editingActionIndex !== null">Edit Response Action</t>
                                     <t t-else="">New Response Action</t>
                                 </div>
@@ -418,7 +418,7 @@
                                 <div class="d-flex gap-2 mt-2">
                                     <button type="button"
                                             class="btn btn-sm"
-                                            style="background:#9ea700; color:white;"
+                                            style="background:#876BED; color:white;"
                                             t-on-click="this.saveResponseAction">
                                         <i class="ri-check-line me-1"/>Add Action
                                     </button>
@@ -435,7 +435,7 @@
                         <t t-if="!this.uiState.showAddActionForm">
                             <button type="button"
                                     class="btn btn-sm mt-1"
-                                    style="border:1px solid #9ea700; color:#9ea700; background:transparent;"
+                                    style="border:1px solid #876BED; color:#876BED; background:transparent;"
                                     t-on-click="this.openAddActionForm">
                                 <i class="ri-add-line me-1"/>Add Action
                             </button>

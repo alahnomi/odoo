@@ -20,12 +20,11 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Manufacturing WIP Accounting',
+    'name': 'Manufacturing WIP Accounting',
     'summary': 'Settings for the standard manufacturing WIP accounting',
     'description': """
         Adds the manufacturing WIP settings (WIP journal, WIP account and WIP
-        overhead account) to the accounting settings. The WIP posting
-        itself is the standard Odoo 19 mrp_account feature.
+        overhead account) to the accounting settings.
     """,
     'version': '3.0.0',
     'author': 'Cyllo',

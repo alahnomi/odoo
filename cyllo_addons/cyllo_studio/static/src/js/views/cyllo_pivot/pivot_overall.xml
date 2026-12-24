@@ -25,7 +25,7 @@
                     <span class="cy-pivot-toggle-label">Display Quantity</span>
                     <label class="cy-pivot-switch">
                         <input type="checkbox" t-model.proxy="this.props.mode.displayQuantity"
-                            t-on-click="({this.target})=>this.updatePivot('display_quantity', this.target.checked)" />
+                            t-on-click="(ev)=>this.updatePivot('display_quantity', ev.target.checked)" />
                         <span class="cy-pivot-slider" />
                     </label>
                 </div>

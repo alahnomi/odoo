@@ -10,8 +10,6 @@
             <Portal target="'#cy_studio_brand_target'">
                 <div class="cy-studio-brand d-flex align-items-center">
                     <div class="cy-submenu-logo">
-                        <img src="/cyllo_base/static/src/img/Logo.svg"
-                             style="height:38px;"/>
                     </div>
                 </div>
             </Portal>

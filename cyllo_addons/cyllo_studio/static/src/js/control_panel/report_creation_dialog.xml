@@ -55,24 +55,24 @@
         <label class="fw-bold mb-2 d-block">Starting Point</label>
         <div class="d-flex gap-3">
             <label class="border rounded-3 px-3 py-3 flex-fill d-flex align-items-start gap-2"
-                   t-att-style="this.state.startPoint === 'blank' ? 'border-color:#9ea700; background-color:rgba(158,167,0,0.06);' : ''"
+                   t-att-style="this.state.startPoint === 'blank' ? 'border-color:#876BED; background-color:rgba(131, 92, 242,0.06);' : ''"
                    style="cursor: pointer; border-width: 1.5px;">
                 <input type="radio" name="report_start_point" value="blank" class="mt-1"
                        t-att-checked="this.state.startPoint === 'blank'"
                        t-on-change="() => this.state.startPoint = 'blank'"/>
-                <i class="ri-file-add-line" style="font-size: 20px; color:#9ea700;"/>
+                <i class="ri-file-add-line" style="font-size: 20px; color:#876BED;"/>
                 <div>
                     <div class="fw-semibold">Blank Report</div>
                     <div class="small text-muted">Start from an empty page.</div>
                 </div>
             </label>
             <label class="border rounded-3 px-3 py-3 flex-fill d-flex align-items-start gap-2"
-                   t-att-style="this.state.startPoint === 'template' ? 'border-color:#9ea700; background-color:rgba(158,167,0,0.06);' : ''"
+                   t-att-style="this.state.startPoint === 'template' ? 'border-color:#876BED; background-color:rgba(131, 92, 242,0.06);' : ''"
                    style="cursor: pointer; border-width: 1.5px;">
                 <input type="radio" name="report_start_point" value="template" class="mt-1"
                        t-att-checked="this.state.startPoint === 'template'"
                        t-on-change="() => this.state.startPoint = 'template'"/>
-                <i class="ri-file-copy-2-line" style="font-size: 20px; color:#9ea700;"/>
+                <i class="ri-file-copy-2-line" style="font-size: 20px; color:#876BED;"/>
                 <div>
                     <div class="fw-semibold">Use Template</div>
                     <div class="small text-muted">Start from a saved report template.</div>
@@ -94,14 +94,14 @@
                     Categories
                 </div>
                 <div class="px-3 py-2"
-                     t-att-style="this.state.activeCategory === 'all' ? 'background-color:rgba(158,167,0,0.12); border-left:3px solid #9ea700; font-weight:600;' : 'border-left:3px solid transparent;'"
+                     t-att-style="this.state.activeCategory === 'all' ? 'background-color:rgba(131, 92, 242,0.12); border-left:3px solid #876BED; font-weight:600;' : 'border-left:3px solid transparent;'"
                      style="cursor:pointer; font-size: 13px;"
                      t-on-click="() => this.selectCategory('all')">
                     All Templates
                 </div>
                 <div t-foreach="this.categoryList" t-as="cat" t-key="cat"
                      class="px-3 py-2"
-                     t-att-style="this.state.activeCategory === cat ? 'background-color:rgba(158,167,0,0.12); border-left:3px solid #9ea700; font-weight:600;' : 'border-left:3px solid transparent;'"
+                     t-att-style="this.state.activeCategory === cat ? 'background-color:rgba(131, 92, 242,0.12); border-left:3px solid #876BED; font-weight:600;' : 'border-left:3px solid transparent;'"
                      style="cursor:pointer; font-size: 13px;"
                      t-on-click="() => this.selectCategory(cat)">
                     <t t-out="cat"/>
@@ -113,15 +113,15 @@
                 <div class="d-grid" style="grid-template-columns: repeat(2, 1fr); gap: 0.75rem;">
                     <div t-foreach="this.visibleTemplates" t-as="template" t-key="template.id"
                          class="border rounded-3 p-3 position-relative"
-                         t-att-style="this.state.templateId === template.id ? 'border-color:#9ea700; background-color:rgba(158,167,0,0.06);' : ''"
+                         t-att-style="this.state.templateId === template.id ? 'border-color:#876BED; background-color:rgba(131, 92, 242,0.06);' : ''"
                          style="cursor: pointer; border-width: 1.5px;"
                          t-on-click="() => this.state.templateId = template.id">
                         <div t-if="this.state.templateId === template.id"
                              class="position-absolute d-flex align-items-center justify-content-center"
-                             style="top: 8px; right: 8px; width: 18px; height: 18px; border-radius: 50%; background-color:#9ea700;">
+                             style="top: 8px; right: 8px; width: 18px; height: 18px; border-radius: 50%; background-color:#876BED;">
                             <i class="ri-check-line text-white" style="font-size: 12px;"/>
                         </div>
-                        <i class="ri-file-text-line mb-2 d-block" style="font-size: 22px; color:#9ea700;"/>
+                        <i class="ri-file-text-line mb-2 d-block" style="font-size: 22px; color:#876BED;"/>
                         <div class="fw-semibold mb-1"><t t-out="template.name"/></div>
                         <div t-if="template.description" class="small text-muted mb-2" style="line-height:1.3;">
                             <t t-out="template.description"/>

@@ -94,7 +94,7 @@
     <menuitem groups="group_cyllo_analytics_user"
               id="menu_cyllo_analytics_root"
               web_icon="cyllo_analytics,static/description/cyllo_analytics.svg"
-              name="Cyllo Analytics"/>
+              name="Analytics"/>
 
     <!-- Configuration menu -->
     <menuitem id="menu_configuration"

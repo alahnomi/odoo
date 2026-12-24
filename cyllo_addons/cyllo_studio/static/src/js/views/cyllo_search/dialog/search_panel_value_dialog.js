@@ -49,7 +49,7 @@ export class SearchPanelValueDialog extends Component {
           string: "",
           field: "",
           icon: "",
-          color: "#7e8600",
+          color: "#551FED",
           hierarchize: true,
           enable_counters: false,
           expand: false,

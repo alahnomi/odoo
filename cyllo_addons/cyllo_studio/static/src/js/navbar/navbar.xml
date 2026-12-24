@@ -37,7 +37,7 @@
 							<t t-if="!this.state.studioEditableList">
 
 								<div t-if="this.state.isPreviewMode" style="
-									border: 1px solid #9ea700;
+									border: 1px solid #876BED;
 									border-radius: 6px;
 									display: flex;
 									align-items: center;
@@ -45,7 +45,7 @@
 									min-width: 90px;
 									padding: 4px 10px;
 								">
-									<i class="ri-tv-2-line" style="color: #9ea700;"/>
+									<i class="ri-tv-2-line" style="color: #876BED;"/>
 									<span style="color: white; font-size: 14px;">Preview</span>
 								</div>
 								<button t-if="this.props.editButton and !this.state.isSearchView and !this.state.configBcActive" class="btn btn-primary cy-viewEdits" t-on-click="()=>this.handleEdit()">

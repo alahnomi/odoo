@@ -25,7 +25,6 @@ from lxml import etree
 class IrModelTabs(models.Model):
     _name = 'ir.tabs'
     _description = 'Ir Model Tabs'
-    _rec_names_search = ['name', 'string']
 
     name = fields.Char('Name', required=True, help="Technical name of the tab (e.g. name or string attribute in XML).")
     string = fields.Char('String', help="Display title string of the tab.")
@@ -39,6 +38,13 @@ class IrModelTabs(models.Model):
             if tab.string and tab.name:
                 name = f"{tab.string}({name})"
             tab.display_name = name
+
+    @api.model
+    def _name_search(self, name, domain=None, operator='ilike', limit=None, order=None):
+        domain = domain or []
+        if name:
+            domain = ['|', ('name', operator, name), ('string', operator, name)] + domain
+        return self._search(domain, limit=limit, order=order)
 
     @api.model
     def load_tabs_from_views(self, model=None):

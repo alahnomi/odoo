@@ -52,8 +52,8 @@ body:has(.cy-studio) .dialog-custom-popup .search-input-wrapper input[type="text
 
 body:has(.cy-studio) .dialog-custom-popup .search-input-wrapper input[type="text"]:focus {
     outline: none;
-    border-color: #719500;
-    box-shadow: 0 0 0 3px rgba(113, 149, 0, 0.1);
+    border-color: #6A3BEF;
+    box-shadow: 0 0 0 3px rgba(106, 59, 239, 0.1);
 }
 
 /* Search Icon (Optional - if you want to add a search icon) */
@@ -82,7 +82,7 @@ body:has(.cy-studio) .dialog-custom-popup .select-all-container {
 }
 
 body:has(.cy-studio) .dialog-custom-popup .select-all-container:hover {
-    border-color: #719500;
+    border-color: #6A3BEF;
     background: #f8f9fa;
 }
 
@@ -110,7 +110,7 @@ body:has(.cy-studio) .dialog-custom-popup .selected-count {
     margin-top: 12px;
     padding: 8px 12px;
     background: #e7f3e7;
-    border-left: 3px solid #719500;
+    border-left: 3px solid #6A3BEF;
     border-radius: 4px;
     font-size: 13px;
     font-weight: 500;
@@ -124,7 +124,7 @@ body:has(.cy-studio) .dialog-custom-popup .selected-count::before {
     justify-content: center;
     width: 20px;
     height: 20px;
-    background: #719500;
+    background: #6A3BEF;
     color: white;
     border-radius: 50%;
     font-size: 12px;
@@ -169,12 +169,12 @@ body:has(.cy-studio) .dialog-custom-popup .d-grid::-webkit-scrollbar-track {
 }
 
 body:has(.cy-studio) .dialog-custom-popup .d-grid::-webkit-scrollbar-thumb {
-    background: #719500;
+    background: #6A3BEF;
     border-radius: 10px;
 }
 
 body:has(.cy-studio) .dialog-custom-popup .d-grid::-webkit-scrollbar-thumb:hover {
-    background: #5a7700;
+    background: #4612DC;
 }
 
 /* Card Styling */
@@ -188,7 +188,7 @@ body:has(.cy-studio) .dialog-custom-popup .card {
 }
 
 body:has(.cy-studio) .dialog-custom-popup .card:hover {
-    border-color: #719500;
+    border-color: #6A3BEF;
     transform: translateY(-5px);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
@@ -205,7 +205,7 @@ body:has(.cy-studio) .dialog-custom-popup .card-body {
 /* Icon Styling */
 body:has(.cy-studio) .dialog-custom-popup .card-body i {
     font-size: 24px;
-    color: #719500;
+    color: #6A3BEF;
 }
 
 /* Checkbox */

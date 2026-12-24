@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Base Setup',
+    'name': 'Base Setup',
     'summary': 'The base setup module for installing cyllo_base',
     'description': 'This module helps to install cyllo_base after the database is created',
     'version': "3.0.0",

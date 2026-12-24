@@ -6,10 +6,10 @@
   <g transform="matrix(2.3826437,0,0,2.3826437,-578.093,-587.65931)" id="g4">
     <g id="Layer_2" data-name="Layer 2">
       <g id="Layer_1-2" data-name="Layer 1" transform="translate(9.6531429e-7,0.8393991)">
-        <path d="m 595.8,386.5712 v 174.81 a 37.47,37.47 0 0 1 -37.46,37.47 H 283.66 a 37.47,37.47 0 0 1 -37.46,-37.47 v -174.81 z" id="path1" style="fill:#d8dc99;fill-rule:evenodd" />
-        <path d="m 246.2,387.62 v -74.91 a 37.49,37.49 0 0 1 37.46,-37.46 h 274.68 a 37.49,37.49 0 0 1 37.46,37.46 v 74.91 z" id="path2" style="fill-rule:evenodd;fill:#9ea700" />
-        <path d="m 308.63,262 a 12.5,12.5 0 1 1 25,0 v 49.93 a 12.5,12.5 0 0 1 -25,0 z" id="path3" style="fill-rule:evenodd;fill:#777d00" />
-        <path d="m 508.4,262 a 12.5,12.5 0 1 1 25,0 v 49.93 a 12.5,12.5 0 0 1 -25,0 z" id="path4" style="fill-rule:evenodd;fill:#777d00" />
+        <path d="m 595.8,386.5712 v 174.81 a 37.47,37.47 0 0 1 -37.46,37.47 H 283.66 a 37.47,37.47 0 0 1 -37.46,-37.47 v -174.81 z" id="path1" style="fill:#cfc4f8;fill-rule:evenodd" />
+        <path d="m 246.2,387.62 v -74.91 a 37.49,37.49 0 0 1 37.46,-37.46 h 274.68 a 37.49,37.49 0 0 1 37.46,37.46 v 74.91 z" id="path2" style="fill-rule:evenodd;fill:#876bed" />
+        <path d="m 308.63,262 a 12.5,12.5 0 1 1 25,0 v 49.93 a 12.5,12.5 0 0 1 -25,0 z" id="path3" style="fill-rule:evenodd;fill:#745ccc" />
+        <path d="m 508.4,262 a 12.5,12.5 0 1 1 25,0 v 49.93 a 12.5,12.5 0 0 1 -25,0 z" id="path4" style="fill-rule:evenodd;fill:#745ccc" />
       </g>
     </g>
   </g>

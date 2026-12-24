@@ -62,7 +62,7 @@ patch(FormLabel.prototype, {
     if(panelIcons){
        panelIcons.style.opacity = '1';
         panelIcons.style.marginRight = '0px';
-          panelIcons.style.backgroundColor = '#f6fce5';
+          panelIcons.style.backgroundColor = '#EBE5FC';
 
     }
     const elements = document.querySelectorAll(".border-class");

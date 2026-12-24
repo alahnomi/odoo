@@ -28,6 +28,9 @@ export class ChatterComponent extends Component {
         model: t.any().optional(),
         viewId: t.any().optional(),
         path: t.string().optional("/form"),
+        // Only declared props are exposed: the compiler passes these two
+        hasChatter: t.boolean().optional(false),
+        preview: t.boolean().optional(false),
     });
     setup() {
         this.rpc = rpc;

@@ -1,6 +1,6 @@
 :root {
-    --cy-primary: #9EA700;
-    --cy-primary-dark: #7d8400;
+    --cy-primary: #876BED;
+    --cy-primary-dark: #6A4FD3;
     --cy-text-main: #111111;
     --cy-text-muted: #686B6F;
     --cy-text-light: #505050;
@@ -368,6 +368,18 @@
     pointer-events: none;
 }
 
+/* Website / html_builder ship `section > *:not(.stretched-link) { position: relative }`.
+   The login page is a <section class="cy_instance">, so without these two rules the
+   corner squares and the toast container become in-flow boxes: the squares sat above
+   the card and pushed it down the page. (cyllo_website carries the same fix.) */
+.cy_instance > .cy_instance_bg {
+    position: absolute;
+}
+
+.cy_instance > .cy_toast_container {
+    position: fixed;
+}
+
 .cy_instance_bg_img {
     width: 100%;
 }
@@ -571,7 +583,7 @@
 .cy_authentication .wrapper .items:nth-child(1) {
     flex: 1 1 47%;
     width: 47%;
-    background-color: #F7F6EE;
+    background-color: #F4F1FD;
 }
 
 .cy_authentication .wrapper .items:nth-child(1) .login_img_wrapper {
@@ -626,7 +638,7 @@
 .cy_authentication .wrapper .login_accent_bar {
     width: 3px;
     align-self: stretch;
-    background: #A9C23F;
+    background: #876BED;
     border-radius: 0;
     margin-top: 6px;
     min-height: 110px;
@@ -697,7 +709,7 @@
 .cy_authentication .login_form_left .owl-theme .owl-dots .owl-dot.active span,
 .cy_authentication .login_form_left .owl-theme .owl-dots .owl-dot:hover span {
     width: 24px !important;
-    background: #A9C23F !important;
+    background: #876BED !important;
     border-radius: 2px !important;
 }
 
@@ -931,3 +943,75 @@
         max-width: 1140px;
     }
 }
+
+/* ---- dcab brand: purple #876BED (links, secondary UI), green #34E19A (call-to-action
+   buttons only), dark #17142A, tint #F4F1FD ---- */
+:root {
+    --dcab-purple: #876BED;
+    --dcab-purple-dark: #6A4FD3;
+    --dcab-green: #34E19A;
+    --dcab-green-dark: #22C583;
+    --dcab-dark: #17142A;
+    --dcab-tint: #F4F1FD;
+}
+
+/* Call-to-action button (Continue / Log in / Sign up): green with dark text */
+.cy_instance .btn.btn1,
+.cy_authentication .btn.btn1 {
+    background-color: var(--dcab-green);
+    color: var(--dcab-dark);
+    font-weight: 600;
+}
+.cy_instance .btn.btn1:hover,
+.cy_authentication .btn.btn1:hover {
+    background-color: var(--dcab-green-dark);
+    color: var(--dcab-dark);
+}
+.cy_instance .btn.btn1:disabled,
+.cy_authentication .btn.btn1:disabled {
+    background-color: #bdeedb;
+    color: rgba(23, 20, 42, 0.55);
+}
+
+/* Secondary button: purple tint */
+.cy_instance .btn.btn2,
+.cy_authentication .btn.btn2 {
+    background-color: rgba(135, 107, 237, 0.14);
+    color: var(--dcab-purple-dark);
+}
+.cy_instance .btn.btn2:hover,
+.cy_authentication .btn.btn2:hover {
+    background-color: var(--dcab-purple);
+    color: #fff;
+}
+
+.cy_authentication .btn-primary:focus { border-color: var(--dcab-green) !important; }
+.cy_authentication .btn-primary:hover { border-color: var(--dcab-green); }
+
+/* Inputs: purple focus ring */
+.floating_label_group input:focus {
+    outline-color: var(--dcab-purple);
+    box-shadow: 0 0 0 0.25rem rgba(135, 107, 237, 0.18);
+}
+.floating_label_group input.cy_input__error { outline-color: #ff8a8a; }
+
+/* Links */
+.cy_instance .click:hover,
+.cy_authentication .click:hover { color: #523BA8; }
+.db_click { color: var(--dcab-purple-dark); }
+
+/* Current-database pill */
+.cy_current_db_name {
+    background-color: rgba(135, 107, 237, 0.12);
+    border-color: rgba(135, 107, 237, 0.3);
+    color: var(--dcab-purple-dark);
+}
+
+/* Sign-up / reset pages: left panel and carousel */
+.cy_authentication .wrapper .items:nth-child(1) { background-color: var(--dcab-tint); }
+.cy_authentication .wrapper .login_accent_bar { background: var(--dcab-purple); }
+.cy_authentication .wrapper .login_thumb_details .login_capability_tag { color: var(--dcab-purple-dark); }
+.cy_authentication .wrapper .login_thumb_details .login_title { color: var(--dcab-dark); }
+.cy_authentication .login_form_left .owl-theme .owl-dots .owl-dot span { background: #DCD3F8 !important; }
+.cy_authentication .login_form_left .owl-theme .owl-dots .owl-dot.active span,
+.cy_authentication .login_form_left .owl-theme .owl-dots .owl-dot:hover span { background: var(--dcab-purple) !important; }

@@ -4,7 +4,7 @@
          is only a safety net that picks up anything left queued (e.g. after a
          restart) and retries transient failures. -->
     <record id="ir_cron_process_documents" model="ir.cron">
-        <field name="name">Cyllo AI: process uploaded documents</field>
+        <field name="name">dcab AI: process uploaded documents</field>
         <field name="model_id" ref="model_cyllo_ai_document"/>
         <field name="state">code</field>
         <field name="code">model._cron_process_queue()</field>

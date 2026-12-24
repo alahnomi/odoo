@@ -22,7 +22,7 @@
 {
     'name': 'Barcode',
     'version': '3.0.0',
-    'summary': 'Cyllo Inventory Barcode',
+    'summary': 'Inventory Barcode',
     'description': 'Barcode for the Inventory Adjustments and Transfers',
     'category': 'Warehouse',
     'author': 'Cyllo',

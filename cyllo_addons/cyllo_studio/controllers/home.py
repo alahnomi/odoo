@@ -36,9 +36,9 @@ class ExtendedHome(Home):
     # has to be carried over too.
     @http.route(
         ['/web', '/odoo', '/odoo/<path:subpath>', '/scoped_app/<path:subpath>',
-         # Cyllo-branded backend path. /odoo stays registered so that deep links,
+         # dcab-branded backend path. /odoo stays registered so that deep links,
          # bookmarks and core's own redirects keep working.
-         '/cyllo', '/cyllo/<path:subpath>'],
+         '/dcab', '/dcab/<path:subpath>'],
         type='http', auth="none", readonly=Home._web_client_readonly,
     )
     def web_client(self, s_action=None, **kw):

@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Sale Analytics',
+    'name': 'Sale Analytics',
     'category': 'Extra Tools',
     'summary': """
         This module helps businesses to identify customers who are at risk of discontinuing their relationship with the company.

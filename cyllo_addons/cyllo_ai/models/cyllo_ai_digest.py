@@ -111,7 +111,7 @@ ANSWER_STYLE = (
 
 class CylloAiDigest(models.AbstractModel):
     _name = 'cyllo.ai.digest'
-    _description = 'Cyllo AI Activity Digest'
+    _description = 'dcab AI Activity Digest'
 
     @api.model
     def get_digest(self, date_from, date_to, company_ids=None):
@@ -169,7 +169,7 @@ class CylloAiDigest(models.AbstractModel):
     def _check_ai_user(self):
         """Refuse callers outside the Cyllo AI user group (e.g. portal users)."""
         if not self.env.user.has_group('cyllo_ai.group_cyllo_ai_user'):
-            raise AccessError(_("The activity summary is only available to Cyllo AI users."))
+            raise AccessError(_("The activity summary is only available to dcab AI users."))
 
     def _available_metrics(self):
         """Metrics whose app is installed, readable and has the expected fields."""

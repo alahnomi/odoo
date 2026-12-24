@@ -10,7 +10,7 @@
 $cy-node-w: 224px;
 $cy-node-h: 64px;
 $cy-node-radius: 12px;
-$cy-node-accent: #9ea700;
+$cy-node-accent: #876BED;
 $cy-node-border: #e3e7ee;
 $cy-node-text: #2f3a52;
 $cy-port: 18px;
@@ -357,7 +357,7 @@ $cy-badge-colors: (
 // ---- dark mode -------------------------------------------------------------
 
 [data-darkreader-scheme="dark"] #drawflow .drawflow-node {
-    background: #2c2b1f !important;
+    background: #463F5A !important;
     border-color: #4a4838;
 
     .cy_workflow_title_box {
@@ -430,8 +430,8 @@ $cy-badge-colors: (
 /* ===========================================================================
  * Editor chrome polish: top-right toolbar, left sidebar, zoom controls
  * ========================================================================= */
-$cy-accent: #9ea700;
-$cy-accent-soft: rgba(158, 167, 0, 0.12);
+$cy-accent: #876BED;
+$cy-accent-soft: rgba(131, 92, 242, 0.12);
 $cy-line: #e6e8ee;
 $cy-ink: #2f3a52;
 $cy-muted: #6b7280;
@@ -650,14 +650,14 @@ $cy-muted: #6b7280;
 
     #accordion {
         .cy_workflow_w_card_header {
-            background: #f6f7ea;
+            background: #EDEAF7;
             border: 0;
-            border-top: 1px solid #e9ebd2;
-            border-bottom: 1px solid #e9ebd2;
+            border-top: 1px solid #D8D2EB;
+            border-bottom: 1px solid #D8D2EB;
             transition: background-color 0.15s ease;
 
             &:hover {
-                background: #eff1d6;
+                background: #DDD6F1;
             }
 
             .cy_workflow_work_btn {
@@ -682,8 +682,8 @@ $cy-muted: #6b7280;
                 height: 94px;
                 gap: 7px;
                 padding: 10px 6px 10px;
-                background: linear-gradient(180deg, #ffffff 0%, #f8f9ef 100%);
-                border: 1px solid #e3e6c4;
+                background: linear-gradient(180deg, #ffffff 0%, #F2EFF9 100%);
+                border: 1px solid #CDC4E6;
                 border-radius: 16px;
                 box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
                 color: $cy-ink;
@@ -730,7 +730,7 @@ $cy-muted: #6b7280;
                 &:hover {
                     transform: translateY(-3px);
                     border-color: rgba($cy-accent, 0.6);
-                    background: linear-gradient(180deg, #ffffff 0%, #f3f6dc 100%);
+                    background: linear-gradient(180deg, #ffffff 0%, #E3DCF6 100%);
                     box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
 
                     &::after {
@@ -825,27 +825,27 @@ $cy-muted: #6b7280;
  * ========================================================================= */
 
 #trigger_blocks {
-    --cy-tone: #9ea700;
-    --cy-tone-soft: rgba(158, 167, 0, 0.14);
-    --cy-tone-wash: #fafbf0;
+    --cy-tone: #876BED;
+    --cy-tone-soft: rgba(131, 92, 242, 0.14);
+    --cy-tone-wash: #F3F0FB;
 }
 
 #orm-blocks {
-    --cy-tone: #9ea700;
-    --cy-tone-soft: rgba(158, 167, 0, 0.14);
-    --cy-tone-wash: #fafbf0;
+    --cy-tone: #876BED;
+    --cy-tone-soft: rgba(131, 92, 242, 0.14);
+    --cy-tone-wash: #F3F0FB;
 }
 
 #logic-blocks {
-    --cy-tone: #9ea700;
-    --cy-tone-soft: rgba(158, 167, 0, 0.14);
-    --cy-tone-wash: #fafbf0;
+    --cy-tone: #876BED;
+    --cy-tone-soft: rgba(131, 92, 242, 0.14);
+    --cy-tone-wash: #F3F0FB;
 }
 
 #functional-blocks {
-    --cy-tone: #9ea700;
-    --cy-tone-soft: rgba(158, 167, 0, 0.14);
-    --cy-tone-wash: #fafbf0;
+    --cy-tone: #876BED;
+    --cy-tone-soft: rgba(131, 92, 242, 0.14);
+    --cy-tone-wash: #F3F0FB;
 }
 
 // block tiles take the colour of their group
@@ -854,61 +854,61 @@ $cy-muted: #6b7280;
     #accordion {
         .cy_workflow_sidebar_btn {
             .cy_workflow_collapse_btn {
-                background: linear-gradient(180deg, #ffffff 0%, var(--cy-tone-wash, #f8f9ef) 100%);
-                border-color: var(--cy-tone-soft, #e3e6c4);
+                background: linear-gradient(180deg, #ffffff 0%, var(--cy-tone-wash, #F2EFF9) 100%);
+                border-color: var(--cy-tone-soft, #CDC4E6);
 
                 &::after {
-                    background: var(--cy-tone, #9ea700);
+                    background: var(--cy-tone, #876BED);
                 }
 
                 img,
                 .cy_workflow_action-icon,
                 >i {
-                    background: var(--cy-tone-soft, rgba(158, 167, 0, 0.12));
+                    background: var(--cy-tone-soft, rgba(131, 92, 242, 0.12));
                 }
 
                 >i {
-                    color: var(--cy-tone, #9ea700);
+                    color: var(--cy-tone, #876BED);
                 }
 
                 &:hover {
-                    border-color: var(--cy-tone, #9ea700);
-                    background: linear-gradient(180deg, #ffffff 0%, var(--cy-tone-soft, #f3f6dc) 100%);
+                    border-color: var(--cy-tone, #876BED);
+                    background: linear-gradient(180deg, #ffffff 0%, var(--cy-tone-soft, #E3DCF6) 100%);
 
                     img,
                     .cy_workflow_action-icon,
                     >i {
-                        background: var(--cy-tone-soft, rgba(158, 167, 0, 0.22));
+                        background: var(--cy-tone-soft, rgba(131, 92, 242, 0.22));
                     }
                 }
             }
         }
 
         #cy_w_cr_trigger {
-            border-color: var(--cy-tone, #9ea700) !important;
+            border-color: var(--cy-tone, #876BED) !important;
         }
 
         // group headers: coloured edge + matching wash
 
         .cy_workflow_w_card {
             &:has(#trigger_blocks) .cy_workflow_w_card_header {
-                border-left: 4px solid #9ea700;
-                background: #f7f8ea;
+                border-left: 4px solid #876BED;
+                background: #EEEAF8;
             }
 
             &:has(#orm-blocks) .cy_workflow_w_card_header {
-                border-left: 4px solid #9ea700;
-                background: #f7f8ea;
+                border-left: 4px solid #876BED;
+                background: #EEEAF8;
             }
 
             &:has(#logic-blocks) .cy_workflow_w_card_header {
-                border-left: 4px solid #9ea700;
-                background: #f7f8ea;
+                border-left: 4px solid #876BED;
+                background: #EEEAF8;
             }
 
             &:has(#functional-blocks) .cy_workflow_w_card_header {
-                border-left: 4px solid #9ea700;
-                background: #f7f8ea;
+                border-left: 4px solid #876BED;
+                background: #EEEAF8;
             }
 
             .cy_workflow_w_card_header {
@@ -938,5 +938,5 @@ $cy-muted: #6b7280;
 
 .cy_workflow_sidebar,
 .cy_workflow_sidebar .cy_workflow_tab_content {
-    background: #fcfcfa;
+    background: #FBFAFC;
 }

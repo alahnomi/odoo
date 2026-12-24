@@ -28,17 +28,17 @@
     --bg-dark-800: hsl(0, 0%, 13%);
     --bg-dark-900: hsl(0, 0%, 0%);
 
-    --cy-onboarding-accent: #9ea700;
-    --cy-onboarding-accent-hover: #8e9600;
-    --cy-onboarding-accent-strong: #7d8700;
-    --cy-onboarding-accent-text: #75881c;
-    --cy-onboarding-accent-soft: #f5f8e6;
-    --cy-onboarding-accent-wash: #f8faf0;
-    --cy-onboarding-accent-muted: #dfe1b7;
-    --cy-onboarding-accent-icon-bg: #f4f6e6;
-    --cy-onboarding-accent-border: rgba(117, 136, 28, 0.2);
-    --cy-onboarding-accent-ring: rgba(117, 136, 28, 0.12);
-    --cy-onboarding-accent-shadow: rgba(158, 167, 0, 0.2);
+    --cy-onboarding-accent: #876BED;
+    --cy-onboarding-accent-hover: #7558df;
+    --cy-onboarding-accent-strong: #6f52d6;
+    --cy-onboarding-accent-text: #6f52d6;
+    --cy-onboarding-accent-soft: #F4F1FD;
+    --cy-onboarding-accent-wash: #F8F6FE;
+    --cy-onboarding-accent-muted: #d9cff8;
+    --cy-onboarding-accent-icon-bg: #efeafc;
+    --cy-onboarding-accent-border: rgba(135, 107, 237, 0.25);
+    --cy-onboarding-accent-ring: rgba(135, 107, 237, 0.15);
+    --cy-onboarding-accent-shadow: rgba(135, 107, 237, 0.25);
     --cy-onboarding-on-accent: #ffffff;
 
     --cy-onboarding-card-bg: #ffffff;
@@ -52,7 +52,7 @@
     --cy-onboarding-upload-border: #cbd5e1;
     --cy-onboarding-surface-muted: #f8fafc;
     --cy-onboarding-main-bg: #f0f1f3;
-    --cy-onboarding-view-bg: #ecedcc;
+    --cy-onboarding-view-bg: #ebe6fb;
 
     --cy-onboarding-text: #0f172a;
     --cy-onboarding-text-secondary: #475569;
@@ -1086,7 +1086,7 @@
 }
 
 .cy_onboarding_demo_card_header {
-    background: url(/cyllo_web/static/src/img/background.png);
+    background: linear-gradient(200deg, #ffffff 0%, #F4F1FD 55%, #E7E0FB 100%);
     padding: 3rem;
     height: 100%;
     display: grid;

@@ -16,7 +16,7 @@
                           t-on-click="(event) => this.onClickGraphIcon(event, type)">
                         <i t-att-class="this.graphIcons[type]"
                            t-att-style="this.state.displayedGraphType == type ?
-                               'font-size:16px;color:#a4ad02;' :
+                               'font-size:16px;color:#845DF2;' :
                                'font-size:16px;color:var(--custom-dropdown-color);'"/>
                         <div class="default_type_icon"
                              t-att-class="this.state.currentType == type ? 'fa fa-circle' : ''"/>
@@ -91,7 +91,7 @@
                     <span class="cy-toggle-label">Disable Link To Record</span>
                     <label class="cy-switch">
                         <input type="checkbox" t-model.proxy="this.state.link"
-                               t-on-click="({this.target}) => this.updateGraphElement({ type: 'general', position: 'attributes', name: 'disable_linking', item_type: this.target.checked })"/>
+                               t-on-click="(ev) => this.updateGraphElement({ type: 'general', position: 'attributes', name: 'disable_linking', item_type: ev.target.checked })"/>
                         <span class="cy-slider"/>
                     </label>
                 </div>

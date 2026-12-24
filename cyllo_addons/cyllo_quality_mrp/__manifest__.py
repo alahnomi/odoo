@@ -21,7 +21,7 @@
 #############################################################################
 
 {
-    'name': 'Cyllo Quality Manufacturing',
+    'name': 'Quality Manufacturing',
     'summary': 'Bridge module for Quality Checks in Manufacturing',
     'description': "Integrates Quality management with Manufacturing to enable quality checks and control during production operations.",
     'version': "3.0.0",

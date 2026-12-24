@@ -37,12 +37,12 @@ class FieldAccess(models.Model):
         string='Model',
         required=True,
         ondelete='cascade',
-        help="The Cyllo model containing the target field."
+        help="The model containing the target field."
     )
     model_name = fields.Char(
         related='model_id.model',
         string='Model Name',
-        help="Technical name of the target Cyllo model."
+        help="Technical name of the target model."
     )
     field_id = fields.Many2one(
         'ir.model.fields',

@@ -1,6 +1,9 @@
 .o_list_split_on {
     >main.o_content {
         display: flex;
+        // Views with a dashboard (sales, ...) make .o_content a column: the list and
+        // the form pane must always sit side by side.
+        flex-direction: row;
     }
 
     >main.o_content>.o_list_renderer {
@@ -22,7 +25,7 @@
         flex: 0 0 auto;
     }
 
-    >main.o_content> :is(.o_purchase_dashboard, .o_expense_container) {
+    >main.o_content> :is(.o_purchase_dashboard, .o_expense_container, .o_website_sale_dashboard) {
         display: none !important;
     }
 

@@ -22,7 +22,7 @@
 {
     'name': "Cyllo Base",
     'summary': "Base module for Cyllo",
-    'description': """Cyllo rebranding machinery: app and module icons, CylloBot,
+    'description': """Cyllo rebranding machinery: app and module icons, dcabot,
     branded email layouts, Cyllo translation exports and an uninstall guard.""",
     'version': "3.0.0",
     'author': "Cyllo",

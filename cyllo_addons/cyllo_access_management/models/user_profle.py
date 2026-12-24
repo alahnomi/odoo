@@ -32,7 +32,7 @@ class UserProfile(models.Model):
                                 domain=lambda self: [('group_ids', 'not in', [self.env.ref('base.group_system').id,
                                         self.env.ref('base.group_erp_manager').id,
                                     ]), ('share','=',False)], required=True,
-                                help="Internal Cyllo users assigned to this profile.")
+                                help="Internal users assigned to this profile.")
     company_ids = fields.Many2many(
         'res.company',
         string='Companies',
@@ -46,7 +46,7 @@ class UserProfile(models.Model):
                                  domain=lambda self: [('id', 'not in', [self.env.ref('base.group_system').id,
                                  self.env.ref('base.group_erp_manager').id,
                                  self.env.ref('cyllo_access_management.group_access_management_admin').id])],
-                                 help="Associated Cyllo security groups for this profile.")
+                                 help="Associated security groups for this profile.")
     access_count = fields.Integer('# Access Rights',
                                   help='Number of access rights that apply '
                                        'to the current user profile',

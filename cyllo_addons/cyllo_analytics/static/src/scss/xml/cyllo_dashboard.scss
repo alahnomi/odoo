@@ -131,14 +131,14 @@
         font-size: 11.5px;
         padding: 0 10px;
         border-radius: 30px;
-        border: 1.5px solid var(--primary, #9ea700);
-        background: rgba(158, 167, 0, 0.05);
+        border: 1.5px solid var(--primary, #876BED);
+        background: rgba(135, 107, 237, 0.05);
         color: #444;
         gap: 5px;
         white-space: nowrap;
 
         i {
-            color: var(--primary, #9ea700);
+            color: var(--primary, #876BED);
             font-size: 12px !important;
         }
     }
@@ -244,7 +244,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--dashboard-primary-color, #aabc14);
+    background: var(--dashboard-primary-color, #876BED);
     animation: cy-grid-dot-bounce 1.2s infinite ease-in-out;
 }
 
@@ -363,7 +363,7 @@
     height: 22px;
     border-radius: 50%;
     background: #f4f6f9;
-    color: var(--dashboard-primary-color, #9ea700);
+    color: var(--dashboard-primary-color, #876BED);
     font-size: 12px;
     font-weight: 700;
     display: flex;
@@ -561,7 +561,7 @@
 
 .cy-note-divider:hover,
 .cy-note-divider:active {
-    border-left-color: var(--dashboard-primary-color, #9ea700);
+    border-left-color: var(--dashboard-primary-color, #876BED);
 }
 
 .cy-note-body {

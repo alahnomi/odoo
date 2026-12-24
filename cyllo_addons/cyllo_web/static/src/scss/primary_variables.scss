@@ -42,8 +42,13 @@ $o-grays: (
     900: $o-gray-900,
 );
 
-$o-community-color: #9ea600;
-$o-enterprise-color: #9ea600;
+// dcab brand colours: purple for links / selected states, green for call-to-action buttons
+$dcab-purple: #876BED;
+$dcab-green: #34E19A;
+$dcab-dark: #17142A;
+
+$o-community-color: $dcab-purple;
+$o-enterprise-color: $dcab-purple;
 $o-enterprise-action-color: darken($o-community-color, 12%);
 
 $o-brand-odoo: $o-community-color;
@@ -54,13 +59,13 @@ $o-brand-lightsecondary: $o-gray-100;
 
 $o-action: $o-brand-primary;
 $o-success: #28a745;
-$o-info: #838a02;
+$o-info: #3b82f6;
 $o-warning: #ffac00;
 $o-danger: #dc3545;
 
 $o-theme-text-colors: (
     "success": #008818,
-    "info": #838a02,
+    "info": #2563eb,
     "warning": #9a6b01,
     "danger": #d23f3a,
 );
@@ -87,7 +92,7 @@ $o-main-text-color: $o-gray-700;
 $o-main-bg-color: #f0eeee;
 $o-main-color-muted: rgba($o-main-text-color, $o-opacity-muted);
 $o-main-headings-color: $o-gray-900;
-$o-main-link-color: darken($o-brand-primary, 5%);
+$o-main-link-color: darken($o-brand-primary, 8%);
 $o-main-favorite-color: #f3cc00;
 $o-main-code-color: #d2317b;
 
@@ -161,7 +166,7 @@ $o-label-font-size-factor: 0.8;
 
 
 $o-list-group-active-color: $o-gray-900;
-$o-list-group-active-bg: lighten(saturate(adjust-hue($o-info, 15), 1.8), 50);
+$o-list-group-active-bg: mix($o-action, #ffffff, 14%);
 
 
 $o-badge-min-width: 3ch;
@@ -189,17 +194,17 @@ $o-touch-btn-padding: 7px 14px;
 $o-btns-bs-override: () !default;
 $o-btns-bs-override: map-merge($o-btns-bs-override, (
     "primary": (
-        background: $o-brand-primary,
-        border: $o-brand-primary,
-        color: $o-white,
+        background: $dcab-green,
+        border: $dcab-green,
+        color: $dcab-dark,
 
-        hover-background: darken($o-brand-primary, 10%),
-        hover-border: darken($o-brand-primary, 10%),
-        hover-color: $o-white,
+        hover-background: #22C583,
+        hover-border: #22C583,
+        hover-color: $dcab-dark,
 
-        active-background: darken($o-brand-primary, 20%),
-        active-border: darken($o-brand-primary, 20%),
-        active-color: $o-white,
+        active-background: #1BB574,
+        active-border: #1BB574,
+        active-color: $dcab-dark,
     ),
     "secondary": (
         background: $o-gray-300,

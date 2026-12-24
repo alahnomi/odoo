@@ -26,7 +26,6 @@ from lxml import etree
 class IrModelFilters(models.Model):
     _name = 'ir.ui.filters'
     _description = 'Ir Model Filters'
-    _rec_names_search = ['name', 'string']
 
     name = fields.Char('Name', required=True,
                        help="Technical name of the search filter (name attribute in XML).")
@@ -45,6 +44,13 @@ class IrModelFilters(models.Model):
             if filter.string and filter.name:
                 name = f"{filter.string}({name})"
             filter.display_name = name
+
+    @api.model
+    def _name_search(self, name, domain=None, operator='ilike', limit=None, order=None):
+        domain = domain or []
+        if name:
+            domain = ['|', ('name', operator, name), ('string', operator, name)] + domain
+        return self._search(domain, limit=limit, order=order)
 
     @api.model
     def load_filters_from_views(self, model=None):

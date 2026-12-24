@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Audit Log System',
+    'name': 'Audit Log System',
     'summary': """Track create, update, delete, and read activities with company-wise audit visibility.""",
     'description': """
         Audit Log System helps administrators monitor business operations with configurable audit rules.

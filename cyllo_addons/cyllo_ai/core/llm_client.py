@@ -235,10 +235,10 @@ class LLMClient:
         name = PROVIDER_NAMES.get(provider, provider or 'the LLM provider')
         if isinstance(exc, requests.exceptions.Timeout):
             return UserError(
-                f"Cyllo AI timed out waiting for {name}. The service may be "
+                f"dcab AI timed out waiting for {name}. The service may be "
                 f"slow or unreachable — please try again.")
         return UserError(
-            f"Cyllo AI can't reach {name}. The Cyllo server has no connection "
+            f"dcab AI can't reach {name}. The Cyllo server has no connection "
             f"to it — check the server's internet access, then try again.")
 
     @staticmethod

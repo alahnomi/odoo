@@ -12,7 +12,7 @@
         <div t-if="this.state.aiNote" class="cy-ai-formula-note">
             <div class="cy-ai-formula-note-head">
                 <i class="ri-sparkling-2-line"/>
-                <span>Written by Cyllo AI</span>
+                <span>Written by dcab AI</span>
             </div>
             <div t-if="this.state.aiNote.explanation" class="cy-ai-formula-note-text" t-out="this.state.aiNote.explanation"/>
             <div t-if="this.state.aiNote.preview" class="cy-ai-formula-note-line">

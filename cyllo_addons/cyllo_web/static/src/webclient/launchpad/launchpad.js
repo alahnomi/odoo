@@ -13,7 +13,7 @@ const APPS_NAMESPACE = "/";
 
 /**
  * App launcher, registered as a client action so it is a regular entry of the
- * action stack: it gets its own URL (/cyllo/launchpad), survives a refresh and
+ * action stack: it gets its own URL (/dcab/launchpad), survives a refresh and
  * can be restored/closed through the action service.
  */
 export class Launchpad extends Component {

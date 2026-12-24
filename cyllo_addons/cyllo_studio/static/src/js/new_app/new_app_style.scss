@@ -2,7 +2,7 @@
 
 .cyst1 .btn-primary:active,
 .cyst1 .btn-primary:focus {
-    background-color: #7e8600 !important;
+    background-color: #551FED !important;
     box-shadow: none;
 }
 
@@ -31,7 +31,7 @@
 }
 
 .cyst1 .modal-header span {
-    color: #a0a800;
+    color: #855EF2;
     /* Green color for the first span */
     font-weight: bold;
     font-size: 28px;
@@ -72,7 +72,7 @@
 .cyst1 .nav-tabs .nav-item.show .nav-link,
 .cyst1 .nav-tabs .nav-link.active {
     border: 3px solid;
-    border-color: #ffffff #ffffff #a0a67e;
+    border-color: #ffffff #ffffff #9288AD;
 }
 
 .cyst1 .nav-tabs2 {
@@ -96,7 +96,7 @@
 }
 
 .cyst1 .nav-tabs2 .nav-link.active {
-    color: #9EA700;
+    color: #876BED;
 }
 
 .cyst1 .tab-content {
@@ -188,7 +188,7 @@ option {
 }
 
 .cyst1 .custom-radio:checked+.custom-radio-label::before {
-    border: 1px solid #a0a800;
+    border: 1px solid #855EF2;
 }
 
 .cyst1 .custom-radio:checked+.custom-radio-label::after {
@@ -199,7 +199,7 @@ option {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #a0a800;
+    background: #855EF2;
 }
 
 @media (max-width: 992px) {
@@ -242,7 +242,7 @@ option {
 
 .cyst1 #myTabContent .o_multi_record_selector:hover {
     outline: none !important;
-    border-color: #9EA700 !important;
+    border-color: #876BED !important;
     box-shadow: none;
 }
 
@@ -254,7 +254,7 @@ option {
 
 .cyst1 #myTabContent .o_record_selector .o_input:hover {
     outline: none !important;
-    border-color: #9EA700 !important;
+    border-color: #876BED !important;
     box-shadow: none;
 }
 
@@ -268,7 +268,7 @@ option {
     padding: 2px;
     border-radius: 0 !important;
     font-size: 14px !important;
-    /* border: 2px solid #9EA700; */
+    /* border: 2px solid #876BED; */
     font-family: 'Inter', sans-serif;
     border: none;
     transition: border-color 0.3s ease;
@@ -306,7 +306,7 @@ option {
 #myTabContent input:hover,
 #myselect:hover {
     outline: none !important;
-    border-color: #9EA700 !important;
+    border-color: #876BED !important;
     box-shadow: none;
 }
 
@@ -347,7 +347,7 @@ option {
 #profile input:hover,
 #profile select:focus {
     outline: none !important;
-    border-color: #9EA700 !important;
+    border-color: #876BED !important;
     box-shadow: none;
 }
 
@@ -362,7 +362,7 @@ option {
 
 .cyst1 .custom-file-upload:hover {
     background-color: #f8f9fa;
-    border: 2px dashed #a0a800;
+    border: 2px dashed #855EF2;
 }
 
 .cyst1 .custom-file-upload input[type="file"] {
@@ -377,27 +377,27 @@ option {
 }
 
 .cyst1 .btn-primary {
-    background-color: #9ea700;
+    background-color: #876BED;
     border-radius: 25px;
     border: none;
     padding: 10px 20px;
 }
 
 .cyst1 .btn-primary:hover {
-    background-color: #8e9600 !important;
+    background-color: #6B3DEF !important;
 }
 
 .cyst1 .btn-primary:active,
 .cyst1 .btn-primary:focus {
-    background-color: #7e8600 !important;
+    background-color: #551FED !important;
     box-shadow: none;
 }
 
 .cyst1 .btn-outline-primary {
     border-radius: 0px;
-    background-color: #f5f6e6;
+    background-color: #EAE6F6;
     padding: 10px 20px;
-    color: #6f7500;
+    color: #4512D8;
     border: none;
     font-weight: 600;
     display: block;
@@ -409,11 +409,11 @@ option {
 
 .cyst1 .btn-outline-primary:not(:disabled):not(.disabled):active,
 .icon-group .icon-group.btn-secondary:not(:disabled):not(.disabled):active {
-    background-color: #a0a800 !important;
+    background-color: #855EF2 !important;
 }
 
 .cyst1 .icon-group.btn-secondary:not(:disabled):not(.disabled):active {
-    border-color: #a0a800 !important;
+    border-color: #855EF2 !important;
 }
 
 .cyst .btn-outline-primary:hover {
@@ -432,13 +432,13 @@ option {
 
 .cyst1 .icon-group.btn-secondary:hover {
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2) !important;
-    background-color: #a0a800 !important;
-    border: 1px solid #a0a800 !important;
+    background-color: #855EF2 !important;
+    border: 1px solid #855EF2 !important;
     color: #fff !important;
 }
 
 .cyst1 .icon-group.btn-secondary:active {
-    background-color: #a0a800;
+    background-color: #855EF2;
 }
 
 
@@ -474,7 +474,7 @@ option {
 
 .cyst1 .btn-transparent:hover {
     color: hsl(244, 11%, 29%);
-    background-color: #8e9600 !important;
+    background-color: #6B3DEF !important;
     color: #fff;
 }
 
@@ -484,8 +484,8 @@ option {
 
 .cyst1 .btn-transparent:not(:disabled):not(.disabled).active {
     color: #fff;
-    background-color: #7e8600 !important;
-    /* border: 1px solid #7e8600 !important; */
+    background-color: #551FED !important;
+    /* border: 1px solid #551FED !important; */
 }
 
 .cyst1 .btn_group {
@@ -531,9 +531,9 @@ option {
 }
 
 .customCheckbox:checked+.customCheckbox-label::before {
-    border: solid #a0a800;
+    border: solid #855EF2;
     border-width: 1px;
-    background-color: #a0a800;
+    background-color: #855EF2;
 }
 
 .customCheckbox+.customCheckbox-label::after {
@@ -558,12 +558,12 @@ option {
     border: none;
     cursor: pointer;
     font-size: inherit;
-    color: #a0a800;
+    color: #855EF2;
     padding: 0;
 }
 
 .cyst1 .close:hover {
-    color: #a0a800;
+    color: #855EF2;
 }
 
 .confirm-close {
@@ -571,12 +571,12 @@ option {
     border: none;
     cursor: pointer;
     font-size: inherit;
-    color: #a0a800;
+    color: #855EF2;
     padding: 0;
 }
 
 .confirm-close:hover {
-    color: #a0a800;
+    color: #855EF2;
 }
 
 .cyst2 .close {
@@ -605,7 +605,7 @@ option {
 }
 
 .custom-button:hover {
-    background-color: #8e9600 !important;
+    background-color: #6B3DEF !important;
     color: #fff;
 }
 
@@ -684,7 +684,7 @@ option {
 }
 
 .stat-head {
-    background-color: #e8ebbf;
+    background-color: #CABFEB;
     padding: 10px;
     border-bottom: 1px solid #ddd;
 }
@@ -724,7 +724,7 @@ option {
 
 .cyst1 .custom-file-upload-parentmenu:hover {
     background-color: #f8f9fa;
-    border: 2px dashed #a0a800;
+    border: 2px dashed #855EF2;
 }
 
 .cyst1 .custom-file-upload-parentmenu input[type="file"] {
@@ -734,11 +734,11 @@ option {
 /* Custom button */
 .btn-outline-primary:not(:disabled):not(.disabled):active,
 .btn-st-custom:not(:disabled):not(.disabled):active {
-    background-color: #a0a800;
+    background-color: #855EF2;
 }
 
 .btn-st-custom:not(:disabled):not(.disabled):active {
-    border-color: #a0a800;
+    border-color: #855EF2;
 }
 
 .cyst1 .btn-st-custom {
@@ -756,12 +756,12 @@ option {
 
 .cyst1 .btn-st-custom:hover {
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2) !important;
-    background-color: #a0a800 !important;
-    border: 1px solid #a0a800 !important;
+    background-color: #855EF2 !important;
+    border: 1px solid #855EF2 !important;
 }
 
 .cyst1 .btn-st-custom:active {
-    background-color: #a0a800;
+    background-color: #855EF2;
 }
 
 
@@ -802,7 +802,7 @@ option {
     display: inline-flex;
     align-items: center;
     padding: 2px 33px;
-    border: 2px solid #9ea700;
+    border: 2px solid #876BED;
     border-radius: 10px;
     font-size: 14px;
     font-weight: 500;
@@ -818,7 +818,7 @@ option {
     display: inline-block;
     vertical-align: middle;
     transform: translate3d(0, 0, 0);
-    color: #1b1c13;
+    color: #453E5B;
 }
 
 .checkbox-wrapper-15 .cbx span:first-child {
@@ -849,7 +849,7 @@ option {
     content: "";
     width: 100%;
     height: 100%;
-    background: #94b300;
+    background: #835CF2;
     display: block;
     transform: scale(0);
     opacity: 1;
@@ -874,22 +874,22 @@ option {
 }
 
 .checkbox-wrapper-15 .cbx:hover span:first-child {
-    border-color: #94b300;
+    border-color: #835CF2;
 }
 
 .checkbox-wrapper-15 .cbx:hover span:last-child {
-    color: #769000;
+    color: #6332EE;
 }
 
 .checkbox-wrapper-15 .inp-cbx:checked+.cbx {
-    background-color: #9ea700;
+    background-color: #876BED;
 }
 
 .checkbox-wrapper-15 .inp-cbx:checked+.cbx span:first-child {
-    /*border-color: #94b300;
-    background: #94b300;*/
+    /*border-color: #835CF2;
+    background: #835CF2;*/
     animation: check-15 0.6s ease;
-    color: #fbfbf8;
+    color: #F9F8FB;
 }
 
 .checkbox-wrapper-15 .inp-cbx:checked+.cbx span:first-child svg {
@@ -903,7 +903,7 @@ option {
 }
 
 .checkbox-wrapper-15 .inp-cbx:checked+.cbx span:last-child {
-    color: #fbfbf8;
+    color: #F9F8FB;
     transition: all 0.3s ease;
 }
 
@@ -918,7 +918,7 @@ option {
 
 li.nav-item span svg {
     margin-bottom: 2px;
-    color: #9ea700;
+    color: #876BED;
 }
 
 .modal_footer {
@@ -965,7 +965,7 @@ li.nav-item span svg {
 #contact .access_active.active {
     border: 1px solid #dfdfdf !important;
     border-bottom: 2px solid #fff !important;
-    color: #7e8600 !important;
+    color: #551FED !important;
     font-weight: 400;
 }
 
@@ -989,7 +989,7 @@ li.nav-item span svg {
 
 .cy-app-install-onboarding-card__input.record_rule_name:focus,
 .cy-app-install-onboarding-card__input.record_rule_name:hover {
-    border: 2px solid #9EA700 !important;
+    border: 2px solid #876BED !important;
 }
 
 
@@ -1020,7 +1020,7 @@ li.nav-item span svg {
 }
 
 .position-row-container:focus-within {
-    border-bottom-color: #9EA700;
+    border-bottom-color: #876BED;
 }
 
 .position-dropdown-options {
@@ -1078,7 +1078,7 @@ li.nav-item span svg {
 .position-dropdown-selected:focus,
 .position-dropdown-selected:focus-visible {
     outline: none !important;
-    border-color: #9EA700 !important;
+    border-color: #876BED !important;
     box-shadow: none;
 }
 
@@ -1160,7 +1160,7 @@ li.nav-item span svg {
 .model-dropdown-selected:focus,
 .model-dropdown-selected:focus-visible {
     outline: none !important;
-    border-color: #9EA700 !important;
+    border-color: #876BED !important;
     box-shadow: none;
 }
 
@@ -1253,7 +1253,7 @@ li.nav-item span svg {
 }
 
 .stat-head {
-    background-color: #e8ebbf;
+    background-color: #CABFEB;
     padding: 10px;
     border-bottom: 1px solid #ddd;
 }
@@ -1293,7 +1293,7 @@ li.nav-item span svg {
 
 .cyst1 .custom-file-upload-parentmenu:hover {
     background-color: #f8f9fa;
-    border: 2px dashed #a0a800;
+    border: 2px dashed #855EF2;
 }
 
 .cyst1 .custom-file-upload-parentmenu input[type="file"] {

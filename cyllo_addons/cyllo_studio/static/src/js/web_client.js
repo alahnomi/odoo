@@ -10,7 +10,7 @@
  * unprefixed rules), while the chrome - page background, top bar, rail, menu
  * strip - is deliberately dark. Forcing the class back on re-lightened that
  * chrome (body.light-studio-mode:has(.cy-studio) redefines --navbar-bg to
- * #fbfbf4 and --cy-studio-body-bg to #f2f2e8) and left the dark-theme menu
+ * #F6F4FB and --cy-studio-body-bg to #EBE8F2) and left the dark-theme menu
  * labels unreadable on it, so it is no longer applied.
  */
 import { WebClient } from "@web/webclient/webclient";

@@ -10,7 +10,7 @@ $wf-surface: var(--cy-surface, #16181c);
 $wf-surface-2: var(--cy-surface-muted, #22252b);
 $wf-sunken: var(--cy-surface-sunken, #0f1114);
 $wf-line: var(--border-color, rgba(255, 255, 255, 0.12));
-$wf-accent: #b8c200;
+$wf-accent: #8159F2;
 
 // ── Page + canvas ───────────────────────────────────────────────────────────
 .cy_workflow_main.cy_workflow_automation {
@@ -590,7 +590,7 @@ $wf-accent: #b8c200;
     }
 
     // inline light "chips" (payload tags)
-    .badge[style*="#f5f6e6"] {
+    .badge[style*="#EAE6F6"] {
         background: rgba($wf-accent, 0.16) !important;
         color: $wf-accent !important;
     }

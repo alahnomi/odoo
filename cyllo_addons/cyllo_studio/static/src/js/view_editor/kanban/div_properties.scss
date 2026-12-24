@@ -3,9 +3,9 @@
 }
 
 .cy-btn_save {
-    background-color: #9ea700;
+    background-color: #876BED;
     color: #fff;
-    border: 1px solid #9ea700;
+    border: 1px solid #876BED;
     padding: 8px 20px;
     border-radius: 3px;
     box-shadow: none;
@@ -14,23 +14,23 @@
 .cy-cancel_btn {
     padding: 8px 20px;
     border-radius: 3px;
-    border: 1px solid #BCBBA7;
-    color: #BCBBA7;
+    border: 1px solid #AEAAB9;
+    color: #AEAAB9;
     font-weight: 500;
     background-color: transparent;
 }
 
 .cy-studio-div-flex {
-    background-color: #25281a !important;
-    border: 1px solid #474a3a !important;
+    background-color: #453C5D !important;
+    border: 1px solid #3F3C48 !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
 
     .cy-studio-div_in_flex {
-        background-color: #32352a !important;
+        background-color: #2E2C33 !important;
     }
 
     .cy-studio-flex_text {
-        color: #BCBBA7 !important;
+        color: #AEAAB9 !important;
     }
 }
 
@@ -40,24 +40,24 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
 
     .cy-studio-flex_text {
-        color: #BCBBA7 !important;
+        color: #AEAAB9 !important;
     }
 
     .cy-studio-div_in_flex {
-        background-color: #32352a !important;
+        background-color: #2E2C33 !important;
     }
 }
 
 .cy-studio-div-flex-selected {
-    border: 1px solid #9EA700 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 15px rgba(158, 167, 0, 0.2);
+    border: 1px solid #876BED !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 15px rgba(131, 92, 242, 0.2);
 
     .cy-studio-flex_text {
-        color: #BCBBA7 !important;
+        color: #AEAAB9 !important;
     }
 
     .cy-studio-div_in_flex {
-        background-color: #32352a !important;
+        background-color: #2E2C33 !important;
     }
 }
 
@@ -69,22 +69,22 @@
 
 .div_properties.overall_container {
     background-color: transparent;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .div_properties .checkbox-can-create .can_create_label {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .div_properties .checkbox-can-create .can_create_label span:last-child {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .div_properties .cy-studio-div-flex,
 .div_properties .cy-studio-div-flex-hover {
-    background-color: #f6f6ee !important;
-    border-color: #e6e6da !important;
-    box-shadow: 0 1px 3px rgba(27, 28, 17, 0.06);
+    background-color: #F0EEF6 !important;
+    border-color: #DDDAE6 !important;
+    box-shadow: 0 1px 3px rgba(68, 58, 95, 0.06);
 }
 
 .div_properties .cy-studio-div_in_flex {
@@ -92,16 +92,16 @@
 }
 
 .div_properties .cy-studio-flex_text {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 .div_properties .cy-studio-div-flex-selected {
-    border-color: #9ea700 !important;
-    box-shadow: 0 0 0 2px rgba(163, 190, 30, 0.2);
+    border-color: #876BED !important;
+    box-shadow: 0 0 0 2px rgba(130, 95, 230, 0.2);
 }
 
 .div_properties .cy-studio-div-flex-selected .cy-studio-flex_text {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 .div_properties .cy-studio-div-flex-selected .cy-studio-div_in_flex {
@@ -115,22 +115,22 @@
 
 body.light-studio-mode .div_properties.overall_container {
     background-color: transparent;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .div_properties .checkbox-can-create .can_create_label {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .div_properties .checkbox-can-create .can_create_label span:last-child {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .div_properties .cy-studio-div-flex,
 body.light-studio-mode .div_properties .cy-studio-div-flex-hover {
-    background-color: #f6f6ee !important;
-    border-color: #e6e6da !important;
-    box-shadow: 0 1px 3px rgba(27, 28, 17, 0.06);
+    background-color: #F0EEF6 !important;
+    border-color: #DDDAE6 !important;
+    box-shadow: 0 1px 3px rgba(68, 58, 95, 0.06);
 }
 
 body.light-studio-mode .div_properties .cy-studio-div_in_flex {
@@ -138,16 +138,16 @@ body.light-studio-mode .div_properties .cy-studio-div_in_flex {
 }
 
 body.light-studio-mode .div_properties .cy-studio-flex_text {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 body.light-studio-mode .div_properties .cy-studio-div-flex-selected {
-    border-color: #9ea700 !important;
-    box-shadow: 0 0 0 2px rgba(163, 190, 30, 0.2);
+    border-color: #876BED !important;
+    box-shadow: 0 0 0 2px rgba(130, 95, 230, 0.2);
 }
 
 body.light-studio-mode .div_properties .cy-studio-div-flex-selected .cy-studio-flex_text {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 body.light-studio-mode .div_properties .cy-studio-div-flex-selected .cy-studio-div_in_flex {

@@ -149,12 +149,12 @@ export class SalesPredictionAiDashboard extends Component {
                 dimension: 0,
                 pieces: [{
                     lte: 0,
-                    color: '#9ea700'
+                    color: '#876BED'
                 },
                     {
                         gt: 0,
                         lte: res - 1,
-                        color: '#9ea700'
+                        color: '#876BED'
                     },
                     {
                         gt: res - 1,

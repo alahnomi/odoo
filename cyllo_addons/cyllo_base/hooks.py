@@ -130,10 +130,10 @@ def change_icons(env):
 def change_email_color(env):
     for company in env["res.company"].search([]):
         company.write({
-            "primary_color": "#9EA700",
-            "secondary_color": "#212529",
-            "email_primary_color": "#9EA700",
-            "email_secondary_color": "#212529",
+            "primary_color": "#876BED",
+            "secondary_color": "#17142A",
+            "email_primary_color": "#876BED",
+            "email_secondary_color": "#17142A",
         })
 
 
@@ -155,7 +155,7 @@ def change_user_name(env):
             [("active", "=", False), ("name", "=", "OdooBot")], limit=1
         )
     if bot:
-        bot.write({"name": "CylloBot", "image_1920": avatar})
+        bot.write({"name": "dcabot", "image_1920": avatar})
 
 
 def post_init_hook(env):

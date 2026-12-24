@@ -49,7 +49,7 @@
 
 .cy-component-container {
   color: #222;
-  background: #f5f6e6;
+  background: #EAE6F6;
   width: 130px;
 }
 
@@ -112,7 +112,7 @@
     outline: none;
     border: 0;
     border-radius: 100px;
-    background: #9ea700;
+    background: #876BED;
     transform: scale(0.675);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2),
       0 2px 0 rgba(108, 46, 185, 0.2);
@@ -179,7 +179,7 @@
         width: 100%;
         height: 100%;
         border-radius: 10px;
-        background-color: #9ea700;
+        background-color: #876BED;
         transition: 0.25s;
       }
       span {
@@ -188,7 +188,7 @@
       }
       &:hover {
         &:before {
-          background-color: #26261a;
+          background-color: #463E5B;
         }
         span {
           color: #fff;
@@ -382,24 +382,24 @@
    ============================================================ */
 
 .cy-component-container {
-    color: #2a2a1f;
-    background: #f6f6ee;
-    border-color: #e6e6da;
+    color: #474158;
+    background: #F0EEF6;
+    border-color: #DDDAE6;
     border-radius: 8px;
 }
 
 .cy-component-container:hover {
-    background: #f3f5d5;
-    border-color: #a3be1e;
+    background: #DDD5F5;
+    border-color: #825FE6;
 }
 
 .cy-kanban-component-container {
     border-radius: 12px;
-    box-shadow: 0 0 0 1px #e6e6da, 0 10px 24px rgba(27, 28, 17, 0.12) !important;
+    box-shadow: 0 0 0 1px #DDDAE6, 0 10px 24px rgba(68, 58, 95, 0.12) !important;
 }
 
 .cy-studio-kanban-component .kanban-component-text {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 /* ============================================================
@@ -408,22 +408,22 @@
    ============================================================ */
 
 body.light-studio-mode .cy-component-container {
-    color: #2a2a1f;
-    background: #f6f6ee;
-    border-color: #e6e6da;
+    color: #474158;
+    background: #F0EEF6;
+    border-color: #DDDAE6;
     border-radius: 8px;
 }
 
 body.light-studio-mode .cy-component-container:hover {
-    background: #f3f5d5;
-    border-color: #a3be1e;
+    background: #DDD5F5;
+    border-color: #825FE6;
 }
 
 body.light-studio-mode .cy-kanban-component-container {
     border-radius: 12px;
-    box-shadow: 0 0 0 1px #e6e6da, 0 10px 24px rgba(27, 28, 17, 0.12) !important;
+    box-shadow: 0 0 0 1px #DDDAE6, 0 10px 24px rgba(68, 58, 95, 0.12) !important;
 }
 
 body.light-studio-mode .cy-studio-kanban-component .kanban-component-text {
-    color: #2a2a1f;
+    color: #474158;
 }

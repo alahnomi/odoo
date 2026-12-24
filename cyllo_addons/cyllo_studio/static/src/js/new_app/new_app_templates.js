@@ -26,7 +26,7 @@ import { rpc } from "@web/core/network/rpc";
 export class FirstPage extends Component {
     props = useProps({
         close: t.any(),
-        title: t.any().optional("Cyllo Studio"),
+        title: t.any().optional("Studio"),
     });
     setup() {
         super.setup();

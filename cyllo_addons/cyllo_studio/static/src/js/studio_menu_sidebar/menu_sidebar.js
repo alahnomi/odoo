@@ -215,7 +215,7 @@ export class MenuSideBar extends Component {
         }
         svgContainer.innerHTML = data;
         this.cyLeftSidebar()?.querySelectorAll(
-            ".cy-left-sidebar .cy-svg-container *[style*='#26261A'], .cy-left-sidebar .cy-svg-container [fill='#26261A'], .cy-left-sidebar .cy-svg-container .bg"
+            ".cy-left-sidebar .cy-svg-container *[style*='#463E5B'], .cy-left-sidebar .cy-svg-container [fill='#463E5B'], .cy-left-sidebar .cy-svg-container .bg"
         ).forEach(rect => {
             rect.setAttribute('style', 'fill: transparent !important;')
         });

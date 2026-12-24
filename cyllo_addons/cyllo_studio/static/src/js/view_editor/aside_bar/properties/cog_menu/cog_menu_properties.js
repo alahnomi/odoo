@@ -89,7 +89,7 @@ export class CogMenuProperties extends Component {
             model: "res.groups",
             method: "search_read",
             args: [[], ["id", "full_name"]],
-            kwargs: { limit: 0 },
+            kwargs: {},
         });
         this.state.allGroups = Object.fromEntries(
             groups.map((group) => [String(group.id), group.full_name])

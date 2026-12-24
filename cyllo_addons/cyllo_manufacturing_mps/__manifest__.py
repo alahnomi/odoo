@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Manufacturing MPS',
+    'name': 'Manufacturing MPS',
     'summary': 'Master production scheduling with automated replenishment and order creation',
     'description': """
         Adds an MPS dashboard for planning product demand, replenishment, and stock coverage.

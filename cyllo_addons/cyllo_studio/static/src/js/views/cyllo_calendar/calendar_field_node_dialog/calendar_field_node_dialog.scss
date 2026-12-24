@@ -119,18 +119,18 @@ body:has(.cy-studio) .modal {
 .cy-studio-calendar-popup .cy-cancel_btn {
     padding: 8px 20px;
     border-radius: 3px;
-    border: 1px solid #BCBBA7;
+    border: 1px solid #AEAAB9;
     font-weight: 500;
     background-color: transparent;
-    color: #BCBBA7;
+    color: #AEAAB9;
 }
 
 .cy-studio-calendar-popup .cy-btn_save {
     border-radius: 3px;
     padding: 8px 20px;
-    background-color: #9ea700;
+    background-color: #876BED;
     color: #fff;
-    border: 1px solid #9ea700;
+    border: 1px solid #876BED;
     box-shadow: none;
 }
 
@@ -217,7 +217,7 @@ body:has(.cy-studio) .modal {
         border-top: 1px solid #f0f0f0;
 
         .cy-card-btn-edit {
-            background-color: #7c8c2c;
+            background-color: #9078D5;
             color: #fff;
             border: none;
             border-radius: 4px;
@@ -321,8 +321,8 @@ body:has(.cy-studio) .modal {
    ============================================================ */
 
 .cy-studio-calendar-popup .cy-cancel_btn {
-    color: #707060;
-    border-color: #e6e6da;
+    color: #65626E;
+    border-color: #DDDAE6;
 }
 
 .cy-studio-calendar-popup .cy-cancel_btn:hover {
@@ -331,26 +331,26 @@ body:has(.cy-studio) .modal {
 }
 
 .cy-studio-calendar-popup .cy-btn_save {
-    background-color: #9ea700;
-    border-color: #9ea700;
+    background-color: #876BED;
+    border-color: #876BED;
     color: #ffffff;
 }
 
 .cy-studio-calendar-popup .cy-btn_save:hover {
-    background-color: #7d8500;
-    border-color: #7d8500;
+    background-color: #531DED;
+    border-color: #531DED;
 }
 
 .cy-studio-calendar-popup .cy-content_header {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-studio-calendar-popup .cy-sheet_selection-heading-txt {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-studio-calendar-popup .cy-navbar_label {
-    color: #8a8a78 !important;
+    color: #7E7B87 !important;
 }
 
 /* ============================================================
@@ -359,8 +359,8 @@ body:has(.cy-studio) .modal {
    ============================================================ */
 
 body.light-studio-mode .cy-studio-calendar-popup .cy-cancel_btn {
-    color: #707060;
-    border-color: #e6e6da;
+    color: #65626E;
+    border-color: #DDDAE6;
 }
 
 body.light-studio-mode .cy-studio-calendar-popup .cy-cancel_btn:hover {
@@ -369,24 +369,24 @@ body.light-studio-mode .cy-studio-calendar-popup .cy-cancel_btn:hover {
 }
 
 body.light-studio-mode .cy-studio-calendar-popup .cy-btn_save {
-    background-color: #9ea700;
-    border-color: #9ea700;
+    background-color: #876BED;
+    border-color: #876BED;
     color: #ffffff;
 }
 
 body.light-studio-mode .cy-studio-calendar-popup .cy-btn_save:hover {
-    background-color: #7d8500;
-    border-color: #7d8500;
+    background-color: #531DED;
+    border-color: #531DED;
 }
 
 body.light-studio-mode .cy-studio-calendar-popup .cy-content_header {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-studio-calendar-popup .cy-sheet_selection-heading-txt {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-studio-calendar-popup .cy-navbar_label {
-    color: #8a8a78 !important;
+    color: #7E7B87 !important;
 }

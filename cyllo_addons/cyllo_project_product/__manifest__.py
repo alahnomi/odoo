@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': "Cyllo Project Product",
+    'name': "Project Product",
     'description': 'Add Products to Project Tasks',
     'summary': 'Add Products to Project Tasks and link with Sale Order',
     'version': '3.0.0',

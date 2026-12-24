@@ -26,7 +26,7 @@
 .cy_analytics_alert_measure_row_active,
 .cy_analytics_alert_dim_box_active {
     background: #fff;
-    border-color: #9ea700 !important;
+    border-color: #876BED !important;
 }
 
 .cy_analytics_alert_strong_label {
@@ -34,8 +34,8 @@
 }
 
 .cy_analytics_alert_badge_active {
-    background: #ebedb7;
-    color: #9ea700;
+    background: #E1D9FA;
+    color: #876BED;
     font-size: 10px;
 }
 
@@ -78,7 +78,7 @@
     right: 10px;
     top: 50%;
     transform: translateY(-50%);
-    color: #9ea700;
+    color: #876BED;
     pointer-events: none;
 }
 
@@ -89,17 +89,17 @@
 }
 
 .cy_analytics_alert_filter_icon_active {
-    color: #9ea700;
+    color: #876BED;
 }
 
 .cy_analytics_alert_hint_box {
-    background: rgba(158, 167, 0, 0.05);
-    border: 1px dashed rgba(158, 167, 0, 0.2);
+    background: rgba(135, 107, 237, 0.05);
+    border: 1px dashed rgba(135, 107, 237, 0.2);
     border-radius: 8px;
 }
 
 .cy_analytics_alert_accent_icon {
-    color: #9ea700;
+    color: #876BED;
     font-size: 14px;
 }
 
@@ -121,7 +121,7 @@
 .cy_analytics_alert_recipients_box {
     background: #fff;
     border-style: dashed !important;
-    border-color: #9ea700 !important;
+    border-color: #876BED !important;
     border-radius: 8px;
 }
 

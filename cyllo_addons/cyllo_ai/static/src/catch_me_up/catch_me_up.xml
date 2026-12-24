@@ -15,7 +15,7 @@
                     type="button"
                     class="btn cy_ai_cmu_list_button"
                     t-on-click="this.onCatchMeUpList"
-                    data-tooltip="Get a summary of this list from Cyllo AI"
+                    data-tooltip="Get a summary of this list from dcab AI"
                     aria-label="Catch me up on this list">
                 <i class="ri-sparkling-line me-1"/>Catch me up
             </button>

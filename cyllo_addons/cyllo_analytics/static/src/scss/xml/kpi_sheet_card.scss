@@ -165,7 +165,7 @@
 
 .cy_analytics_kpi_v2_t2_icon_wrap::before {
     content: "";
-    background: var(--dashboard-primary-color, #9ea700);
+    background: var(--dashboard-primary-color, #876BED);
     opacity: 0.12;
 }
 
@@ -537,8 +537,8 @@
 
 /* For standard selects in our custom dialogs */
 .cy-button-stroke:focus {
-    border-color: #9ea700 !important;
-    box-shadow: 0 0 0 0.2rem rgba(158, 167, 0, 0.15) !important;
+    border-color: #876BED !important;
+    box-shadow: 0 0 0 0.2rem rgba(135, 107, 237, 0.15) !important;
 }
 
 select.cy-button-stroke option:checked,

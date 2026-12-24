@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': "Cyllo POS",
+    'name': "POS",
     'version': "3.0.0",
     'summary': 'Debranding the default brand from POS',
     'description': 'Install the module to remove all the predefined brands of '

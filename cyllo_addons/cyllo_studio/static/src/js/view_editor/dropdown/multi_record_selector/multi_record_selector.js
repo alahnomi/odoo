@@ -1,5 +1,6 @@
 /** @odoo-module **/
 import { onWillStart, onWillUpdateProps, useProps } from "@odoo/owl";
+import { BadgeTag } from "@web/core/tags_list/badge_tag";
 import { TagsList } from "@web/core/tags_list/tags_list";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
@@ -22,7 +23,7 @@ import { CylloMultiRecordAutocomplete } from "@cyllo_studio/js/view_editor/compo
  */
 export class CylloMultiRecordSelector extends MultiRecordSelector {
     props = useProps();
-    static components = { CylloMultiRecordAutocomplete, TagsList };
+    static components = { CylloMultiRecordAutocomplete, TagsList, BadgeTag };
     static template = "cyllo_studio.MultiRecordSelector";
 
     setup() {

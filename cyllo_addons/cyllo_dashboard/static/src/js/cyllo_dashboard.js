@@ -188,7 +188,7 @@ export class UserDashboard extends Component {
         const rootStyle = window.getComputedStyle(document.documentElement);
         const token = (name, fallback) =>
             rootStyle.getPropertyValue(name).trim() || fallback;
-        const accent = token("--cy-dash-accent", "#9EA700");
+        const accent = token("--cy-dash-accent", "#876BED");
         const warning = token("--cy-dash-warning-icon", "#f9aa4f");
         const danger = token("--cy-dash-danger-icon", "#ff8982");
         const severityColor = (percent) => {

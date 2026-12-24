@@ -1,9 +1,9 @@
 // Variables
 $dark-bg: #2d2d2d;
-$light-text: #BCBBA7;
-$secondary-bg: #32352a;
-$secondary-border: #474a3a;
-$accent-color: #7c8a00;
+$light-text: #AEAAB9;
+$secondary-bg: #2E2C33;
+$secondary-border: #3F3C48;
+$accent-color: #5A27ED;
 $checkbox-text-color: #cccccc;
 
 // Base styles
@@ -15,7 +15,7 @@ $checkbox-text-color: #cccccc;
 
     // Label styles
     .cy-navbar_label {
-        color: #bcbba7;
+        color: #AEAAB9;
     }
 
     .multi-selector-container {
@@ -61,11 +61,11 @@ $checkbox-text-color: #cccccc;
 
             .d-flex .dropdown ul a {
                 padding: 3px 10px !important;
-                color: #BCBBA7 !important;
+                color: #AEAAB9 !important;
             }
 
             //               .d-flex .dropdown ul .o_m2o_dropdown_option a{
-            //                   color: #9caf3e !important;
+            //                   color: #8B74CE !important;
             //               }
         }
     }
@@ -99,9 +99,9 @@ $checkbox-text-color: #cccccc;
     // Button styles
     .btn_div {
         .cy-btn_save {
-            background-color: #9ea700;
+            background-color: #876BED;
             color: #fff;
-            border: 1px solid #9ea700;
+            border: 1px solid #876BED;
             padding: 8px 20px;
             border-radius: 3px;
             box-shadow: none;
@@ -110,8 +110,8 @@ $checkbox-text-color: #cccccc;
         .cy-cancel_btn {
             padding: 8px 20px;
             border-radius: 3px;
-            border: 1px solid #BCBBA7;
-            color: #BCBBA7;
+            border: 1px solid #AEAAB9;
+            color: #AEAAB9;
             font-weight: 500;
             background-color: transparent;
         }
@@ -136,87 +136,87 @@ $checkbox-text-color: #cccccc;
 
 /* ── Default panel theme (mockup) — mirrors light-studio-mode below ── */
 .cy-side-menu .overall_container_list.page_properties {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .overall_container_list.page_properties .form-control {
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
-    color: #2a2a1f;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
+    color: #474158;
     box-shadow: none;
 }
 
 .cy-side-menu .overall_container_list.page_properties .form-control:focus {
     background: #ffffff;
-    border-color: #9ea700;
-    color: #2a2a1f;
-    box-shadow: 0 0 0 3px rgba(158, 167, 0, 0.14);
+    border-color: #876BED;
+    color: #474158;
+    box-shadow: 0 0 0 3px rgba(131, 92, 242, 0.14);
 }
 
 .cy-side-menu .overall_container_list.page_properties .multi-selector-container {
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
 }
 
 .cy-side-menu .overall_container_list.page_properties .multi-selector-container .d-flex .dropdown input {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .overall_container_list.page_properties .multi-selector-container .d-flex .dropdown ul {
     background-color: #ffffff;
-    border: 1px solid #e6e6da;
-    box-shadow: 0 8px 20px rgba(27, 28, 17, 0.12);
+    border: 1px solid #DDDAE6;
+    box-shadow: 0 8px 20px rgba(68, 58, 95, 0.12);
 }
 
 .cy-side-menu .overall_container_list.page_properties .multi-selector-container .d-flex .dropdown ul a {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 .cy-side-menu .overall_container_list.page_properties .multi-selector-container .d-flex .dropdown ul a:hover {
-    background-color: #f3f5d5;
-    color: #7d8500 !important;
+    background-color: #DDD5F5;
+    color: #531DED !important;
 }
 
 /* ── Light studio mode (additive only, untouched — kept as an opt-in
    toggle; default now matches it) ───────────────────────────────── */
 body.light-studio-mode .cy-side-menu .overall_container_list.page_properties {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .overall_container_list.page_properties .form-control {
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
-    color: #2a2a1f;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
+    color: #474158;
     box-shadow: none;
 }
 
 body.light-studio-mode .cy-side-menu .overall_container_list.page_properties .form-control:focus {
     background: #ffffff;
-    border-color: #9ea700;
-    color: #2a2a1f;
-    box-shadow: 0 0 0 3px rgba(158, 167, 0, 0.14);
+    border-color: #876BED;
+    color: #474158;
+    box-shadow: 0 0 0 3px rgba(131, 92, 242, 0.14);
 }
 
 body.light-studio-mode .cy-side-menu .overall_container_list.page_properties .multi-selector-container {
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
 }
 
 body.light-studio-mode .cy-side-menu .overall_container_list.page_properties .multi-selector-container .d-flex .dropdown input {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .overall_container_list.page_properties .multi-selector-container .d-flex .dropdown ul {
     background-color: #ffffff;
-    border: 1px solid #e6e6da;
-    box-shadow: 0 8px 20px rgba(27, 28, 17, 0.12);
+    border: 1px solid #DDDAE6;
+    box-shadow: 0 8px 20px rgba(68, 58, 95, 0.12);
 }
 
 body.light-studio-mode .cy-side-menu .overall_container_list.page_properties .multi-selector-container .d-flex .dropdown ul a {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 body.light-studio-mode .cy-side-menu .overall_container_list.page_properties .multi-selector-container .d-flex .dropdown ul a:hover {
-    background-color: #f3f5d5;
-    color: #7d8500 !important;
+    background-color: #DDD5F5;
+    color: #531DED !important;
 }

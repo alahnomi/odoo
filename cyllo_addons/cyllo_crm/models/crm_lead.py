@@ -646,8 +646,8 @@ class CrmLead(models.Model):
         }
 
         pipeline_data = []
-        colors = ['#4C5814', '#7E8C2F', '#A9B85A', '#D3C91F',
-                  '#48521B', '#8B9A3E', '#BCC680', '#DDE3C0']
+        colors = ['#4A36A8', '#7A5BE0', '#A691F2', '#34E19A',
+                  '#45309A', '#9A82F0', '#C3B5F6', '#E7E0FB']
 
         for i, stage in enumerate(stages):
             leads_in_stage = counts_by_stage.get(stage.id, 0)

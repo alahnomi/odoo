@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="dashboard_theme_cyllo" model="dashboard.theme">
-        <field name="name">Theme Cyllo</field>
+        <field name="name">Theme dcab</field>
         <field name="background">#FFFFFF</field>
         <field name="title">#000000</field>
         <field name="subtitle">#333333</field>
@@ -10,7 +10,7 @@
         <field name="border_color">#cccccc</field>
     </record>
     <record id="dashboard_theme_green_line1" model="dashboard.theme.color">
-        <field name="name">#9ea700</field>
+        <field name="name">#876BED</field>
         <field name="theme_id" ref="dashboard_theme_cyllo"/>
     </record>
     <record id="dashboard_theme_green_line2" model="dashboard.theme.color">

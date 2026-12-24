@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Shopfloor Quality',
+    'name': 'Shopfloor Quality',
     'category': 'Manufacturing',
     'summary': 'Quality Check button integration for the Shopfloor view',
     'description': 'Bridge module that adds a Quality Check button and Quality '

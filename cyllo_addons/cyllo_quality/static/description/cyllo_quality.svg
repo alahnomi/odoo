@@ -63,12 +63,12 @@
                   <path
                      d="m 259.69327,216.12434 v 455 h 190 l 25,-212 -25,-243 z"
                      fill="#d7d6ca"
-                     style="fill:#9ea700;fill-opacity:1"
+                     style="fill:#876bed;fill-opacity:1"
                      id="path1" />
                   <path
                      d="m 449.69327,216.12434 h 190 v 455 h -190 z"
                      fill="#c9c9b9"
-                     style="fill:#bfc957;fill-opacity:1"
+                     style="fill:#b19ff3;fill-opacity:1"
                      id="path2" />
                 </g>
               </g>
@@ -175,13 +175,13 @@
                  style="opacity:1;mix-blend-mode:normal"
                  id="g15">
                 <circle
-                   style="opacity:1;mix-blend-mode:normal;fill:#9ea700;fill-opacity:1;stroke-width:0.455629"
+                   style="opacity:1;mix-blend-mode:normal;fill:#876bed;fill-opacity:1;stroke-width:0.455629"
                    cx="487.11917"
                    cy="494.02829"
                    r="113.5576"
                    id="circle14" />
                 <circle
-                   style="mix-blend-mode:normal;fill:#f0f1ca;fill-opacity:1;stroke-width:0.315762"
+                   style="mix-blend-mode:normal;fill:#e8e2fb;fill-opacity:1;stroke-width:0.315762"
                    cx="487.11917"
                    cy="494.02829"
                    r="78.698059"
@@ -194,12 +194,12 @@
                 <path
                    d="m 479.795,492.285 -9.644,9.644 -15.393,-15.394 -21.213,21.213 36.606,36.607 30.857,-30.857 -0.497,-17.497 z"
                    fill="#bcbba7"
-                   style="fill:#c8cd6b;fill-opacity:1"
+                   style="fill:#baaaf5;fill-opacity:1"
                    id="path15" />
                 <path
                    d="m 479.729,492.285 33.245,-33.245 21.21,21.21 -33.245,33.245 z"
                    fill="#bcbba7"
-                   style="fill:#c8cd6b;fill-opacity:1"
+                   style="fill:#baaaf5;fill-opacity:1"
                    id="path16" />
               </g>
             </g>

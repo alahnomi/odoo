@@ -1,5 +1,5 @@
 /** @odoo-module **/
-const CYLLO_ACCENT = "#9ea600";
+const CYLLO_ACCENT = "#825AF2";
 const cell = (content, style = "padding:16px 22px;font-size:14px;color:#343a40") => `<td style="${style}">${content}</td>`;
 const row = (...cells) => `<tr>${cells.join("")}</tr>`;
 const table = (content) => `<table class="cy-block" width="100%" cellpadding="0" cellspacing="0" border="0">${content}</table>`;
@@ -31,8 +31,8 @@ export const EMAIL_BLOCKS = [
   block("team", "Team", "ri-team-line", "Marketing Content", row(cell("<strong>Meet our team</strong><br/>Introduce the people behind your business.", "padding:18px;text-align:center"), cell("<strong>Your people</strong><br/>Add a team photo or profile.", "padding:18px;text-align:center"))),
   block("call_to_action", "Call to Action", "ri-megaphone-line", "Marketing Content", heading("Ready to get started?", 21) + paragraph("Give your audience one clear next step.") + linkButton("Get started")),
   block("references", "References", "ri-chat-quote-line", "Marketing Content", paragraph("“A great experience from beginning to end.”") + row(cell("<strong>Customer name</strong><br/>Company", "padding:4px 22px 18px;font-size:12px;color:#737b86"))),
-  block("promo_code", "Promo Code", "ri-coupon-3-line", "Marketing Content", heading("A little something for you", 19) + row(cell("Use code <strong style=\"font-size:20px;letter-spacing:2px\">SAVE20</strong> at checkout", "padding:16px;text-align:center;background:#f4f5ee")) + linkButton("Shop now")),
-  block("discount", "Discount Offer", "ri-price-tag-3-line", "Marketing Content", row(cell(`<strong style="font-size:24px;color:${CYLLO_ACCENT}">20% OFF</strong><br/>Your next order`, "padding:20px;text-align:center;background:#f4f5ee")) + linkButton("Claim your offer")),
+  block("promo_code", "Promo Code", "ri-coupon-3-line", "Marketing Content", heading("A little something for you", 19) + row(cell("Use code <strong style=\"font-size:20px;letter-spacing:2px\">SAVE20</strong> at checkout", "padding:16px;text-align:center;background:#F0EEF5")) + linkButton("Shop now")),
+  block("discount", "Discount Offer", "ri-price-tag-3-line", "Marketing Content", row(cell(`<strong style="font-size:24px;color:${CYLLO_ACCENT}">20% OFF</strong><br/>Your next order`, "padding:20px;text-align:center;background:#F0EEF5")) + linkButton("Claim your offer")),
   block("event", "Event", "ri-calendar-event-line", "Marketing Content", heading("You're invited", 21) + paragraph("<strong>Event name</strong><br/>Thursday, 6:00 PM · Your location" ) + linkButton("Reserve your spot")),
   block("items", "Items", "ri-shopping-bag-3-line", "Marketing Content", row(...[1, 2, 3].map((itemNumber) => cell(`<div style=\"height:65px;background:#edf0f2;text-align:center;line-height:65px\">Item ${itemNumber}</div><br/><strong>Product name</strong><br/>$24.00`, "padding:8px;text-align:center;font-size:12px")))),
   block("features_grid", "Features Grid", "ri-function-line", "Marketing Content", row(cell("<strong>✦ Feature one</strong><br/>Short supporting detail.", "padding:14px;font-size:13px"), cell("<strong>✦ Feature two</strong><br/>Short supporting detail.", "padding:14px;font-size:13px")) + row(cell("<strong>✦ Feature three</strong><br/>Short supporting detail.", "padding:14px;font-size:13px"), cell("<strong>✦ Feature four</strong><br/>Short supporting detail.", "padding:14px;font-size:13px"))),

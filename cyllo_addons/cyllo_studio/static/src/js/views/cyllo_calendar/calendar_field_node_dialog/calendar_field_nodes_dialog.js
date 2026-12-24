@@ -36,6 +36,8 @@ const ICONCLASS = ["fa-500px","fa-address-book","fa-address-book-o","fa-address-
 import { CylloStudioDropdown } from "@cyllo_studio/js/view_editor/dropdown/CylloStudioDropdown";
 import {_t} from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
+import { evaluateBooleanExpr } from "@web/core/py_js/py";
+import { extractFieldsFromArchInfo } from "@web/model/relational_model/utils";
 
 export class CalendarViewDialog extends CalendarCommonPopover {
     static template = "cyllo_studio.CalendarViewDialog";
@@ -52,6 +54,12 @@ export class CalendarViewDialog extends CalendarCommonPopover {
         CylloStudioDropdown
     };
     setup() {
+        // The calendar model no longer carries activeFields: derive them from the
+        // field nodes of the arch, as the relational views do.
+        this.activeFields = extractFieldsFromArchInfo(
+            { fieldNodes: this.popoverFieldNodes, widgetNodes: {} },
+            this.props.model.fields
+        ).activeFields;
         this.time = null;
         this.timeDuration = null;
         this.date = null;
@@ -156,6 +164,22 @@ export class CalendarViewDialog extends CalendarCommonPopover {
      *
      */
     async undoAction(err) {
+        // Never let the panel reopen a dialog that just failed: it would fail
+        // again and undo one more change on every round.
+        this.props.onFailure?.();
+        this.props.close();
+        this.notification.add({
+            title: _t("Validation Error"),
+            message: "Unable to Complete The Process.",
+            description: (err?.cause ?? err)?.toString() || "",
+            type: "notification_panel",
+            notificationType: "warning",
+        });
+        if (!this.props.afterChange) {
+            // Nothing was changed from the dialog: there is nothing to undo.
+            console.error(err);
+            return;
+        }
         try {
             const storage = JSON.parse(sessionStorage.getItem('UndoRedo')) || [];
             const undoElement = storage.pop();
@@ -185,13 +209,6 @@ export class CalendarViewDialog extends CalendarCommonPopover {
                 });
             }
         } finally {
-            this.notification.add({
-                title: _t("Validation Error"),
-                message: "Unable to Complete The Process.",
-                description: err["cause"].toString(),
-                type: "notification_panel",
-                notificationType: "warning",
-            });
             this.action.doAction("studio_reload");
         }
     }
@@ -206,7 +223,7 @@ export class CalendarViewDialog extends CalendarCommonPopover {
      * Get available fields for the calendar popover.
      */
     get fields() {
-        const popoverFieldNames = new Set(Object.keys(this.props.model.popoverFieldNodes));
+        const popoverFieldNames = new Set(Object.keys(this.popoverFieldNodes));
         const result = Object.values(this.props.model.fields)
             .filter(function(field) {
                 if (field.type == "properties" && !popoverFieldNames.has(field.definition_record)) {
@@ -315,7 +332,7 @@ export class CalendarViewDialog extends CalendarCommonPopover {
             return false;
         }
         try {
-            return super.isInvisible(fieldNode, record);
+            return evaluateBooleanExpr(inv, record.evalContextWithVirtualIds);
         } catch (_e) {
             return false;
         }
@@ -330,7 +347,7 @@ export class CalendarViewDialog extends CalendarCommonPopover {
 
     /** Open expression editor dialog for domain/invisible expressions */
     onDomainClick() {
-        const filteredObj = Object.keys(this.props.model.fields).filter(key => key in this.props.model.meta.activeFields)
+        const filteredObj = Object.keys(this.props.model.fields).filter(key => key in this.activeFields)
             .reduce((acc, key) => {
                 acc[key] = this.props.model.fields[key];
                 return acc;
@@ -449,17 +466,19 @@ export class CalendarViewDialog extends CalendarCommonPopover {
         this.state.editable = false;
     }
     /**
-     * Get currently active fields in the popover
+     * Field nodes declared in the calendar arch, by field name
      */
-    get activeFields() {
-        return this.props.model.activeFields;
+    get popoverFieldNodes() {
+        return this.props.model.meta.popoverFieldNodes || {};
     }
     /**
      * Get mapping of properties fields to their definition records
      */
     get propertiesFieldRelation() {
         const properties = []
-        const propertiesField = Object.values(this.activeFields).filter(item => item.type === 'properties')
+        const propertiesField = Object.keys(this.popoverFieldNodes)
+            .map(name => this.props.model.fields[name])
+            .filter(field => field?.type === 'properties')
         for (const rec of propertiesField) {
             properties.push({
                 name: rec.name,

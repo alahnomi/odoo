@@ -1,15 +1,15 @@
 /* Studio navbar tokens are scoped so they cannot override the normal
    backend's theme variables while the module is installed. */
 body:has(.cy-studio) {
-    --cy-studio-body-bg: #1b1c11;
-    --navbar-bg: #25281a;
-    --new-app-color: #9ea700;
-    --view-edits-bg: #9ea700;
-    --view-edits-border: #9ea700;
+    --cy-studio-body-bg: #443A5F;
+    --navbar-bg: #453C5D;
+    --new-app-color: #876BED;
+    --view-edits-bg: #876BED;
+    --view-edits-border: #876BED;
     --view-edits-color: #ffffff;
-    --arrow-btn-bg: #9ea700;
+    --arrow-btn-bg: #876BED;
     --arrow-btn-color: #ffffff;
-    --navbar-title-color: #a3be1e;
+    --navbar-title-color: #825FE6;
     --view-selection-bg: #fff;
     --view-border: #b8b8b828;
     --close-btn-bg: red;
@@ -24,12 +24,12 @@ body:has(.cy-studio) {
 .light-studio-mode {
     --cy-studio-body-bg: #fff;
     --navbar-bg: #e6e6e6;
-    --navbar-title-color: #61720d;
-    --new-app-color: #9ea700;
-    --view-edits-bg: #9ea700;
-    --view-edits-border: #9ea700;
+    --navbar-title-color: #4F1AE4;
+    --new-app-color: #876BED;
+    --view-edits-bg: #876BED;
+    --view-edits-border: #876BED;
     --view-edits-color: #2a2828;
-    --arrow-btn-bg: #9ea700;
+    --arrow-btn-bg: #876BED;
     --arrow-btn-color: #2a2828;
     --view-selection-bg: #f1f1f1;
     --view-border: #b8b8b8;
@@ -71,7 +71,7 @@ body.light-studio-mode {
 }
 
 .shadow {
-    box-shadow: -3px -2px 5px 1px #25281a82 !important;
+    box-shadow: -3px -2px 5px 1px #453C5D82 !important;
 }
 
 .cy-nav-NewApp {
@@ -163,7 +163,7 @@ body.light-studio-mode {
     opacity: 0.45 !important;
     background-color: rgba(255, 255, 255, 0.06) !important;
     border-color: rgba(255, 255, 255, 0.12) !important;
-    color: #bcbba7 !important;
+    color: #AEAAB9 !important;
     cursor: not-allowed !important;
     pointer-events: none;
     box-shadow: none !important;
@@ -186,16 +186,16 @@ body.light-studio-mode {
 }
 
 .cy-nav-menu .cy-viewEdits {
-    background: #9ea700 !important;
-    border: 1px solid #9ea700 !important;
+    background: #876BED !important;
+    border: 1px solid #876BED !important;
     color: #ffffff !important;
     border-radius: 9px !important;
     padding: 0 14px !important;
 }
 
 .cy-nav-menu .cy-viewEdits:hover {
-    background: #7d8500 !important;
-    border-color: #7d8500 !important;
+    background: #531DED !important;
+    border-color: #531DED !important;
     color: #ffffff !important;
 }
 
@@ -207,9 +207,9 @@ body.light-studio-mode {
 }
 
 .cy-nav-menu .cy-nav-Menu-button > .btn.btn-secondary:hover {
-    background: rgba(158, 167, 0, 0.16) !important;
-    border-color: rgba(158, 167, 0, 0.55) !important;
-    color: #d7df6a !important;
+    background: rgba(131, 92, 242, 0.16) !important;
+    border-color: rgba(131, 92, 242, 0.55) !important;
+    color: #886ADF !important;
 }
 
 /* Undo / Redo — 32px soft squares */
@@ -223,14 +223,14 @@ body.light-studio-mode {
     justify-content: center;
     background: rgba(255, 255, 255, 0.06) !important;
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    color: #bcbba7 !important;
+    color: #AEAAB9 !important;
     border-radius: 9px !important;
 }
 
 .cy-nav-menu > button.btn.btn-secondary:hover {
-    background: rgba(158, 167, 0, 0.16) !important;
-    border-color: rgba(158, 167, 0, 0.55) !important;
-    color: #d7df6a !important;
+    background: rgba(131, 92, 242, 0.16) !important;
+    border-color: rgba(131, 92, 242, 0.55) !important;
+    color: #886ADF !important;
 }
 
 .cy-nav-menu > .btn.btn-danger {
@@ -289,7 +289,7 @@ body.light-studio-mode {
 
 .hnk-selected span.cy-status_bar-icon:hover {
     transform: translateY(-1px) scale(1.01);
-    box-shadow: 0 4px 12px rgba(163, 190, 30, 0.4);
+    box-shadow: 0 4px 12px rgba(130, 95, 230, 0.4);
     border-image: linear-gradient(45deg, #3f5d1b, #4e8511) 1;
     cursor: pointer;
 }
@@ -359,11 +359,11 @@ body.light-studio-mode {
 }
 
 .cy-miscellaneous_card .menu-item:hover {
-    background-color: #f4f5f3;
+    background-color: #F4F3F5;
 }
 
 .cy-miscellaneous_card .icon {
-    background-color: #f2f5e6;
+    background-color: #EAE6F5;
     border-radius: 8px;
     padding: 7px;
     margin: 0;
@@ -407,7 +407,7 @@ body.light-studio-mode {
 
 .cy-miscellaneous_card .cy-arrow {
     font-size: 20px;
-    color: #9ea700;
+    color: #876BED;
     transition: transform 0.15s ease;
     flex-shrink: 0;
 }
@@ -438,7 +438,7 @@ body.light-studio-mode {
     transform: translateX(50%);
     width: 95%;
     text-align: center;
-    background: #9ea700;
+    background: #876BED;
     color: #fff;
     font-size: 12px;
     font-weight: bold;
@@ -456,7 +456,7 @@ body.light-studio-mode {
     height: 0;
     border-style: solid;
     border-width: 13px 0 13px 10px;
-    border-color: transparent transparent transparent #f4f5f3;
+    border-color: transparent transparent transparent #F4F3F5;
 }
 
 /* Right V-notch ( < ) — white triangle overlaid on right end */
@@ -469,7 +469,7 @@ body.light-studio-mode {
     height: 0;
     border-style: solid;
     border-width: 13px 10px 13px 0;
-    border-color: transparent #f4f5f3 transparent transparent;
+    border-color: transparent #F4F3F5 transparent transparent;
 }
 
 /* Show ribbon on hover */
@@ -484,30 +484,30 @@ body.light-studio-mode {
    ============================================================ */
 
 body.light-studio-mode:has(.cy-studio) {
-    --cy-studio-body-bg: #f2f2e8;
-    --ls-page: #f2f2e8;
-    --ls-chrome: #fbfbf4;
-    --ls-rail: #fbfbf4;
-    --ls-menu: #fbfbf4;
-    --ls-olive: #9ea700;
-    --ls-olive-dark: #7d8500;
-    --ls-lime: #a3be1e;
-    --ls-tint: #f3f5d5;
+    --cy-studio-body-bg: #EBE8F2;
+    --ls-page: #EBE8F2;
+    --ls-chrome: #F6F4FB;
+    --ls-rail: #F6F4FB;
+    --ls-menu: #F6F4FB;
+    --ls-olive: #876BED;
+    --ls-olive-dark: #531DED;
+    --ls-lime: #825FE6;
+    --ls-tint: #DDD5F5;
     --ls-white: #fff;
-    --ls-line: #e6e6da;
-    --ls-field: #f6f6ee;
-    --ls-muted: #707060;
+    --ls-line: #DDDAE6;
+    --ls-field: #F0EEF6;
+    --ls-muted: #65626E;
     --ls-danger: #e8374a;
-    --navbar-bg: #fbfbf4;
-    --navbar-title-color: #2a2a1f;
-    --new-app-color: #7d8500;
-    --view-edits-bg: #9ea700;
-    --view-edits-border: #9ea700;
+    --navbar-bg: #F6F4FB;
+    --navbar-title-color: #474158;
+    --new-app-color: #531DED;
+    --view-edits-bg: #876BED;
+    --view-edits-border: #876BED;
     --view-edits-color: #ffffff;
-    --arrow-btn-bg: #f4f4ec;
-    --arrow-btn-color: #50503f;
-    --view-selection-bg: #f4f4ec;
-    --view-border: #e6e6da;
+    --arrow-btn-bg: #EEECF4;
+    --arrow-btn-color: #45424D;
+    --view-selection-bg: #EEECF4;
+    --view-border: #DDDAE6;
     --close-btn-bg: #e8374a;
     --navbar-margin: 8px 8px 0;
     --navbar-padding: 6px 10px;
@@ -516,7 +516,7 @@ body.light-studio-mode:has(.cy-studio) {
 
 body.light-studio-mode:has(.cy-studio),
 body.light-studio-mode:has(.cy-side-menu) {
-    background: #f2f2e8 !important;
+    background: #EBE8F2 !important;
 }
 
 body.light-studio-mode .cy-navbar {
@@ -524,8 +524,8 @@ body.light-studio-mode .cy-navbar {
     padding: 6px 10px !important;
     border-radius: 12px;
     background-color: var(--ls-chrome);
-    border: 1px solid #e9e9dd;
-    box-shadow: 0 1px 2px rgba(27, 28, 17, 0.06);
+    border: 1px solid #E0DDE9;
+    box-shadow: 0 1px 2px rgba(68, 58, 95, 0.06);
 }
 
 body.light-studio-mode .cy-navbar > .d-flex:first-child {
@@ -538,7 +538,7 @@ body.light-studio-mode .cy-navbar-title {
 }
 
 body.light-studio-mode .cy-current-model {
-    color: #2a2a1f;
+    color: #474158;
     padding-inline-start: 10px;
 }
 
@@ -548,7 +548,7 @@ body.light-studio-mode .cy-bc-trail .cy-bc-prev {
 
 body.light-studio-mode .cy-bc-trail .cy-bc-sep,
 body.light-studio-mode .cy-bc-trail .cy-bc-field {
-    color: #707060;
+    color: #65626E;
 }
 
 body.light-studio-mode .cy-nav-menu {
@@ -578,16 +578,16 @@ body.light-studio-mode .cy-nav-menu .cy-viewEdits:hover {
 }
 
 body.light-studio-mode .cy-nav-menu .cy-nav-Menu-button > .btn.btn-secondary {
-    background: #f4f4ec !important;
-    border: 1px solid #e6e6da !important;
-    color: #2a2a1f !important;
+    background: #EEECF4 !important;
+    border: 1px solid #DDDAE6 !important;
+    color: #474158 !important;
     padding: 0 12px !important;
 }
 
 body.light-studio-mode .cy-nav-menu .cy-nav-Menu-button > .btn.btn-secondary:hover {
-    background: #f3f5d5 !important;
-    border-color: #d9ddb0 !important;
-    color: #7d8500 !important;
+    background: #DDD5F5 !important;
+    border-color: #BCB0DD !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .cy-nav-menu > button.btn.btn-secondary {
@@ -598,23 +598,23 @@ body.light-studio-mode .cy-nav-menu > button.btn.btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #f4f4ec !important;
-    border: 1px solid #e6e6da !important;
-    color: #50503f !important;
+    background: #EEECF4 !important;
+    border: 1px solid #DDDAE6 !important;
+    color: #45424D !important;
     border-radius: 9px !important;
 }
 
 body.light-studio-mode .cy-nav-menu > button.btn.btn-secondary:hover {
-    background: #f3f5d5 !important;
-    color: #7d8500 !important;
+    background: #DDD5F5 !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .cy-nav-menu .btn:disabled,
 body.light-studio-mode .cy-nav-menu .btn[disabled] {
     opacity: 1 !important;
-    background: #f6f6ee !important;
-    border-color: #edede3 !important;
-    color: #b8b8a8 !important;
+    background: #F0EEF6 !important;
+    border-color: #E6E3ED !important;
+    color: #ADAAB6 !important;
 }
 
 body.light-studio-mode .cy-nav-menu > .btn.btn-danger {
@@ -632,14 +632,14 @@ body.light-studio-mode .cy-nav-menu > .btn.btn-danger:hover {
 }
 
 body.light-studio-mode .cy-navbar [style*="color: white"] {
-    color: #5f6600 !important;
+    color: #3C0FBD !important;
 }
 
 body.light-studio-mode .cy-miscellaneous_card .menubar {
     background-color: #ffffff;
     border: 1px solid var(--ls-line);
     border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(27, 28, 17, 0.14);
+    box-shadow: 0 12px 32px rgba(68, 58, 95, 0.14);
 }
 
 body.light-studio-mode .cy-miscellaneous_card .menubar::before {
@@ -653,15 +653,15 @@ body.light-studio-mode .cy-miscellaneous_card .menu-item:hover {
 body.light-studio-mode .cy-miscellaneous_card .icon {
     background-color: var(--ls-tint);
     border-color: var(--ls-line);
-    color: #7d8500;
+    color: #531DED;
 }
 
 body.light-studio-mode .cy-miscellaneous_card .text h3 a {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-miscellaneous_card .text p {
-    color: #707060;
+    color: #65626E;
 }
 
 /* ============================================================
@@ -756,12 +756,12 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 }
 
 .cy-studio-topbar .hnk-selected .view-icons:hover {
-    background-color: rgba(158, 167, 0, 0.16);
-    color: #d7df6a;
+    background-color: rgba(131, 92, 242, 0.16);
+    color: #886ADF;
 }
 
 .cy-studio-topbar .hnk-selected .view-icons.active {
-    background-color: #9ea700;
+    background-color: #876BED;
     color: #ffffff;
 }
 
@@ -826,7 +826,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
     gap: 8px;
     min-width: 0;
     background: #fff;
-    border-bottom: 1px solid #f0f0e6;
+    border-bottom: 1px solid #E9E6F0;
 }
 
 .cy-studio-toolbar .cy-NavHeader {
@@ -851,7 +851,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 
 .cy-studio-toolbar .cy-NavHeader:has(.cy-bc-trail) {
     padding-left: 10px;
-    border-left: 1px solid #e6e6da;
+    border-left: 1px solid #DDDAE6;
 }
 
 .cy-studio-toolbar .cy-navbar {
@@ -871,7 +871,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
     padding-left: 0;
     font-size: 15px;
     font-weight: 600;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-studio-toolbar .cy-left-sidebar-nav {
@@ -892,7 +892,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 /* ── Brand lockup: "cyllo" mark + "Studio" wordmark ──────────────
    Carries .cy-studio-topbar on top of .cy-studio so it outranks
    `.cy-studio .cy-submenu-box .cy-submenu-logo`, which paints the old panel's
-   #373627 header block and would show as a seam inside the bar. */
+   #564E6E header block and would show as a seam inside the bar. */
 .cy-studio .cy-studio-topbar .cy-studio-brand .cy-submenu-logo {
     position: static;
     display: flex;
@@ -941,18 +941,18 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
     padding: 0 12px 0 6px;
     margin-right: 4px;
     border: 0;
-    border-right: 1px solid #e6e6da;
+    border-right: 1px solid #DDDAE6;
     border-radius: 8px 0 0 8px;
     background: transparent;
-    color: #2a2a1f;
+    color: #474158;
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .cy-studio-toolbar .cy-studio-home-app:hover {
-    background: #f4f4ec;
+    background: #EEECF4;
     border-radius: 8px;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-studio-toolbar .cy-studio-home-app .cy-studio-home-icon {
@@ -984,7 +984,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 
 .cy-studio-toolbar .cy-studio-home-app .cy-studio-home-icon .cy_icons {
     font-size: 18px;
-    color: #707060;
+    color: #65626E;
 }
 
 /* The back arrow cross-fades in over the module icon while hovering,
@@ -996,7 +996,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    color: #707060;
+    color: #65626E;
     opacity: 0;
     transform: translateX(4px);
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1011,7 +1011,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 .cy-studio-toolbar .cy-studio-home-app:hover .cy-studio-home-back {
     opacity: 1;
     transform: translateX(0);
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-studio .cy-studio-toolbar .cy-app-chip {
@@ -1050,7 +1050,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 }
 
 /* "Add Menu" was the sticky full-width footer of the 320px panel
-   (.cy-studio .addMenu: position:sticky; bottom:0; width:100%; background:#373627).
+   (.cy-studio .addMenu: position:sticky; bottom:0; width:100%; background:#564E6E).
    In the horizontal strip that became a full-width dark block the same colour as
    the bar, stuck to the viewport bottom — it has to be a plain inline chip. */
 .cy-studio-toolbar .addMenu {
@@ -1091,23 +1091,23 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .nav-link,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .nav-link span,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy-menu_name {
-    color: #50503f !important;
+    color: #45424D !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy_active_menu,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy_active_menu a,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy_active_menu span,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy_active_menu .cy-menu_name {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 .cy-studio-toolbar .cy-submenu-lists > li .cy_active_menu {
     background: transparent !important;
     border-radius: 0 !important;
-    box-shadow: inset 0 -2px 0 0 #9ea700 !important;
+    box-shadow: inset 0 -2px 0 0 #876BED !important;
 }
 
-/* The legacy vertical-sidebar hover rule paints #3c3b29 on the <li> itself.
+/* The legacy vertical-sidebar hover rule paints #5C5278 on the <li> itself.
    In the toolbar the pill on the inner .nav-link is rounded, so that dark
    square background showed through as dark corners. Keep the wrapper
    transparent and let only the rounded inner link carry the hover colour. */
@@ -1121,8 +1121,8 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > a.nav-link:hover,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > a.nav-link:hover,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > a.cy-accordian:hover {
-    background: #f4f4ec !important;
-    color: #2a2a1f !important;
+    background: #EEECF4 !important;
+    color: #474158 !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list > a.nav-link:hover span,
@@ -1130,27 +1130,27 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > a.nav-link:hover span,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > a.cy-accordian:hover span,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > a.cy-accordian:hover i {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 .cy-studio .cy-studio-toolbar .addMenu {
-    border: 1px dashed rgba(158, 167, 0, 0.55) !important;
-    color: #7d8500 !important;
+    border: 1px dashed rgba(131, 92, 242, 0.55) !important;
+    color: #531DED !important;
     font-weight: 600;
     height: 32px;
     padding: 0 10px !important;
 }
 
 .cy-studio .cy-studio-toolbar .addMenu i.ri-add-line {
-    color: #7d8500 !important;
+    color: #531DED !important;
     font-size: 16px;
     margin-right: 4px !important;
 }
 
 .cy-studio .cy-studio-toolbar .addMenu:hover {
-    background: #f3f5d5 !important;
-    border-color: #9ea700 !important;
-    color: #5f6600 !important;
+    background: #DDD5F5 !important;
+    border-color: #876BED !important;
+    color: #3C0FBD !important;
 }
 
 /* Override the dark-panel SVG/pencil fill rules on top-level items inside the
@@ -1158,38 +1158,38 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list .draggableDiv svg path,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list .menus-sidebar-arrows path,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li.cy-SubMenuDrag .draggableDiv svg path {
-    fill: #8a8a78 !important;
+    fill: #7E7B87 !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list a.nav-link:hover .draggableDiv svg path,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list a.nav-link:hover .menus-sidebar-arrows path,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li.cy-SubMenuDrag a.nav-link:hover .draggableDiv svg path {
-    fill: #2a2a1f !important;
+    fill: #474158 !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list .cy_active_menu .draggableDiv svg path,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list .cy_active_menu .menus-sidebar-arrows path,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li.cy-SubMenuDrag .cy_active_menu .draggableDiv svg path {
-    fill: #7d8500 !important;
+    fill: #531DED !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list .studio-context-menu i,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li > .menu-draggable > .sidebar_container_list .cy-menu_cust,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li.cy-SubMenuDrag .studio-context-menu i,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists > li.cy-SubMenuDrag .cy-menu_cust {
-    color: #707060 !important;
+    color: #65626E !important;
 }
 
 /* Light dropdown style synced with the outside-Studio navbar (white surface,
    dark text, soft hover, olive active accent). Overrides the legacy dark
-   #343322 / #3c3b29 panel rules from menu_sidebar.css / studio_menu_sidebar.css. */
+   #4D4468 / #5C5278 panel rules from menu_sidebar.css / studio_menu_sidebar.css. */
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy-accordian:has(+ .show) {
-    background-color: #f4f4ec !important;
-    color: #2a2a1f !important;
+    background-color: #EEECF4 !important;
+    color: #474158 !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy-accordian:has(+ .show) span {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse.show {
@@ -1199,33 +1199,33 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .nav-link,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .nav-link span,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy-menu_name {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse li:not(.cy_active_menu):hover,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy-accordian:hover,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse > .menu-draggable:hover,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .sidebar_container_list:hover {
-    background-color: #f4f4ec !important;
+    background-color: #EEECF4 !important;
     border-radius: 6px;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse li:not(.cy_active_menu):hover a,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy-accordian:hover a {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy_active_menu,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy_active_menu a,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy_active_menu span,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy_active_menu .cy-menu_name {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy_active_menu {
-    background: #f3f5d5 !important;
+    background: #DDD5F5 !important;
     border-radius: 6px !important;
-    box-shadow: inset 3px 0 0 0 #9ea700 !important;
+    box-shadow: inset 3px 0 0 0 #876BED !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .studio-context-menu,
@@ -1237,12 +1237,12 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .studio-context-menu i,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .cy-menu_cust {
-    color: #707060 !important;
+    color: #65626E !important;
 }
 
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .draggableDiv svg path,
 .cy-studio .cy-studio-toolbar .cy-submenu-lists .accordion-collapse .menus-sidebar-arrows path {
-    fill: #707060 !important;
+    fill: #65626E !important;
 }
 
 /* Child menus render as dropdowns. The markup is the untouched recursive
@@ -1262,9 +1262,9 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
        labels up with the menu title. */
     padding-left: 6px !important;
     background: #ffffff !important;
-    border: 1px solid #e6e6da;
+    border: 1px solid #DDDAE6;
     border-radius: 10px;
-    box-shadow: 0 12px 28px rgba(27, 28, 17, 0.14);
+    box-shadow: 0 12px 28px rgba(68, 58, 95, 0.14);
     z-index: 1060;
     transform-origin: top left;
     /* Height of one dropdown row: 18px line + 2 x 7px .nav-link padding.
@@ -1476,7 +1476,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
     justify-content: center;
     font-size: 12px;
     line-height: 1;
-    color: #707060;
+    color: #65626E;
     opacity: 0;
     cursor: grab;
     transition: opacity 0.15s ease;
@@ -1488,7 +1488,7 @@ body.light-studio-mode .cy-miscellaneous_card .text p {
 }
 
 body.light-studio-mode .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy-submenu-grip {
-    color: #a4a492;
+    color: #9895A1;
 }
 
 /* ── Exit ───────────────────────────────────────────────────── */
@@ -1544,15 +1544,29 @@ body.light-studio-mode .cy-studio .cy-studio-toolbar .cy-submenu-lists .cy-subme
 
 .cy-studio .o_action_manager .cy-current-model,
 .cy-studio .o_action_manager .cy-bc-trail .cy-bc-field {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-studio .o_action_manager .cy-bc-trail .cy-bc-prev {
-    color: #7d8500;
+    color: #531DED;
 }
 
 .cy-studio .o_action_manager .cy-bc-trail .cy-bc-sep {
-    color: #707060;
+    color: #65626E;
+}
+
+/* The email template / report editors keep the dark header bar, so the dark
+   breadcrumb colours above would be unreadable there. */
+.cy-studio .o_action_manager .cy-report-hdr .cy-bc-trail .cy-bc-field {
+    color: #FFFFFF;
+}
+
+.cy-studio .o_action_manager .cy-report-hdr .cy-bc-trail .cy-bc-prev {
+    color: #C9BBFF;
+}
+
+.cy-studio .o_action_manager .cy-report-hdr .cy-bc-trail .cy-bc-sep {
+    color: #AEAAB9;
 }
 
 /* Keep the top bar usable when the window gets narrow: the icon-only forms of

@@ -29,8 +29,8 @@ patch(WebClient.prototype, {
     _isCylloHomeUrl() {
         const pathname = browser.location.pathname;
         return (
-            pathname === "/cyllo" ||
-            pathname === "/cyllo/" ||
+            pathname === "/dcab" ||
+            pathname === "/dcab/" ||
             pathname === "/odoo" ||
             pathname === "/odoo/"
         );

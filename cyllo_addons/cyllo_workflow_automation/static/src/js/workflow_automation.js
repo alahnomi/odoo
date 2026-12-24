@@ -3269,7 +3269,7 @@ export class WorkFlowAuto extends Component {
         ghost.style.boxSizing = 'border-box';
         ghost.style.margin = '0';
         ghost.style.padding = '12px 10px';
-        ghost.style.border = '2px solid #9ea70075';
+        ghost.style.border = '2px solid #876BED75';
         ghost.style.borderRadius = '8px';
         ghost.style.backgroundColor = 'rgba(255, 255, 255, 0.85)';
         ghost.style.opacity = '0.6';

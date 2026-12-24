@@ -4,7 +4,7 @@
         <field name="name">cyllo.ai.skill.list</field>
         <field name="model">cyllo.ai.skill</field>
         <field name="arch" type="xml">
-            <list string="Cyllo AI Skills">
+            <list string="dcab AI Skills">
                 <field name="name"/>
                 <field name="category"/>
                 <field name="visibility"/>
@@ -67,7 +67,7 @@
         <field name="name">cyllo.ai.skill.form</field>
         <field name="model">cyllo.ai.skill</field>
         <field name="arch" type="xml">
-            <form string="Cyllo AI Skill">
+            <form string="dcab AI Skill">
                 <header>
                     <button name="action_submit_for_approval" type="object"
                             string="Submit For Approval" class="btn-primary"
@@ -131,7 +131,7 @@
                     </details>
                     <div class="alert alert-info py-2" role="alert"
                          invisible="state == 'approved' or is_builtin">
-                        A skill needs a Cyllo AI administrator's approval before it
+                        A skill needs a dcab AI administrator's approval before it
                         appears in chat. Editing an approved skill sends it back to
                         Draft for re-approval.
                     </div>
@@ -174,7 +174,7 @@
         <field name="name">cyllo.ai.skill.search</field>
         <field name="model">cyllo.ai.skill</field>
         <field name="arch" type="xml">
-            <search string="Cyllo AI Skills">
+            <search string="dcab AI Skills">
                 <field name="name"/>
                 <field name="tool_ids"/>
                 <field name="agent_ids"/>

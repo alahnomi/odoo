@@ -24,7 +24,7 @@
             <div id="welcomeMessage" class="cy_onboarding_loading_indicator"
                 style="display:none;">
                 <div class="cy_onboarding_welcome_message">
-                    <img src="/cyllo_web/static/src/img/cyllo_logo.svg"
+                    <img src="/cyllo_web/static/src/img/dcab_logo.png"
                         style="width:200px;"/>
                 </div>
             </div>
@@ -34,9 +34,9 @@
     </t>
     <t t-name="cyllo_web.stepper_header">
         <div class="cy_onboarding_demo_card_header">
-            <img src="/cyllo_web/static/src/img/cyllo_logo.svg"
+            <img src="/cyllo_web/static/src/img/dcab_logo.png"
                 style="width: auto; height: 2.5rem;"
-                alt="Cyllo" class="cy_onboarding_logo"/>
+                alt="dcab" class="cy_onboarding_logo"/>
 
             <nav class="cy_onboarding_stepper" aria-label="Progress">
 

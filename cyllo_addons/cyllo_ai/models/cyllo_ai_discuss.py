@@ -72,7 +72,7 @@ def _is_ai_session_channel(channel, partner):
         and (channel.channel_type == 'chat' or len(channel.channel_member_ids) == 2)
     )
 AI_SESSION_PREFIX = 'discuss-'
-AI_SESSION_TITLE_PREFIX = 'Cyllo AI'
+AI_SESSION_TITLE_PREFIX = 'dcab AI'
 # Arbitrary but stable namespace for pg_advisory_xact_lock.  Serialising turns
 # per channel keeps two quick messages from racing on the same session state,
 # even when they are handled by different Odoo workers.
@@ -135,7 +135,7 @@ def _answer_body(result):
     if result.get('chart_config'):
         message += (
             '\n\n_Charts are not displayed in Discuss yet. '
-            'Open the Cyllo AI chat to view them._'
+            'Open the dcab AI chat to view them._'
         )
     return markdown_to_html(message)
 
@@ -183,9 +183,9 @@ def _process_discuss_answer(
     config = env['cyllo.ai.config'].sudo()._get()
     if not config.is_configured:
         notice = _(
-            '**Cyllo AI is not configured.**\n\n'
+            '**dcab AI is not configured.**\n\n'
             'An administrator can set up an LLM provider in '
-            '**Cyllo AI → Configuration**.'
+            '**dcab AI → Configuration**.'
         )
         _post_ai_message(channel, partner, notice)
         try:
@@ -278,10 +278,10 @@ class ResUsers(models.Model):
 
     cyllo_ai_discuss_channel_id = fields.Many2one(
         'discuss.channel',
-        string='Cyllo AI Discuss Chat',
+        string='dcab AI Discuss Chat',
         copy=False,
         ondelete='set null',
-        help='Most recent Cyllo AI session of this user in Discuss.',
+        help='Most recent dcab AI session of this user in Discuss.',
     )
 
     def _on_webclient_bootstrap(self):
@@ -429,13 +429,13 @@ class ResUsers(models.Model):
         """
         self.ensure_one()
         if not self._is_internal() or not self.has_group('cyllo_ai.group_cyllo_ai_user'):
-            raise UserError(_('You do not have access to Cyllo AI.'))
+            raise UserError(_('You do not have access to dcab AI.'))
         config = self.env['cyllo.ai.config'].sudo()._get()
         if not config.is_configured:
             raise UserError(_(
-                'Cyllo AI is not ready yet.\n\n'
+                'dcab AI is not ready yet.\n\n'
                 'An administrator can set up an LLM provider in '
-                'Cyllo AI → Configuration.'
+                'dcab AI → Configuration.'
             ))
         text = (message or '').strip()
         if not text:
@@ -443,7 +443,7 @@ class ResUsers(models.Model):
                 'Type your first message to start the conversation.'))
         channel = self._cyllo_ai_create_discuss_chat()
         if not channel:
-            raise UserError(_('Cyllo AI is not ready yet.'))
+            raise UserError(_('dcab AI is not ready yet.'))
         channel.with_user(self).message_post(
             body=text,
             message_type='comment',
@@ -457,9 +457,9 @@ class ResUsers(models.Model):
         channel = self._cyllo_ai_ensure_discuss_chat()
         if not channel:
             raise UserError(_(
-                'Cyllo AI is not ready yet.\n\n'
+                'dcab AI is not ready yet.\n\n'
                 'An administrator can set up an LLM provider in '
-                'Cyllo AI → Configuration.'
+                'dcab AI → Configuration.'
             ))
         return {
             'type': 'ir.actions.client',
@@ -475,9 +475,9 @@ class DiscussChannel(models.Model):
     _inherit = 'discuss.channel'
 
     cyllo_ai_session = fields.Boolean(
-        string='Cyllo AI Session',
+        string='dcab AI Session',
         compute='_compute_cyllo_ai_session',
-        help='True for the direct chats between a user and the Cyllo AI partner.',
+        help='True for the direct chats between a user and the dcab AI partner.',
     )
 
     @api.depends('channel_type', 'channel_member_ids.partner_id')

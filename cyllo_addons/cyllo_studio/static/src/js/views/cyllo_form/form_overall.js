@@ -158,6 +158,13 @@ export class FormOverall extends Component {
 
         })
         useEffect(() => {
+            // Re-run when the notebook page changes (this Owl ignores a deps
+            // array, so track it by reading it here).
+            void this.state.isNotebookPageChange;
+            let cleanupSortables = null;
+            let cancelled = false;
+            let tries = 0;
+            const setupSortables = () => {
             const self = this;
             const sortableInstances = [];
 
@@ -394,7 +401,24 @@ export class FormOverall extends Component {
                 if (invDrag) invDrag.remove();
                 sortableInstances.forEach(s => s.destroy());
             };
-        }, () => [this.state.isNotebookPageChange])
+            };
+            // The effect can fire before the component panel is in the document
+            // (the sources were then silently skipped and nothing could be dragged
+            // from the right-hand panel). Wait for it, then wire the Sortables.
+            const start = () => {
+                if (cancelled) return;
+                if (!document.getElementById('cyComponents-elements-1') && tries++ < 100) {
+                    setTimeout(start, 50);
+                    return;
+                }
+                cleanupSortables = setupSortables();
+            };
+            start();
+            return () => {
+                cancelled = true;
+                if (cleanupSortables) cleanupSortables();
+            };
+        });
     }
 
     /**

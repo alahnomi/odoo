@@ -3,7 +3,7 @@
     <function model="cyllo.ai.tool" name="_sync_from_code"/>
     <data noupdate="1">
         <record id="cyllo_ai_agent_default" model="cyllo.ai.agent">
-            <field name="name">Cyllo Assistant</field>
+            <field name="name">dcab Assistant</field>
             <field name="description">General ERP assistant with every approved skill and tool.</field>
             <field name="is_default">True</field>
             <field name="state">active</field>

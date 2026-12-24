@@ -335,6 +335,7 @@
                                         style="width: 90px !important;border:none;margin-top:0%;height:57px"
                                         t-elif="this.previewImageSrc"
                                         t-att-src="this.previewImageSrc"
+                                        t-on-error="this.onPreviewImageError"
                                         alt="Image"
                                         id="icon-img"/>
                                    <div t-elif="this.previewFontIcon"

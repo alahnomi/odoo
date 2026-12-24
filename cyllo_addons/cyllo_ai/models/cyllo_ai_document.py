@@ -59,7 +59,7 @@ def vector_literal(vector):
 
 class CylloAiDocument(models.Model):
     _name = 'cyllo.ai.document'
-    _description = 'Cyllo AI Document'
+    _description = 'dcab AI Document'
     _order = 'create_date desc, id desc'
 
     name = fields.Char(required=True, readonly=True)
@@ -307,7 +307,7 @@ class CylloAiDocument(models.Model):
         sink = {'prompt': 0, 'completion': 0, 'total': 0}
         llm = LLMClient(self.with_context(cyllo_ai_usage=sink).env)
         if not llm.is_configured():
-            raise UserError(_("Cyllo AI is not configured. Add an LLM provider first."))
+            raise UserError(_("dcab AI is not configured. Add an LLM provider first."))
         messages = [{'role': 'user', 'content': schema.SYSTEM_RULES + '\n\n' + text}]
         data, last = None, None
         for attempt in range(2):   # one repair attempt for malformed output
@@ -415,7 +415,7 @@ class CylloAiDocument(models.Model):
 
 class CylloAiDocumentPage(models.Model):
     _name = 'cyllo.ai.document.page'
-    _description = 'Cyllo AI Document Page'
+    _description = 'dcab AI Document Page'
     _order = 'document_id, page_no'
 
     document_id = fields.Many2one('cyllo.ai.document', required=True, ondelete='cascade', index=True)
@@ -431,7 +431,7 @@ class CylloAiDocumentPage(models.Model):
 
 class CylloAiDocumentField(models.Model):
     _name = 'cyllo.ai.document.field'
-    _description = 'Cyllo AI Document Field'
+    _description = 'dcab AI Document Field'
     _order = 'document_id, page_no, id'
 
     document_id = fields.Many2one('cyllo.ai.document', required=True, ondelete='cascade', index=True)
@@ -467,7 +467,7 @@ class CylloAiDocumentField(models.Model):
 
 class CylloAiDocumentChunk(models.Model):
     _name = 'cyllo.ai.document.chunk'
-    _description = 'Cyllo AI Document Chunk'
+    _description = 'dcab AI Document Chunk'
     _order = 'document_id, sequence'
 
     document_id = fields.Many2one('cyllo.ai.document', required=True, ondelete='cascade', index=True)
@@ -539,7 +539,7 @@ class CylloAiDocumentChunk(models.Model):
 
 class CylloAiDocumentLog(models.Model):
     _name = 'cyllo.ai.document.log'
-    _description = 'Cyllo AI Document Audit Log'
+    _description = 'dcab AI Document Audit Log'
     _order = 'create_date desc, id desc'
 
     document_id = fields.Many2one('cyllo.ai.document', ondelete='set null', index=True)

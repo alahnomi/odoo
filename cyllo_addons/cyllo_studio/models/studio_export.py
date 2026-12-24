@@ -1819,7 +1819,7 @@ class CylloStudioExport(models.TransientModel):
                 sections.append((
                     'Custom Reports', report_data['new_reports'],
                     ['name', 'model', 'report_type', 'report_name',
-                     'report_file', 'binding_model_id', 'binding_type',
+                     'binding_model_id', 'binding_type',
                      'attachment_use', 'print_report_name', 'paperformat_id'],
                     False,
                 ))

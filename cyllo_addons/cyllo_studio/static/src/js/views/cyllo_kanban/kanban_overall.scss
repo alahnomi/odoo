@@ -87,11 +87,11 @@ body:has(.cy-studio) .modal-body.p-0 {
     }
 
     [cy-xpath].cy-studio-kanban-border {
-        border: 2px dashed #9EA70066;
+        border: 2px dashed #876BED66;
     }
 
     [cy-xpath].cy-studio-kanban-selected {
-        border: 2px solid #9EA700 !important;
+        border: 2px solid #876BED !important;
     }
 }
 
@@ -154,11 +154,11 @@ body:has(.cy-studio) .modal-body.p-0 {
    ============================================================ */
 
 .kanban_overall .cy-content-text {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .kanban_overall .cy-navbar_label {
-    color: #8a8a78 !important;
+    color: #7E7B87 !important;
 }
 
 .cy-studio #cyKanbanRecord .cy-kanban-trash {
@@ -171,11 +171,11 @@ body:has(.cy-studio) .modal-body.p-0 {
    ============================================================ */
 
 body.light-studio-mode .kanban_overall .cy-content-text {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .kanban_overall .cy-navbar_label {
-    color: #8a8a78 !important;
+    color: #7E7B87 !important;
 }
 
 body.light-studio-mode .cy-studio #cyKanbanRecord .cy-kanban-trash {

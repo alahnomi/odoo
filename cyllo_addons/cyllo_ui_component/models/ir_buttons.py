@@ -26,7 +26,6 @@ from odoo import api, fields, models
 class IrModelButtons(models.Model):
     _name = 'ir.buttons'
     _description = 'Ir Model Buttons'
-    _rec_names_search = ['name', 'string']
 
     name = fields.Char('Name', required=True,
                        help="Technical name of the button (e.g. name attribute in XML).")
@@ -48,6 +47,13 @@ class IrModelButtons(models.Model):
             if button.string and button.name:
                 name = f"{button.string}({name})"
             button.display_name = name
+
+    @api.model
+    def _name_search(self, name, domain=None, operator='ilike', limit=None, order=None):
+        domain = domain or []
+        if name:
+            domain = ['|', ('name', operator, name), ('string', operator, name)] + domain
+        return self._search(domain, limit=limit, order=order)
 
     @api.model
     def load_buttons_from_views(self, model=None):

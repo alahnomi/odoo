@@ -38,12 +38,12 @@ class DomainAccess(models.Model):
         string='Model',
         required=True,
         ondelete='cascade',
-        help="The Cyllo model to which this domain rule applies."
+        help="The model to which this domain rule applies."
     )
     model_name = fields.Char(
         related='model_id.model',
         string='Model Name',
-        help="Technical name of the target Cyllo model."
+        help="Technical name of the target model."
     )
 
     domain = fields.Char(

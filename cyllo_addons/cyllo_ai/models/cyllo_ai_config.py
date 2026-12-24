@@ -45,13 +45,13 @@ CONFIG_CHANNEL = "cyllo_ai_config"
 
 class CylloAiConfig(models.Model):
     _name = 'cyllo.ai.config'
-    _description = 'Cyllo AI Configuration'
+    _description = 'dcab AI Configuration'
     _order = 'is_active desc, id'
 
     name = fields.Char(required=True)
     is_active = fields.Boolean(
         string='Use For AI', default=False,
-        help='The one configuration Cyllo AI actually talks to. '
+        help='The one configuration dcab AI actually talks to. '
              'Selecting this on a record deselects every other one.')
     provider = fields.Selection([
         ('ChatOpenAI', 'ChatGPT'),
@@ -186,7 +186,7 @@ class CylloAiConfig(models.Model):
         self.sudo().write({'last_test_ok': True,
                            'last_tested': fields.Datetime.now()})
         return self._notification(
-            _('Success'), _('Cyllo AI connected successfully'), 'success')
+            _('Success'), _('dcab AI connected successfully'), 'success')
 
     def _ping_provider(self):
         """Send a minimal request to the provider; raise UserError on failure."""

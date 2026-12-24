@@ -12,7 +12,7 @@
 /* Geometry (position/size) is owned by the shell rule in navbar.css — the rail is
    pinned into the left column while its markup lives in the top-bar component. */
 .cy-left-sidebar {
-    background-color: #26261A;
+    background-color: #463E5B;
     overflow-y: auto;
     padding-left: 0px;
     padding-right: 0px;
@@ -31,7 +31,7 @@
 .cy-sidebar-nav {
     font-size: 14px;
     font-family: "Inter", sans-serif;
-    color: #BCBBA7;
+    color: #AEAAB9;
     font-weight: 400;
 }
 
@@ -43,7 +43,7 @@ div:not(.menuListFixed) .cy-left-sidebar li.nav-item.mb-2 .cy-left-menuLi1 {
 
 div:not(.menuListFixed) .cy-left-sidebar li.nav-item.mb-2:has(a:focus-visible),
 div:not(.menuListFixed) .cy-left-sidebar li.nav-item.mb-2:hover {
-    background-color: #373627;
+    background-color: #564E6E;
     outline: none;
 
     a {
@@ -87,9 +87,9 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
     height: 50px !important;
     padding: 0 !important;
     margin: 0 auto !important;
-    background-color: #373627;
+    background-color: #564E6E;
     border-radius: 8px !important;
-    outline: 2px solid #9EA700;
+    outline: 2px solid #876BED;
     outline-offset: -1px;
     box-shadow: none;
 }
@@ -98,7 +98,7 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
 .menuListFixed .cy-left-sidebar li:hover a>i,
 .menuListFixed .cy-left-sidebar li:hover .cy-svg-container {
     border-radius: 8px !important;
-    background-color: #373627;
+    background-color: #564E6E;
     animation: cy-icon-rotate 0.3s ease-in-out 2;
 }
 
@@ -143,7 +143,7 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
 
 .cy_dashboard_back-btn {
     z-index: 2;
-    color: #BCBBA7;
+    color: #AEAAB9;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -160,7 +160,7 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
 }
 
 .cy-cyllo_back {
-    background-color: #9EA700;
+    background-color: #876BED;
     color: #fff;
     display: -webkit-box;
     display: -ms-flexbox;
@@ -185,7 +185,7 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
     position: sticky;
     top: 0;
     z-index: 1;
-    background: #373627;
+    background: #564E6E;
     width: 100%;
     min-height: 70px;
 }
@@ -204,7 +204,7 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
     font-weight: 600;
     letter-spacing: 0.8px;
     margin-top: 2rem;
-    background-color: #26261a;
+    background-color: #463E5B;
 }
 
 .cy-sidebar-heading:hover {
@@ -218,13 +218,13 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
 .cy-submenu-sidebar-nav {
     font-size: 14px;
     font-family: "Inter", sans-serif;
-    color: #BCBBA7;
+    color: #AEAAB9;
     font-weight: 400;
     padding: 12px 94px 12px 30px;
 }
 
 .cy-submenu-sidebar-nav:hover {
-    color: #9EA700;
+    color: #876BED;
 }
 
 .cy-submenu-box .cy-sidebar-nav {
@@ -243,14 +243,14 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
 }
 
 .cy-submenu-box .cy-accordian:has(+ .show) {
-    background-color: #343322 !important;
+    background-color: #4D4468 !important;
     font-weight: 500;
     color: white;
     transition: background-color 0.1s ease-in-out, font-weight 0.1s ease-in-out;
 }
 
 .cy-submenu-box .show {
-    background-color: #343322 !important;
+    background-color: #4D4468 !important;
     transition: background-color 0.1s ease-in-out, font-weight 0.1s ease-in-out;
 }
 
@@ -288,25 +288,25 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
 
 .cy-submenu-box li:not(.cy_active_menu):hover,
 .cy-submenu-box .cy-accordian:hover {
-    background-color: #3c3b29 !important;
+    background-color: #5C5278 !important;
 
     a {
-        color: #BCBBA7 !important;
+        color: #AEAAB9 !important;
     }
 }
 
 .cy-submenu-box .cy_active_menu {
     a {
-        color: #a3be1e !important;
+        color: #825FE6 !important;
     }
 
-    color: #a3be1e !important;
-    background: rgba(158, 167, 0, 0.2) !important;
-    box-shadow: inset 3px 0 0 0 #9ea700;
+    color: #825FE6 !important;
+    background: rgba(131, 92, 242, 0.2) !important;
+    box-shadow: inset 3px 0 0 0 #876BED;
 }
 
 .o_rtl .cy-submenu-box .cy_active_menu {
-    box-shadow: inset -3px 0 0 0 #9ea700;
+    box-shadow: inset -3px 0 0 0 #876BED;
 }
 
 .menuListFixed .cy-left-sidebar .nav-item {
@@ -339,8 +339,8 @@ body:not(.light-studio-mode) .menuListFixed .cy-left-sidebar li.cy_active_main_m
 .cy-collapse-menu {
     z-index: 100;
     font-size: 1.728rem;
-    color: #A9A78E;
-    background: #26261A;
+    color: #9792A5;
+    background: #463E5B;
     left: 100%;
     border-radius: 0 10px 10px 0;
     top: 1%;
@@ -381,8 +381,8 @@ body:has(.cy_menu-collapsed) .o_main_navbar {
    ============================================================ */
 
 body.light-studio-mode .cy-left-sidebar {
-    background-color: #fbfbf4;
-    box-shadow: inset -1px 0 0 #eceae0;
+    background-color: #F6F4FB;
+    box-shadow: inset -1px 0 0 #E4E2EA;
 }
 
 body.light-studio-mode .menuListFixed .cy-left-sidebar .cy-sidebar-nav .cy-image,
@@ -396,14 +396,14 @@ body.light-studio-mode .menuListFixed .cy-left-sidebar .cy-sidebar-nav > .cy-ico
     justify-content: center;
     border-radius: 12px !important;
     background-color: transparent;
-    color: #707060;
+    color: #65626E;
 }
 
 body.light-studio-mode .menuListFixed .cy-left-sidebar li:hover .cy-image,
 body.light-studio-mode .menuListFixed .cy-left-sidebar li:hover .cy-svg-container,
 body.light-studio-mode .menuListFixed .cy-left-sidebar li:hover > .cy-sidebar-nav > .cy-icons {
-    background-color: #f3f5d5;
-    color: #7d8500;
+    background-color: #DDD5F5;
+    color: #531DED;
     border-radius: 12px !important;
 }
 
@@ -411,9 +411,9 @@ body.light-studio-mode .menuListFixed .cy_active_main_menu .cy-image,
 body.light-studio-mode .menuListFixed .cy_active_main_menu .cy-svg-container,
 body.light-studio-mode .menuListFixed .cy_active_main_menu > .cy-sidebar-nav > .cy-icons {
     outline: none !important;
-    background-color: var(--ls-olive, #9ea700) !important;
+    background-color: var(--ls-olive, #876BED) !important;
     border-radius: 12px !important;
-    box-shadow: 0 2px 6px rgba(27, 28, 17, 0.14);
+    box-shadow: 0 2px 6px rgba(68, 58, 95, 0.14);
     filter: none !important;
 }
 
@@ -423,50 +423,50 @@ body.light-studio-mode .menuListFixed .cy_active_main_menu > .cy-sidebar-nav > .
 }
 
 body.light-studio-mode .cy-submenu-box .cy_active_menu {
-    background: #f3f5d5 !important;
-    color: #7d8500 !important;
-    box-shadow: inset 3px 0 0 0 var(--ls-olive, #9ea700);
+    background: #DDD5F5 !important;
+    color: #531DED !important;
+    box-shadow: inset 3px 0 0 0 var(--ls-olive, #876BED);
     border-radius: 0 8px 8px 0;
 }
 
 body.light-studio-mode.o_rtl .cy-submenu-box .cy_active_menu {
     border-radius: 8px 0 0 8px;
-    box-shadow: inset -3px 0 0 0 var(--ls-olive, #9ea700);
+    box-shadow: inset -3px 0 0 0 var(--ls-olive, #876BED);
 }
 
 body.light-studio-mode .cy-submenu-box .cy_active_menu a,
 body.light-studio-mode .cy-submenu-box .cy_active_menu .cy-menu_name,
 body.light-studio-mode .cy-submenu-box .cy_active_menu .cy-sidebar-nav,
 body.light-studio-mode .cy-submenu-box .cy_active_menu span {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .cy-submenu-box li:not(.cy_active_menu):hover,
 body.light-studio-mode .cy-submenu-box .cy-accordian:hover {
-    background-color: #f3f5d5 !important;
+    background-color: #DDD5F5 !important;
 }
 
 body.light-studio-mode .cy-submenu-box .cy-accordian:has(+ .show),
 body.light-studio-mode .cy-submenu-box .show {
-    background-color: rgba(158, 167, 0, 0.08) !important;
+    background-color: rgba(131, 92, 242, 0.08) !important;
 }
 
 body.light-studio-mode .cy-submenu-box .cy-sidebar-heading {
-    color: #2a2a1f !important;
-    background-color: #f4f4ec !important;
+    color: #474158 !important;
+    background-color: #EEECF4 !important;
 }
 
 body.light-studio-mode .cy-menu_cust,
 body.light-studio-mode .cy-drag-move-cust {
-    color: #a4a492 !important;
+    color: #9895A1 !important;
 }
 
 body.light-studio-mode .cy-new-app-btn {
-    color: #707060;
+    color: #65626E;
 }
 
 body.light-studio-mode .cy-new-app-btn:hover {
-    color: #7d8500;
+    color: #531DED;
 }
 
 body.light-studio-mode .cy-submenu-box .deactivated {
@@ -474,31 +474,31 @@ body.light-studio-mode .cy-submenu-box .deactivated {
 }
 
 body.light-studio-mode .cy-left-sidebar li.nav-item.mb-2:hover {
-    background-color: #f3f5d5 !important;
+    background-color: #DDD5F5 !important;
 }
 
 body.light-studio-mode .cy-left-sidebar li.nav-item.mb-2:hover a {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .menuListFixed .cy-new-app-icon {
     background: transparent !important;
-    border: 1px dashed #cfcfbe !important;
+    border: 1px dashed #C2BECF !important;
     border-radius: 12px !important;
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .menuListFixed .cy-new-app-icon:hover {
-    background: #f3f5d5 !important;
-    border-color: #9ea700 !important;
+    background: #DDD5F5 !important;
+    border-color: #876BED !important;
 }
 
 body.light-studio-mode .cy-left-sidebar .cy-sidebar-nav {
-    color: #3c3c2d;
+    color: #322F3A;
 }
 
 body.light-studio-mode .cy-left-sidebar li:hover .cy-sidebar-nav {
-    color: #7d8500;
+    color: #531DED;
 }
 
 body.light-studio-mode .cy-left-sidebar .cy_active_main_menu .cy-sidebar-nav {
@@ -506,5 +506,5 @@ body.light-studio-mode .cy-left-sidebar .cy_active_main_menu .cy-sidebar-nav {
 }
 
 body.light-studio-mode .cy_dashboard_back-btn {
-    background: #fbfbf4 !important;
+    background: #F6F4FB !important;
 }

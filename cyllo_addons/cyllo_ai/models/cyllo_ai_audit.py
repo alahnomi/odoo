@@ -31,7 +31,7 @@ from odoo import fields, models
 
 class CylloAiAudit(models.Model):
     _name = 'cyllo.ai.audit'
-    _description = 'Cyllo AI Action Audit Log'
+    _description = 'dcab AI Action Audit Log'
     _order = 'create_date desc'
     _rec_name = 'model_name'
 

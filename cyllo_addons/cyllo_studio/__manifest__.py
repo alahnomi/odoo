@@ -20,13 +20,13 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Studio',
-    'summary': 'No-code app builder for Cyllo',
-    'description': 'Customize Cyllo without code: design models and fields, '
+    'name': 'Studio',
+    'summary': 'No-code app builder',
+    'description': 'Customize without code: design models and fields, '
                    'adjust form, list and kanban layouts by drag-and-drop, '
                    'build report templates and manage access rights and '
                    'record rules.',
-    'version': "20.0.1.0.0",
+    'version': "3.0.0",
     'author': "Cyllo",
     'company': "Cyllo",
     'maintainer': "Cyllo",
@@ -133,6 +133,7 @@
 
 
             'cyllo_studio/static/src/js/navbar/navbar.css',
+            'cyllo_studio/static/src/js/utils/report_action.js',
             'cyllo_studio/static/src/js/navbar/navbar.js',
             'cyllo_studio/static/src/js/navbar/navbar.xml',
             'cyllo_studio/static/src/js/navbar/new_app_ai.scss',
@@ -254,15 +255,6 @@
             'cyllo_studio/static/src/js/views/cyllo_form/form_group/*.xml',
             'cyllo_studio/static/src/js/views/cyllo_form/form_group/*.js',
             'cyllo_studio/static/src/js/views/cyllo_form/form_group/*.css',
-            # form_group/form_label.{js,xml} is a dead leftover of the refactor that
-            # moved this component to form_label/: nothing imports its JS, and its
-            # XML declares the SAME template name (cyllo_studio.FormLabel) as
-            # form_label/form_label.xml, with slightly different content.
-            # 17 silently let the second registration win; 19 raises
-            # "Template cyllo_studio.FormLabel already exists"
-            # (web/static/src/core/templates.js:166) and that one throw takes the
-            # WHOLE bundle down. Drop the dead pair from the bundle; the live
-            # component is form_label/form_label.js, imported by cyllo_form_renderer.
             ('remove', 'cyllo_studio/static/src/js/views/cyllo_form/form_group/form_label.xml'),
             ('remove', 'cyllo_studio/static/src/js/views/cyllo_form/form_group/form_label.js'),
             'cyllo_studio/static/src/js/views/cyllo_form/notebook/*.js',

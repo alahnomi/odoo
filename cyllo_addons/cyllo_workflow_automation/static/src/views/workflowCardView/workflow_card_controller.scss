@@ -197,7 +197,7 @@
     transition: opacity 0.5s ease-out;
 
     &.p {
-        color:#6F7500 !important;
+        color:#4512D8 !important;
     }
 }
 
@@ -251,7 +251,7 @@
         margin-inline-start: 0.5rem;
         padding: 4px 16px;
         border-radius: 0.25rem;
-        color: #868e00;
+        color: #602EEE;
         font-size: 0.875rem;
         font-weight: 600;
         white-space: nowrap;
@@ -265,8 +265,8 @@
         }
 
         &:hover, &:focus {
-            color: #6b7200;
-            background-color: rgba(134, 142, 0, 0.12);
+            color: #4311D3;
+            background-color: rgba(96, 46, 238, 0.12);
         }
     }
 }

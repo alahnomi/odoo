@@ -98,18 +98,17 @@ class EmailTemplateTest(models.TransientModel):
 
         if attachment_id:
             attachment_record = self.env['ir.attachment'].sudo().browse(attachment_id).exists()
-            if attachment_record and attachment_record.datas:
-                raw_datas = attachment_record.datas
+            if attachment_record and attachment_record.raw:
                 return {
                     'name': attachment_record.name,
-                    'datas': raw_datas.decode() if isinstance(raw_datas, bytes) else raw_datas,
+                    'datas': attachment_record.raw.to_base64(),
                     'mimetype': attachment_record.mimetype or 'application/octet-stream',
                 }
 
         # ── Absolute or relative URL – fetch via HTTP ─────────────────
         try:
-            base_url = self.env['ir.config_parameter'].sudo().get_param(
-                'web.base.url', 'http://localhost:8069')
+            base_url = self.env['ir.config_parameter'].sudo().get_str(
+                'web.base.url') or 'http://localhost:8069'
             if image_src.startswith('/'):
                 full_url = base_url.rstrip('/') + image_src
             elif image_src.startswith('http'):
@@ -274,7 +273,7 @@ class EmailTemplateTest(models.TransientModel):
                   "before sending a test."))
 
         # Convert relative links into absolute links using web.base.url (same as standard Odoo mail)
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url', 'http://localhost:8069')
+        base_url = self.env['ir.config_parameter'].sudo().get_str('web.base.url') or 'http://localhost:8069'
         body_to_process = self._render_dynamic_fields(self.body_html or '')
         try:
             body_to_process = self.env['mail.render.mixin']._replace_local_links(body_to_process, base_url=base_url)

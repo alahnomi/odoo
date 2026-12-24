@@ -20,7 +20,7 @@
                         <table border="0" cellpadding="0" cellspacing="0" width="100%"
                                style="max-width: 590px; box-sizing: border-box; padding: 16px;
                                       background-color: #FFFFFF; color: #454748;
-                                      border-top: 3px solid #9EA700;
+                                      border-top: 3px solid #876BED;
                                       border-collapse: separate;">
                             <tbody>
                                 <tr>
@@ -32,7 +32,7 @@
                                                       border-collapse: separate;">
                                             <tr>
                                                 <td valign="middle">
-                                                    <span style="font-size: 10px; color: #9EA700;
+                                                    <span style="font-size: 10px; color: #876BED;
                                                                  text-transform: uppercase;
                                                                  letter-spacing: 1px;">
                                                         Welcome to Cyllo
@@ -76,13 +76,13 @@
                                                         <br/>
                                                         <br/>
                                                         You have been invited by
-                                                        <t t-out="object.create_uid.name or ''">CylloBot</t>
+                                                        <t t-out="object.create_uid.name or ''">dcabot</t>
                                                         of
                                                         <t t-out="object.company_id.name or 'Cyllo'">Cyllo</t>
                                                         to connect on Cyllo.
                                                         <div style="margin: 16px 0;">
                                                             <a t-att-href="object.partner_id._get_signup_url()"
-                                                               t-attf-style="background-color: {{ object.company_id.email_secondary_color or '#9EA700' }};
+                                                               t-attf-style="background-color: {{ object.company_id.email_secondary_color or '#876BED' }};
                                                                              padding: 10px 20px; text-decoration: none;
                                                                              color: {{ object.company_id.email_primary_color or '#FFFFFF' }};
                                                                              border-radius: 5px; font-size: 13px;
@@ -94,14 +94,14 @@
                                                         Your Cyllo domain is:
                                                         <b>
                                                             <a t-att-href="website_url"
-                                                               style="color: #9EA700;"
+                                                               style="color: #876BED;"
                                                                t-out="website_url or ''"/>
                                                         </b>
                                                         <br/>
                                                         Your sign in email is:
                                                         <b>
                                                             <a t-attf-href="/web/login?login={{ object.email }}"
-                                                               style="color: #9EA700;"
+                                                               style="color: #876BED;"
                                                                target="_blank"
                                                                t-out="object.email or ''"/>
                                                         </b>
@@ -114,7 +114,7 @@
                                                         <br/>
                                                         <br/>
                                                         Have a look at the
-                                                        <a href="https://www.cyllo.com/" style="color: #9EA700;">
+                                                        <a href="https://www.cyllo.com/" style="color: #876BED;">
                                                             Cyllo
                                                         </a>
                                                         to discover the tool.
@@ -174,7 +174,7 @@
                                                 <td style="text-align: center; font-size: 13px;">
                                                     Powered by
                                                     <a target="_blank" href="https://www.cyllo.com/"
-                                                       style="color: #9EA700;">
+                                                       style="color: #876BED;">
                                                         Cyllo
                                                     </a>
                                                 </td>
@@ -216,7 +216,7 @@
                         <table border="0" cellpadding="0" cellspacing="0" width="100%"
                                style="max-width: 590px; box-sizing: border-box; padding: 16px;
                                       background-color: #FFFFFF; color: #454748;
-                                      border-top: 3px solid #9EA700;
+                                      border-top: 3px solid #876BED;
                                       border-collapse: separate;">
                             <tbody>
                                 <tr>
@@ -228,7 +228,7 @@
                                                       border-collapse: separate;">
                                             <tr>
                                                 <td valign="middle">
-                                                    <span style="font-size: 10px; color: #9EA700;
+                                                    <span style="font-size: 10px; color: #876BED;
                                                                  text-transform: uppercase;
                                                                  letter-spacing: 1px;">
                                                         Your Account
@@ -282,7 +282,7 @@
                                                         the following link:
                                                         <div style="margin: 16px 0;">
                                                             <a t-att-href="object.partner_id._get_signup_url()"
-                                                               t-attf-style="background-color: {{ object.company_id.email_secondary_color or '#9EA700' }};
+                                                               t-attf-style="background-color: {{ object.company_id.email_secondary_color or '#876BED' }};
                                                                              padding: 10px 20px; text-decoration: none;
                                                                              color: {{ object.company_id.email_primary_color or '#FFFFFF' }};
                                                                              border-radius: 5px; font-size: 13px;
@@ -346,7 +346,7 @@
                                                 <td style="text-align: center; font-size: 13px;">
                                                     Powered by
                                                     <a target="_blank" href="https://www.cyllo.com/"
-                                                       style="color: #9EA700;">
+                                                       style="color: #876BED;">
                                                         Cyllo
                                                     </a>
                                                 </td>
@@ -382,7 +382,7 @@
                         <table border="0" cellpadding="0" cellspacing="0" width="100%"
                                style="max-width: 590px; box-sizing: border-box; padding: 16px;
                                       background-color: #FFFFFF; color: #454748;
-                                      border-top: 3px solid #9EA700;
+                                      border-top: 3px solid #876BED;
                                       border-collapse: separate;">
                             <tbody>
                                 <tr>
@@ -394,7 +394,7 @@
                                                       border-collapse: separate;">
                                             <tr>
                                                 <td valign="middle">
-                                                    <span style="font-size: 10px; color: #9EA700;
+                                                    <span style="font-size: 10px; color: #876BED;
                                                                  text-transform: uppercase;
                                                                  letter-spacing: 1px;">
                                                         Your Account
@@ -445,7 +445,7 @@
                                                         hours:
                                                         <div style="margin: 16px 0;">
                                                             <a t-att-href="object.partner_id._get_signup_url()"
-                                                               t-attf-style="background-color: {{ object.company_id.email_secondary_color or '#9EA700' }};
+                                                               t-attf-style="background-color: {{ object.company_id.email_secondary_color or '#876BED' }};
                                                                              padding: 10px 20px; text-decoration: none;
                                                                              color: {{ object.company_id.email_primary_color or '#FFFFFF' }};
                                                                              border-radius: 5px; font-size: 13px;
@@ -512,7 +512,7 @@
                                                 <td style="text-align: center; font-size: 13px;">
                                                     Powered by
                                                     <a target="_blank" href="https://www.cyllo.com/"
-                                                       style="color: #9EA700;">
+                                                       style="color: #876BED;">
                                                         Cyllo
                                                     </a>
                                                 </td>

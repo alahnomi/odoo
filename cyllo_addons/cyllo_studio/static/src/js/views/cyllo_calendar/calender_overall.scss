@@ -8,7 +8,7 @@
             width: auto !important;
             margin: 0.25rem;
             height: 20px;
-            background-color: #373627 !important;
+            background-color: #564E6E !important;
             border: none !important;
 
             i {
@@ -17,7 +17,7 @@
         }
 
         .cy-drop-down {
-            border: 1px solid #474a3a !important;
+            border: 1px solid #3F3C48 !important;
         }
 
         .cy-drop-down button {
@@ -34,7 +34,7 @@
 
         .cy-studio-custom-dropdown i {
             margin-top: 3px;
-            color: #BCBBA7 !important;
+            color: #AEAAB9 !important;
             margin-right: 3px;
         }
 
@@ -44,7 +44,7 @@
             width: 104%;
             position: absolute !important;
             background-color: #2e2e2e;
-            color: #c7c4b5;
+            color: #BBB8C4;
             border: 1px solid #2e2e2e;
 
         }
@@ -68,17 +68,17 @@
 
     .cy-input .dropdown ul li a {
         padding: 3px 10px !important;
-        color: #BCBBA7;
+        color: #AEAAB9;
     }
 
     .cy-input .dropdown ul li .ui-state-active {
-        color: #BCBBA7 !important;
+        color: #AEAAB9 !important;
     }
 
     .event-limit-input:focus {
-        border: 1px solid #474a3a !important;
+        border: 1px solid #3F3C48 !important;
         box-shadow: none;
-        background-color: #32352a !important;
+        background-color: #2E2C33 !important;
     }
 
     .accordion .overall_container_list {
@@ -93,54 +93,54 @@
    ============================================================ */
 
 .CalenderOverall input {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown .d-flex {
-    background-color: #f6f6ee !important;
-    border: 1px solid #e6e6da !important;
+    background-color: #F0EEF6 !important;
+    border: 1px solid #DDDAE6 !important;
 }
 
 .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown .d-flex i {
-    color: #707060 !important;
+    color: #65626E !important;
 }
 
 .CalenderOverall .calenderDropdown .cy-drop-down {
-    border-color: #e6e6da !important;
+    border-color: #DDDAE6 !important;
 }
 
 .CalenderOverall .calenderDropdown .cy-drop-down button {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown i {
-    color: #707060 !important;
+    color: #65626E !important;
 }
 
 .CalenderOverall .calenderDropdown .dropdown-menu {
     background-color: #ffffff;
-    color: #2a2a1f;
-    border-color: #e6e6da;
-    box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+    color: #474158;
+    border-color: #DDDAE6;
+    box-shadow: 0 10px 24px rgba(68, 58, 95, 0.12);
 }
 
 .CalenderOverall .cy-input .dropdown ul {
     background-color: #ffffff;
-    border-color: #e6e6da;
+    border-color: #DDDAE6;
 }
 
 .CalenderOverall .cy-input .dropdown ul li a {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .CalenderOverall .cy-input .dropdown ul li .ui-state-active {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 .CalenderOverall .event-limit-input:focus {
-    border-color: #9ea700 !important;
+    border-color: #876BED !important;
     background-color: #ffffff !important;
-    box-shadow: 0 0 0 2px rgba(163, 190, 30, 0.2);
+    box-shadow: 0 0 0 2px rgba(130, 95, 230, 0.2);
 }
 
 /* ============================================================
@@ -149,52 +149,52 @@
    ============================================================ */
 
 body.light-studio-mode .CalenderOverall input {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 body.light-studio-mode .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown .d-flex {
-    background-color: #f6f6ee !important;
-    border: 1px solid #e6e6da !important;
+    background-color: #F0EEF6 !important;
+    border: 1px solid #DDDAE6 !important;
 }
 
 body.light-studio-mode .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown .d-flex i {
-    color: #707060 !important;
+    color: #65626E !important;
 }
 
 body.light-studio-mode .CalenderOverall .calenderDropdown .cy-drop-down {
-    border-color: #e6e6da !important;
+    border-color: #DDDAE6 !important;
 }
 
 body.light-studio-mode .CalenderOverall .calenderDropdown .cy-drop-down button {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .CalenderOverall .calenderDropdown .cy-studio-custom-dropdown i {
-    color: #707060 !important;
+    color: #65626E !important;
 }
 
 body.light-studio-mode .CalenderOverall .calenderDropdown .dropdown-menu {
     background-color: #ffffff;
-    color: #2a2a1f;
-    border-color: #e6e6da;
-    box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+    color: #474158;
+    border-color: #DDDAE6;
+    box-shadow: 0 10px 24px rgba(68, 58, 95, 0.12);
 }
 
 body.light-studio-mode .CalenderOverall .cy-input .dropdown ul {
     background-color: #ffffff;
-    border-color: #e6e6da;
+    border-color: #DDDAE6;
 }
 
 body.light-studio-mode .CalenderOverall .cy-input .dropdown ul li a {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .CalenderOverall .cy-input .dropdown ul li .ui-state-active {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .CalenderOverall .event-limit-input:focus {
-    border-color: #9ea700 !important;
+    border-color: #876BED !important;
     background-color: #ffffff !important;
-    box-shadow: 0 0 0 2px rgba(163, 190, 30, 0.2);
+    box-shadow: 0 0 0 2px rgba(130, 95, 230, 0.2);
 }

@@ -108,7 +108,7 @@ class SaleForecastResult(models.Model):
         workbook = xlsxwriter.Workbook(
             output, {'in_memory': True, 'nan_inf_to_errors': True})
         header_fmt = workbook.add_format({
-            'bold': True, 'bg_color': '#9ea700', 'font_color': '#ffffff', 'border': 1,
+            'bold': True, 'bg_color': '#876BED', 'font_color': '#ffffff', 'border': 1,
         })
         cell_fmt = workbook.add_format({'border': 1})
         col_labels = self.env['sale.order']._column_labels_for()

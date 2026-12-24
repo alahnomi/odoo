@@ -209,13 +209,13 @@
   font-size: 12px;
   color: $white;
   margin-top: 1rem;
-  background-color: #9EA700;
+  background-color: #876BED;
   padding: 8px;
   border: none;
   transition: all 0.3s linear;
 
   &:hover {
-    background-color: #6F7500;
+    background-color: #6A4FD3;
   }
 }
 
@@ -267,7 +267,7 @@
 .main-barcode-button {
   margin: 2px;
   height: 40px;
-  color: #9ea709;
+  color: #876BED;
   border: 1px solid #dfdfdf;
 }
 
@@ -326,12 +326,12 @@
 }
 
 .barcode-cy-primary {
-  background-color: #9EA709 !important;
+  background-color: #876BED !important;
 }
 
 .btn-adjustment:hover {
   cursor: pointer;
-  background-color: #8da941 !important;
+  background-color: #8D77CB !important;
   //   transform: scale(1.05);
 }
 
@@ -455,7 +455,7 @@
 }
 
 .barcode-card-active .custom-card {
-  background-color: #9EA709 !important
+  background-color: #876BED !important
 }
 
 .barcode-location-text {
@@ -527,11 +527,11 @@
 
 .barcode-reader:hover .info-text {
   /* Reveal the text on hover */
-  color: #9ea700;
+  color: #876BED;
 }
 
 .barcode-reader:hover {
-  border: 3px solid #9ea700 !important;
+  border: 3px solid #876BED !important;
   cursor: pointer;
 }
 
@@ -570,7 +570,7 @@
         grid-template-columns: 1fr;
     }
   .barcode-reader {
-    border: 2px solid #9ea700;
+    border: 2px solid #876BED;
   }
   /*     .btn-adjustment {
           width: 85%;
@@ -685,7 +685,7 @@
 }
 
 .cy-barcode_option_skeleton {
-  background: linear-gradient(90deg, #f5f6e7 25%, #E4EEB8FF 50%, #F5F6E6 75%);
+  background: linear-gradient(90deg, #EBE7F6 25%, #C6B8EEFF 50%, #EAE6F6 75%);
   background-size: 200% 100%;
   animation: loading 1.5s infinite;
 }

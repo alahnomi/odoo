@@ -15,7 +15,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  background-color: #cbe02e87;
+  background-color: #7A54E687;
   /* animation */
   -webkit-animation: cy-studio-pulse 1.4s ease-out;
   -moz-animation: cy-studio-pulse 1.4s ease-out;
@@ -60,7 +60,7 @@
 .cy-studio-blink {
   animation: cy-studio-blink-key 2s infinite;
   font-size: 1rem;
-  color: #7e8600;
+  color: #551FED;
 }
 
 a[href*="downloads"]:not(.cy-studio-allowed) {

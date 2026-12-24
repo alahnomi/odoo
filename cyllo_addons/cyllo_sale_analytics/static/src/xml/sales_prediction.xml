@@ -517,7 +517,7 @@
                 <!-- ── Empty state ── -->
                 <div t-if="this.state.totalRows === 0"
                      class="cy_sale_forcast_training_card d-flex flex-column align-items-center justify-content-center text-center p-5 flex-grow-1">
-                    <i class="ri-file-search-line" style="font-size:56px;color:#9ea700;"></i>
+                    <i class="ri-file-search-line" style="font-size:56px;color:#876BED;"></i>
                     <h3 class="fw-bold mt-3 mb-1">No data found</h3>
                     <p class="text-muted mb-4">No records match the selected criteria. Adjust the date range or aggregation and try again.</p>
                     <button class="btn cy_sale_forcast_btn_green" t-on-click="this.cancelWizard">

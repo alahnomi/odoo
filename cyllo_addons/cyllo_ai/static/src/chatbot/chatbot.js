@@ -138,7 +138,7 @@ const SLASH_COMMANDS = [
     {
         key: "/email", label: "Send an email", chip: "Email",
         picker: { type: "partner", placeholder: "Search recipient…" },
-        contentPlaceholder: "Write your message — Cyllo drafts the email and previews it before sending",
+        contentPlaceholder: "Write your message — dcab drafts the email and previews it before sending",
         buildMessage: (sel, text) => text
             ? `Send an email to "${sel.name}" (partner id ${sel.id}). Email content: ${text}`
             : null,
@@ -217,7 +217,7 @@ export class ChatBot extends Component {
             interrupted: false,
             dragStyle: "bottom: 20px;",
             session_id: "",
-            currentTitle: "Cyllo AI",
+            currentTitle: "dcab AI",
             chartNeedsRefresh: false,
             isRecording: false,
             isProcessingVoice: false,
@@ -2026,7 +2026,7 @@ export class ChatBot extends Component {
         if (this.state.interrupted) {
             return "Describe the changes you want — or ✓ to proceed, ✕ to cancel";
         }
-        return "Hey, ask Cyllo! Click ✨ to add skills or 🛠 to add tools";
+        return "Hey, ask dcab! Click ✨ to add skills or 🛠 to add tools";
     }
 
     openPicker() {
@@ -3182,7 +3182,7 @@ export class ChatBot extends Component {
     resetChat() {
         this.state.messages = [];
         this.setComposerText("");
-        this.state.currentTitle = "Cyllo AI";
+        this.state.currentTitle = "dcab AI";
         this._chatMode = null;   // a manual new chat is a general thread
         const companyIds = this._getActiveCompanyIds();
         const rand = crypto.randomUUID?.() || Math.random().toString(36).slice(2);
@@ -3526,7 +3526,7 @@ export class ChatBot extends Component {
 
     onSelectSession = (s) => {
         if (s && s.session_id) {
-            this.state.currentTitle = s.title || "Cyllo AI";
+            this.state.currentTitle = s.title || "dcab AI";
             this.loadSession(s.session_id);
             this.state.historyOpen = false;
             this._maximize_chatbot();

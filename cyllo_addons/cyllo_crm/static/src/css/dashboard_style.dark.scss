@@ -23,36 +23,36 @@
     --cy-text: #e8eaed;
     --cy-muted: #9aa0ab;
     --cy-tick: #9aa0ab;
-    --cy-tick-lead: #d3c91f;
+    --cy-tick-lead: #34E19A;
     --cy-legend-text: #c9cdd4;
 
-    /* Keep the olive brand, brightened where it is used as text/line. */
-    --cy-cyllo: #9ea700;
-    --cy-cyllo-hover: #8c9400;
-    --cy-accent: #c3cc1a;
-    --cy-accent-deep: #d7e06a;
-    --cy-accent-darker: #dce58a;
-    --cy-accent-light: #b9c94f;
-    --cy-accent-pale: #7d8a23;
-    --cy-accent-soft: #24261b;
-    --cy-accent-fill: rgba(195, 204, 26, 0.18);
+    /* dcab purple, brightened where it is used as text/line. */
+    --cy-cyllo: #876BED;
+    --cy-cyllo-hover: #6F52D6;
+    --cy-accent: #A590F4;
+    --cy-accent-deep: #C2B3F7;
+    --cy-accent-darker: #CFC4F8;
+    --cy-accent-light: #A691F2;
+    --cy-accent-pale: #5B48A1;
+    --cy-accent-soft: #231D3D;
+    --cy-accent-fill: rgba(165, 144, 244, 0.18);
 
     --cy-line-muted: #6f7565;
-    --cy-line-dark: #c3cc1a;
-    --cy-line-lead: #e0d84a;
+    --cy-line-dark: #A590F4;
+    --cy-line-lead: #5AE9B0;
     --cy-gray-soft: #8f95a1;
     --cy-gray-light: #b6bbc4;
 
     --cy-grid-line: #2c2e26;
 
-    --cy-positive: #7fc25a;
-    --cy-positive-soft: rgba(127, 194, 90, 0.14);
+    --cy-positive: #3FD49A;
+    --cy-positive-soft: rgba(63, 212, 154, 0.14);
     --cy-negative: #ff8f8f;
     --cy-negative-soft: rgba(255, 107, 107, 0.14);
 
     --cy-row: #171a12;
-    --cy-row-hover: #24261b;
-    --cy-rank-pill-bg: #2a2e1c;
+    --cy-row-hover: #231D3D;
+    --cy-rank-pill-bg: #2A2348;
 }
 
 .cy_crm_dashboard.sample-data-mode .metric-card,
@@ -114,7 +114,7 @@
 .cy_crm_dashboard .filters-content .form-control:focus {
     color: var(--cy-text);
     border-color: var(--cy-accent);
-    box-shadow: 0 0 0 3px rgba(195, 204, 26, 0.2);
+    box-shadow: 0 0 0 3px rgba(165, 144, 244, 0.2);
 }
 
 .cy_crm_dashboard .filters-content .custom-date-section {
@@ -134,7 +134,7 @@
 
 .cy_crm_dashboard .date-input:focus {
     border-color: var(--cy-accent);
-    box-shadow: 0 0 0 3px rgba(195, 204, 26, 0.2);
+    box-shadow: 0 0 0 3px rgba(165, 144, 244, 0.2);
 }
 
 .cy_crm_dashboard .date-separator {

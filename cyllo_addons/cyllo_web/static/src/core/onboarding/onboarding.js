@@ -778,7 +778,7 @@ export class Onboarding extends Component {
         sessionStorage.removeItem(storageKey('industry_apps'));
         sessionStorage.removeItem(storageKey('selected_industry_vertical'));
         localStorage.setItem(storageKey("Reload"), true)
-        const homeUrl = new URL("/cyllo", window.location.origin);
+        const homeUrl = new URL("/dcab", window.location.origin);
         const debugMode = new URLSearchParams(window.location.search).get("debug");
         if (debugMode) {
             homeUrl.searchParams.set("debug", debugMode);

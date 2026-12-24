@@ -1,20 +1,20 @@
 // Base color variables
-$primary-color: #9ea700;
+$primary-color: #876BED;
 $secondary-color: #2ecc71;
 $accent-color: #f39c12;
 $danger-color: #e74c3c;
 $dark-color: #2a2a2a;
 $light-color: #ecf0f1;
-$border-color: #474a3a;
+$border-color: #3F3C48;
 $shadow-color: rgba(0, 0, 0, 0.2);
 
 // Theme variables
 $background-color: #2a2a2a;
 $card-background: #333333;
-$input-background: #32352a;
+$input-background: #2E2C33;
 $input-border: $border-color;
 $input-focus-border: $primary-color;
-$text-color: #BCBBA7;
+$text-color: #AEAAB9;
 $label-color: #cccccc;
 $disabled-color: #666666;
 
@@ -115,8 +115,8 @@ $shadow-lg: 0 8px 16px $shadow-color;
   }
 
   .cy-icon-border {
-    border: 1px solid #9EA700 !important;
-    background-color: #252818 !important;
+    border: 1px solid #876BED !important;
+    background-color: #433960 !important;
   }
 
   // Related field container
@@ -129,9 +129,9 @@ $shadow-lg: 0 8px 16px $shadow-color;
 
   // Button styles
   .cy-btn_save {
-    background-color: #9ea700;
+    background-color: #876BED;
     color: #fff;
-    border: 1px solid #9ea700;
+    border: 1px solid #876BED;
     padding: 8px 20px;
     border-radius: 3px;
     box-shadow: none;
@@ -140,8 +140,8 @@ $shadow-lg: 0 8px 16px $shadow-color;
   .cy-cancel_btn {
     padding: 8px 20px;
     border-radius: 3px;
-    border: 1px solid #BCBBA7;
-    color: #BCBBA7;
+    border: 1px solid #AEAAB9;
+    color: #AEAAB9;
     font-weight: 500;
     background-color: transparent;
   }
@@ -195,7 +195,7 @@ $shadow-lg: 0 8px 16px $shadow-color;
     min-height: $spacing-lg;
 
     .d-flex .dropdown input {
-      color: #BCBBA7 !important;
+      color: #AEAAB9 !important;
     }
 
     .d-flex .dropdown ul {
@@ -210,7 +210,7 @@ $shadow-lg: 0 8px 16px $shadow-color;
     }
 
     .d-flex .dropdown ul a {
-      color: #BCBBA7 !important;
+      color: #AEAAB9 !important;
     }
   }
 
@@ -342,84 +342,84 @@ $shadow-lg: 0 8px 16px $shadow-color;
    ============================================================ */
 
 .cy-side-menu .smart_button_overall_container_list {
-  color: #2a2a1f;
+  color: #474158;
 }
 
 .cy-side-menu .smart_button_overall_container_list .o_model_field_selector {
-  color: #2a2a1f;
+  color: #474158;
 }
 
 .cy-side-menu .smart_button_overall_container_list .smartButtonIcon {
-  background-color: #f6f6ee;
-  border: 1px solid #e6e6da;
-  color: #2a2a1f;
+  background-color: #F0EEF6;
+  border: 1px solid #DDDAE6;
+  color: #474158;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-icon-border {
-  background-color: #f6f6ee !important;
-  border-color: #9ea700 !important;
+  background-color: #F0EEF6 !important;
+  border-color: #876BED !important;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-btn_save {
   border-radius: 8px;
-  background-color: #9ea700;
-  border-color: #9ea700;
+  background-color: #876BED;
+  border-color: #876BED;
   color: #fff;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-cancel_btn {
-  color: #707060;
-  border-color: #e6e6da;
+  color: #65626E;
+  border-color: #DDDAE6;
   border-radius: 8px;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-studio-visible-to-drop-align .d-flex .dropdown input {
-  color: #2a2a1f !important;
+  color: #474158 !important;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-studio-visible-to-drop-align .d-flex .dropdown ul {
   background-color: #ffffff !important;
-  border: 1px solid #e6e6da !important;
+  border: 1px solid #DDDAE6 !important;
   border-radius: 8px !important;
-  box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+  box-shadow: 0 10px 24px rgba(68, 58, 95, 0.12);
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-studio-visible-to-drop-align .d-flex .dropdown ul a {
-  color: #2a2a1f !important;
+  color: #474158 !important;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-studio-visible-to-drop-align .d-flex .dropdown ul li:hover a {
-  color: #7d8500 !important;
-  background: #f3f5d5 !important;
+  color: #531DED !important;
+  background: #DDD5F5 !important;
 }
 
 .cy-side-menu .smart_button_overall_container_list .modal-content.cy-sheet_icon-selectBox .modal-body {
   background: #ffffff;
-  border-color: #e6e6da;
+  border-color: #DDDAE6;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-icon_box-item {
-  background-color: #f6f6ee;
-  border: 1px solid #e6e6da;
+  background-color: #F0EEF6;
+  border: 1px solid #DDDAE6;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-icon_box-item:hover {
-  background-color: #f3f5d5;
-  border-color: #9ea700;
+  background-color: #DDD5F5;
+  border-color: #876BED;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-icon_box-item i {
-  color: #2a2a1f !important;
+  color: #474158 !important;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-icon-drop {
   background-color: #ffffff !important;
-  border-color: #e6e6da;
+  border-color: #DDDAE6;
 }
 
 .cy-side-menu .smart_button_overall_container_list .cy-sheet_icon-selectBox {
   background-color: #ffffff;
-  border: 1px solid #e6e6da;
+  border: 1px solid #DDDAE6;
   border-radius: 8px;
 }
 
@@ -429,83 +429,83 @@ $shadow-lg: 0 8px 16px $shadow-color;
    ============================================================ */
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list {
-  color: #2a2a1f;
+  color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .o_model_field_selector {
-  color: #2a2a1f;
+  color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .smartButtonIcon {
-  background-color: #f6f6ee;
-  border: 1px solid #e6e6da;
-  color: #2a2a1f;
+  background-color: #F0EEF6;
+  border: 1px solid #DDDAE6;
+  color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-icon-border {
-  background-color: #f6f6ee !important;
-  border-color: #9ea700 !important;
+  background-color: #F0EEF6 !important;
+  border-color: #876BED !important;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-btn_save {
   border-radius: 8px;
-  background-color: #9ea700;
-  border-color: #9ea700;
+  background-color: #876BED;
+  border-color: #876BED;
   color: #fff;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-cancel_btn {
-  color: #707060;
-  border-color: #e6e6da;
+  color: #65626E;
+  border-color: #DDDAE6;
   border-radius: 8px;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-studio-visible-to-drop-align .d-flex .dropdown input {
-  color: #2a2a1f !important;
+  color: #474158 !important;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-studio-visible-to-drop-align .d-flex .dropdown ul {
   background-color: #ffffff !important;
-  border: 1px solid #e6e6da !important;
+  border: 1px solid #DDDAE6 !important;
   border-radius: 8px !important;
-  box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+  box-shadow: 0 10px 24px rgba(68, 58, 95, 0.12);
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-studio-visible-to-drop-align .d-flex .dropdown ul a {
-  color: #2a2a1f !important;
+  color: #474158 !important;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-studio-visible-to-drop-align .d-flex .dropdown ul li:hover a {
-  color: #7d8500 !important;
-  background: #f3f5d5 !important;
+  color: #531DED !important;
+  background: #DDD5F5 !important;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .modal-content.cy-sheet_icon-selectBox .modal-body {
   background: #ffffff;
-  border-color: #e6e6da;
+  border-color: #DDDAE6;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-icon_box-item {
-  background-color: #f6f6ee;
-  border: 1px solid #e6e6da;
+  background-color: #F0EEF6;
+  border: 1px solid #DDDAE6;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-icon_box-item:hover {
-  background-color: #f3f5d5;
-  border-color: #9ea700;
+  background-color: #DDD5F5;
+  border-color: #876BED;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-icon_box-item i {
-  color: #2a2a1f !important;
+  color: #474158 !important;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-icon-drop {
   background-color: #ffffff !important;
-  border-color: #e6e6da;
+  border-color: #DDDAE6;
 }
 
 body.light-studio-mode .cy-side-menu .smart_button_overall_container_list .cy-sheet_icon-selectBox {
   background-color: #ffffff;
-  border: 1px solid #e6e6da;
+  border: 1px solid #DDDAE6;
   border-radius: 8px;
 }

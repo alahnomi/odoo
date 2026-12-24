@@ -106,7 +106,7 @@ DRAFT_SYSTEM_PROMPT = (
 
 class CylloAiSkill(models.Model):
     _name = 'cyllo.ai.skill'
-    _description = 'Cyllo AI Skill'
+    _description = 'dcab AI Skill'
     _order = 'sequence, name'
 
     _REAPPROVAL_FIELDS = {'name', 'instructions', 'tool_ids', 'expected_output', 'input_description'}
@@ -134,7 +134,7 @@ class CylloAiSkill(models.Model):
         ('private', 'Only Me'),
         ('company', 'Shared With Company'),
     ], default='private', required=True,
-        help='Only a Cyllo AI administrator can share a skill company-wide.')
+        help='Only a dcab AI administrator can share a skill company-wide.')
     tool_mode = fields.Selection([
         ('all', 'All Tools'),
         ('read_only', 'Read-Only Tools Only'),
@@ -144,7 +144,7 @@ class CylloAiSkill(models.Model):
              'skill is turned on.')
     is_builtin = fields.Boolean(
         default=False, readonly=True,
-        help='Ships with Cyllo AI; visible to every user, editable only by '
+        help='Ships with dcab AI; visible to every user, editable only by '
              'an administrator.')
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -152,7 +152,7 @@ class CylloAiSkill(models.Model):
         ('approved', 'Approved'),
         ('rejected', 'Rejected'),
     ], default='draft', required=True, copy=False,
-        help='A skill a regular user creates must be approved by a Cyllo AI '
+        help='A skill a regular user creates must be approved by a dcab AI '
              'administrator before it is offered in the chat composer\'s "/" '
              'picker. Built-in skills and anything an administrator creates '
              'are approved automatically.')
@@ -216,13 +216,13 @@ class CylloAiSkill(models.Model):
         if self._is_admin_context():
             return
         if vals.get('visibility') == 'company':
-            raise AccessError(_('Only a Cyllo AI administrator can share a skill company-wide.'))
+            raise AccessError(_('Only a dcab AI administrator can share a skill company-wide.'))
         if vals.get('tool_mode', 'all') != 'all':
-            raise AccessError(_("Only a Cyllo AI administrator can restrict a skill's tools."))
+            raise AccessError(_("Only a dcab AI administrator can restrict a skill's tools."))
         if vals.get('state') in ('approved', 'rejected'):
-            raise AccessError(_('Only a Cyllo AI administrator can approve or reject a skill.'))
+            raise AccessError(_('Only a dcab AI administrator can approve or reject a skill.'))
         if vals.get('agent_ids'):
-            raise AccessError(_('Only a Cyllo AI administrator can assign a skill to agents.'))
+            raise AccessError(_('Only a dcab AI administrator can assign a skill to agents.'))
         for key in ('version', 'approved_by_id', 'approved_date'):
             vals.pop(key, None)
         vals.pop('is_builtin', None)
@@ -262,7 +262,7 @@ class CylloAiSkill(models.Model):
 
     def action_approve(self):
         if not self._is_admin_context():
-            raise AccessError(_('Only a Cyllo AI administrator can approve a skill.'))
+            raise AccessError(_('Only a dcab AI administrator can approve a skill.'))
         now = fields.Datetime.now()
         for skill in self:
             version = skill.version + 1
@@ -296,7 +296,7 @@ class CylloAiSkill(models.Model):
 
     def action_reject(self):
         if not self._is_admin_context():
-            raise AccessError(_('Only a Cyllo AI administrator can reject a skill.'))
+            raise AccessError(_('Only a dcab AI administrator can reject a skill.'))
         self.write({'state': 'rejected'})
 
     # -- turn resolution -------------------------------------------------
@@ -420,7 +420,7 @@ class CylloAiSkill(models.Model):
 
 class CylloAiSkillVersion(models.Model):
     _name = 'cyllo.ai.skill.version'
-    _description = 'Cyllo AI Skill Version'
+    _description = 'dcab AI Skill Version'
     _order = 'skill_id, version desc'
     _rec_name = 'version'
 
@@ -438,7 +438,7 @@ class CylloAiSkillVersion(models.Model):
         self.ensure_one()
         skill = self.skill_id
         if not skill._is_admin_context():
-            raise AccessError(_('Only a Cyllo AI administrator can restore a version.'))
+            raise AccessError(_('Only a dcab AI administrator can restore a version.'))
         tools = self.env['cyllo.ai.tool'].search(
             [('name', 'in', [t.strip() for t in (self.tool_names or '').split(',') if t.strip()])])
         skill.write({

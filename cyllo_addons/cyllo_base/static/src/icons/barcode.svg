@@ -6,25 +6,25 @@
   <g transform="matrix(1.6279985,0,0,1.6279985,-266.89936,-266.89936)" id="g19">
     <g id="Layer_2" data-name="Layer 2">
       <g id="Layer_1-2" data-name="Layer 1">
-        <path d="M 169,215 H 681 V 635 H 169 Z" id="path1" style="fill:#adb426" />
-        <path d="M 425,215 H 681 V 635 H 425 Z" id="path2" style="fill:#8e9600" />
-        <path d="m 468.91,279.59 h 30 V 503.4 h -30 z" id="path3" style="fill:#f0f2d9" />
-        <path d="m 527.82,279.59 h 30 V 503.4 h -30 z" id="path4" style="fill:#f0f2d9" />
-        <path d="m 586.74,279.59 h 30 v 290.82 h -30 z" id="path5" style="fill:#f0f2d9" />
-        <path d="m 468.91,536.91 h 30 v 33.5 h -30 z" id="path6" style="fill:#f0f2d9" />
-        <path d="m 527.82,536.91 h 30 v 33.5 h -30 z" id="path7" style="fill:#f0f2d9" />
+        <path d="M 169,215 H 681 V 635 H 169 Z" id="path1" style="fill:#9981f0" />
+        <path d="M 425,215 H 681 V 635 H 425 Z" id="path2" style="fill:#7f65e0" />
+        <path d="m 468.91,279.59 h 30 V 503.4 h -30 z" id="path3" style="fill:#ede9fc" />
+        <path d="m 527.82,279.59 h 30 V 503.4 h -30 z" id="path4" style="fill:#ede9fc" />
+        <path d="m 586.74,279.59 h 30 v 290.82 h -30 z" id="path5" style="fill:#ede9fc" />
+        <path d="m 468.91,536.91 h 30 v 33.5 h -30 z" id="path6" style="fill:#ede9fc" />
+        <path d="m 527.82,536.91 h 30 v 33.5 h -30 z" id="path7" style="fill:#ede9fc" />
         <path d="m 233.27,279.59 h 30 v 290.82 h -30 z" id="path8" style="fill:#fff" />
         <path d="m 292.18,279.59 h 30 V 503.4 h -30 z" id="path9" style="fill:#fff" />
         <path d="m 351.09,279.59 h 30 V 503.4 h -30 z" id="path10" style="fill:#fff" />
         <path d="m 410,279.59 h 30 v 290.82 h -30 z" id="path11" style="fill:#fff" />
-        <path d="m 468.91,279.59 h 30 V 503.4 h -30 z" id="path12" style="fill:#f0f2d9" />
-        <path d="m 527.82,279.59 h 30 V 503.4 h -30 z" id="path13" style="fill:#f0f2d9" />
-        <path d="m 586.74,279.59 h 30 v 290.82 h -30 z" id="path14" style="fill:#f0f2d9" />
+        <path d="m 468.91,279.59 h 30 V 503.4 h -30 z" id="path12" style="fill:#ede9fc" />
+        <path d="m 527.82,279.59 h 30 V 503.4 h -30 z" id="path13" style="fill:#ede9fc" />
+        <path d="m 586.74,279.59 h 30 v 290.82 h -30 z" id="path14" style="fill:#ede9fc" />
         <path d="m 292.18,536.91 h 30 v 33.5 h -30 z" id="path15" style="fill:#fff" />
         <path d="m 351.09,536.91 h 30 v 33.5 h -30 z" id="path16" style="fill:#fff" />
-        <path d="m 468.91,536.91 h 30 v 33.5 h -30 z" id="path17" style="fill:#f0f2d9" />
-        <path d="m 527.82,536.91 h 30 v 33.5 h -30 z" id="path18" style="fill:#f0f2d9" />
-        <path d="m 425,279.59 h 15 v 290.82 h -15 z" id="path19" style="fill:#f0f2d9" />
+        <path d="m 468.91,536.91 h 30 v 33.5 h -30 z" id="path17" style="fill:#ede9fc" />
+        <path d="m 527.82,536.91 h 30 v 33.5 h -30 z" id="path18" style="fill:#ede9fc" />
+        <path d="m 425,279.59 h 15 v 290.82 h -15 z" id="path19" style="fill:#ede9fc" />
       </g>
     </g>
   </g>

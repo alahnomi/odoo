@@ -674,7 +674,7 @@ class AccessNoticeFragment(ContextFragment):
             "This user is not permitted to use these tools: " + names + ". "
             "If the request needs one of them, or an action only they could "
             "perform, do not attempt it another way: tell the user plainly "
-            "that they do not have access to it and that a Cyllo AI "
+            "that they do not have access to it and that a dcab AI "
             "administrator can grant it. Likewise, when a tool answers that "
             "the user is not permitted to read or change a record type, pass "
             "that on to the user in your own words and stop.")

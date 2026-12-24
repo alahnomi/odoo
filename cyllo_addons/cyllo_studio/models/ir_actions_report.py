@@ -36,7 +36,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.addons.cyllo_studio.tools import clear_orm_caches
 from odoo.http import request
-from odoo.tools import is_html_empty
+from odoo.tools import BinaryValue, is_html_empty
 from odoo.tools.pdf import PdfFileWriter, PdfFileReader
 from odoo.tools.safe_eval import time
 
@@ -121,11 +121,12 @@ class IrActionsReport(models.Model):
         if not base64_source:
             return ''
         try:
-            # base64_source can be a string or bytes
-            if isinstance(base64_source, str):
-                base64_source = base64_source.encode('utf-8')
-
-            img_bytes = base64.b64decode(base64_source)
+            # A record's binary field is a BinaryValue holding the raw bytes;
+            # anything else is base64 (string or bytes).
+            if isinstance(base64_source, BinaryValue):
+                img_bytes = base64_source.content
+            else:
+                img_bytes = base64.b64decode(base64_source)
             image = Image.open(io.BytesIO(img_bytes))
 
             # Convert to RGBA for PNG compatibility
@@ -283,7 +284,7 @@ class IrActionsReport(models.Model):
         """
         if self.env.context.get('cyllo_studio_pdf') and request and request.httprequest:
             return request.httprequest.host_url.rstrip('/')
-        return self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        return self.env['ir.config_parameter'].sudo().get_str('web.base.url')
         # if self.env.context.get('cyllo_studio_pdf') and request and request.httprequest:
         #     return request.httprequest.host_url.rstrip('/')
         # return super()._get_report_url(layout=layout)
@@ -725,7 +726,6 @@ class IrActionsReport(models.Model):
             'model': model_rec.model,
             'report_type': 'qweb-pdf',
             'report_name': xml_id,
-            'report_file': xml_id,
             'binding_model_id': model_rec.id,
             'binding_type': 'report',
         }

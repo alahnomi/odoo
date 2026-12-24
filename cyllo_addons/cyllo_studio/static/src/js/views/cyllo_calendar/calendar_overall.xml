@@ -199,7 +199,7 @@
                             <input type="number" class="cy-input form-control event-limit-input"
                                 min="1"
                                 name="event_limit" t-model.proxy="this.props.mode.eventLimit"
-                                t-on-focusout="({this.target})=>this.handleView('event_limit', this.target.value)" />
+                                t-on-focusout="(ev)=>this.handleView('event_limit', ev.target.value)" />
                         </div>
                         <div class="cy-toggle-row">
                             <span class="cy-toggle-label">Open Event Popup</span>

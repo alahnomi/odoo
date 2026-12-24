@@ -8,14 +8,14 @@
 // .cy-switch / .cy-slider from overall_view.css so its toggle is the same
 // control as "Can Create" and friends.
 //
-// Accent is Cyllo's #9ea700 throughout.
+// Accent is Cyllo's #876BED throughout.
 
-$cy-ribbon-accent: #9ea700;
-$cy-ribbon-surface: var(--input-background-color, #373627);
-$cy-ribbon-border: var(--input-border-color, #4b4934);
+$cy-ribbon-accent: #876BED;
+$cy-ribbon-surface: var(--input-background-color, #564E6E);
+$cy-ribbon-border: var(--input-border-color, #746896);
 $cy-ribbon-text: var(--text-color, #e2e2e2);
-$cy-ribbon-muted: #bcbba7;
-$cy-ribbon-chip-bg: #46442d;
+$cy-ribbon-muted: #AEAAB9;
+$cy-ribbon-chip-bg: #675A8C;
 
 .cy-ribbons-panel {
     // Lines up with KanbanOverall's .m-3 and FormOverall's container padding so
@@ -40,7 +40,7 @@ $cy-ribbon-chip-bg: #46442d;
         }
 
         .cy-ribbons-count {
-            background: rgba(158, 167, 0, 0.2);
+            background: rgba(131, 92, 242, 0.2);
             color: $cy-ribbon-accent;
             border-radius: 10px;
             padding: 0 7px;
@@ -121,7 +121,7 @@ $cy-ribbon-chip-bg: #46442d;
             font-family: inherit;
             font-style: italic;
             background: transparent;
-            color: #8d8c7c;
+            color: #827F8A;
         }
     }
 
@@ -181,7 +181,7 @@ $cy-ribbon-chip-bg: #46442d;
 
     // Matches .kanban-input--box, the aside bar's own text input look.
     .cy-ribbon-input {
-        background-color: #2b2a1e;
+        background-color: #463F5A;
         border: 1px solid $cy-ribbon-border;
         border-radius: 8px;
         padding: 4px 8px;
@@ -360,17 +360,17 @@ $cy-ribbon-chip-bg: #46442d;
 .cy-ribbon-row .cy-ribbon-drag,
 .cy-ribbon-row .cy-ribbon-eye,
 .cy-ribbons-readonly .cy-ribbons-readonly-title {
-    color: #8a8a78;
+    color: #7E7B87;
 }
 
 .cy-ribbon-row .cy-ribbon-chip {
-    background: #f3f5d5;
-    color: #7d8500;
+    background: #DDD5F5;
+    color: #531DED;
 }
 
 .cy-ribbon-row .cy-ribbon-chip.cy-ribbon-chip-always {
     background: transparent;
-    color: #8a8a78;
+    color: #7E7B87;
 }
 
 .cy-ribbon-row .cy-ribbon-warn {
@@ -378,16 +378,16 @@ $cy-ribbon-chip-bg: #46442d;
 }
 
 .cy-ribbon-editor .cy-ribbon-input {
-    background-color: #f6f6ee;
+    background-color: #F0EEF6;
 }
 
 .cy-ribbon-editor .cy-ribbon-condition code {
-    background: #f3f5d5;
+    background: #DDD5F5;
     color: #b04c40;
 }
 
 .cy-ribbon-btn {
-    background: #f6f6ee;
+    background: #F0EEF6;
 }
 
 /* ============================================================
@@ -400,17 +400,17 @@ body.light-studio-mode .cy-ribbons-panel .cy-ribbons-caret,
 body.light-studio-mode .cy-ribbon-row .cy-ribbon-drag,
 body.light-studio-mode .cy-ribbon-row .cy-ribbon-eye,
 body.light-studio-mode .cy-ribbons-readonly .cy-ribbons-readonly-title {
-    color: #8a8a78;
+    color: #7E7B87;
 }
 
 body.light-studio-mode .cy-ribbon-row .cy-ribbon-chip {
-    background: #f3f5d5;
-    color: #7d8500;
+    background: #DDD5F5;
+    color: #531DED;
 }
 
 body.light-studio-mode .cy-ribbon-row .cy-ribbon-chip.cy-ribbon-chip-always {
     background: transparent;
-    color: #8a8a78;
+    color: #7E7B87;
 }
 
 body.light-studio-mode .cy-ribbon-row .cy-ribbon-warn {
@@ -418,14 +418,14 @@ body.light-studio-mode .cy-ribbon-row .cy-ribbon-warn {
 }
 
 body.light-studio-mode .cy-ribbon-editor .cy-ribbon-input {
-    background-color: #f6f6ee;
+    background-color: #F0EEF6;
 }
 
 body.light-studio-mode .cy-ribbon-editor .cy-ribbon-condition code {
-    background: #f3f5d5;
+    background: #DDD5F5;
     color: #b04c40;
 }
 
 body.light-studio-mode .cy-ribbon-btn {
-    background: #f6f6ee;
+    background: #F0EEF6;
 }

@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    "name": "Cyllo AI Analytics",
+    "name": "AI Analytics",
     "summary": "Analytics tools for the Cyllo AI assistant (chart recommendation).",
     "description": "Contributes analytics capabilities to the Cyllo AI "
                    "assistant via its tool-extension seam — starting with "

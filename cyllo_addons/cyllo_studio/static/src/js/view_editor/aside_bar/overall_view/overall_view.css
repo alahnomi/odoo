@@ -1,14 +1,14 @@
 body:has(.cy-studio) {
     --checkbox-border-color: #c5c5c5;
-    --checkbox-bg-color: #9EA700;
+    --checkbox-bg-color: #876BED;
     --checkbox-text-color: #e2e2e2;
     --checkbox-checked-text-color: #fff;
     --checkbox-indicator-bg-color: hsl(93, 52%, 52%);
     --components-container-bg: #222222;
-    --components-container-color: #9EA700;
-    --cy-components-column-bg: #373627;
-    --cy-components-column-color: #BCBBA7;
-    --cy-components-span: #46442d;
+    --components-container-color: #876BED;
+    --cy-components-column-bg: #564E6E;
+    --cy-components-column-color: #AEAAB9;
+    --cy-components-span: #675A8C;
 
 }
 
@@ -214,7 +214,7 @@ body:has(.cy-studio) {
     padding: 0.25rem 0.5rem;
     border-radius: 8px;
     font-size: 14px;
-    color: #9EA700;
+    color: #876BED;
     margin-left: 0.2rem;
 
     i {
@@ -256,7 +256,7 @@ body:has(.cy-studio) {
     position: absolute;
     cursor: pointer;
     inset: 0;
-    background-color: #46442d;
+    background-color: #675A8C;
     border-radius: 18px;
     transition: background-color 0.2s ease;
 }
@@ -275,12 +275,12 @@ body:has(.cy-studio) {
 }
 
 .cy-switch input:checked+.cy-slider {
-    background-color: #3a3e00;
+    background-color: #2D0B8E;
 }
 
 .cy-switch input:checked+.cy-slider::before {
     transform: translateX(16px);
-    background: #9ea700;
+    background: #876BED;
 }
 
 /* === Reset to Default — destructive action in the View tab === */
@@ -335,67 +335,67 @@ body:has(.cy-studio) {
 
 .cy-side-menu .components-container {
     background-color: transparent;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-components-row {
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
     border-radius: 10px;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-components-row:hover,
 .cy-side-menu .cy-components-row.selected,
 .cy-side-menu .cy-components-row.cy-selected,
 .cy-side-menu .cy-components-row.active {
-    background: #f3f5d5;
-    border-color: #d9dfa8;
+    background: #DDD5F5;
+    border-color: #B6A8DF;
 }
 
 .cy-side-menu .cy-components-column {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-components-text {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .cy-components-span {
-    background-color: #f3f5d5;
-    color: #7d8500;
+    background-color: #DDD5F5;
+    color: #531DED;
 }
 
 .cy-side-menu .overall_container_list {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .cy-side-menu .kanban-input--box {
-    background-color: #f6f6ee !important;
-    border-color: #e6e6da !important;
-    color: #2a2a1f !important;
+    background-color: #F0EEF6 !important;
+    border-color: #DDDAE6 !important;
+    color: #474158 !important;
 }
 
 .cy-side-menu .kanban-input-container .cy-drag_edit-btn {
-    background-color: #f6f6ee !important;
-    border-color: #e6e6da !important;
+    background-color: #F0EEF6 !important;
+    border-color: #DDDAE6 !important;
 }
 
 .cy-side-menu .kanban-input-container .cy-drag_edit-btn i,
 .cy-side-menu .cy-drag_edit-btn i {
-    color: #707060 !important;
+    color: #65626E !important;
 }
 
 .cy-side-menu #columnGrouping .o-dropdown--menu,
 .cy-side-menu #rowGrouping .o-dropdown--menu {
     background: #ffffff !important;
-    border-color: #e6e6da;
+    border-color: #DDDAE6;
     border-radius: 10px;
-    box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+    box-shadow: 0 10px 24px rgba(68, 58, 95, 0.12);
 }
 
 .cy-side-menu .cy-reset-view-wrapper {
-    border-top-color: #e6e6da;
+    border-top-color: #DDDAE6;
 }
 
 .cy-side-menu .cy-reset-view-btn {
@@ -407,8 +407,19 @@ body:has(.cy-studio) {
     color: #e8374a !important;
 }
 
+/* Hover fills the button red, so the label and icon must turn white. */
+.cy-side-menu .cy-reset-view-btn:hover {
+    background: #e53935;
+    border-color: #e53935;
+    color: #ffffff;
+}
+
+.cy-side-menu .cy-reset-view-btn:hover i {
+    color: #ffffff !important;
+}
+
 .cy-side-menu .cy-reset-view-hint {
-    color: #8a8a78;
+    color: #7E7B87;
 }
 
 /* ============================================================
@@ -418,67 +429,67 @@ body:has(.cy-studio) {
 
 body.light-studio-mode .cy-side-menu .components-container {
     background-color: transparent;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-components-row {
-    background: #f6f6ee;
-    border: 1px solid #e6e6da;
+    background: #F0EEF6;
+    border: 1px solid #DDDAE6;
     border-radius: 10px;
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-components-row:hover,
 body.light-studio-mode .cy-side-menu .cy-components-row.selected,
 body.light-studio-mode .cy-side-menu .cy-components-row.cy-selected,
 body.light-studio-mode .cy-side-menu .cy-components-row.active {
-    background: #f3f5d5;
-    border-color: #d9dfa8;
+    background: #DDD5F5;
+    border-color: #B6A8DF;
 }
 
 body.light-studio-mode .cy-side-menu .cy-components-column {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-components-text {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .cy-components-span {
-    background-color: #f3f5d5;
-    color: #7d8500;
+    background-color: #DDD5F5;
+    color: #531DED;
 }
 
 body.light-studio-mode .cy-side-menu .overall_container_list {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .cy-side-menu .kanban-input--box {
-    background-color: #f6f6ee !important;
-    border-color: #e6e6da !important;
-    color: #2a2a1f !important;
+    background-color: #F0EEF6 !important;
+    border-color: #DDDAE6 !important;
+    color: #474158 !important;
 }
 
 body.light-studio-mode .cy-side-menu .kanban-input-container .cy-drag_edit-btn {
-    background-color: #f6f6ee !important;
-    border-color: #e6e6da !important;
+    background-color: #F0EEF6 !important;
+    border-color: #DDDAE6 !important;
 }
 
 body.light-studio-mode .cy-side-menu .kanban-input-container .cy-drag_edit-btn i,
 body.light-studio-mode .cy-side-menu .cy-drag_edit-btn i {
-    color: #707060 !important;
+    color: #65626E !important;
 }
 
 body.light-studio-mode .cy-side-menu #columnGrouping .o-dropdown--menu,
 body.light-studio-mode .cy-side-menu #rowGrouping .o-dropdown--menu {
     background: #ffffff !important;
-    border-color: #e6e6da;
+    border-color: #DDDAE6;
     border-radius: 10px;
-    box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+    box-shadow: 0 10px 24px rgba(68, 58, 95, 0.12);
 }
 
 body.light-studio-mode .cy-side-menu .cy-reset-view-wrapper {
-    border-top-color: #e6e6da;
+    border-top-color: #DDDAE6;
 }
 
 body.light-studio-mode .cy-side-menu .cy-reset-view-btn {
@@ -491,5 +502,5 @@ body.light-studio-mode .cy-side-menu .cy-reset-view-btn i {
 }
 
 body.light-studio-mode .cy-side-menu .cy-reset-view-hint {
-    color: #8a8a78;
+    color: #7E7B87;
 }

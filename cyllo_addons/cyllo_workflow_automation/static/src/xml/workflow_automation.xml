@@ -157,7 +157,7 @@
 												</t>
 											</t>
                                             <div id="cy_w_cr_trigger" t-attf-class="cy_workflow_collapse_btn #{this.state.isGenericReusable ? 'cy_workflow_disabled' : ''}"
-                                                 style="border: 2px dotted #9ea70075;"
+                                                 style="border: 2px dotted #876BED75;"
                                                  t-att-draggable="this.state.isGenericReusable ? 'false' : 'true'"
                                                  t-attf-data-node=""
                                                  t-attf-data-action=""

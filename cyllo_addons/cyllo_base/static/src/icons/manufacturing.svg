@@ -6,12 +6,12 @@
   <g transform="matrix(1.8062696,0,0,1.8062696,-342.66458,-342.66458)" id="g5">
     <g id="Layer_2" data-name="Layer 2">
       <g id="Layer_1-2" data-name="Layer 1">
-        <path d="M 467.94,317.79 V 652.32 H 649.46 V 197.68 Z" id="path1" style="fill:#9ea700" />
-        <path d="M 334.46,317.79 V 652.32 H 516 V 197.68 Z" id="path2" style="fill:#bbc14d" />
-        <path d="M 201,317.79 V 652.32 H 382.5 V 197.68 Z" id="path3" style="fill:#d8dc99" />
-        <polygon points="515.98,477.8 515.98,652.32 649.46,652.32 649.46,425 " id="polygon3" style="fill:#8e9600" />
-        <polygon points="382.5,527.51 382.5,652.32 515.98,652.32 515.98,477.8 " id="polygon4" style="fill:#a8b01a" />
-        <polygon points="200.54,600.23 200.98,652.32 382.5,652.32 382.5,527.51 " id="polygon5" style="fill:#bbc14d" />
+        <path d="M 467.94,317.79 V 652.32 H 649.46 V 197.68 Z" id="path1" style="fill:#876bed" />
+        <path d="M 334.46,317.79 V 652.32 H 516 V 197.68 Z" id="path2" style="fill:#ab97f2" />
+        <path d="M 201,317.79 V 652.32 H 382.5 V 197.68 Z" id="path3" style="fill:#cfc4f8" />
+        <polygon points="515.98,477.8 515.98,652.32 649.46,652.32 649.46,425 " id="polygon3" style="fill:#7f65e0" />
+        <polygon points="382.5,527.51 382.5,652.32 515.98,652.32 515.98,477.8 " id="polygon4" style="fill:#937aef" />
+        <polygon points="200.54,600.23 200.98,652.32 382.5,652.32 382.5,527.51 " id="polygon5" style="fill:#ab97f2" />
       </g>
     </g>
   </g>

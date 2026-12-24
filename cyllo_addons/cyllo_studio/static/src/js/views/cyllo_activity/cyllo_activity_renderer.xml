@@ -3,6 +3,8 @@
 	<t t-name="cyllo_studio.CylloActivityViewHeader">
 		<thead>
 			<tr>
+                <!-- record column: keeps the types aligned with their cells -->
+                <th/>
                 <th t-foreach="this.activeColumns" t-as="type" t-key="type.id"
                     class="o_activity_type_cell p-3"
                     t-attf-class="{{ this.activeFilter.activityTypeId === type.id ? 'o_activity_filter_' + this.activeFilter.progressValue.active : '' }}"

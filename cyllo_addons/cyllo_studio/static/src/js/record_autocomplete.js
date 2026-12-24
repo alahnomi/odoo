@@ -20,6 +20,7 @@
  * SEARCH_LIMIT       - Maximum number of records to display in the initial dropdown.
  * SEARCH_MORE_LIMIT  - Maximum number of records to fetch when "Search More..." is selected.
  */
+import { useProps } from "@odoo/owl";
 import { AutoComplete } from "@web/core/autocomplete/autocomplete";
 import { _t } from "@web/core/l10n/translation";
 import { Domain } from "@web/core/domain";

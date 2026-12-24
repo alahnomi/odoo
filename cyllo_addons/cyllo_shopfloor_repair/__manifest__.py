@@ -21,7 +21,7 @@
 #############################################################################
 
 {
-    'name': 'Cyllo Repair Floor',
+    'name': 'Repair Floor',
     'summary': 'Tablet-friendly interface for Repair Technicians',
     'description': 'Provides a Repair Floor screen where technicians follow '
                    'open repair orders on cards, edit repair lines and record '

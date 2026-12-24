@@ -9,7 +9,7 @@
 
 .cy-new-app-btn {
     justify-content: start;
-    color: #BCBBA7;
+    color: #AEAAB9;
     background: transparent !important;
     border: none;
     transition: color 0.2s ease;
@@ -41,14 +41,14 @@
     justify-content: center;
     box-shadow: none !important;
     background: transparent;
-    border: 1px dashed #4b4934;
+    border: 1px dashed #746896;
     border-radius: 12px;
 }
 
 .cy-new-app-icon:hover {
-    background: rgba(158, 167, 0, 0.16);
-    border-color: #9ea700;
-    color: #d7df6a;
+    background: rgba(131, 92, 242, 0.16);
+    border-color: #876BED;
+    color: #886ADF;
 }
 
 /* parent dialog */
@@ -59,7 +59,7 @@
 }
 
 .icon-group.btn-secondary:not(:disabled):not(.disabled):active {
-    border-color: #a0a800 !important;
+    border-color: #855EF2 !important;
 }
 
 .icon-group.btn-secondary {
@@ -72,13 +72,13 @@
 
 .icon-group.btn-secondary:hover {
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2) !important;
-    background-color: #a0a800 !important;
-    border: 1px solid #a0a800 !important;
+    background-color: #855EF2 !important;
+    border: 1px solid #855EF2 !important;
     color: #fff !important;
 }
 
 .icon-group.btn-secondary:active {
-    background-color: #a0a800;
+    background-color: #855EF2;
 }
 
 .icon-group.btn-secondary:hover svg path {
@@ -160,11 +160,11 @@
 }
 
 .studio-context-menu {
-    background: #373627;
+    background: #564E6E;
     z-index: 1000;
     display: flex;
     border-radius: 8px;
-    color: #bcbba7;
+    color: #AEAAB9;
     font-size: 16px;
     right: 8px;
 }
@@ -247,7 +247,7 @@
 }
 
 .rounded .cy-submenu-box>ul>li>ul>div.menu-draggable:hover {
-    background-color: #3c3b29 !important;
+    background-color: #5C5278 !important;
 
     a {
         background-color: transparent !important;
@@ -295,7 +295,7 @@
 }
 
 .cy-menu_name {
-    color: #BCBBA7 !important;
+    color: #AEAAB9 !important;
 }
 
 /*!* icon hover *!*/
@@ -332,7 +332,7 @@
     display: flex;
     padding: 8px 8px 0;
     width: 100%;
-    color: #9d9b8d;
+    color: #928F9B;
 }
 
 .cy-studio-tooltip {
@@ -383,7 +383,7 @@
     position: sticky;
     top: 0;
     z-index: 1;
-    background: #373627;
+    background: #564E6E;
     height: 60px;
     min-height: 60px !important;
 
@@ -429,7 +429,7 @@ body:has(.cy-studio) .modal-header-no-drag {
     padding: 16px 20px;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
-    border-bottom: 1px solid #e6e6da;
+    border-bottom: 1px solid #DDDAE6;
     background: #fff;
 }
 
@@ -451,7 +451,7 @@ body:has(.cy-studio) .modal-header-no-drag {
 .cyst1 .nav-tabs .nav-item.show .nav-link,
 .cyst1 .nav-tabs .nav-link.active {
     border: 3px solid;
-    border-color: #ffffff #ffffff #a0a67e;
+    border-color: #ffffff #ffffff #9288AD;
 }
 
 .cyst1 .nav-tabs2 {
@@ -473,28 +473,28 @@ body:has(.cy-studio) .modal-header-no-drag {
 }
 
 .cyst1 .nav-tabs2 .nav-link.active {
-    color: #9EA700;
+    color: #876BED;
 }
 
 .addMenu {
     background-color: transparent !important;
-    border: 1px dashed #4b4934;
+    border: 1px dashed #746896;
     border-radius: 8px;
     display: flex;
-    color: #a3be1e !important;
+    color: #825FE6 !important;
     transition: 0.3s;
     align-items: center;
     padding: 8px 8px;
     cursor: pointer;
 
     i.ri-add-circle-line {
-        color: #a3be1e !important;
+        color: #825FE6 !important;
     }
 }
 
 .addMenu:hover {
-    background: rgba(158, 167, 0, 0.16) !important;
-    border-color: #9ea700;
+    background: rgba(131, 92, 242, 0.16) !important;
+    border-color: #876BED;
 }
 
 .draggableDiv {
@@ -519,12 +519,12 @@ body:has(.cy-studio) .modal-header-no-drag {
 }
 
 .cy-submenu-box .accordion-bg li:not(.cy_active_menu) .studio-context-menu {
-    background-color: #343322 !important;
+    background-color: #4D4468 !important;
 }
 
 .cy-submenu-box .accordion-bg li:not(.cy_active_menu):hover .studio-context-menu,
 .cy-submenu-box .cy-accordian:hover .studio-context-menu {
-    background-color: #3c3b29 !important;
+    background-color: #5C5278 !important;
 }
 
 .cy-drag_edit-btn.handle-drag {
@@ -532,7 +532,7 @@ body:has(.cy-studio) .modal-header-no-drag {
 }
 
 .cy-icons {
-    color: #BCBBA7 !important;
+    color: #AEAAB9 !important;
 }
 
 /* Studio left icon column — inactive icons get grayscale filter (matches outside studio) */
@@ -604,7 +604,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
 
 .childrenList {
     padding: 0.5rem;
-    border: 2px dashed #BCBBA7;
+    border: 2px dashed #AEAAB9;
     border-radius: 4px;
     margin-top: 8px;
 }
@@ -641,7 +641,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
 }
 
 .cy-side-menu .form-check-input:checked {
-    background-color: #9EA700;
+    background-color: #876BED;
     border: #2A3779;
 }
 
@@ -651,7 +651,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
 
 .cy-content-header-icon {
     margin-bottom: 0.5rem;
-    color: #9EA700;
+    color: #876BED;
     font-size: 1.2rem;
 }
 
@@ -729,7 +729,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
    ========================================================= */
 
 /* Phase 2: the strip no longer is a panel with its own surface — the top bar
-   paints it, so a #373627 block inside the #25281A bar just reads as a seam. */
+   paints it, so a #564E6E block inside the #453C5D bar just reads as a seam. */
 .cy-studio .cy-submenu-box,
 .cy-studio .cy-studio-section .cy-submenu-box,
 .cy-studio .menuListFixed .cy-submenu-box {
@@ -761,7 +761,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
 
 /* Logo header */
 .cy-studio .cy-submenu-box .cy-submenu-logo {
-    background: #373627 !important;
+    background: #564E6E !important;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -787,7 +787,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
 
 /* App name heading */
 .cy-studio .cy-submenu-box .cy-sidebar-heading {
-    background-color: #2c2b1e !important;
+    background-color: #463E5B !important;
     letter-spacing: 0.4px;
     margin-top: 0 !important;
 }
@@ -817,7 +817,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
 .cy-studio .cy-submenu-box .cy-accordian:hover,
 .cy-studio .cy-submenu-box .sidebar_container_list:hover,
 .cy-studio .rounded .cy-submenu-box>ul>li>ul>div.menu-draggable:hover {
-    background-color: #f4f5f3 !important;
+    background-color: #F4F3F5 !important;
 } */
 
 /* .cy-studio .cy-submenu-box li:not(.cy_active_menu):hover a,
@@ -895,7 +895,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
 }
 
 .cy-studio .addMenu:hover {
-    background: #46442d !important;
+    background: #675A8C !important;
     color: #fff;
 }
 
@@ -907,7 +907,7 @@ body:has(.cy-studio) .modal-content .cy-icons {
     z-index: 3;
     width: 100%;
     padding: 8px 13px !important;
-    background: #373627 !important;
+    background: #564E6E !important;
 }
 
 /* No bottom padding under the list so the sticky bar hugs the edge. */
@@ -927,27 +927,27 @@ body:has(.cy-studio) .modal-content .cy-icons {
 body.light-studio-mode .cy-studio .cy-submenu-box,
 body.light-studio-mode .cy-studio .cy-studio-section .cy-submenu-box,
 body.light-studio-mode .cy-studio .menuListFixed .cy-submenu-box {
-    background-color: #fbfbf4 !important;
+    background-color: #F6F4FB !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-submenu-logo {
-    background: #fbfbf4 !important;
-    box-shadow: inset 0 -1px 0 #ecece0;
+    background: #F6F4FB !important;
+    box-shadow: inset 0 -1px 0 #E3E0EC;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-logo-studio {
-    color: #2a2a1f !important;
+    color: #474158 !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-sidebar-heading {
-    color: #2a2a1f !important;
-    background-color: #f4f4ec !important;
+    color: #474158 !important;
+    background-color: #EEECF4 !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-sidebar-heading:hover,
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-sidebar-heading:focus {
-    color: #2a2a1f !important;
-    background-color: #f4f4ec !important;
+    color: #474158 !important;
+    background-color: #EEECF4 !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box,
@@ -956,47 +956,47 @@ body.light-studio-mode .cy-studio .cy-submenu-box .nav-link,
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-menu_name,
 body.light-studio-mode .cy-studio .cy-submenu-box .draggableDiv span,
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-submenu-sidebar-nav {
-    color: #3c3c2d !important;
+    color: #322F3A !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-menu_cust {
-    color: #a4a492 !important;
+    color: #9895A1 !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy_active_menu {
-    background-color: #f3f5d5 !important;
-    color: #7d8500 !important;
-    box-shadow: inset 3px 0 0 0 var(--ls-olive, #9ea700);
+    background-color: #DDD5F5 !important;
+    color: #531DED !important;
+    box-shadow: inset 3px 0 0 0 var(--ls-olive, #876BED);
 }
 
 body.light-studio-mode.o_rtl .cy-studio .cy-submenu-box .cy_active_menu {
-    box-shadow: inset -3px 0 0 0 var(--ls-olive, #9ea700);
+    box-shadow: inset -3px 0 0 0 var(--ls-olive, #876BED);
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy_active_menu a,
 body.light-studio-mode .cy-studio .cy-submenu-box .cy_active_menu span,
 body.light-studio-mode .cy-studio .cy-submenu-box .cy_active_menu .cy-sidebar-nav {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-sidebar-nav .cy-icons {
-    color: #9a9a88 !important;
+    color: #8E8B97 !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy_active_menu .cy-icons {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box svg.handle-drag path,
 body.light-studio-mode .cy-studio .cy-submenu-box .menus-sidebar-arrows path {
-    fill: #a4a492;
+    fill: #9895A1;
 }
 
 body.light-studio-mode .cy-studio .addMenu {
     background: transparent !important;
-    border: 1px dashed rgba(158, 167, 0, 0.55) !important;
+    border: 1px dashed rgba(131, 92, 242, 0.55) !important;
     border-radius: 8px;
-    color: #7d8500 !important;
+    color: #531DED !important;
     width: calc(100% - 20px) !important;
     margin: 6px 10px !important;
     padding: 8px 12px !important;
@@ -1006,30 +1006,30 @@ body.light-studio-mode .cy-studio .addMenu {
 body.light-studio-mode .cy-studio .addMenu i,
 body.light-studio-mode .cy-studio .addMenu i.ri-add-line,
 body.light-studio-mode .cy-studio .addMenu i.ri-add-circle-line {
-    color: #7d8500 !important;
+    color: #531DED !important;
 }
 
 body.light-studio-mode .cy-studio .addMenu:hover {
-    background: #f3f5d5 !important;
-    border-color: #9ea700 !important;
-    color: #6b7200 !important;
+    background: #DDD5F5 !important;
+    border-color: #876BED !important;
+    color: #4311D3 !important;
 }
 
 body.light-studio-mode .cy-studio .cy-submenu-box .cy-edit-menu-tooltip {
-    color: #8a8a78;
+    color: #7E7B87;
 }
 
 body.light-studio-mode .cy-studio .studio-context-menu {
     background: transparent !important;
     border-radius: 8px;
-    color: #3c3c2d;
+    color: #322F3A;
 }
 
 body.light-studio-mode .cy-studio .studio-context-menu .cy-studio-context-menu-a,
 body.light-studio-mode .cy-studio .studio-context-menu i {
-    color: #50503f !important;
+    color: #45424D !important;
 }
 
 body.light-studio-mode .cy-studio .studio-context-menu:hover {
-    background-color: #f3f5d5;
+    background-color: #DDD5F5;
 }

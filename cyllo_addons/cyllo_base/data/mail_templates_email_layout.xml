@@ -23,7 +23,7 @@
                                        style="max-width: 600px; box-sizing: border-box;
                                               background-color: #fff; padding: 1rem;
                                               margin-top: 2rem; border: 1px solid #e0e0e0;
-                                              border-top: 3px solid #9ea700;
+                                              border-top: 3px solid #876BED;
                                               border-collapse: separate;">
                                     <tr>
                                         <td align="center"
@@ -35,7 +35,7 @@
                                     </tr>
                                     <tr>
                                         <td align="center" style="padding: 0.5rem 1rem 1rem;">
-                                            <span style="font-size: 11px; color: #9EA700;
+                                            <span style="font-size: 11px; color: #876BED;
                                                          text-transform: uppercase;
                                                          letter-spacing: 1px; font-weight: 600;">
                                                 Your <t t-out="model_description or 'document'"/>
@@ -70,7 +70,7 @@
                                                             padding: 12px 28px; display: inline-block;
                                                             text-decoration: none; font-weight: 600;
                                                             border-radius: 25px; background: ' +
-                                                            (company.email_secondary_color or '#9EA700') + ';'">
+                                                            (company.email_secondary_color or '#876BED') + ';'">
                                                 <t t-out="button_access['title']"/>
                                             </a>
                                         </td>
@@ -200,7 +200,7 @@
                                    style="max-width: 590px; box-sizing: border-box; padding: 32px;
                                           background-color: #FFFFFF; color: #3C4043;
                                           border: 1px solid #E5E7EB;
-                                          border-top: 4px solid #9EA700;
+                                          border-top: 4px solid #876BED;
                                           border-radius: 8px; border-collapse: separate;">
                                 <tbody>
                                     <tr>
@@ -211,7 +211,7 @@
                                                           border-collapse: separate;">
                                                 <tr>
                                                     <td valign="middle">
-                                                        <span style="font-size: 11px; color: #9EA700;
+                                                        <span style="font-size: 11px; color: #876BED;
                                                                      text-transform: uppercase;
                                                                      letter-spacing: 1px;
                                                                      font-weight: 600;">
@@ -295,7 +295,7 @@
                         <td align="center" style="min-width: 0;">
                             Powered by
                             <a target="_blank" href="https://www.cyllo.com"
-                               t-att-style="'color: ' + (company.email_secondary_color or '#9EA700') + ';'">
+                               t-att-style="'color: ' + (company.email_secondary_color or '#876BED') + ';'">
                                 Cyllo
                             </a>
                             <span t-if="show_unfollow" id="mail_unfollow">

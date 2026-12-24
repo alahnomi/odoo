@@ -130,7 +130,7 @@ export class MenuDialog extends Component {
             el.style.margin = '4px 0';
         });
         document.querySelectorAll('.drop-into-zone').forEach(el => {
-            el.style.border = '1px dashed #aabc14';
+            el.style.border = '1px dashed #876BED';
         });
     }
     onDragEndNewMenu(ev) {
@@ -148,8 +148,8 @@ export class MenuDialog extends Component {
     }
     onDragOver(ev) {
         ev.preventDefault();
-        ev.currentTarget.style.backgroundColor = 'var(--cy-active-bg, #f4f6e8)';
-        ev.currentTarget.style.border = '2px solid #aabc14';
+        ev.currentTarget.style.backgroundColor = 'var(--cy-active-bg, #F1EDFC)';
+        ev.currentTarget.style.border = '2px solid #876BED';
         ev.currentTarget.style.height = '18px';
         ev.currentTarget.style.opacity = '1';
     }
@@ -250,8 +250,8 @@ export class MenuDialog extends Component {
     }
     onDragOverInto(ev) {
         ev.preventDefault();
-        ev.currentTarget.style.backgroundColor = 'var(--cy-active-bg, #f4f6e8)';
-        ev.currentTarget.style.border = '2px solid #aabc14';
+        ev.currentTarget.style.backgroundColor = 'var(--cy-active-bg, #F1EDFC)';
+        ev.currentTarget.style.border = '2px solid #876BED';
     }
     onDragLeaveInto(ev) {
         ev.currentTarget.style.backgroundColor = '';

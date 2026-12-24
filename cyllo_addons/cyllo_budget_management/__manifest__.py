@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Budget Management',
+    'name': 'Budget Management',
     'category': 'Accounting',
     'summary': """Configure Budget and Debt Management Easily """,
     'description': "We can create Budget , Track the expense and cost according to the given criteria."

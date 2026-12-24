@@ -20,10 +20,10 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Analytics',
+    'name': 'Analytics',
     'category': 'Extra Tools',
     'summary': """This module helps businesses with the ability to transform raw data into actionable insights""",
-    'description': 'Cyllo Dashboard is a robust module amplifying data analytics and reporting in cyllo ERP. It '
+    'description': 'Dashboard is a robust module amplifying data analytics and reporting in ERP. It '
                    'converts raw data into actionable insights, empowering informed decisions and strategic planning.',
     'version': "3.0.0",
     'author': "Cyllo",
@@ -70,12 +70,6 @@
     'post_init_hook': 'cyllo_d_post_init_hook',
     "external_dependencies": {
         'python': ['tiktoken', 'openpyxl', 'holidays']
-        # anomaly_utils.py (statistical outlier scoring for the "Detect
-        # Anomalies" sheet toggle) uses only the Python standard library
-        # (statistics module) -- no new dependency needed for it.
-        # 'holidays' is used by dashboard_sheet.py's _holiday_check(), part
-        # of the anomaly explanation: whether a flagged point's date is a
-        # public holiday (or next to one) for the company's country.
     },
     'assets': {
         'web.assets_backend': [

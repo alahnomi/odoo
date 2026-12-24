@@ -38,7 +38,7 @@ class ResUsers(models.Model):
             ("idle", "Idle"),
             ("disabled", "Disabled"),
         ],
-        string="CylloBot Status",
+        string="dcabot Status",
         readonly=True,
         required=False,
     )

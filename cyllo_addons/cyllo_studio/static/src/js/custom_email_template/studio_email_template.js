@@ -20,7 +20,7 @@ import { EMAIL_BLOCKS, EMAIL_BLOCK_CATEGORIES, EMAIL_STARTER_DESIGNS, EMAIL_THEM
 
 import { Component, proxy, onWillStart, onWillDestroy, markup, useProps } from "@odoo/owl";
 const PREHEADER_ATTRIBUTE = "data-cy-preheader";
-const CYLLO_ACCENT = "#9ea600";
+const CYLLO_ACCENT = "#825AF2";
 const LEGACY_ODOO_ACCENTS = new Set(["#875a7b", "#714b67", "rgb(135, 90, 123)", "rgb(113, 75, 103)"]);
 
 class EmailTemplateTestDialog extends Component {

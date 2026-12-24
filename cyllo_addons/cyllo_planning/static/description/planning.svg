@@ -7,21 +7,20 @@
       }
 
       .cls-2 {
-        fill: #9ea700;
+        fill: #876bed;
       }
 
       .cls-3 {
-        fill: #868e00;
+        fill: #7c62d9;
       }
 
       .cls-4 {
-        fill: #cfd380;
+        fill: #c3b5f6;
       }
     </style>
   </defs>
   <g id="Layer_1-2" data-name="Layer 1">
     <g>
-      <rect class="cls-1" width="850" height="850" rx="72.61" ry="72.61"/>
       <g id="Workflow">
         <path class="cls-2" d="m531.77,232.9v109.77h-164.66v27.44l-13.72,27.44-13.72-27.44v-27.44h-137.22v-109.77h329.32Z"/>
         <path class="cls-4" d="m586.66,370.11v109.77h-164.66v27.44l-13.72,27.44-13.72-27.44v-27.44h-137.22v-109.77h82.33l13.72,27.44,13.72-27.44h219.55Z"/>

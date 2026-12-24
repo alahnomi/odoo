@@ -42,15 +42,16 @@ export class CalendarOverall extends Component {
         onWillUpdateProps((nextProps) => {
             this.state.calendar_info = nextProps.model
             if (this.state.openCalendar) {
-                this.openDialog();
+                this.openDialog(true);
             }
         })
     }
     /**
      * Open the CalendarViewDialog for the first available record
      * Displays a notification if there are no calendar records
+     * @param {boolean} afterChange - reopened after a change made in the dialog
      */
-    openDialog() {
+    openDialog(afterChange = false) {
         this.state.openCalendar = true
         if (Object.values(this.props.model.records).length) {
             this.dialogService.add(CalendarViewDialog, {
@@ -59,7 +60,8 @@ export class CalendarOverall extends Component {
                 viewId: this.props.viewId,
                 invisible: this.state.showInvisible,
                 showInvisible: (invisible)=>this.invisible(invisible),
-                close: () => {
+                afterChange: afterChange === true,
+                onFailure: () => {
                     this.state.openCalendar = false
                 },
             })

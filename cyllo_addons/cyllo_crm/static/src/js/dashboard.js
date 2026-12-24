@@ -254,10 +254,10 @@ export class CRMDashboard extends Component {
                 {month: "Jun", revenue: 88000, leads: 156, previous_year: 64000},
             ],
             pipeline: [
-                {stage: "New", value: 50, count: 75, color: "#4C5814"},
-                {stage: "Proposition", value: 26.7, count: 40, color: "#7E8C2F"},
-                {stage: "Won", value: 6.7, count: 10, color: "#A9B85A"},
-                {stage: "Qualified", value: 13.7, count: 21, color: "#D3C91F"},
+                {stage: "New", value: 50, count: 75, color: "#4A36A8"},
+                {stage: "Proposition", value: 26.7, count: 40, color: "#7A5BE0"},
+                {stage: "Won", value: 6.7, count: 10, color: "#A691F2"},
+                {stage: "Qualified", value: 13.7, count: 21, color: "#34E19A"},
             ],
             activities: [
                 {day: "Mon", calls: 24, emails: 45, meetings: 8},
@@ -430,10 +430,10 @@ export class CRMDashboard extends Component {
         const trendEmpty = this.state.trendEmpty;
         const revColor = trendEmpty
             ? this.themeColor("--cy-line-muted", "#B9B7A8")
-            : this.themeColor("--cy-line-dark", "#4C5814");
+            : this.themeColor("--cy-line-dark", "#4A36A8");
         const leadColor = trendEmpty
             ? this.themeColor("--cy-gray-light", "#BEC0B2")
-            : this.themeColor("--cy-line-lead", "#D3C91F");
+            : this.themeColor("--cy-line-lead", "#34E19A");
 
         this.charts.revenue = new Chart(ctx, {
             type: "line",
@@ -446,7 +446,7 @@ export class CRMDashboard extends Component {
                         borderColor: revColor,
                         backgroundColor: this.themeColor(
                             "--cy-accent-fill",
-                            "rgba(126, 140, 47, 0.12)"
+                            "rgba(135, 107, 237, 0.12)"
                         ),
                         borderWidth: 2,
                         fill: true,
@@ -539,7 +539,7 @@ export class CRMDashboard extends Component {
                             drawTicks: false,
                         },
                         ticks: {
-                            color: this.themeColor("--cy-tick-lead", "#9FA32E"),
+                            color: this.themeColor("--cy-tick-lead", "#1BB574"),
                             font: {size: 11},
                         },
                     },
@@ -660,14 +660,14 @@ export class CRMDashboard extends Component {
     generateColor(index, total) {
         // Palette resolved from the CSS variables (--cy-*) defined in dashboard_style.css
         const paletteVars = [
-            ["--cy-accent-light", "#A9B85A"],
-            ["--cy-line-dark", "#4C5814"],
-            ["--cy-accent", "#7E8C2F"],
-            ["--cy-accent-pale", "#C9D49A"],
-            ["--cy-accent-darker", "#48521B"],
+            ["--cy-accent-light", "#A691F2"],
+            ["--cy-line-dark", "#4A36A8"],
+            ["--cy-accent", "#7A5BE0"],
+            ["--cy-accent-pale", "#CFC4F8"],
+            ["--cy-accent-darker", "#45309A"],
             ["--cy-gray-soft", "#9B9E91"],
             ["--cy-gray-light", "#BEC0B2"],
-            ["--cy-accent-deep", "#5C6A1E"],
+            ["--cy-accent-deep", "#5B3FC0"],
         ];
 
         // Return color from palette, cycling if more activities than colors

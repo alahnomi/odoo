@@ -20,12 +20,12 @@
 #
 #############################################################################
 {
-    'name': "Cyllo Website",
-    'summary': "Cyllo branding and editor compatibility for the Website app",
+    'name': "dcab Website",
+    'summary': "dcab branding and editor compatibility for the Website app",
     'description': """
         Replaces the Odoo branding in the website builder and portal with
-        Cyllo, ships the Cyllo website palette and favicon, and keeps the
-        Website backend assets compatible with Cyllo's CSS-variable theme.
+        dcab, ships the dcab website palette and favicon, and keeps the
+        Website backend assets compatible with dcab's CSS-variable theme.
     """,
     'version': "3.0.0",
     'author': "Cyllo",

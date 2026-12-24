@@ -35,7 +35,7 @@
     }
 
     .cy_sale_forcast_guidelines_features .cy_sale_forcast_guidelines_icon {
-        background: rgba(158, 167, 0, 0.2) !important;
+        background: rgba(131, 92, 242, 0.2) !important;
     }
 
     // Wizard: cards, tiles and chips
@@ -61,8 +61,8 @@
     .cy_sale_forcast_training_subtab.active,
     .cy_sale_forcast_wizard_chip:hover {
         background: var(--cy-active-bg) !important;
-        border-color: #9ea700 !important;
-        color: #dfe58a !important;
+        border-color: #876BED !important;
+        color: #A28AE5 !important;
     }
 
     .cy_sale_forcast_wizard_seg,
@@ -92,7 +92,7 @@
     .cy_sale_forcast_training_toggle_btn.active,
     .cy_sale_forcast_wizard_mode_card.selected .cy_sale_forcast_wizard_mode_icon,
     .cy_sale_forcast_wizard_field_tile.selected .cy_sale_forcast_wizard_field_icon {
-        background: #9ea700 !important;
+        background: #876BED !important;
         color: #ffffff !important;
     }
 
@@ -100,8 +100,8 @@
     .cy_sale_forcast_training_mode_pill,
     .cy_sale_forcast_training_status_pill,
     .cy_sale_forcast_training_subtab.active .cy_sale_forcast_training_subtab_count {
-        background: rgba(158, 167, 0, 0.2) !important;
-        color: #cbd44a !important;
+        background: rgba(131, 92, 242, 0.2) !important;
+        color: #7E5ED9 !important;
     }
 
     .cy_sale_forcast_training_complete_pill {
@@ -123,7 +123,7 @@
     }
 
     .cy_sale_forcast_wizard_switch:checked {
-        background: #9ea700 !important;
+        background: #876BED !important;
     }
 
     .cy_sale_forcast_wizard_search_icon,
@@ -142,7 +142,7 @@
     }
 
     .cy_sale_forcast_training_kpi_icon {
-        background: rgba(158, 167, 0, 0.2) !important;
+        background: rgba(131, 92, 242, 0.2) !important;
     }
 
     .cy_sale_forcast_training_kpi_pill {

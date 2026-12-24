@@ -442,7 +442,7 @@ class StudioMode(Controller):
             attachment.sudo().unlink()
             raise UserError(_("The selected file is not a valid image."))
 
-        company.sudo().write({'cyllo_launchpad_background': attachment.datas})
+        company.sudo().write({'cyllo_launchpad_background': attachment.raw})
         attachment.sudo().unlink()
         return {'has_background': True}
 

@@ -11,16 +11,16 @@
 /* Cyllo-branded alert-primary override */
 
 .cy_analytics_sheet_alert_primary {
-    background: rgba(158, 167, 0, 0.08);
+    background: rgba(135, 107, 237, 0.08);
     border: none;
-    border-left: 4px solid #9ea700;
-    color: #3d4000;
+    border-left: 4px solid #876BED;
+    color: #45309A;
     border-radius: 6px;
     font-size: 12px;
     line-height: 1.6;
 
     code {
-        background: #ebedb7;
+        background: #E1D9FA;
         padding: 1px 5px;
         border-radius: 3px;
         color: #505050;
@@ -41,7 +41,7 @@
 }
 
 .cy_analytics_sheet_preset_hint_icon {
-    color: #9ea700;
+    color: #876BED;
 }
 
 .cy_analytics_sheet_preset_error {
@@ -50,7 +50,7 @@
 }
 
 .cy_analytics_sheet_preset_check_icon {
-    color: #9ea700;
+    color: #876BED;
 }
 
 /* Calculation method card redesign */
@@ -76,13 +76,13 @@
 }
 
 .cy_analytics_sheet_preset_method_card:hover {
-    border-color: #b8c000;
+    border-color: #A691F2;
 }
 
 .cy_analytics_sheet_preset_method_card_active {
-    border-color: #9ea700;
-    background: rgba(158, 167, 0, 0.05);
-    box-shadow: 0 0 0 1px #9ea700;
+    border-color: #876BED;
+    background: rgba(135, 107, 237, 0.05);
+    box-shadow: 0 0 0 1px #876BED;
 }
 
 .cy_analytics_sheet_preset_method_icon {
@@ -90,17 +90,17 @@
     width: 38px;
     height: 38px;
     border-radius: 9px;
-    background: rgba(158, 167, 0, 0.12);
+    background: rgba(135, 107, 237, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    color: #9ea700;
+    color: #876BED;
     transition: background 0.15s, color 0.15s;
 }
 
 .cy_analytics_sheet_preset_method_card_active .cy_analytics_sheet_preset_method_icon {
-    background: #9ea700;
+    background: #876BED;
     color: #fff;
 }
 
@@ -110,7 +110,7 @@
 }
 
 .cy_analytics_sheet_preset_var_type_badge {
-    background: #f9f9f0;
+    background: #FAF8FE;
     border-radius: 4px;
 
     span {
@@ -141,7 +141,7 @@
 .cy_analytics_sheet_preset_method_check {
     flex-shrink: 0;
     font-size: 16px;
-    color: #9ea700;
+    color: #876BED;
     opacity: 0;
     transition: opacity 0.15s;
 }

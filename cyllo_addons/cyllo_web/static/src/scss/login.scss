@@ -2,9 +2,9 @@
 :root {
     --white-color: hsl(0, 0%, 100%);
     --background-color: hsl(0, 0%, 96%);
-    --primary-light-color: hsl(64, 47%, 93%);
-    --primary-color: hsl(63, 100%, 33%);
-    --primary-dark-color: hsl(63, 100%, 23%);
+    --primary-light-color: #F4F1FD;
+    --primary-color: #876BED;
+    --primary-dark-color: #6A4FD3;
     --label-color: hsl(213, 24%, 31%);
     --border-color: #dee2e6 !important;
     --super-color: hsl(0, 100%, 65%);
@@ -226,10 +226,10 @@ h1,
 
 .cy_authentication .btn-primary:focus {
     box-shadow: unset !important;
-    border-color: #9EA700 !important;
+    border-color: #34E19A !important;
 }
 
 
 .cy_authentication .btn-primary:hover {
-    border-color: #9EA700
+    border-color: #34E19A
 }

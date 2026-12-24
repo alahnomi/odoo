@@ -1,11 +1,12 @@
 /** @odoo-module **/
 import { Component, proxy, signal, onMounted, onWillUnmount, onWillUpdateProps, useProps } from "@odoo/owl";
+import { BadgeTag } from "@web/core/tags_list/badge_tag";
 import { TagsList } from "@web/core/tags_list/tags_list";
 import { usePosition } from "@web/core/position/position_hook";
 
 export class MultiSelectDropDown extends Component {
     static template = "cyllo_studio.MultiSelectDropDown";
-    static components = { TagsList };
+    static components = { TagsList, BadgeTag };
     props = useProps();
 
     setup() {

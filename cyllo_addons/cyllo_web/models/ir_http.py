@@ -68,7 +68,7 @@ class IrHttp(models.AbstractModel):
                     and (parts.path == "/odoo" or parts.path.startswith("/odoo/"))
                 ):
                     response.headers["Location"] = urlunsplit(
-                        parts._replace(path="/cyllo" + parts.path[len("/odoo"):])
+                        parts._replace(path="/dcab" + parts.path[len("/odoo"):])
                     )
             response.headers.add("Vary", "Sec-CH-Prefers-Color-Scheme")
             response.headers.add("Accept-CH", "Sec-CH-Prefers-Color-Scheme")

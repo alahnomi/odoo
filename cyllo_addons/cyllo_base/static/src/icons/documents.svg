@@ -6,7 +6,7 @@
   <g transform="matrix(1.8757624,0,0,1.8499635,-372.19902,-361.23449)" id="g2">
     <g id="Layer_2" data-name="Layer 2">
       <g id="Layer_1-2" data-name="Layer 1">
-        <path d="M 315.1,199.67 H 465.89 L 593.53,332.84 V 591.71 A 58.62,58.62 0 0 1 534.9,650.33 H 315.1 A 58.62,58.62 0 0 1 256.47,591.71 V 258.29 a 58.62,58.62 0 0 1 58.63,-58.62 z" id="path1" style="fill:#9ea700" />
+        <path d="M 315.1,199.67 H 465.89 L 593.53,332.84 V 591.71 A 58.62,58.62 0 0 1 534.9,650.33 H 315.1 A 58.62,58.62 0 0 1 256.47,591.71 V 258.29 a 58.62,58.62 0 0 1 58.63,-58.62 z" id="path1" style="fill:#876bed" />
         <path d="M 465.7,199.67 V 331.74 H 593.53 Z" id="path2" style="fill:#fff;fill-rule:evenodd;opacity:0.3;isolation:isolate" />
       </g>
     </g>

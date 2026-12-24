@@ -3,7 +3,7 @@ $background-color: #ffffff;
 $transition-time: 0.3s;
 $font-color-active: #222222;
 $font-color-inactive: #aaaaaa;
-$font-color-accent: #9ea700;
+$font-color-accent: #876BED;
 $box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 // Font Face Declarations
 
@@ -261,7 +261,7 @@ body.o_cy_workflow_fullscreen .o_navbar {
         grid-gap: 10px;
 
         .cy_workflow_collapse_btn {
-            border: 2px solid #9ea70075;
+            border: 2px solid #876BED75;
             text-align: center;
             align-items: center;
             padding: 12px 10px;
@@ -283,7 +283,7 @@ body.o_cy_workflow_fullscreen .o_navbar {
 .cy_workflow_w_nav_tabs2 {
     .cy_workflow_w_nav_link {
         &.active {
-            color: #9ea700;
+            color: #876BED;
         }
     }
 }
@@ -327,7 +327,7 @@ li.cy_workflow_w_nav_item {
 }
 
 #cy_touch_drag_ghost, .cy_workflow_touch_drag_ghost {
-    border: 2px solid #9ea70075 !important;
+    border: 2px solid #876BED75 !important;
     text-align: center !important;
     display: flex !important;
     flex-direction: column !important;
@@ -370,7 +370,7 @@ li.cy_workflow_w_nav_item {
         border-radius: 0 !important;
         padding: 5px 0px;
         border-bottom-color: #b2b2b2;
-        background: #f5f6e6;
+        background: #EAE6F6;
     }
 }
 
@@ -378,7 +378,7 @@ li.cy_workflow_w_nav_item {
     &.cy_workflow_trigger_panel {
         padding: 5px 0px;
         border-bottom-color: #b2b2b2;
-        background: #f5f6e6;
+        background: #EAE6F6;
         border-radius: 0 !important;
     }
 }
@@ -506,15 +506,15 @@ li.cy_workflow_w_nav_item {
 
 @keyframes glowing {
     0% {
-        box-shadow: 0 0 4px #c5ca66, 0 0 6px #c5ca66;
+        box-shadow: 0 0 4px #8268CB, 0 0 6px #8268CB;
     }
 
     50% {
-        box-shadow: 0 0 6px #c5ca66, 0 0 10px #c5ca66;
+        box-shadow: 0 0 6px #8268CB, 0 0 10px #8268CB;
     }
 
     100% {
-        box-shadow: 0 0 4px #c5ca66, 0 0 6px #c5ca66;
+        box-shadow: 0 0 4px #8268CB, 0 0 6px #8268CB;
     }
 }
 // info container
@@ -554,7 +554,7 @@ li.cy_workflow_w_nav_item {
         min-width: 0;
         white-space: normal;
         margin-left: 10px;
-        border: 1px solid #9ea700;
+        border: 1px solid #876BED;
         border-radius: 22px;
         // fade only: animating max-width made the wrapping text start as a tall, narrow
         // column and then snap to its final size
@@ -580,7 +580,7 @@ li.cy_workflow_w_nav_item {
     /* Position to the left of the node */
     transform: translateY(-10px) translateX(-10px);
     /* Add some space */
-    background-color: #94b300;
+    background-color: #835CF2;
     /* Green background */
     color: #fff;
     /* White text color */
@@ -625,7 +625,7 @@ li.cy_workflow_w_nav_item {
         /* Center align arrow vertically */
         border-width: 5px;
         border-style: solid;
-        border-color: #94b300 transparent transparent transparent;
+        border-color: #835CF2 transparent transparent transparent;
         /* Arrow color matching the background */
     }
 }
@@ -765,7 +765,7 @@ span.cy_workflow_delete_icon.position-absolute {
 .cy_workflow_draw_board_back {
     i {
         font-size: 19px !important;
-        color: #9ea700;
+        color: #876BED;
         font-weight: bold;
     }
 }
@@ -824,7 +824,7 @@ div#cy_w_cr_trigger {
 }
 
 .cy_workflow_nav_btns {
-    background: #a8b01a;
+    background: #8461E8;
     padding: 8px 15px;
     border-radius: 26px;
 }
@@ -865,12 +865,12 @@ img.cy_workflow_trigger_icon {
     .cy_workflow_w_card .card-body,
     .drawflow .drawflow-node.Condition,
     .drawflow-node .cy_workflow_title_box {
-        background-color: #2c2b1f !important;
+        background-color: #463F5A !important;
     }
 
     .cy_workflow_automation .cy_workflow_w_nav.cy_workflow_w_nav_tabs2,
     .cy_workflow_o_input {
-        background-color: #2c2b1f !important;
+        background-color: #463F5A !important;
     }
 
     .cy_workflow_automation {
@@ -880,7 +880,7 @@ img.cy_workflow_trigger_icon {
             }
 
             &.cy_workflow_w_nav_tabs .cy_workflow_w_nav_link.active {
-                border-bottom: 3px solid rgb(209, 220, 0) !important;
+                border-bottom: 3px solid rgb(125, 84, 241) !important;
             }
         }
     }
@@ -936,13 +936,13 @@ img.cy_workflow_trigger_icon {
             border-bottom-color: rgba(255, 255, 255, 0.25) !important;
 
             &:focus {
-                border-bottom-color: #d1dc00 !important;
+                border-bottom-color: #7D54F1 !important;
             }
         }
         // Variable Name input box matching dark mode theme
 
         .cy_workflow_variable_input {
-            background-color: #2c2b1f !important;
+            background-color: #463F5A !important;
             border: 1px solid #494838 !important;
             border-radius: 4px !important;
             color: #fafafa !important;
@@ -950,7 +950,7 @@ img.cy_workflow_trigger_icon {
             caret-color: #fafafa !important;
 
             &:focus {
-                border-color: #d1dc00 !important;
+                border-color: #7D54F1 !important;
                 outline: none !important;
             }
 
@@ -976,19 +976,19 @@ img.cy_workflow_trigger_icon {
         }
 
         select.o_input option {
-            background-color: #1a1c14 !important;
+            background-color: #464059 !important;
             color: #fafafa !important;
         }
 
         .dropdown-menu, .o-autocomplete--dropdown-menu {
-            background-color: #1a1c14 !important;
+            background-color: #464059 !important;
             border: 1px solid #33362a !important;
 
             .dropdown-item, .o-autocomplete--dropdown-item, li a {
                 color: #fafafa !important;
 
                 &:hover, &:focus, &.active, &.focus {
-                    background-color: #2c2b1f !important;
+                    background-color: #463F5A !important;
                     color: #ffffff !important;
                 }
             }
@@ -997,7 +997,7 @@ img.cy_workflow_trigger_icon {
     // Global variable_input dark mode fallback
 
     .cy_workflow_variable_input {
-        background-color: #2c2b1f !important;
+        background-color: #463F5A !important;
         border-color: #494838 !important;
         color: #fafafa !important;
         -webkit-text-fill-color: #fafafa !important;
@@ -1009,7 +1009,7 @@ img.cy_workflow_trigger_icon {
         }
 
         &:focus {
-            border-color: #d1dc00 !important;
+            border-color: #7D54F1 !important;
             outline: none !important;
         }
     }

@@ -9,7 +9,7 @@
             margin-left: unset !important;
             /*overflow: scroll;*/
             width: 100% !important;
-            background-color: #ecedcc;
+            background-color: #D5CCED;
         }
 
         .cyllo-barcode--container {
@@ -82,7 +82,7 @@
 
     .cyllo-barcode-adjustment-container {
         padding-left: 8px;
-        background: #ecedcc;
+        background: #D5CCED;
         height: 100vh;
     }
 
@@ -206,7 +206,7 @@
 }
 
 .o_cyllo_barcode_adjustment .barcode-qty-change {
-    background: #d8dc99 !important;
+    background: #AA99DC !important;
     color: white !important;
 
     .custom-card-subheading, .custom-card-heading {
@@ -460,7 +460,7 @@
 }
 
 .custom-btn-decrement, .custom-btn-increment {
-    background-color: #93b500;
+    background-color: #835CF2;
     color: white;
     border: none;
     padding: 5px 10px;
@@ -606,7 +606,7 @@
     min-width: 34px;
     max-width: 80px;
     font-weight: 500;
-    background: #e2eeae;
+    background: #BFAEEE;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -617,13 +617,13 @@
     outline: none;
 
     .card {
-        outline: thin solid #9EA700;
+        outline: thin solid #876BED;
     }
 }
 
 [data-darkreader-scheme="dark"] {
     .o_cyllo_barcode_main {
-        background-color: #0f110a !important;
+        background-color: #433960 !important;
     }
 
     .cyllo-barcode--container {
@@ -636,12 +636,12 @@
     }
 
     .o_cyllo_barcode_location .custom-card {
-        background-color: #1e1e15 !important;
+        background-color: #463F5A !important;
         border: none;
     }
 
     .cyllo-barcode-adjustment-container .card-body {
-        background-color: #1e1e15 !important;
+        background-color: #463F5A !important;
         border: none;
     }
 

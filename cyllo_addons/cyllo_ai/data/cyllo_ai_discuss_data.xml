@@ -3,9 +3,9 @@
     <!-- Not a user: only the author of the Discuss conversation and of the
          messages the assistant posts there. -->
     <record id="partner_cyllo_ai" model="res.partner">
-        <field name="name">Cyllo AI</field>
+        <field name="name">dcab AI</field>
         <field name="image_1920" type="bytes" file="cyllo_ai/static/src/img/cyllo_ai.svg"/>
-        <field name="comment">&lt;p&gt;Cyllo AI — ERP analytics assistant.&lt;/p&gt;</field>
+        <field name="comment">&lt;p&gt;dcab AI — ERP analytics assistant.&lt;/p&gt;</field>
     </record>
 
     <!-- Opens (and lazily creates) the user's AI conversation in Discuss. -->

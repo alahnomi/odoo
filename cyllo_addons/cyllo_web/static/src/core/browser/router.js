@@ -14,7 +14,7 @@ import { router } from "@web/core/browser/router";
  * The launchpad is a client action whose path is "launchpad", so it naturally
  * lives at /cyllo/launchpad. The bare /cyllo root opens it as the home page.
  */
-export const CYLLO_BASE = "cyllo";
+export const CYLLO_BASE = "dcab";
 
 /** Path of the launchpad client action (see webclient/launchpad/launchpad.js). */
 export const LAUNCHPAD_PATH = "launchpad";
@@ -22,12 +22,12 @@ export const LAUNCHPAD_PATH = "launchpad";
 const _stateToUrl = router.stateToUrl.bind(router);
 const _urlToState = router.urlToState.bind(router);
 
-/** "/odoo/..." -> "/cyllo/...". Leaves /scoped_app (PWA) alone. */
+/** "/odoo/..." -> "/dcab/...". Leaves /scoped_app (PWA) alone. */
 function brand(url) {
     return url.replace(/^\/odoo(?=\/|$|\?)/, `/${CYLLO_BASE}`);
 }
 
-/** "/cyllo/..." -> "/odoo/...", so core's parser sees a prefix it knows. */
+/** "/dcab/..." -> "/odoo/...", so core's parser sees a prefix it knows. */
 function unbrand(pathname) {
     return pathname.replace(new RegExp(`^/${CYLLO_BASE}(?=/|$)`), "/odoo");
 }

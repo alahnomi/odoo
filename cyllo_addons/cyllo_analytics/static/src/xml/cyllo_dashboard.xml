@@ -535,9 +535,9 @@
                                     <t t-set-slot="ai-footer">
                                         <div class="cy_analytics_ai_header_icon"
                                              t-on-click.stop="() => this.explainWithAI(item)"
-                                             data-tooltip="Cyllo AI Insights">
+                                             data-tooltip="AI Insights">
                                             <dotlottie-player
-                                                src="https://lottie.host/a67f0b6e-2baa-4912-9609-68750eb652ca/oDZqiBaV7g.json"
+                                                src="/cyllo_analytics/static/src/animations/cyllo_ai_insight.json"
                                                 background="transparent"
                                                 speed="1"
                                                 style="width: 28px; height: 28px"

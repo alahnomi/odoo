@@ -427,7 +427,7 @@ export class KpiSheet extends Component {
         this.kpiCardRef = signal.ref()
         useLayoutEffect(() => {
             if (this.kpiCardRef()) {
-                const color = this.props.theme?.theme_color_ids?.[0] || this.props.theme_color || 'var(--dashboard-primary-color, #9ea700)';
+                const color = this.props.theme?.theme_color_ids?.[0] || this.props.theme_color || 'var(--dashboard-primary-color, #876BED)';
                 this.kpiCardRef().style.setProperty('--kpi-color', color);
             }
         })

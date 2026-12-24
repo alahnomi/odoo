@@ -20,9 +20,9 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Repair',
+    'name': 'Repair',
     'summary': 'Central Module for Repair features',
-    'description' : """ Advanced Repair Management for Cyllo with repair orders,
+    'description' : """ Advanced Repair Management with repair orders,
             technician assignment, time tracking,
             repair floor operations, and reporting.
             """,

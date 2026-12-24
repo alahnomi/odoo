@@ -28,7 +28,7 @@
     </record>
 
     <record id="cyllo_dashboard_sheet" model="ir.actions.client">
-        <field name="name">Cyllo Sheet</field>
+        <field name="name">dcab Sheet</field>
         <field name="tag">cy_analytic_sheet</field>
         <field name="target">fullscreen</field>
         <field name="path">cyllo-sheet</field>

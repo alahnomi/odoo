@@ -536,7 +536,7 @@ export class ButtonProperties extends Component {
     }
 
     async loadAllGroups() {
-        const groups = await this.orm.searchRead("res.groups", [], ["id", "full_name"], { limit: 0 });
+        const groups = await this.orm.searchRead("res.groups", [], ["id", "full_name"]);
         this.state.allGroups = Object.fromEntries(groups.map(g => [String(g.id), g.full_name]));
         // Pre-built option list for the single-select approval picker.
         this.state.groupOptions = groups.map(g => ({ value: String(g.id), label: g.full_name }));
@@ -544,7 +544,7 @@ export class ButtonProperties extends Component {
 
     async loadAllUsers() {
         const users = await this.orm.searchRead(
-            "res.users", [["share", "=", false]], ["id", "display_name"], { limit: 0 });
+            "res.users", [["share", "=", false]], ["id", "display_name"]);
         this.state.allUsers = Object.fromEntries(users.map(u => [String(u.id), u.display_name]));
         // Pre-built option list for the single-select approval picker.
         this.state.userOptions = users.map(u => ({ value: String(u.id), label: u.display_name }));

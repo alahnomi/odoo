@@ -145,7 +145,7 @@ class Orchestrator:
                 'response': 'none',
                 'last_message': (
                     '**AI is not configured.**\n\n'
-                    'Please set up an LLM provider in **Settings → Cyllo AI**.'
+                    'Please set up an LLM provider in **Settings → dcab AI**.'
                 ),
             }
 
@@ -189,7 +189,7 @@ class Orchestrator:
         """
         if not self.llm.is_configured():
             msg = ('**AI is not configured.**\n\n'
-                   'Please set up an LLM provider in **Settings → Cyllo AI**.')
+                   'Please set up an LLM provider in **Settings → dcab AI**.')
             yield {'type': 'delta', 'text': msg}
             yield {'type': 'done', 'last_message': msg}
             return

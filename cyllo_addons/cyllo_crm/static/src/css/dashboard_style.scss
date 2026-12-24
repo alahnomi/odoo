@@ -18,7 +18,7 @@
     --cy-bg: #F7F7F3;
     --cy-card-bg: #FFFFFF;
     --cy-card-border: #ECEDF0;
-    --cy-border-hover: #DDDCCF;
+    --cy-border-hover: #D9D2F3;
     --cy-card-shadow: rgba(36, 36, 28, 0.04);
     --cy-card-shadow-hover: rgba(36, 36, 28, 0.08);
 
@@ -30,24 +30,24 @@
     --cy-text: #24241C;
     --cy-muted: #8B8B7E;
     --cy-tick: #9A9A8C;
-    --cy-tick-lead: #9FA32E;
+    --cy-tick-lead: #1BB574;
     --cy-legend-text: #55534A;
 
-    /* Olive accent */
-    --cy-cyllo: #9EA700;
-    --cy-cyllo-hover: #8C9400;
-    --cy-accent: #7E8C2F;
-    --cy-accent-deep: #5C6A1E;
-    --cy-accent-darker: #48521B;
-    --cy-accent-light: #A9B85A;
-    --cy-accent-pale: #C9D49A;
-    --cy-accent-soft: #F4F3EC;
-    --cy-accent-fill: rgba(126, 140, 47, 0.12);
+    /* Brand accent (dcab purple) */
+    --cy-cyllo: #876BED;
+    --cy-cyllo-hover: #6F52D6;
+    --cy-accent: #7A5BE0;
+    --cy-accent-deep: #5B3FC0;
+    --cy-accent-darker: #45309A;
+    --cy-accent-light: #A691F2;
+    --cy-accent-pale: #CFC4F8;
+    --cy-accent-soft: #F4F1FD;
+    --cy-accent-fill: rgba(135, 107, 237, 0.12);
 
     /* Neutral chart series */
     --cy-line-muted: #B9B7A8;
-    --cy-line-dark: #4C5814;
-    --cy-line-lead: #D3C91F;
+    --cy-line-dark: #4A36A8;
+    --cy-line-lead: #34E19A;
     --cy-gray-soft: #9B9E91;
     --cy-gray-light: #BEC0B2;
 
@@ -55,15 +55,15 @@
     --cy-grid-line: #F0EFE8;
 
     /* Change badges */
-    --cy-positive: #5C8A16;
-    --cy-positive-soft: #F0F5E3;
+    --cy-positive: #16A06B;
+    --cy-positive-soft: #E6F8F0;
     --cy-negative: #C0392B;
     --cy-negative-soft: #FBEAE7;
 
     /* Rows (top performers) */
     --cy-row: #F9F9F5;
-    --cy-row-hover: #F4F3EC;
-    --cy-rank-pill-bg: #EFF0D9;
+    --cy-row-hover: #F4F1FD;
+    --cy-rank-pill-bg: #ECE7FB;
 }
 
 .cy_crm_dashboard {
@@ -428,7 +428,7 @@
 .cy_crm_dashboard .chart-actions .btn.btn-secondary:focus {
     background-color: var(--cy-accent-soft);
     border-color: var(--cy-accent-light);
-    color: var(--cy-accent-deep, #5C6A1E);
+    color: var(--cy-accent-deep, #5B3FC0);
     outline: none;
     box-shadow: none;
 }
@@ -462,7 +462,7 @@
     gap: 10px;
 }
 
-/* Both header buttons share the "cyllo" fill (#9EA600) */
+/* Both header buttons are call-to-action buttons: dcab green with dark text */
 .cy_crm_dashboard .cy-view-report-btn,
 .cy_crm_dashboard .cy-header-actions .cy-dash-filter-btn,
 .cy_crm_dashboard .cy-header-actions .cy-churn-filter-btn {
@@ -471,10 +471,10 @@
     gap: 5px;
     height: 34px;
     padding: 0 12px;
-    background: var(--cy-cyllo);
+    background: #34E19A;
     border: none;
     border-radius: 8px;
-    color: #FFFFFF;
+    color: #17142A;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0;
@@ -490,8 +490,8 @@
 .cy_crm_dashboard .cy-header-actions .cy-dash-filter-btn:focus,
 .cy_crm_dashboard .cy-header-actions .cy-churn-filter-btn:hover,
 .cy_crm_dashboard .cy-header-actions .cy-churn-filter-btn:focus {
-    background: var(--cy-cyllo-hover);
-    color: #FFFFFF;
+    background: #22C583;
+    color: #17142A;
     box-shadow: none;
 }
 
@@ -993,11 +993,11 @@
 }
 
 .cy_crm_dashboard .reports-btn {
-    background-color: #9ea700;
+    background-color: #876BED;
 }
 
 .cy_crm_dashboard .reports-btn:hover {
-    background-color: #9ea700;
+    background-color: #876BED;
 
 }
 
@@ -1287,7 +1287,7 @@
 }
 
 .cy_crm_dashboard .filters-title i {
-    color: #9EA709;
+    color: #876BED;
     font-size: 14px;
 }
 
@@ -1459,7 +1459,7 @@
 .cy_crm_dashboard .filters-content .form-select.cy-select-filled {
     color: var(--cy-text);
     border-color: var(--cy-cyllo);
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%237E8C2F' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%237A5BE0' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
 }
 
 .cy_crm_dashboard .filters-content .form-select:focus,
@@ -1467,7 +1467,7 @@
     outline: none;
     border-color: var(--cy-cyllo);
     color: var(--cy-text);
-    box-shadow: 0 0 0 3px rgba(158, 166, 0, 0.15);
+    box-shadow: 0 0 0 3px rgba(135, 107, 237, 0.15);
 }
 
 .cy_crm_dashboard .filters-content .form-select:hover,
@@ -1576,7 +1576,7 @@
 }
 
 .cy_crm_dashboard .filter-tag:hover {
-    background: #E6E8CD;
+    background: #E7E0FB;
     transform: none;
     box-shadow: none;
 }
@@ -1840,8 +1840,8 @@
 
 
 .cy_crm_dashboard .notification-item:hover {
-    background-color: #f8f8e7;
-    border-left-color: #9EA709;
+    background-color: #F8F6FE;
+    border-left-color: #876BED;
 }
 
 /* === Notification Icon === */
@@ -1931,7 +1931,7 @@
 }
 
 .cy_crm_dashboard .notification-item.priority-high {
-    border-left-color: #c7c998;
+    border-left-color: #C3B5F6;
     border-left-width: 5px;
 }
 
@@ -2002,12 +2002,12 @@
 
 /* View Lead Button */
 .cy_crm_dashboard .btn-view-lead {
-    background-color: #9EA709;
+    background-color: #876BED;
     color: white;
 }
 
 .cy_crm_dashboard .btn-view-lead:hover {
-    background-color: #7a8108;
+    background-color: #6A4FD3;
     transform: translateY(-1px);
 }
 
@@ -2106,8 +2106,8 @@
 
 .cy_crm_dashboard .notifications-toggle-section .btn:hover,
 .cy_crm_dashboard .btn-toggle-notifications:hover {
-    background-color: #7a8108 !important;
-    border-color: #7a8108 !important;
+    background-color: #6A4FD3 !important;
+    border-color: #6A4FD3 !important;
     color: #ffffff !important;
 }
 
@@ -2183,15 +2183,15 @@
 }
 
 .cy-crm-dash-btn-outline {
-    border: 2px solid #7d8c1f;
-    color: #7d8c1f !important;
+    border: 2px solid #7A5BE0;
+    color: #7A5BE0 !important;
     box-shadow: none;
 }
 
 .cy-crm-dash-btn-outline:hover {
-    background-color: #7d8c1f;
+    background-color: #7A5BE0;
     color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(125, 140, 31, 0.25);
+    box-shadow: 0 4px 12px rgba(135, 107, 237, 0.25);
 }
 
 .cy-crm-dash-count {

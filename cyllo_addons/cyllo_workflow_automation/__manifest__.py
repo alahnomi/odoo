@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Workflow Automation',
+    'name': 'Workflow Automation',
     'version': '3.0.0',
     'author': "Cyllo",
     'company': "Cyllo",
@@ -72,6 +72,6 @@
     'license': "LGPL-3",
     'installable': True,
     'auto_install': False,
-    'application': False,
+    'application': True,
     'post_init_hook': '_post_init_hook',
 }

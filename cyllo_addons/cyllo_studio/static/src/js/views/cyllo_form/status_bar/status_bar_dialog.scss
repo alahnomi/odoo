@@ -1,6 +1,6 @@
 body:has(.cy-studio) .status_bar_dialog {
     cy-arrow-btn:hover {
-        border: 1px solid #373627;
+        border: 1px solid #564E6E;
     }
 
     .cy-edit-btn {
@@ -9,14 +9,14 @@ body:has(.cy-studio) .status_bar_dialog {
     }
 
     .cy-edit-btn:hover {
-        border: 1px solid #373627;
+        border: 1px solid #564E6E;
     }
 
     .cy-btn_stroke,
     .cy-btn_stroke:hover,
     .cy-btn_stroke:focus {
-        color: #9EA700;
-        border: 1px solid #9EA700;
+        color: #876BED;
+        border: 1px solid #876BED;
         margin: 0.4rem 0.2rem;
         font-size: 14px;
     }
@@ -85,7 +85,7 @@ body:has(.cy-studio) .status_bar_dialog {
 
     .cy-input-modal:focus {
         outline: none;
-        border-color: #9EA700;
+        border-color: #876BED;
         box-shadow: none;
     }
 
@@ -150,7 +150,7 @@ body:has(.cy-studio) .status_bar_dialog {
 
     .cy-drop-down {
         border: none !important;
-        /*border: 1px solid #828176 !important;*/
+        /*border: 1px solid #7A7880 !important;*/
         border-radius: none !important;
         margin-top: 5px;
         border-bottom: 1px solid #dfdfdf !important;
@@ -185,20 +185,20 @@ body:has(.cy-studio) .status_bar_dialog {
 
 
     .cy-checked-input:checked {
-        background-color: #9EA700;
-        border-color: #9EA700;
+        background-color: #876BED;
+        border-color: #876BED;
     }
 
     .cy-primary_btn:focus,
     .cy-primary_btn {
-        background-color: #9EA700;
+        background-color: #876BED;
         color: #fff;
         border-radius: 3px;
         font-size: 14px;
     }
 
     .cy-primary_btn:hover {
-        background-color: #9EA700;
+        background-color: #876BED;
         color: #fff;
     }
 

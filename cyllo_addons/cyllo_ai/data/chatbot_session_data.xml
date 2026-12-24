@@ -2,7 +2,7 @@
 <odoo>
     <!-- Garbage-collect idle agent working-state sessions -->
     <record id="ir_cron_gc_chatbot_session" model="ir.cron">
-        <field name="name">Cyllo AI: Garbage-collect idle sessions</field>
+        <field name="name">dcab AI: Garbage-collect idle sessions</field>
         <field name="model_id" ref="model_chatbot_session"/>
         <field name="state">code</field>
         <field name="code">model._gc_sessions(max_idle_days=7)</field>

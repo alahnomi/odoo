@@ -17,17 +17,17 @@ import { patch } from "@web/core/utils/patch";
  *
  * /odoo keeps working; it is simply no longer what the address bar shows.
  */
-export const CYLLO_BASE = "cyllo";
+export const CYLLO_BASE = "dcab";
 
 const _stateToUrl = router.stateToUrl.bind(router);
 const _urlToState = router.urlToState.bind(router);
 
-/** "/odoo/..." -> "/cyllo/...". Leaves /scoped_app (PWA) alone. */
+/** "/odoo/..." -> "/dcab/...". Leaves /scoped_app (PWA) alone. */
 function brand(url) {
     return url.replace(/^\/odoo(?=\/|$|\?)/, `/${CYLLO_BASE}`);
 }
 
-/** "/cyllo/..." -> "/odoo/...", so core's parser sees a prefix it knows. */
+/** "/dcab/..." -> "/odoo/...", so core's parser sees a prefix it knows. */
 function unbrand(pathname) {
     return pathname.replace(new RegExp(`^/${CYLLO_BASE}(?=/|$)`), "/odoo");
 }
@@ -71,7 +71,7 @@ patch(Many2One.prototype, {
 
 // router.js calls startRouter() at MODULE-EVAL time (router.js:415) -- i.e. before
 // this patch can possibly exist, because patching requires importing that module
-// first. So a FULL PAGE LOAD on a branded URL (/cyllo/action-xx) was parsed by the
+// first. So a FULL PAGE LOAD on a branded URL (/dcab/action-xx) was parsed by the
 // UNPATCHED urlToState, produced no action, and the client fell back to the default
 // app. That is exactly what made "open Studio from Quotations" land on the
 // dashboard: the Studio button does window.location.href = ... , a full reload.

@@ -1,4 +1,5 @@
 /** @odoo-module **/
+import { useProps } from "@odoo/owl";
 import {ExpressionEditorDialog} from "@web/core/expression_editor_dialog/expression_editor_dialog";
 
 /**

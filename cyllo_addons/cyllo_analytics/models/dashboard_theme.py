@@ -39,7 +39,7 @@ class DashboardTheme(models.Model):
     label_text = fields.Char()
     border_width = fields.Integer()
     border_color = fields.Char()
-    body_header_background = fields.Char(default="#ecedcc")
+    body_header_background = fields.Char(default="#E7E0FB")
     header_title_color = fields.Char(default="#000000")
 
     def read_theme(self):

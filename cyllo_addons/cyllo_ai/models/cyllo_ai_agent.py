@@ -33,7 +33,7 @@ from odoo.exceptions import ValidationError
 
 class CylloAiAgent(models.Model):
     _name = 'cyllo.ai.agent'
-    _description = 'Cyllo AI Agent'
+    _description = 'dcab AI Agent'
     _order = 'is_default desc, sequence, name'
 
     name = fields.Char(required=True)
@@ -86,7 +86,7 @@ class CylloAiAgent(models.Model):
         'res.groups', 'cyllo_ai_agent_group_rel', 'agent_id', 'group_id',
         string='Allowed Groups',
         help='Only members of these groups can chat with this agent. Empty '
-             'means every Cyllo AI user.')
+             'means every dcab AI user.')
     company_id = fields.Many2one(
         'res.company', help='Leave empty to offer the agent in every company.')
     session_ids = fields.One2many('chatbot.session', 'agent_id')
@@ -316,5 +316,5 @@ class CylloAiAgent(models.Model):
             _('**Access restricted**'), '',
             *[f'- {line}' for line in problems], '',
             _('Your request was not run. Remove the restricted item from the chat, '
-              'or ask a Cyllo AI administrator to grant you access, then try again.'),
+              'or ask a dcab AI administrator to grant you access, then try again.'),
         ])

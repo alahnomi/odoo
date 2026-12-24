@@ -27,10 +27,10 @@
                             <div class="my-3 cy-addable__list cy-scrollable-calendar overflow-auto"
                                  style="max-height: 60vh !important">
                                 <div t-ref="this.fieldNodeRef">
-                                    <t t-if="this.props.model.popoverFieldNodes"
-                                       t-foreach="Object.keys(this.props.model.popoverFieldNodes)" t-as="fieldId"
+                                    <t t-if="this.popoverFieldNodes"
+                                       t-foreach="Object.keys(this.popoverFieldNodes)" t-as="fieldId"
                                        t-key="fieldId">
-                                        <t t-set="fieldInfo" t-value="this.props.model.popoverFieldNodes[fieldId]"/>
+                                        <t t-set="fieldInfo" t-value="this.popoverFieldNodes[fieldId]"/>
                                         <div t-if="!this.isInvisible(fieldInfo, slot.record) or this.state.showInvisible"
                                              class="cy-drag-input_container mb-2"
                                              t-att-class="this.isInvisible(fieldInfo, slot.record) and this.state.showInvisible ? ' cy-studio-striped' : ''"
@@ -237,9 +237,9 @@
                                                t-out="`(${this.timeDuration})`"/>
                                     </div>
                                     <div class="pe-none">
-                                        <t t-foreach="Object.keys(this.props.model.popoverFieldNodes)" t-as="fieldId"
+                                        <t t-foreach="Object.keys(this.popoverFieldNodes)" t-as="fieldId"
                                            t-key="fieldId">
-                                            <t t-set="fieldInfo" t-value="this.props.model.popoverFieldNodes[fieldId]"/>
+                                            <t t-set="fieldInfo" t-value="this.popoverFieldNodes[fieldId]"/>
                                             <div t-if="!this.isInvisible(fieldInfo, slot.record) or this.state.showInvisible"
                                                  class="cy-card-row"
                                                  t-att-class="this.isInvisible(fieldInfo, slot.record) and this.state.showInvisible ? 'cy-studio-striped' : ''">

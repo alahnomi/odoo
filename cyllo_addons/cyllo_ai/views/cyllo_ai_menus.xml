@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
     <menuitem id="menu_cyllo_ai_root"
-        name="Cyllo AI"
+        name="AI"
         web_icon="cyllo_ai,static/description/icon.svg"
         sequence="20"
         groups="cyllo_ai.group_cyllo_ai_user" />

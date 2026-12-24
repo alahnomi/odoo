@@ -100,17 +100,17 @@ $o-bg-colors-custom: (
 
 $o-btns-bs-override: (
     "primary": (
-        background: $o-brand-primary,
-        border: $o-brand-primary,
-        color: $cy-dark-bg,
+        background: #34E19A,
+        border: #34E19A,
+        color: #17142A,
 
-        hover-background: lighten($o-brand-primary, 8%),
-        hover-border: lighten($o-brand-primary, 8%),
-        hover-color: $cy-dark-bg,
+        hover-background: #5ae9b0,
+        hover-border: #5ae9b0,
+        hover-color: #17142A,
 
-        active-background: darken($o-brand-primary, 8%),
-        active-border: darken($o-brand-primary, 8%),
-        active-color: $cy-dark-bg,
+        active-background: #22C583,
+        active-border: #22C583,
+        active-color: #17142A,
     ),
     "secondary": (
         background: $o-gray-300,

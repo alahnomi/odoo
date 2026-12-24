@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name' : 'Cyllo Access Management',
+    'name' : 'Access Management',
     'description' : 'This module is an all in one access manager application'
                     'to simplify access rights management including creating'
                     'user profiles,menu control, button and tab management,'

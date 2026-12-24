@@ -17,7 +17,7 @@
             <div class="cy-ai-history-empty">
                 <div class="cy-ai-history-empty-icon"><i class="ri-chat-history-line"/></div>
                 <div class="cy-ai-history-empty-title">No conversations yet</div>
-                <div class="cy-ai-history-empty-text">Your chats with Cyllo AI will be saved here, so you can pick up where you left off.</div>
+                <div class="cy-ai-history-empty-text">Your chats with dcab AI will be saved here, so you can pick up where you left off.</div>
                 <button class="cy-ai-history-empty-btn" t-on-click="() => this.chatSideBarClose()">
                     <i class="ri-chat-new-line"/>
                     <span>Start a new chat</span>

@@ -4,9 +4,9 @@
         <button t-if="this.state.isConfigured and !this.ui.isSmall"
             type="button"
             class="cy_ai_systray_owl"
-            title="Cyllo AI"
-            data-tooltip="Cyllo AI"
-            aria-label="Open Cyllo AI"
+            title="dcab AI"
+            data-tooltip="dcab AI"
+            aria-label="Open dcab AI"
             data-hotkey="a"
             t-on-click="this.onClick">
             <dotlottie-player

@@ -20,10 +20,10 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Approval',
+    'name': 'Approval',
     'description': 'This module is used to request approvals for records',
-    'summary': 'Cyllo Approvals',
-    'version': "20.0.1.0.0",
+    'summary': 'Approvals',
+    'version': "3.0.0",
     'author': "Cyllo",
     'company': "Cyllo",
     'maintainer': "Cyllo",

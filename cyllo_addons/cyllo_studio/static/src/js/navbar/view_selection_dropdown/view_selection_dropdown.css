@@ -32,12 +32,12 @@
 }
 
 .view-icons:hover {
-    background-color: #373627;
+    background-color: #564E6E;
 }
 
 .view-icons.active {
     color: #fff;
-    background-color: #9ea700;
+    background-color: #876BED;
 }
 
 .view-icons.active .cy-view-label {
@@ -153,7 +153,7 @@
 }
 
 .cy-checkbox:checked {
-    background-color: #9EA700;
+    background-color: #876BED;
 }
 
 .cy-checkbox:checked::after {
@@ -219,12 +219,12 @@
 
 .cy-pushpin-fill {
     padding: 0 0.8rem;
-    color: #9EA700;
+    color: #876BED;
 }
 
 /* ── Checked radio highlight ─────────────────────────────────── */
 .hnk-dropdown .cy-checkbox:checked {
-    background: #9EA700;
+    background: #876BED;
 }
 
 /* ── Scroll container ────────────────────────────────────────── */
@@ -247,15 +247,15 @@
    ============================================================ */
 
 body.light-studio-mode .hnk-selected {
-    background: #f4f4ec;
-    border: 1px solid #e6e6da;
+    background: #EEECF4;
+    border: 1px solid #DDDAE6;
     border-radius: 10px;
     padding: 3px;
     gap: 2px;
 }
 
 body.light-studio-mode .hnk-selected .view-icons {
-    color: #707060;
+    color: #65626E;
     background: transparent;
     border-radius: 8px;
     min-width: 30px;
@@ -264,12 +264,12 @@ body.light-studio-mode .hnk-selected .view-icons {
 }
 
 body.light-studio-mode .hnk-selected .view-icons:hover {
-    background-color: #e9e9dd;
-    color: #2a2a1f;
+    background-color: #E0DDE9;
+    color: #474158;
 }
 
 body.light-studio-mode .hnk-selected .view-icons.active {
-    background-color: var(--ls-olive, #9ea700) !important;
+    background-color: var(--ls-olive, #876BED) !important;
     color: #fff !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
 }
@@ -288,11 +288,11 @@ body.light-studio-mode .hnk-selected .cy-view-caret {
 }
 
 body.light-studio-mode .hnk-dropdown__container {
-    border: 1px solid var(--ls-line, #e6e6da);
+    border: 1px solid var(--ls-line, #DDDAE6);
     border-radius: 10px;
-    box-shadow: 0 12px 30px rgba(27, 28, 17, 0.16);
+    box-shadow: 0 12px 30px rgba(68, 58, 95, 0.16);
 }
 
 body.light-studio-mode .cy-view-item:not(.cy-view-item--disabled):hover {
-    background-color: var(--ls-tint, #f3f5d5);
+    background-color: var(--ls-tint, #DDD5F5);
 }

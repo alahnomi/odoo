@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': "Cyllo Web",
+    'name': "dcab Web",
     'summary': 'Module to change UI of login page and database manager',
     'description': """This module facilitates the alteration of the user interface (UI) and user experience (UX) 
     for various components, including the login page, password reset functionality, sign-up page, and database 

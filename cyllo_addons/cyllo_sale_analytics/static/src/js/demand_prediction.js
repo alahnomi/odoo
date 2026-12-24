@@ -132,10 +132,10 @@ export class DemandPredictionDashboard extends Component {
                 symbolSize: 6,
                 barMaxWidth: 18,
                 itemStyle: {
-                    color: '#a3b315',
+                    color: '#835EEC',
                     borderRadius: isBar ? [4, 4, 0, 0] : 0,
                 },
-                lineStyle: { width: 2.5, color: '#a3b315' },
+                lineStyle: { width: 2.5, color: '#835EEC' },
                 emphasis: { focus: 'series' },
             },
             {
@@ -194,7 +194,7 @@ export class DemandPredictionDashboard extends Component {
             },
             yAxis: {
                 type: 'value',
-                splitLine: { lineStyle: { color: '#f0f0ea' } },
+                splitLine: { lineStyle: { color: '#ECEAF0' } },
                 axisLabel: { color: '#8b9098', fontSize: 11 },
             },
             series,
@@ -297,7 +297,7 @@ export class DemandPredictionDashboard extends Component {
 
     avatarColor(index) {
         const palette = [
-            '#8a9a00', '#c07f22', '#7f9a6d', '#8a6fb0',
+            '#7144F0', '#c07f22', '#7f9a6d', '#8a6fb0',
             '#a8562f', '#5f8c88', '#b05060', '#6d7f9a',
         ];
         return palette[index % palette.length];

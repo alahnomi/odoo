@@ -29,16 +29,16 @@
     --bg-dark-800: #e3e5e9;
     --bg-dark-900: #f5f6f8;
 
-    --cy-onboarding-accent: #c3cc1a;
-    --cy-onboarding-accent-hover: #d4dd33;
-    --cy-onboarding-accent-strong: #d8e24a;
-    --cy-onboarding-accent-text: #c3cc1a;
-    --cy-onboarding-accent-soft: #2c310f;
-    --cy-onboarding-accent-wash: #23270f;
-    --cy-onboarding-accent-muted: #3a4014;
-    --cy-onboarding-accent-icon-bg: #2a2e12;
-    --cy-onboarding-accent-border: rgba(195, 204, 26, 0.35);
-    --cy-onboarding-accent-ring: rgba(195, 204, 26, 0.2);
+    --cy-onboarding-accent: #a48df2;
+    --cy-onboarding-accent-hover: #b6a3f5;
+    --cy-onboarding-accent-strong: #c2b3f7;
+    --cy-onboarding-accent-text: #a48df2;
+    --cy-onboarding-accent-soft: #231d3d;
+    --cy-onboarding-accent-wash: #1e1933;
+    --cy-onboarding-accent-muted: #3a3066;
+    --cy-onboarding-accent-icon-bg: #2a2348;
+    --cy-onboarding-accent-border: rgba(164, 141, 242, 0.35);
+    --cy-onboarding-accent-ring: rgba(164, 141, 242, 0.2);
     --cy-onboarding-accent-shadow: rgba(0, 0, 0, 0.4);
     --cy-onboarding-on-accent: #{$cy-dark-bg};
 
@@ -65,4 +65,8 @@
     --cy-onboarding-success-border: #2b5c3c;
     --cy-onboarding-danger: #f87171;
     --cy-onboarding-spinner-track: rgba(255, 255, 255, 0.12);
+}
+
+.cy_onboarding_demo_card_header {
+    background: linear-gradient(200deg, #1b1830 0%, #17142A 100%);
 }

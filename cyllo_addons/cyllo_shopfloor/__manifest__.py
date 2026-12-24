@@ -21,7 +21,7 @@
 #############################################################################
 
 {
-    'name': 'Cyllo Shop Floor',
+    'name': 'Shop Floor',
     'summary': 'Shopfloor Interface',
     'description': 'Provides a tablet-friendly shop floor screen where '
                    'operators pick a work center and start, pause, block or '

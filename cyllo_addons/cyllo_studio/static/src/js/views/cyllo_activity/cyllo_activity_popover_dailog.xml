@@ -38,7 +38,7 @@
 					<ul class="o_activity_record list-group list-group-flush o_cw_popover_fields_secondary cy-activity"
                         t-att-style="this.props.inline ? 'max-height: 60vh !important; width: 100%' : 'max-height: 60vh !important; width: 425px'">
 						<CylloActivityRecord archInfo="this.props.archInfo" record="this.props.records[recordValue]"
-                                             openRecord="this.props.openRecord"/>
+                                             openRecord="() => {}"/>
 					</ul>
 				</div>
 			</div>

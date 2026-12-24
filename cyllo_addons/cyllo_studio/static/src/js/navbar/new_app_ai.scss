@@ -1,12 +1,12 @@
 // Define variables (original + enhanced)
-$ai-app-bg-dark: #a3be1e;
+$ai-app-bg-dark: #825FE6;
 $ai-app-border-dark: darken($ai-app-bg-dark, 10%);
 $ai-app-color: #fff;
 $ai-app-bg-dark-hover: darken($ai-app-bg-dark, 15%);
 
-$ai-app-bg-gradient: linear-gradient(135deg, #a3be1e, #74b32e);
+$ai-app-bg-gradient: linear-gradient(135deg, #825FE6, #74b32e);
 $ai-app-border-gradient: linear-gradient(45deg, #6a9c1b, #89c534);
-$ai-app-shadow-color: rgba(163, 190, 30, 0.4);
+$ai-app-shadow-color: rgba(130, 95, 230, 0.4);
 $ai-app-accent-color: #f0f0f0;
 
 .cy-navbar .cy-nav-AIApp {

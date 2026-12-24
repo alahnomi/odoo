@@ -184,9 +184,9 @@ export class CustomerChurnDetails extends Component {
             grid: { left: 6, right: 12, top: 16, bottom: 4, containLabel: true },
             tooltip: {
                 trigger: 'axis',
-                axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(158, 167, 0, 0.07)' } },
+                axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(131, 92, 242, 0.07)' } },
                 backgroundColor: '#ffffff',
-                borderColor: '#eceee2',
+                borderColor: '#E5E2EE',
                 borderWidth: 1,
                 padding: [8, 12],
                 textStyle: { color: '#2b2f26', fontSize: 12 },
@@ -204,7 +204,7 @@ export class CustomerChurnDetails extends Component {
                 axisLine: { show: false },
                 axisTick: { show: false },
                 axisLabel: { color: '#a8ad9e', fontSize: 11 },
-                splitLine: { lineStyle: { color: '#edefe4', type: 'dashed' } },
+                splitLine: { lineStyle: { color: '#E7E4EF', type: 'dashed' } },
                 axisPointer: {
                     snap: true
                 }
@@ -224,12 +224,12 @@ export class CustomerChurnDetails extends Component {
                             x2: 0,
                             y2: 1,
                             colorStops: [
-                                { offset: 0, color: '#b6c21c' },
-                                { offset: 1, color: '#9ea700' },
+                                { offset: 0, color: '#815DE8' },
+                                { offset: 1, color: '#876BED' },
                             ],
                         },
                     },
-                    emphasis: { itemStyle: { color: '#8f9800' } },
+                    emphasis: { itemStyle: { color: '#6E40F0' } },
                 },
             ],
         };

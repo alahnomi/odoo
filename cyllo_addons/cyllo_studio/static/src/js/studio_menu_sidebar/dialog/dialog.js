@@ -472,11 +472,38 @@ export class ParentMenuConfigurationDialog extends Component {
         if (!data || typeof data !== 'string') {
             return false;
         }
-        if (data.startsWith('data:') || data.startsWith('/') || data.startsWith('http')) {
+        // Plain URLs / paths are used as they are.
+        if (!data.startsWith('data:') && (data.startsWith('/') || data.startsWith('http'))) {
             return data;
         }
-        const mimetype = this.props.ParentMenu?.webIconDataMimetype || 'image/png';
-        return `data:${mimetype};base64,${data}`;
+        // Either a full data URI or bare base64. Whatever label it carries
+        // ("data:None;base64,", "data:image/png;base64," on SVG bytes, no label
+        // at all), decide the mimetype from the payload itself: a wrong label
+        // makes the browser draw nothing (broken image).
+        const payload = (data.startsWith('data:') ? data.slice(data.indexOf(',') + 1) : data)
+            .replace(/\s/g, '');
+        const sniffed = payload.startsWith('PHN2') || payload.startsWith('PD94') ? 'image/svg+xml'
+            : payload.startsWith('iVBOR') ? 'image/png'
+            : payload.startsWith('/9j/') ? 'image/jpeg'
+            : payload.startsWith('R0lGOD') ? 'image/gif'
+            : payload.startsWith('UklGR') ? 'image/webp'
+            : '';
+        if (data.startsWith('data:') && !sniffed) {
+            return data;
+        }
+        const mimetype = sniffed || this.props.ParentMenu?.webIconDataMimetype || 'image/png';
+        return `data:${mimetype};base64,${payload}`;
+    }
+
+    /** The inline icon could not be drawn: fall back to the stored menu icon once. */
+    onPreviewImageError(ev) {
+        const id = this.props.ParentMenu?.id;
+        const img = ev.target;
+        if (!id || img.dataset.fallbackTried) {
+            return;
+        }
+        img.dataset.fallbackTried = "1";
+        img.src = `/web/image/ir.ui.menu/${id}/web_icon_data`;
     }
 
     get previewFontIcon(){

@@ -211,7 +211,7 @@
                     <div class="px-2" t-if="this.state.buttonLimitEnabled">
                         <label for="buttonLimitInput"
                             style="font-size: 11px;
-                            color: #9aa07a;
+                            color: #948BAC;
                             margin: 0 0 6px 0;
                             text-transform: uppercase;
                             letter-spacing: 0.5px;
@@ -235,7 +235,7 @@
                     <p
                         style="
             font-size: 11px;
-            color: #9aa07a;
+            color: #948BAC;
             margin: 0 0 6px 0;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -257,7 +257,7 @@
                         t-on-click="this.activateSelectedView"
                         style="
                             width: 100%;
-                            background-color: #9ea700;
+                            background-color: #876BED;
                             color: #fff;
                             border: 1.5px;
                             border-radius: 6px;

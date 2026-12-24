@@ -36,8 +36,8 @@
     }
 
     .cy_churn_kpi__pill--ok {
-        background: rgba(158, 167, 0, 0.18);
-        color: #cbd44a;
+        background: rgba(131, 92, 242, 0.18);
+        color: #7E5ED9;
     }
 
     .cy_churn_kpi__pill--muted {
@@ -122,8 +122,8 @@
     }
 
     .cy_churn_avatar--1 {
-        background: #3a4012;
-        color: #dfe58a;
+        background: #3C2480;
+        color: #A28AE5;
     }
 }
 
@@ -138,10 +138,10 @@
     --cust-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
     --cust-text: #f3f4f6;
     --cust-muted: #9aa0ab;
-    --cust-olive-dark: #cbd44a;
-    --cust-olive-soft: rgba(158, 167, 0, 0.2);
-    --cust-ok: #b4c94a;
-    --cust-ok-soft: rgba(158, 167, 0, 0.18);
+    --cust-olive-dark: #7E5ED9;
+    --cust-olive-soft: rgba(131, 92, 242, 0.2);
+    --cust-ok: #8367D2;
+    --cust-ok-soft: rgba(131, 92, 242, 0.18);
     --cust-warn: #f5b04c;
     --cust-warn-soft: rgba(245, 158, 11, 0.16);
     --cust-bad: #f0716b;
@@ -166,7 +166,7 @@
     }
 
     .cy_churn_customer_chip {
-        color: #cbd44a;
+        color: #7E5ED9;
     }
 
     .cy_churn_customer_table,

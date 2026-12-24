@@ -147,7 +147,7 @@ GENERIC_CATCH_UP_MODELS = {
 
 class CylloAiBriefing(models.AbstractModel):
     _name = 'cyllo.ai.briefing'
-    _description = 'Cyllo AI Catch Me Up Briefing'
+    _description = 'dcab AI Catch Me Up Briefing'
 
     @api.model
     def get_catch_me_up(self, res_model, res_id=None, domain=None):
@@ -159,7 +159,7 @@ class CylloAiBriefing(models.AbstractModel):
         completion is what writes the summary and suggestions from this.
         """
         if not self.env.user.has_group('cyllo_ai.group_cyllo_ai_user'):
-            raise AccessError(_("Catch me up is only available to Cyllo AI users."))
+            raise AccessError(_("Catch me up is only available to dcab AI users."))
         if res_model not in self.env:
             raise UserError(_("Catch me up is not available for this record."))
 

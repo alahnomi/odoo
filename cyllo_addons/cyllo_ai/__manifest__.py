@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    "name": "Cyllo AI",
+    "name": "AI",
     "summary": "ERP Analytics Chatbot",
     "description": "Adds an AI chatbot that answers business questions in "
                    "natural language, running read-only queries and confirmed "

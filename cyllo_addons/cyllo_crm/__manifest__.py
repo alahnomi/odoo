@@ -20,9 +20,9 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Crm',
+    'name': 'Crm',
     'description': 'This module is used to add and remove features in crm module',
-    'summary': 'Cyllo Crm Management',
+    'summary': 'Crm Management',
     'version': '3.0.0',
     'author': "Cyllo",
     'company': "Cyllo",

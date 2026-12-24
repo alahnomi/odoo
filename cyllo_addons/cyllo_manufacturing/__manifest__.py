@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    'name': 'Cyllo Manufacturing',
+    'name': 'Manufacturing',
     'summary': 'Core manufacturing extensions for BOM stock analysis and MRP settings',
     'description': """
         Provides the base manufacturing extensions used by the Cyllo MRP stack.

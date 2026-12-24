@@ -68,7 +68,7 @@ class TestProfiles(TransactionCase):
     def test_prompt_byte_stable(self):
         # Prompt caching depends on this: same profile → identical bytes.
         self.assertEqual(DEFAULT_PROFILE.system_prompt, DEFAULT_PROFILE.system_prompt)
-        self.assertIn("Cyllo", DEFAULT_PROFILE.system_prompt)
+        self.assertIn("dcab", DEFAULT_PROFILE.system_prompt)
         self.assertIn("financial_metric", DEFAULT_PROFILE.system_prompt)
 
     def test_orchestrator_defaults(self):

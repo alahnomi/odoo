@@ -35,8 +35,8 @@ routing map (built from server_wide_modules) and every database registry.
 from odoo.http import router, routing_map
 
 _CYLLO_ALIASES = {
-    "/odoo": "/cyllo",
-    "/odoo/<path:subpath>": "/cyllo/<path:subpath>",
+    "/odoo": "/dcab",
+    "/odoo/<path:subpath>": "/dcab/<path:subpath>",
 }
 
 _core_generate_routing_rules = routing_map._generate_routing_rules

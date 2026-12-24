@@ -42,7 +42,7 @@
       text-align: left;
 
       &:hover, &:focus {
-        border-color: #9ea700;
+        border-color: #876BED;
         outline: 0;
         box-shadow: 0 0 0 0.1rem rgba(0, 123, 255, 0.25);
       }
@@ -103,7 +103,7 @@
 body:has(.cy-studio) .modal-dialog {
   .modal-header {
     padding: 16px 20px;
-    border-bottom: 1px solid #e6e6da;
+    border-bottom: 1px solid #DDDAE6;
 
     .modal-title {
       font-size: 17px;
@@ -114,8 +114,8 @@ body:has(.cy-studio) .modal-dialog {
   .modal-footer {
     justify-content: flex-end;
     padding: 14px 20px;
-    border-top: 1px solid #e6e6da;
-    background: #fcfcf8;
+    border-top: 1px solid #DDDAE6;
+    background: #F9F8FC;
 
     // Dialog footer buttons
     .btn {
@@ -126,24 +126,24 @@ body:has(.cy-studio) .modal-dialog {
       border-radius: 10px;
 
       &.btn-primary {
-        background-color: #9EA700;
-        border-color: #9EA700;
+        background-color: #876BED;
+        border-color: #876BED;
         color: #fff;
 
         &:hover {
-          background-color: #7d8500;
-          border-color: #7d8500;
+          background-color: #531DED;
+          border-color: #531DED;
         }
       }
 
       &.btn-secondary {
-        background-color: #f6f6ee;
-        border-color: #e6e6da;
-        color: #50503f;
+        background-color: #F0EEF6;
+        border-color: #DDDAE6;
+        color: #45424D;
 
         &:hover {
-          background-color: #e9e9dc;
-          border-color: #d9d9ca;
+          background-color: #DFDCE9;
+          border-color: #CECAD9;
         }
       }
     }

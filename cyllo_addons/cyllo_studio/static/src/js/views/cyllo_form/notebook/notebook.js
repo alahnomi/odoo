@@ -21,17 +21,22 @@
  *   - autofocus (optional): Autoselect property for pages
  *   - invisible (optional): Visibility flag for the notebook
  */
-import {Notebook} from "@web/core/notebook/notebook";
+import {Notebook, notebookProps} from "@web/core/notebook/notebook";
 import {useService} from "@web/core/utils/hooks";
 import { handleUndoRedo } from "@cyllo_studio/js/utils/undo_redo_utils";
-import { proxy, signal, onMounted, useProps } from "@odoo/owl";
+import { signal, onMounted, t, useProps } from "@odoo/owl";
 import { rpc } from "@web/core/network/rpc";
 import { validateEdit } from "@cyllo_studio/js/root/studio_wrapper";
 
 
 export class CylloNotebook extends Notebook {
     static template = "cyllo_studio.Notebook";
-    props = useProps();
+    // Keep the core schema: without it the defaults are lost (orientation
+    // becomes undefined and the tabs render vertically).
+    props = useProps({
+        ...notebookProps,
+        cyXpath: t.string().optional(""),
+    });
     setup() {
         super.setup()
         this.pageRef = signal.ref();

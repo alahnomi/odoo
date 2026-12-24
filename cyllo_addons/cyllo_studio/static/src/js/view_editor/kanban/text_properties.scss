@@ -2,7 +2,7 @@
     background-color: unset;
     border-radius: 8px;
     margin: 9px 12px 0px 17px;
-    color:#BCBBA7;
+    color:#AEAAB9;
 }
 
 .form-control:focus{
@@ -30,8 +30,8 @@
 }
 
 .kanban_text_properties .btn-light {
-    background-color: #32352a;
-    color: #BCBBA7;
+    background-color: #2E2C33;
+    color: #AEAAB9;
 }
 
 .kanban_text_properties .btn:active {
@@ -49,26 +49,26 @@
    ============================================================ */
 
 .kanban_text_properties {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .kanban_text_properties .btn {
-    background-color: #f6f6ee;
-    border: 1px solid #e6e6da;
-    color: #2a2a1f;
+    background-color: #F0EEF6;
+    border: 1px solid #DDDAE6;
+    color: #474158;
 }
 
 .kanban_text_properties .btn:hover {
-    background-color: #f3f5d5;
+    background-color: #DDD5F5;
 }
 
 .kanban_text_properties .btn-light {
-    background-color: #f3f5d5;
-    color: #7d8500;
+    background-color: #DDD5F5;
+    color: #531DED;
 }
 
 .kanban_text_properties .btn-primary {
-    background-color: #9ea700;
+    background-color: #876BED;
     color: #ffffff;
 }
 
@@ -78,25 +78,25 @@
    ============================================================ */
 
 body.light-studio-mode .kanban_text_properties {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .kanban_text_properties .btn {
-    background-color: #f6f6ee;
-    border: 1px solid #e6e6da;
-    color: #2a2a1f;
+    background-color: #F0EEF6;
+    border: 1px solid #DDDAE6;
+    color: #474158;
 }
 
 body.light-studio-mode .kanban_text_properties .btn:hover {
-    background-color: #f3f5d5;
+    background-color: #DDD5F5;
 }
 
 body.light-studio-mode .kanban_text_properties .btn-light {
-    background-color: #f3f5d5;
-    color: #7d8500;
+    background-color: #DDD5F5;
+    color: #531DED;
 }
 
 body.light-studio-mode .kanban_text_properties .btn-primary {
-    background-color: #9ea700;
+    background-color: #876BED;
     color: #ffffff;
 }

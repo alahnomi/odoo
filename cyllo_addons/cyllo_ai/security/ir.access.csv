@@ -6,21 +6,21 @@ access_chatbot_session,access_chatbot_session,chatbot.session,base.group_user,cr
 access_chatbot_history,access_chatbot_history,chatbot.history,base.group_user,crud,
 access_cyllo_ai_audit_admin,access_cyllo_ai_audit_admin,cyllo.ai.audit,base.group_system,r,
 access_cyllo_ai_config_admin,access_cyllo_ai_config_admin,cyllo.ai.config,cyllo_ai.group_cyllo_ai_admin,crud,
-rule_cyllo_ai_skill_own,Cyllo AI Skill: own (full access),cyllo.ai.skill,base.group_user,crud,"[('owner_id', '=', user.id)]"
-rule_cyllo_ai_skill_company,Cyllo AI Skill: company-shared (read only),cyllo.ai.skill,base.group_user,r,"[('visibility', '=', 'company')]"
-rule_cyllo_ai_skill_builtin,Cyllo AI Skill: built-in (read only),cyllo.ai.skill,base.group_user,r,"[('is_builtin', '=', True)]"
-rule_cyllo_ai_skill_admin,Cyllo AI Skill: administrator (full access),cyllo.ai.skill,cyllo_ai.group_cyllo_ai_admin,crud,
-rule_cyllo_ai_agent_user,Cyllo AI Agent: allowed groups and company,cyllo.ai.agent,base.group_user,r,"['&', '|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids), '|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
-rule_cyllo_ai_agent_user_1,Cyllo AI Agent: allowed groups and company,cyllo.ai.agent,cyllo_ai.group_cyllo_ai_admin,r,"['&', '|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids), '|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
-rule_cyllo_ai_agent_admin,Cyllo AI Agent: administrator (company scope),cyllo.ai.agent,cyllo_ai.group_cyllo_ai_admin,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_cyllo_ai_skill_own,dcab AI Skill: own (full access),cyllo.ai.skill,base.group_user,crud,"[('owner_id', '=', user.id)]"
+rule_cyllo_ai_skill_company,dcab AI Skill: company-shared (read only),cyllo.ai.skill,base.group_user,r,"[('visibility', '=', 'company')]"
+rule_cyllo_ai_skill_builtin,dcab AI Skill: built-in (read only),cyllo.ai.skill,base.group_user,r,"[('is_builtin', '=', True)]"
+rule_cyllo_ai_skill_admin,dcab AI Skill: administrator (full access),cyllo.ai.skill,cyllo_ai.group_cyllo_ai_admin,crud,
+rule_cyllo_ai_agent_user,dcab AI Agent: allowed groups and company,cyllo.ai.agent,base.group_user,r,"['&', '|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids), '|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_cyllo_ai_agent_user_1,dcab AI Agent: allowed groups and company,cyllo.ai.agent,cyllo_ai.group_cyllo_ai_admin,r,"['&', '|', ('group_ids', '=', False), ('group_ids', 'in', user.all_group_ids.ids), '|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+rule_cyllo_ai_agent_admin,dcab AI Agent: administrator (company scope),cyllo.ai.agent,cyllo_ai.group_cyllo_ai_admin,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_cyllo_ai_tool_user,access_cyllo_ai_tool_user,cyllo.ai.tool,base.group_user,r,
 access_cyllo_ai_tool_admin,access_cyllo_ai_tool_admin,cyllo.ai.tool,cyllo_ai.group_cyllo_ai_admin,ru,
 access_cyllo_ai_skill_version_user,access_cyllo_ai_skill_version_user,cyllo.ai.skill.version,base.group_user,r,
 access_cyllo_ai_skill_version_admin,access_cyllo_ai_skill_version_admin,cyllo.ai.skill.version,cyllo_ai.group_cyllo_ai_admin,crud,
 access_cyllo_ai_tool_access_user,access_cyllo_ai_tool_access_user,cyllo.ai.tool.access,base.group_user,r,
 access_cyllo_ai_tool_access_admin,access_cyllo_ai_tool_access_admin,cyllo.ai.tool.access,cyllo_ai.group_cyllo_ai_admin,crud,
-rule_cyllo_ai_document_own,Cyllo AI Document: owner and company,cyllo.ai.document,base.group_user,rd,"[('user_id', '=', user.id), ('company_id', 'in', company_ids)]"
-rule_cyllo_ai_document_page_own,Cyllo AI Document Page: owner and company,cyllo.ai.document.page,base.group_user,r,"[('user_id', '=', user.id), ('company_id', 'in', company_ids)]"
-rule_cyllo_ai_document_chunk_own,Cyllo AI Document Chunk: owner and company,cyllo.ai.document.chunk,base.group_user,r,"[('user_id', '=', user.id), ('company_id', 'in', company_ids)]"
-rule_cyllo_ai_document_field_own,Cyllo AI Document Field: owner and company,cyllo.ai.document.field,base.group_user,r,"[('user_id', '=', user.id), ('company_id', 'in', company_ids)]"
-rule_cyllo_ai_document_log_own,Cyllo AI Document Log: owner and company,cyllo.ai.document.log,base.group_user,r,"[('document_id.user_id', '=', user.id), ('document_id.company_id', 'in', company_ids)]"
+rule_cyllo_ai_document_own,dcab AI Document: owner and company,cyllo.ai.document,base.group_user,rd,"[('user_id', '=', user.id), ('company_id', 'in', company_ids)]"
+rule_cyllo_ai_document_page_own,dcab AI Document Page: owner and company,cyllo.ai.document.page,base.group_user,r,"[('user_id', '=', user.id), ('company_id', 'in', company_ids)]"
+rule_cyllo_ai_document_chunk_own,dcab AI Document Chunk: owner and company,cyllo.ai.document.chunk,base.group_user,r,"[('user_id', '=', user.id), ('company_id', 'in', company_ids)]"
+rule_cyllo_ai_document_field_own,dcab AI Document Field: owner and company,cyllo.ai.document.field,base.group_user,r,"[('user_id', '=', user.id), ('company_id', 'in', company_ids)]"
+rule_cyllo_ai_document_log_own,dcab AI Document Log: owner and company,cyllo.ai.document.log,base.group_user,r,"[('document_id.user_id', '=', user.id), ('document_id.company_id', 'in', company_ids)]"

@@ -88,7 +88,7 @@ export class SmartButtonProperties extends Component {
             model: "res.groups",
             method: "search_read",
             args: [[], ["id", "full_name"]],
-            kwargs: { limit: 0 },
+            kwargs: {},
         });
         this.state.allGroups = Object.fromEntries(groups.map(g => [String(g.id), g.full_name]));
     }

@@ -17,7 +17,7 @@
     }
 
     .btn-primary {
-        background-color: #94b300;
+        background-color: #835CF2;
         border: none;
         color: white;
         border-radius: 6px;
@@ -48,7 +48,7 @@
         transition: border-color 0.2s ease;
 
         &:focus {
-            border-bottom: 1px solid #94b300;
+            border-bottom: 1px solid #835CF2;
         }
     }
 
@@ -129,48 +129,48 @@
    ============================================================ */
 
 .kanban_field_dialog .form-check-label {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 .kanban_field_dialog .btn-primary {
-    background-color: #9ea700;
+    background-color: #876BED;
     border-radius: 8px;
 }
 
 .kanban_field_dialog .btn-primary:hover {
-    background-color: #7d8500;
+    background-color: #531DED;
 }
 
 .kanban_field_dialog .btn-secondary {
-    background-color: #f6f6ee;
-    border-color: #e6e6da;
-    color: #2a2a1f;
+    background-color: #F0EEF6;
+    border-color: #DDDAE6;
+    color: #474158;
     border-radius: 8px;
 }
 
 .kanban_field_dialog .o-autocomplete--input {
-    border-bottom-color: #e6e6da;
-    color: #2a2a1f;
+    border-bottom-color: #DDDAE6;
+    color: #474158;
 }
 
 .kanban_field_dialog .o-autocomplete--input:focus {
-    border-bottom-color: #9ea700;
+    border-bottom-color: #876BED;
 }
 
 .kanban_field_dialog .selected-text {
-    border-color: #e6e6da;
-    color: #2a2a1f;
+    border-color: #DDDAE6;
+    color: #474158;
     border-radius: 8px;
 }
 
 .kanban_field_dialog .o-autocomplete--dropdown-menu {
-    border-color: #e6e6da;
+    border-color: #DDDAE6;
     border-radius: 8px;
-    box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+    box-shadow: 0 10px 24px rgba(68, 58, 95, 0.12);
 }
 
 .kanban_field_dialog .o-autocomplete--dropdown-item:hover {
-    background-color: #f3f5d5;
+    background-color: #DDD5F5;
 }
 
 /* ============================================================
@@ -179,47 +179,47 @@
    ============================================================ */
 
 body.light-studio-mode .kanban_field_dialog .form-check-label {
-    color: #2a2a1f;
+    color: #474158;
 }
 
 body.light-studio-mode .kanban_field_dialog .btn-primary {
-    background-color: #9ea700;
+    background-color: #876BED;
     border-radius: 8px;
 }
 
 body.light-studio-mode .kanban_field_dialog .btn-primary:hover {
-    background-color: #7d8500;
+    background-color: #531DED;
 }
 
 body.light-studio-mode .kanban_field_dialog .btn-secondary {
-    background-color: #f6f6ee;
-    border-color: #e6e6da;
-    color: #2a2a1f;
+    background-color: #F0EEF6;
+    border-color: #DDDAE6;
+    color: #474158;
     border-radius: 8px;
 }
 
 body.light-studio-mode .kanban_field_dialog .o-autocomplete--input {
-    border-bottom-color: #e6e6da;
-    color: #2a2a1f;
+    border-bottom-color: #DDDAE6;
+    color: #474158;
 }
 
 body.light-studio-mode .kanban_field_dialog .o-autocomplete--input:focus {
-    border-bottom-color: #9ea700;
+    border-bottom-color: #876BED;
 }
 
 body.light-studio-mode .kanban_field_dialog .selected-text {
-    border-color: #e6e6da;
-    color: #2a2a1f;
+    border-color: #DDDAE6;
+    color: #474158;
     border-radius: 8px;
 }
 
 body.light-studio-mode .kanban_field_dialog .o-autocomplete--dropdown-menu {
-    border-color: #e6e6da;
+    border-color: #DDDAE6;
     border-radius: 8px;
-    box-shadow: 0 10px 24px rgba(27, 28, 17, 0.12);
+    box-shadow: 0 10px 24px rgba(68, 58, 95, 0.12);
 }
 
 body.light-studio-mode .kanban_field_dialog .o-autocomplete--dropdown-item:hover {
-    background-color: #f3f5d5;
+    background-color: #DDD5F5;
 }
 

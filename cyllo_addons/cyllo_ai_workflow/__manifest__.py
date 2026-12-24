@@ -20,7 +20,7 @@
 #
 #############################################################################
 {
-    "name": "Cyllo AI Workflow",
+    "name": "AI Workflow",
     "summary": "Build workflow automations by describing them in the Cyllo AI chat.",
     "description": "Turns a plain-language request in the Cyllo AI chat into a "
                    "workflow (model, trigger, conditions and actions), shows it "

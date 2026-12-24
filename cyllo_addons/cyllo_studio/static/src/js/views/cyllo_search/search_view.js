@@ -488,7 +488,7 @@ export class SearchView extends SearchBarMenu {
   async SearchPanelValue(item=false) {
      let properties = false
      if (item){
-        let color = "#7e8600"
+        let color = "#551FED"
         if(item.color){
             color = item.color.startsWith("#") ? item.color : this.standardize_color(item.color)
          }

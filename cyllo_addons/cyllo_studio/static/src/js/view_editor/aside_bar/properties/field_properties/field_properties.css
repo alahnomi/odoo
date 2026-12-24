@@ -1,6 +1,6 @@
 .cy-content_box {
     padding: 0.5rem;
-    border: 1px solid #828176;
+    border: 1px solid #7A7880;
     border-radius: 4px;
     margin-bottom: 8px;
 }
@@ -35,23 +35,23 @@
 }
 
 .cy-btn_save {
-    background-color: #9ea700;
+    background-color: #876BED;
     color: #fff;
-    border: 1px solid #9ea700;
+    border: 1px solid #876BED;
     padding: 8px 20px;
     border-radius: 3px;
     box-shadow: none;
 }
 
 .cy-btn_save:focus {
-    background-color: #9ea700;
+    background-color: #876BED;
 }
 
 .cy-cancel_btn {
     padding: 8px 20px;
     border-radius: 3px;
-    border: 1px solid #BCBBA7;
-    color: #BCBBA7;
+    border: 1px solid #AEAAB9;
+    color: #AEAAB9;
     font-weight: 500;
     background-color: transparent;
 }
@@ -116,30 +116,30 @@
 
 .cy-side-menu .cy-content_box {
     background-color: #ffffff;
-    border: 1px solid #e6e6da;
+    border: 1px solid #DDDAE6;
     border-radius: 8px;
 }
 
 .cy-side-menu .cy-content_box .cy-navbar_label {
-    color: #8a8a78 !important;
+    color: #7E7B87 !important;
 }
 
 .cy-side-menu .cy-btn_save {
-    background-color: #9ea700;
-    border-color: #9ea700;
+    background-color: #876BED;
+    border-color: #876BED;
     color: #ffffff;
     border-radius: 8px;
 }
 
 .cy-side-menu .cy-btn_save:focus,
 .cy-side-menu .cy-btn_save:hover {
-    background-color: #7d8500;
-    border-color: #7d8500;
+    background-color: #531DED;
+    border-color: #531DED;
 }
 
 .cy-side-menu .cy-cancel_btn {
-    color: #707060;
-    border-color: #e6e6da;
+    color: #65626E;
+    border-color: #DDDAE6;
     border-radius: 8px;
 }
 
@@ -149,7 +149,7 @@
 }
 
 .cy-side-menu #dynamic-container .cy-toggle-row {
-    border-bottom-color: #f0f0e6;
+    border-bottom-color: #E9E6F0;
 }
 
 /* ============================================================
@@ -159,30 +159,30 @@
 
 body.light-studio-mode .cy-side-menu .cy-content_box {
     background-color: #ffffff;
-    border: 1px solid #e6e6da;
+    border: 1px solid #DDDAE6;
     border-radius: 8px;
 }
 
 body.light-studio-mode .cy-side-menu .cy-content_box .cy-navbar_label {
-    color: #8a8a78 !important;
+    color: #7E7B87 !important;
 }
 
 body.light-studio-mode .cy-side-menu .cy-btn_save {
-    background-color: #9ea700;
-    border-color: #9ea700;
+    background-color: #876BED;
+    border-color: #876BED;
     color: #ffffff;
     border-radius: 8px;
 }
 
 body.light-studio-mode .cy-side-menu .cy-btn_save:focus,
 body.light-studio-mode .cy-side-menu .cy-btn_save:hover {
-    background-color: #7d8500;
-    border-color: #7d8500;
+    background-color: #531DED;
+    border-color: #531DED;
 }
 
 body.light-studio-mode .cy-side-menu .cy-cancel_btn {
-    color: #707060;
-    border-color: #e6e6da;
+    color: #65626E;
+    border-color: #DDDAE6;
     border-radius: 8px;
 }
 
@@ -192,5 +192,5 @@ body.light-studio-mode .cy-side-menu .cy-cancel_btn:hover {
 }
 
 body.light-studio-mode .cy-side-menu #dynamic-container .cy-toggle-row {
-    border-bottom-color: #f0f0e6;
+    border-bottom-color: #E9E6F0;
 }

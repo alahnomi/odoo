@@ -66,7 +66,7 @@ export class StudioMenuSideBar extends MenuSideBar {
      */
     createApp() {
         this.dialogService.add(FirstPage, {
-            title: 'Cyllo Studio',
+            title: 'Studio',
         });
     }
 

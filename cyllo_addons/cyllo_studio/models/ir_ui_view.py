@@ -418,7 +418,7 @@ class Model(models.AbstractModel):
                                                      cache=cache, show_placeholders=show_placeholders)
 
         # Provide web_base_url so that t-call-assets and relative URLs resolve correctly
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        base_url = self.env['ir.config_parameter'].sudo().get_str('web.base.url')
         html_container = self.env['ir.qweb']._render('web.html_container', {
             'web_base_url': base_url,
         })
