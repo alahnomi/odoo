@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Payroll fields on the employee contract.
+
+         Odoo 19 removed hr.contract (and its form view): a contract is an
+         hr.version record and hr.employee delegates to its current one via
+         _inherits, so every hr.version field - including the ones this module
+         adds - is reachable straight from the employee form. There is no
+         standalone hr.version form left in core to inherit, so what used to
+         extend hr_contract.hr_contract_view_form now extends
+         hr.view_employee_form, where 19 renders contract data (the "Payroll"
+         page). -->
+    <record id="view_hr_version_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_approve_contract" string="Approve" class="oe_highlight" type="object"
+                        invisible="payroll_state != 'training'"
+                        groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                <!-- 19 has no contract state machine to extend, so this module
+                     owns the payroll lifecycle outright (see hr_version.py).
+                     The two statusbars the 17 view replaced were split on
+                     hr_contract.group_hr_contract_manager, a group that no
+                     longer exists; the clickable variant is now keyed on this
+                     module's own manager group. -->
+                <field name="payroll_state" widget="statusbar"
+                       statusbar_visible="draft,open,close,cancel"
+                       invisible="trainee == True"
+                       groups="!cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                <field name="payroll_state" widget="statusbar"
+                       statusbar_visible="draft,training,open,close,cancel"
+                       invisible="trainee == False"
+                       groups="!cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                <field name="payroll_state" widget="statusbar" options="{'clickable': '1'}"
+                       statusbar_visible="draft,open,close,cancel"
+                       invisible="trainee == True"
+                       groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                <field name="payroll_state" widget="statusbar" options="{'clickable': '1'}"
+                       statusbar_visible="draft,training,open,close,cancel"
+                       invisible="trainee == False"
+                       groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+            </xpath>
+            <!-- Training period: anchored on the Payroll page's contract group,
+                 since the employee form has no employee_id field to sit after. -->
+            <xpath expr="//page[@name='payroll_information']//field[@name='structure_type_id']" position="after">
+                <field name="employee_salary_structure_id" force_save="1"/>
+                <field name="default_schedule_pay" force_save="1"/>
+                <field name="employee_training_period_id" invisible="1"/>
+                <field name="is_approved" invisible="1"/>
+                <field name="wage_type"/>
+                <field name="trainee" force_save="1"
+                       readonly="employee_training_period_id"
+                       invisible="(payroll_state not in ('draft','training')) or employee_training_period_id"/>
+                <field name="training_date_from" force_save="1"
+                       invisible="(payroll_state not in ('draft','training')) or not trainee"
+                       readonly="employee_training_period_id"
+                       required="trainee"/>
+                <field name="training_date_to" force_save="1"
+                       invisible="(payroll_state not in ('draft','training')) or not trainee"
+                       readonly="employee_training_period_id"
+                       required="trainee"/>
+                <field name="yearly_wage" widget="monetary"
+                       options="{'currency_field': 'currency_id'}" class="oe_inline"
+                       invisible="wage_type == 'hourly'"/>
+            </xpath>
+            <!-- 19 renamed the writable contract dates: date_start/date_end are
+                 now COMPUTED from date_version, so the pair on the form is
+                 contract_date_start / contract_date_end. -->
+            <xpath expr="//field[@name='contract_date_start']" position="attributes">
+                <attribute name="invisible">payroll_state in ('draft','training')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='contract_date_end']" position="attributes">
+                <attribute name="invisible">not contract_date_start or payroll_state in ('draft','training')</attribute>
+            </xpath>
+            <xpath expr="//div[@name='wage']" position="after">
+                <div class="o_row mw-50" name="wage_hour" invisible="wage_type=='monthly' or wage_type==False">
+                    <field name="hourly_wage" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <div class="mb-3" name="wage_period_hour">/ hour</div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='wage']" position="attributes">
+                <attribute name="invisible">wage_type == 'hourly'</attribute>
+            </xpath>
+            <xpath expr="//page[@name='payroll_information']" position="inside">
+                <separator string="Employee Allowance Details"/>
+                <group>
+                    <group>
+                        <field name="house_rent" force_save="1"/>
+                        <field name="travel_allowance" force_save="1"/>
+                        <field name="dearness_allowance" force_save="1"/>
+                    </group>
+                    <group>
+                        <field name="meal_allowance" force_save="1"/>
+                        <field name="medical_allowance" force_save="1"/>
+                        <field name="other_allowance" force_save="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

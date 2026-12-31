@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="cyllo_asset_management.group_cyllo_asset_users" model="res.groups">
+        <field name="implied_ids" eval="[
+            Command.link(ref('cyllo_quality.group_cyllo_quality_user'))
+        ]"/>
+    </record>
+
+    <record id="cyllo_asset_management.group_cyllo_asset_admin" model="res.groups">
+        <field name="implied_ids" eval="[
+            Command.link(ref('cyllo_quality.group_cyllo_quality_manager'))
+        ]"/>
+    </record>
+</odoo>

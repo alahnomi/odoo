@@ -1,0 +1,34 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_asset_asset_cyllo_asset_admin,access.asset_asset.cyllo_asset_admin,model_asset_asset,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_item_cyllo_asset_admin,access.asset_item.cyllo_asset_admin,model_asset_item,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_lease_cyllo_asset_admin,access.asset_lease.cyllo_asset_admin,model_asset_lease,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_rental_cyllo_asset_admin,access.asset_rental.cyllo_asset_admin,model_asset_rental,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_assign_cyllo_asset_admin,access.asset_assign.cyllo_asset_admin,model_asset_assign,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_reservation_cyllo_asset_admin,access.asset_reservation.cyllo_asset_admin,model_asset_reservation,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_sell_dispose_cyllo_asset_admin,access.asset_sell_dispose.cyllo_asset_admin,model_asset_sell_dispose,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_depreciation_line_cyllo_asset_admin,access.asset_depreciation_line.cyllo_asset_admin,model_asset_depreciation_line,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_modify_cyllo_asset_admin,access.asset_modify.cyllo_asset_admin,model_asset_modify,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_asset_insurance_cyllo_asset_admin,access.asset_asset_insurance.cyllo_asset_admin,model_asset_asset_insurance,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_insurance_cyllo_asset_admin,access.asset_insurance.cyllo_asset_admin,model_asset_insurance,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_insurance_type_cyllo_asset_admin,access.asset_insurance_type.cyllo_asset_admin,model_asset_insurance_type,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_brand_cyllo_asset_admin,access.asset_brand.cyllo_asset_admin,model_asset_brand,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_report_cyllo_asset_admin,access.asset_report.cyllo_asset_admin,model_asset_report,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_booking_cyllo_asset_admin,access.asset_booking.cyllo_asset_admin,model_asset_booking,cyllo_asset_management.group_cyllo_asset_admin,crud,
+access_asset_asset_cyllo_asset_users,access.asset_asset.cyllo_asset_users,model_asset_asset,cyllo_asset_management.group_cyllo_asset_users,r,
+access_asset_asset_equipment_manager,access.asset_asset.equipment_manager,model_asset_asset,maintenance.group_equipment_manager,r,
+access_asset_depreciation_line_cyllo_asset_users,access.asset_depreciation_line.cyllo_asset_users,model_asset_depreciation_line,cyllo_asset_management.group_cyllo_asset_users,r,
+access_asset_reservation_cyllo_asset_users,access.asset_reservation.cyllo_asset_users,model_asset_reservation,cyllo_asset_management.group_cyllo_asset_users,r,"[('employee_id.user_id', '=', user.id)]"
+access_asset_lease_cyllo_asset_users,access.asset_lease.cyllo_asset_users,model_asset_lease,cyllo_asset_management.group_cyllo_asset_users,cru,"['|', '|', ('create_uid', '=', user.id), ('customer_id.user_id', '=', user.id), ('reservation_id.employee_id.user_id', '=', user.id)]"
+access_asset_rental_cyllo_asset_users,access.asset_rental.cyllo_asset_users,model_asset_rental,cyllo_asset_management.group_cyllo_asset_users,cru,"['|', '|', ('create_uid', '=', user.id), ('customer_id.user_id', '=', user.id), ('reservation_id.employee_id.user_id', '=', user.id)]"
+access_asset_assign_cyllo_asset_users,access.asset_assign.cyllo_asset_users,model_asset_assign,cyllo_asset_management.group_cyllo_asset_users,cru,
+access_asset_booking_cyllo_asset_users,access.asset_booking.cyllo_asset_users,model_asset_booking,cyllo_asset_management.group_cyllo_asset_users,cru,
+rule_asset_asset_company,asset_asset multi-company,model_asset_asset,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_reservation_company,asset_reservation multi-company,model_asset_reservation,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_lease_company,asset_lease multi-company,model_asset_lease,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_rental_company,asset_rental multi-company,model_asset_rental,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_item_company,asset_item multi-company,model_asset_item,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_assign_company,asset_assign multi-company,model_asset_assign,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_asset_insurance_company,asset_asset_insurance multi-company,model_asset_asset_insurance,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_sell_dispose_company,asset_sell_dispose multi-company,model_asset_sell_dispose,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_booking_company,asset_booking multi-company,model_asset_booking,,crud,"[('company_id', 'in', company_ids)]"
+rule_asset_report_company,asset_report multi-company,model_asset_report,,crud,"[('company_id', 'in', company_ids)]"

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Sale order of the commission reports -->
+    <record id="view_contribution_commission_report_plan_tree_sale"
+            model="ir.ui.view">
+        <field name="name">view.commission.report.plan.tree.sale</field>
+        <field name="model">commission.report</field>
+        <field name="inherit_id"
+               ref="cyllo_commission.view_contribution_commission_report_plan_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='source']" position="after">
+                <field name="order_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_contribution_commission_report_tree_sale"
+            model="ir.ui.view">
+        <field name="name">view.commission.report.tree.sale</field>
+        <field name="model">commission.report</field>
+        <field name="inherit_id"
+               ref="cyllo_commission.view_contribution_commission_report_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='source']" position="after">
+                <field name="order_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_contribution_commission_report_form_sale"
+            model="ir.ui.view">
+        <field name="name">view.commission.report.form.sale</field>
+        <field name="model">commission.report</field>
+        <field name="inherit_id"
+               ref="cyllo_commission.view_contribution_commission_report_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='source']" position="after">
+                <field name="order_id" invisible="source != 'sale'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

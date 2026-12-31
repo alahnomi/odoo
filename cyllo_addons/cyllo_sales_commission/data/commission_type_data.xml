@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="commission_plan_type_05" model="commission.type">
+            <field name="name">All Products</field>
+            <field name="type">sale</field>
+            <field name="sales_rule_to_apply">[("product_id", "!=", False)]</field>
+            <field name="active" eval="True"/>
+        </record>
+        <record id="commission_plan_type_06" model="commission.type">
+            <field name="name">All Category Products</field>
+            <field name="type">sale</field>
+            <field name="sales_rule_to_apply">[("product_id.categ_id", "!=", False)]</field>
+            <field name="active" eval="True"/>
+        </record>
+        <record id="commission_plan_type_07" model="commission.type">
+            <field name="name">High Margin Products</field>
+            <field name="type">sale</field>
+            <field name="sales_rule_to_apply">[("margin", "&gt;=", 100)]</field>
+            <field name="active" eval="True"/>
+        </record>
+        <record id="commission_plan_type_08" model="commission.type">
+            <field name="name">Low Margin Products</field>
+            <field name="type">sale</field>
+            <field name="sales_rule_to_apply">[("margin", "&lt;", 100)]</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

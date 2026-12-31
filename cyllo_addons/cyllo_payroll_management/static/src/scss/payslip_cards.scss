@@ -1,0 +1,96 @@
+.o_payslip_cards_section {
+    .o_payslip_cards_grid {
+        width: 100%;
+
+        .o_x2m_control_panel {
+            margin: 0 !important;
+        }
+
+        .o_kanban_renderer.o_kanban_ungrouped {
+            --Kanban-padding: 0;
+            --KanbanRecord-margin-h: 0;
+            --KanbanRecord-margin-v: 0;
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            background: transparent;
+            border-top: none;
+
+            @include media-breakpoint-down(lg) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            @include media-breakpoint-down(sm) {
+                grid-template-columns: 1fr;
+            }
+
+            .o_kanban_ghost {
+                display: none !important;
+            }
+
+            .o_kanban_record {
+                width: 100% !important;
+                min-width: 0;
+                min-height: 64px;
+                margin: 0 !important;
+                border: 1px solid var(--border-color, #{$border-color});
+                border-radius: 8px;
+                background-color: var(--o-view-background-color, #{$o-view-background-color});
+                transition: border-color 0.15s ease;
+
+                &:hover {
+                    border-color: rgba($o-action, 0.5);
+                }
+            }
+
+            .o-kanban-button-new {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                min-height: 64px;
+                padding: 0.5rem 0.75rem !important;
+                border: 1px solid var(--border-color, #{$border-color});
+                border-radius: 8px;
+                background-color: transparent;
+                font-weight: 600;
+                text-decoration: none;
+
+                &:hover {
+                    border-color: $o-action;
+                    background-color: rgba($o-action, 0.05);
+                }
+            }
+        }
+    }
+
+    .o_payslip_card_icon {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+        line-height: 1;
+        overflow: hidden;
+    }
+
+    .o_payslip_input_icon {
+        border: 1px solid var(--border-color, #{$border-color});
+        background-color: rgba($gray-500, 0.12);
+        color: var(--o-main-text-color, #{$o-main-text-color});
+        font-size: 1rem;
+    }
+
+    @for $index from 1 through length($o-colors-complete) {
+        $color: nth($o-colors-complete, $index);
+        $badge-bg: mix($o-view-background-color, $color, 35%);
+
+        .o_payslip_work_color_#{$index - 1} {
+            background-color: $badge-bg;
+            color: color-contrast($badge-bg);
+        }
+    }
+}

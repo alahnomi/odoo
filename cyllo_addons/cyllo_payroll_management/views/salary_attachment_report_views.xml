@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salary_attachment_report_pivot" model="ir.ui.view">
+        <field name="name">salary.attachment.report.pivot</field>
+        <field name="model">salary.attachment.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Payslip Adjustment Report" sample="1">
+                <field name="employee_id" type="row"/>
+                <field name="payslip_id" type="col"/>
+                <field name="salary_rule_id" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_salary_attachment_report_tree" model="ir.ui.view">
+        <field name="name">salary.attachment.report.tree</field>
+        <field name="model">salary.attachment.report</field>
+        <field name="arch" type="xml">
+            <list string="Payslip Adjustment Report" create="0" edit="0" delete="0">
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="payslip_id"/>
+                <field name="salary_rule_id"/>
+                <field name="other_input_id" optional="hide"/>
+                <field name="start_date"/>
+                <field name="to_date" optional="show"/>
+                <field name="amount" sum="Total Amount" widget="monetary"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'paid'"
+                       decoration-info="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_salary_attachment_report_search" model="ir.ui.view">
+        <field name="name">salary.attachment.report.search</field>
+        <field name="model">salary.attachment.report</field>
+        <field name="arch" type="xml">
+            <search string="Payslip Adjustment Report">
+                <field name="employee_id"/>
+                <field name="payslip_id"/>
+                <field name="salary_rule_id"/>
+                <field name="other_input_id"/>
+                <field name="department_id"/>
+                <filter string="Paid" name="paid" domain="[('state', '=', 'paid')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Salary Rule" name="group_rule" context="{'group_by': 'salary_rule_id'}"/>
+                    <filter string="Adjustment Type" name="group_type" context="{'group_by': 'other_input_id'}"/>
+                    <filter string="Payslip" name="group_payslip" context="{'group_by': 'payslip_id'}"/>
+                    <filter string="Department" name="group_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Period" name="group_start_date" context="{'group_by': 'start_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_salary_attachment_report" model="ir.actions.act_window">
+        <field name="name">Payslip Adjustment Report</field>
+        <field name="res_model">salary.attachment.report</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No payslip adjustments have been processed on confirmed payslips yet.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--MENUS OF PAYROLL MANAGEMENT-->
+<odoo>
+    <!-- Main menu -->
+    <menuitem id="menu_cyllo_payroll_management_root" name="Payroll"
+              web_icon="cyllo_payroll_management,static/description/icon.svg"
+              sequence="1"/>
+    <!-- HR root "Dashboard" menu. The action lives in cyllo_hr, so the
+         reference must be fully qualified. -->
+    <menuitem id="menu_hr_dashboard_root" name="Dashboard"
+              action="cyllo_hr.hr_dashboard_open"
+              parent="hr.menu_hr_root" sequence="0"
+              groups="hr.group_hr_manager"/>
+    <!-- Employees Category -->
+    <menuitem id="menu_employees_categ" name="Employees"
+              parent="menu_cyllo_payroll_management_root" sequence="1"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager,cyllo_payroll_management.group_cyllo_payroll_management_employee"/>
+    <menuitem id="menu_payroll_employees" name="Employees"
+              parent="menu_employees_categ" sequence="1"
+              action="action_payroll_employees"/>
+    <menuitem id="menu_contracts" name="Contracts"
+              parent="menu_employees_categ" sequence="2"
+              action="hr.action_hr_version"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <menuitem id="menu_salary_calculator" name="Salary Calculator"
+              action="action_salary_calculator"
+              parent="menu_employees_categ" sequence="3"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <!-- Payslips Category -->
+    <menuitem id="menu_payroll_categ" name="Payslips"
+              parent="menu_cyllo_payroll_management_root" sequence="2"/>
+    <menuitem id="menu_to_pay" name="Payslips"
+              parent="menu_payroll_categ" sequence="1"
+              action="action_view_to_pay"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager,cyllo_payroll_management.group_cyllo_payroll_management_employee"/>
+    <menuitem id="menu_payslip_batches" name="Payslip Batches"
+              parent="menu_payroll_categ" sequence="2"
+              action="action_view_payslip_batches"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <menuitem id="menu_refunded_payslip" name="Refunded Payslips"
+              parent="menu_payroll_categ" sequence="3"
+              action="action_view_refunded_payslip"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <menuitem id="menu_hr_advance_salary" name="Advance Salary"
+              parent="menu_payroll_categ" sequence="4"
+              action="action_hr_advance_salary"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager,cyllo_payroll_management.group_cyllo_payroll_management_employee"/>
+    <menuitem id="menu_salary_attachment" name="Payslip Adjustments"
+              parent="menu_payroll_categ" sequence="5"
+              action="action_view_salary_attachment"/>
+    <!-- Work Entries Category -->
+    <menuitem name="Work Entries" id="menu_work_entries_categ"
+              parent="menu_cyllo_payroll_management_root" sequence="3"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <menuitem id="menu_work_entry" name="Work Entries"
+              parent="menu_work_entries_categ" sequence="1"
+              action="hr_attendance.hr_attendance_action"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <menuitem id="menu_work_entry_type" name="Work Entry Types"
+              parent="menu_work_entries_categ" sequence="2"
+              action="hr_work_entry.hr_work_entry_type_action"/>
+    <!-- End of Service Category -->
+    <menuitem id="menu_end_of_service_categ" name="End of Service"
+              parent="menu_cyllo_payroll_management_root" sequence="4"/>
+    <menuitem id="menu_employee_resignation" name="Employee Resignations"
+              parent="menu_end_of_service_categ" sequence="1"
+              action="action_view_employee_resignation"/>
+    <menuitem id="menu_approved_resignations" name="Approved Resignations"
+              parent="menu_end_of_service_categ" sequence="2"
+              action="action_view_approved_resignations"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <menuitem id="menu_employees_in_notice_period" name="Employees in Notice Period"
+              parent="menu_end_of_service_categ" sequence="3"
+              action="action_view_employees_in_notice_period"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <menuitem id="menu_gratuity_settlement" name="Gratuity Settlements"
+              parent="menu_end_of_service_categ" sequence="4"
+              action="action_view_gratuity_settlement"/>
+    <!-- Reporting Category -->
+    <menuitem id="menu_reporting_categ" name="Reporting"
+              parent="menu_cyllo_payroll_management_root" sequence="5"
+              groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+    <menuitem id="menu_salary_attachment_report" name="Payslip Adjustment Report"
+              parent="menu_reporting_categ" sequence="1"
+              action="action_salary_attachment_report"/>
+    <!-- Configuration Category -->
+    <menuitem id="menu_configuration_categ" name="Configuration"
+              parent="menu_cyllo_payroll_management_root" sequence="6"/>
+    <!-- Configuration / Salary -->
+    <menuitem id="menu_salary_categ" name="Salary"
+              parent="menu_configuration_categ" sequence="1"/>
+    <menuitem id="menu_structure_type" name="Structure Types"
+              parent="menu_salary_categ" sequence="1"
+              action="action_view_structure_type"/>
+    <menuitem id="menu_salary_structure" name="Salary Structures"
+              parent="menu_salary_categ" sequence="2"
+              action="action_view_salary_structure"/>
+    <menuitem id="menu_salary_rule" name="Salary Rules"
+              parent="menu_salary_categ" sequence="3"
+              action="action_view_salary_rule"/>
+    <menuitem id="menu_salary_rule_category" name="Salary Rule Categories"
+              parent="menu_salary_categ" sequence="4"
+              action="action_view_salary_rule_category"/>
+    <menuitem id="menu_other_inputs" name="Salary Input Types"
+              parent="menu_salary_categ" sequence="5"
+              action="action_view_other_inputs"
+              groups="base.group_no_one"/>
+    <!-- Configuration / Gratuity -->
+    <menuitem id="menu_gratuity_categ" name="Gratuity"
+              parent="menu_configuration_categ" sequence="2"/>
+    <menuitem id="menu_gratuity_configuration" name="Gratuity Configuration"
+              parent="menu_gratuity_categ" sequence="1"
+              action="action_view_gratuity_configuration"/>
+    <!-- Configuration / General -->
+    <menuitem id="menu_general_categ" name="General"
+              parent="menu_configuration_categ" sequence="3"/>
+    <menuitem id="menu_resigned_reason" name="Resignation Reasons"
+              parent="menu_general_categ" sequence="1"
+              action="action_view_resigned_reason"/>
+    <menuitem id="menu_training_period" name="Training Period"
+              parent="hr.menu_hr_root" sequence="35"
+              action="action_view_training_period"/>
+</odoo>

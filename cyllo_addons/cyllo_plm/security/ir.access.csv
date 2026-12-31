@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_plm_eco_type_user,plm.eco.type.user,plm.eco.type,cyllo_plm.group_plm_user,r,
+access_plm_eco_type_manager,plm.eco.type.manager,plm.eco.type,cyllo_plm.group_plm_manager,crud,
+plm_eco_type_company_rule,PLM Eco Type Multi Company Rule,plm.eco.type,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_plm_eco_stage_user,plm.eco.stage.user,plm.eco.stage,cyllo_plm.group_plm_user,r,
+access_plm_eco_stage_manager,plm.eco.stage.manager,plm.eco.stage,cyllo_plm.group_plm_manager,crud,
+access_plm_eco_user,plm.eco.user,plm.eco,cyllo_plm.group_plm_user,ru,
+access_plm_eco_manager,plm.eco.manager,plm.eco,cyllo_plm.group_plm_manager,crud,
+plm_eco_company_rule,PLM Eco Multi Company Rule,plm.eco,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_plm_eco_compare_wizard_user,plm.eco.compare.wizard.user,plm.eco.compare.wizard,cyllo_plm.group_plm_user,crud,

@@ -188,7 +188,7 @@ class ReportThumbnailController(http.Controller):
         try:
             # Convert HTML to PDF via Odoo native wkhtmltopdf engine
             Report = request.env['ir.actions.report'].sudo()
-            pdf_content = Report._run_wkhtmltopdf([html_shell])
+            pdf_content = Report._run_pdf_engine_without_processing('wkhtmltopdf', [html_shell])
 
             # Convert page 0 of PDF to thumbnail JPEG base64
             img_base64 = self._pdf_to_thumbnail_base64(pdf_content)

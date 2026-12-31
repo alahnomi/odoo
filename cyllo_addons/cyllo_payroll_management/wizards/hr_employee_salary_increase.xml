@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_employee_salary_increase_form" model="ir.ui.view">
+        <field name="name">hr.employee.salary.increase.form</field>
+        <field name="model">hr.employee.salary.increase</field>
+        <field name="arch" type="xml">
+            <form string="Salary Increase">
+                <group>
+                    <field name="employee_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="date_of_increase"/>
+                    <label for="increase_rate"/>
+                    <div class="o_row">
+                        <field name="increase_rate" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                        <span>%</span>
+                    </div>
+                    <label for="applies_on"/>
+                    <div class="d-flex align-items-center">
+                        <field name="applies_on"
+                               widget="radio"
+                               options="{'horizontal': True}"
+                               nolabel="1"
+                               class="oe_inline"/>
+                        <field name="capped_wage"
+                               invisible="applies_on != 'capped'"
+                               required="applies_on == 'capped'"
+                               widget="monetary"
+                               options="{'currency_field': 'currency_id'}"
+                               nolabel="1"
+                               class="o_hr_narrow_field"/>
+                    </div>
+                    <field name="extra_amount"
+                           widget="monetary"
+                           options="{'currency_field': 'currency_id'}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Discard"
+                            class="btn-secondary"
+                            special="cancel"
+                            data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_employee_salary_increase" model="ir.actions.act_window">
+        <field name="name">Salary Increase</field>
+        <field name="res_model">hr.employee.salary.increase</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[Command.link(ref('hr.group_hr_manager'))]"/>
+    </record>
+</odoo>

@@ -4,6 +4,7 @@
  * Custom ActivityController for Odoo Studio to handle activity views.
  * Extends the default ActivityController with Studio-specific initialization.
  */
+import { registry } from "@web/core/registry";
 import { ActivityController } from "@mail/views/web/activity/activity_controller";
 import { onWillStart, onMounted, signal } from "@odoo/owl";
 import { Layout } from "@web/search/layout";
@@ -19,7 +20,8 @@ export class CylloActivityController extends ActivityController {
 		this.rpc = rpc
 		this.dialogService = useService("dialog");
 		onWillStart(async () => {
-			if (!this.env.config.viewId) {
+			// studio_reload only exists in Studio mode; this view is loaded everywhere
+			if (!this.env.config.viewId && registry.category("actions").contains("studio_reload")) {
 				await this.rpc('/cyllo_studio/form/add/activity_view', {
 					arch: serializeXML(this.props.arch),
 					model: this.props.resModel,

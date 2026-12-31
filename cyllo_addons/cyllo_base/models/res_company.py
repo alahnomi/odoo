@@ -29,9 +29,9 @@ class ResCompany(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             vals.update({
-                "primary_color": "#9EA700",
-                "secondary_color": "#000000",
-                "email_primary_color": "#9EA700",
-                "email_secondary_color": "#000000",
+                "primary_color": "#876BED",
+                "secondary_color": "#17142A",
+                "email_primary_color": "#FFFFFF",  # button text
+                "email_secondary_color": "#876BED",  # button background
             })
         return super().create(vals_list)

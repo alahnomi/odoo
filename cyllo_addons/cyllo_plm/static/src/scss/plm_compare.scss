@@ -1,0 +1,24 @@
+// Revision comparison (BoM / product). Translucent tints and mid tones so the
+// same rules read correctly in both light and dark mode; Bootstrap's
+// table-success/danger/warning are fixed light colours.
+.o_plm_compare {
+    $-tints: (
+        "success": #23a55a,
+        "danger": #e5484d,
+        "warning": #d18f00,
+    );
+
+    @each $-name, $-color in $-tints {
+        tr.table-#{$-name} > td {
+            background-color: rgba($-color, .14) !important;
+            box-shadow: none !important;
+            color: $body-color !important;
+            border-color: $border-color !important;
+        }
+
+        // the first cell (component / operation name) keeps the status colour
+        tr.table-#{$-name} > td:first-child {
+            color: $-color !important;
+        }
+    }
+}

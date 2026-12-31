@@ -74,7 +74,7 @@ export class StatusBarDialog extends Component {
             statusbarVisible: '',
             group_ids: [],
             invisible: 'False',
-            defaultValue: ' ',
+            defaultValue: '',
         })
         this.selectionValuesRef = signal.ref()
         this.existingSelectionRef = signal.ref()

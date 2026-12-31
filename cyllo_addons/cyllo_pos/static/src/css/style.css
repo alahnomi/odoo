@@ -87,7 +87,7 @@
 /* "No Product Yet?" empty state: Cyllo face instead of the violet Odoo one
    (the backend equivalent lives in cyllo_web, which is not loaded in the POS) */
 .o_view_nocontent .o_nocontent_help .o_view_nocontent_smiling_face:before {
-    background: transparent url("/cyllo_base/static/src/img/cyllo_smiling_face.svg") no-repeat center;
+    background: transparent url("/cyllo_base/static/src/img/cyllo_smiling_face.svg?v=dcab") no-repeat center;
     background-size: contain;
 }
 

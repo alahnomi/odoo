@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_commission_plan,access_commission_plan,commission.plan,cyllo_commission.group_commission_manager,crud,
+access_commission_plan_user,access_commission_plan_user,commission.plan.user,cyllo_commission.group_commission_manager,crud,
+access_commission_plan_target_commission,access_commission_plan_target_commission,commission.plan.target.commission,cyllo_commission.group_commission_manager,crud,
+access_commission_plan_frequency,access_commission_plan_frequency,commission.plan.frequency,cyllo_commission.group_commission_manager,crud,
+access_commission_type,access_commission_type,commission.type,cyllo_commission.group_commission_manager,crud,
+access_commission_contribution,access_commission_contribution,commission.contribution,cyllo_commission.group_commission_manager,crud,
+access_commission_report,access_commission_report,commission.report,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_commission_report_manager,access_commission_report_manager,commission.report,cyllo_commission.group_commission_manager,crud,

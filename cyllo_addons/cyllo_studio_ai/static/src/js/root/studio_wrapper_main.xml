@@ -1,0 +1,6 @@
+<templates id="template" xml:space="preserve">
+    <t t-name="cyllo_studio_ai.StudioWrapperMain">
+        <ActionContainer t-props="this.viewProps"/>
+        <MainComponentsContainer/>
+    </t>
+</templates>

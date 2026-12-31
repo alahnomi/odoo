@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- "Activate" on the Apps screen: after the installation, open the app that
-         was just installed instead of Home. The flag is read by
-         ir.module.module.button_immediate_install (models/ir_module.py). -->
+
     <record id="module_view_kanban_open_installed_app" model="ir.ui.view">
         <field name="name">ir.module.module.kanban.open.installed.app</field>
         <field name="model">ir.module.module</field>

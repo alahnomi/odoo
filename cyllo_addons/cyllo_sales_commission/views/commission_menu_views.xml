@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Commissions of the sale orders, shown in the Sales app -->
+    <menuitem id="commission_menu" name="Commissions"
+              parent="sale.sale_menu_root"
+              groups="cyllo_commission.group_commission_user"
+              sequence="40">
+        <menuitem name="Dashboard" id="commission_dashboard"
+                  sequence="0"
+                  action="cyllo_commission.action_commission_dashboard"/>
+        <menuitem id="my_target_commission_reports" name="My Commissions"
+                  action="cyllo_commission.action_my_target_commission_report"
+                  sequence="10"/>
+        <menuitem id="target_commission_reports" name="Commissions"
+                  action="cyllo_commission.action_target_commission_report"
+                  groups="cyllo_commission.group_commission_manager"
+                  sequence="20"/>
+        <menuitem id="contribution_commission_reports" name="Contributions"
+                  action="cyllo_commission.action_contribution_commission_report"
+                  sequence="30"/>
+        <menuitem id="commission_plan" name="Commission Plans"
+                  action="cyllo_commission.action_commission_plan"
+                  groups="cyllo_commission.group_commission_manager"
+                  sequence="40"/>
+        <menuitem id="commission_type" name="Commission Types"
+                  action="cyllo_commission.action_commission_type"
+                  groups="cyllo_commission.group_commission_manager"
+                  sequence="50"/>
+    </menuitem>
+</odoo>

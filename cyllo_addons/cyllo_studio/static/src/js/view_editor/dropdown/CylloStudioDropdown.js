@@ -31,9 +31,8 @@ export class CylloStudioDropdown extends Component {
                             type="text"
                             style="color: #000000;"
                             class="o-autocomplete--input o_input input_drop"
-                            t-model.proxy="this.state.searchTerm"
                             t-att-placeholder="this.displayValue"
-                            t-att-value="this.displayValue"
+                            t-att-value="this.state.searchTerm ?? this.displayValue"
                             t-att-title="this.displayValue"
                             t-on-input="this.onInput"
                             t-att-readonly="!this.state.isOpen"
@@ -81,7 +80,7 @@ export class CylloStudioDropdown extends Component {
             isOpen: false,
             options: this.props.options,
             selectedOption: this.props.options.find(option => option.value === this.props.defaultValue) || null,
-            searchTerm: "",
+            searchTerm: null, // null: not searching, the selected label is shown
         });
         this.dropdown = signal.ref();
 
@@ -124,12 +123,17 @@ export class CylloStudioDropdown extends Component {
     handleOutsideClick = (event) => {
         if (this.dropdown() && !this.dropdown().contains(event.target)) {
             this.state.isOpen = false;
+            this.state.searchTerm = null;
         }
     }
 
     toggleDropdown() {
         if (this.props.disabled) return;
         this.state.isOpen = !this.state.isOpen;
+        if (!this.state.isOpen) {
+            // Do not keep a stale search that would filter the list on next open.
+            this.state.searchTerm = null;
+        }
     }
     checkActive(option) {
         return option.value === this.state.selectedOption?.value
@@ -144,13 +148,14 @@ export class CylloStudioDropdown extends Component {
     selectOption(option) {
         this.state.selectedOption = option;
         this.state.isOpen = false;
-        this.state.searchTerm = "";
+        this.state.searchTerm = null;
         if (this.props.onChange) {
             this.props.onChange(option.value);
         }
     }
 
-    onInput() {
+    onInput(ev) {
+        this.state.searchTerm = ev.target.value;
         if (!this.state.isOpen) {
             this.state.isOpen = true;
         }

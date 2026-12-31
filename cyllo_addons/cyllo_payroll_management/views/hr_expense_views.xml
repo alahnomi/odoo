@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Payroll integration on the expense form.
+
+         19 removed hr.expense.sheet (and hr_expense.view_hr_expense_sheet_form):
+         the sheet layer was folded into hr.expense, whose form is
+         hr_expense.hr_expense_view_form. The approval value is 'approved' now,
+         not 'approve', and posting is action_post rather than
+         action_sheet_move_create. -->
+    <record id="view_hr_expense_form_inherit_payroll" model="ir.ui.view">
+        <field name="name">hr.expense.form.inherit.payroll</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_approve'][1]" position="after">
+                <button name="action_report_to_payslip"
+                        type="object"
+                        string="Report To Next Payslip"
+                        class="oe_highlight"
+                        invisible="state != 'approved' or report_to_payslip == True"
+                        help="Include this expense in the employee's next payslip"
+                        groups="hr_expense.group_hr_expense_manager"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-success text-center"
+                     role="alert"
+                     invisible="report_to_payslip == False">
+                    <strong>This expense will be included in the next payslip</strong>
+                    <span invisible="payslip_id == False"> - Already included in
+                        <field name="payslip_id" readonly="1" class="oe_inline"/>
+                    </span>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='state'][1]" position="after">
+                <field name="report_to_payslip" invisible="1"/>
+            </xpath>
+            <!-- Odoo 20 removed the 'Post' header button from the expense form,
+                 so there is no button left to hide for payroll expenses. -->
+        </field>
+    </record>
+</odoo>

@@ -125,6 +125,12 @@
             ('remove', 'cyllo_web/static/src/core/public_web/discuss_sidebar.dark.scss'),
         ],
         'web.assets_backend_lazy_dark': [
+            # lazy views (activity, graph, pivot) need the same dark variables,
+            # otherwise their SCSS compiles with the light palette
+            ('before', 'web/static/src/scss/primary_variables.scss',
+             'cyllo_web/static/src/scss/primary_variables.dark.scss'),
+            ('before', 'web/static/src/scss/secondary_variables.scss',
+             'cyllo_web/static/src/scss/secondary_variables.dark.scss'),
             'cyllo_web/static/src/views/activity/activity_controller.dark.scss',
             'cyllo_web/static/src/views/pivot/pivot_view.dark.scss',
         ],

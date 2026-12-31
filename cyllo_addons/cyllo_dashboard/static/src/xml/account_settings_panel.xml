@@ -48,7 +48,7 @@
                             <label
                                 class="cy_dashboard_notif_toggle_text cy_dashboard_notif_toggle_label"
                                 t-att-for="this.notifRadioIds.inbox">
-                                Handle in Cyllo
+                                Handle in dcab
                             </label>
                         </div>
                     </div>

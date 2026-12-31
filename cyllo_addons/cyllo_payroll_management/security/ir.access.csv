@@ -1,0 +1,93 @@
+id,name,model_id,group_id/id,operation,domain
+rule_employee_salary_structure_manager,Admin Access to user - Salary Structure,employee.salary.structure,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_salary_structure_employee,access.employee.salary.structure,employee.salary.structure,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_salary_structure_company,"Payroll Management Multy Company Rule - Salary
+            Structure
+        ",employee.salary.structure,,crud,"['|',('company_id','in',
+            company_ids),('company_id','=',False)]
+        "
+rule_employee_salary_rule_category_manager,Admin Access to user - Salary Rule Category,employee.salary.rule.category,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_salary_rule_category_employee,access.employee.salary.rule.category,employee.salary.rule.category,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_salary_rule_category_company,Payroll Management Multy Company Rule,employee.salary.rule.category,,crud,"[('company_id','in', company_ids)]"
+rule_employee_salary_rule_manager,Admin Access to user - Salary Rule,employee.salary.rule,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_salary_rule_employee,access.employee.salary.rule,employee.salary.rule,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_salary_rule_company,"Payroll Management Multy Company Rule - Salary Rule
+        ",employee.salary.rule,,crud,"[('company_id','in', company_ids)]"
+rule_employee_payslip_manager,Admin Access to user - Payslip,employee.payslip,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+rule_payslip_employee,Current Employee Payslip,employee.payslip,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,"[('employee_id.id', '=', user.employee_id.id)]"
+access_hr_payslip_employee_manager,hr_payslip_employee_manager,employee.payslip,hr.group_hr_manager,r,
+rule_employee_payslip_company,"Payroll Management Multy Company Rule - Payslip
+        ",employee.payslip,,crud,"[('company_id','in', company_ids)]"
+access_employee_worked_days_manager,access.employee.worked.days,employee.worked.days,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_worked_days_employee,access.employee.worked.days,employee.worked.days,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_resignation_manager,Admin Access to user - Resignation,employee.resignation,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+rule_employee_resignation_employee,Current Employee Resignation,employee.resignation,cyllo_payroll_management.group_cyllo_payroll_management_employee,crud,"[('employee_id.id', '=',
+            user.employee_id.id)]
+        "
+rule_employee_resignation_company,"Payroll Management Multy Company Rule - Resignation
+        ",employee.resignation,,crud,"[('company_id','in', company_ids)]"
+access_resignation_request_confirm_manager,access.resignation.request.confirm,resignation.request.confirm,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_resignation_request_confirm_employee,access.resignation.request.confirm,resignation.request.confirm,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+access_resigned_reasons_employee,access.resigned.reasons,resigned.reasons,cyllo_payroll_management.group_cyllo_payroll_management_employee,crud,
+rule_resigned_reasons_company,"Payroll Management Multy Company Rule - Resigned
+            Reason
+        ",resigned.reasons,,crud,"[('company_id','in', company_ids)]"
+rule_gratuity_configuration_manager,Admin Access to user - Gratuity Configuration,gratuity.configuration,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_gratuity_configuration_employee,access.gratuity.configuration,gratuity.configuration,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_gratuity_configuration_company,"Payroll Management Multy Company Rule - Gratuity
+            Configuration
+        ",gratuity.configuration,,crud,"[('company_id','in', company_ids)]"
+access_gratuity_configuration_line_manager,access.gratuity.configuration.line,gratuity.configuration.line,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_gratuity_configuration_line_employee,access.gratuity.configuration.line,gratuity.configuration.line,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_gratuity_settlement_manager,Admin Access to user - Gratuity Settlement,gratuity.settlement,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+rule_gratuity_settlement_employee,Current Employee Gratuity,gratuity.settlement,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,"[('employee_id.id', '=',
+            user.employee_id.id)]
+        "
+rule_gratuity_settlement_company,"Payroll Management Multy Company Rule - Gratuity
+            Settlement
+        ",gratuity.settlement,,crud,"[('company_id','in', company_ids)]"
+rule_employee_training_period_manager,Admin Access to user - Training Period,employee.training.period,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_training_period_employee,access.employee.training.period,employee.training.period,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_training_period_company,"Payroll Management Multy Company Rule - Training
+            Period
+        ",employee.training.period,,crud,"[('company_id','in', company_ids)]"
+access_employee_payslip_line_manager,access.employee.payslip.line,employee.payslip.line,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_payslip_line_employee,access.employee.payslip.line,employee.payslip.line,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_payslip_other_input_manager,Admin Access to user - Payslip Other Input,employee.payslip.other.input,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_payslip_other_input_employee,access.employee.payslip.other.input,employee.payslip.other.input,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_payslip_other_input_company,"Payroll Management Multy Company Rule - Other Input
+        ",employee.payslip.other.input,,crud,"[('company_id','in', company_ids)]"
+access_employee_payslip_input_manager,access.employee.payslip.input,employee.payslip.input,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_payslip_input_employee,access.employee.payslip.input,employee.payslip.input,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_salary_attachment_manager,Admin Access to user - Salary Attachment,employee.salary.attachment,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+rule_salary_attachment_employee,Current Employee Attachment,employee.salary.attachment,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,"[('employee_id.id', '=',
+            user.employee_id.id)]
+        "
+rule_employee_salary_attachment_company,"Payroll Management Multy Company Rule - Salary
+            Attachment
+        ",employee.salary.attachment,,crud,"[('company_id','in', company_ids)]"
+rule_employee_payslip_batch_manager,Admin Access to user - Payslip Batch,employee.payslip.batch,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_payslip_batch_employee,access.employee.payslip.batch.employee,employee.payslip.batch,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_payslip_batch_company,"Payroll Management Multy Company Rule - Batch
+            Payslip
+        ",employee.payslip.batch,,crud,"[('company_id','in', company_ids)]"
+rule_employee_payslip_batch_list_manager,Admin Access to user - Payslip Batch List,employee.payslip.batch.list,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_employee_payslip_batch_list_employee,access.employee.payslip.batch.list.employee,employee.payslip.batch.list,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+rule_employee_payslip_batch_list_company,"Payroll Management Multy Company Rule - Batch List
+        ",employee.payslip.batch.list,,crud,"[('company_id','in', company_ids)]"
+access_employee_payslip_batch_mark_paid_manager,access.employee.payslip.batch.mark.paid.manager,batch.payslip.mark.paid,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_hr_advance_salary,access_hr_advance_salary,hr.advance.salary,base.group_user,crud,"[('employee_id', '=', user.employee_id.id)] if (user.has_group('cyllo_payroll_management.group_cyllo_payroll_management_employee') and not user.has_group('cyllo_payroll_management.group_cyllo_payroll_management_manager')) else [(1, '=', 1)]"
+advance_salary_multi_company_rule,Advance Salary Multi Company Rule,hr.advance.salary,,crud,"
+            [('company_id', 'in', company_ids)]
+        "
+access_hr_advance_salary_line,access_hr_advance_salary_line,hr.advance.salary.line,base.group_user,crud,
+access_hr_advance_salary_close_wizard,access_hr_advance_salary_close_wizard,hr.advance.salary.close.wizard,base.group_user,crud,
+access_salary_calculator,access_salary_calculator,salary.calculator,base.group_user,crud,
+access_salary_calculator_line,access_salary_calculator_line,salary.calculator.line,base.group_user,crud,
+access_salary_hr_contract,access_salary_hr_contract,hr.version,cyllo_payroll_management.group_cyllo_payroll_management_employee,r,
+access_employee_hr_contract,access_employee_hr_contract,hr.version,hr.group_hr_manager,r,
+access_hr_employee_salary_increase_hr_manager,access.hr.employee.salary.increase.hr.manager,hr.employee.salary.increase,hr.group_hr_manager,crud,
+access_salary_attachment_report_manager,access.salary.attachment.report.manager,salary.attachment.report,cyllo_payroll_management.group_cyllo_payroll_management_manager,r,
+rule_salary_attachment_report_company,Payroll Management Multi Company Rule - Payslip Adjustment Report,salary.attachment.report,,crud,"[('company_id', 'in', company_ids)]"
+access_resigned_reasons_manager,access.resigned.reasons.manager,resigned.reasons,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,
+access_hr_employee_salary_increase_payroll_manager,access.hr.employee.salary.increase.payroll.manager,hr.employee.salary.increase,cyllo_payroll_management.group_cyllo_payroll_management_manager,crud,

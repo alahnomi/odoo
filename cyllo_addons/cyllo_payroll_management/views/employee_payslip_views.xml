@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--  Payslip wizard  -->
+    <record id="view_employee_payslip_tree_register_payment" model="ir.ui.view">
+        <field name="name">view.employee.payslip.tree.register.payment</field>
+        <field name="model">employee.payslip</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="reference"/>
+                <field name="employee_id" widget="many2one_avatar_user"/>
+                <field name="contract_id"/>
+                <field name="start_date"/>
+                <field name="to_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'paid'"
+                       decoration-info="state == 'done'"
+                       decoration-muted="state == 'draft'"
+                       decoration-danger="state == 'cancel'"/>
+                <header>
+                    <button name="action_register_payment" type="object"
+                            context="{'payroll_register_payment': True, 'default_group_payment': True}"
+                            invisible="not context.get('show_register_payment',False)"
+                            string="Register Payment"/>
+                    <button name="action_paid" type="object"
+                            string="Mark as paid"
+                            invisible="not context.get('show_action_paid',False)"/>
+                </header>
+            </list>
+        </field>
+    </record>
+    <!-- Form View -->
+    <record id="view_employee_payslip_form" model="ir.ui.view">
+        <field name="name">view.employee.payslip.form</field>
+        <field name="model">employee.payslip</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_validate" string="Validate" type="object"
+                            invisible="state != 'draft'" class="oe_highlight"
+                            groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                    <button name="action_compute_sheet" string="Compute" type="object"
+                            class="btn-secondary"
+                            invisible="state != 'draft' or credit_note"
+                            groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                    <button string="Register Payment" name="action_register_payment"
+                            context="{'payroll_register_payment': id}"
+                            invisible="state != 'done'"
+                            type="object" class="oe_highlight"
+                            groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                    <button string="Mark as paid" name="action_paid"
+                            invisible="state != 'done'"
+                            type="object" class="oe_highlight"
+                            groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                    <button string="Send by Mail" name="action_send_payslip_mail"
+                            invisible="state not in ('done', 'paid') or payslip_send_mode == 'when_paid'"
+                            type="object" class="btn-secondary"
+                            groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                    <button string="Refund" name="action_refund"
+                            invisible="state !='paid' or credit_note or refund_count >0"
+                            type='object'
+                            groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                    <button string="Refund" name="action_refund"
+                            invisible="state !='paid' or credit_note or refund_count == 0"
+                            type='object'
+                            groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"
+                            confirm="Another refund payslip with the same amount has been found. Do you want to create a new one?"/>
+                    <button string="Set to Draft" name="action_set_draft" type="object"
+                            invisible="state != 'cancel'" groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                    <button string="Cancel" name="action_cancel" type="object"
+                            invisible="state not in ('draft','done')"
+                            groups="cyllo_payroll_management.group_cyllo_payroll_management_manager"/>
+                    <field name="payslip_send_mode" invisible="1"/>
+                    <field name="state" widget="statusbar"
+                           decoration-success="state == 'paid'"
+                           decoration-info="state == 'done'"
+                           decoration-muted="state == 'draft'"
+                           statusbar_visible="draft,done,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" groups="cyllo_payroll_management.group_cyllo_payroll_management_manager">
+                        <button name="action_view_journal_entry" type="object" class="oe_stat_button"
+                                invisible="not account_move_id">
+                            <i class="oi" data-icon="book" title="Journal Entry"/>
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Journal Entry</span>
+                            </div>
+                        </button>
+                        <button name="action_view_attendance" type="object" class="oe_stat_button"
+                                invisible=" attendance_count == 0" string="Attendance">
+                            <i class="oi" data-icon="schedule" title="Attendance"/>
+                            <div class="o_stat_info" style="margin-left:2px;">
+                                <span class="o_stat_text">
+                                  Attendance(<field name="attendance_count"/>)
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_work_entry" type="object" class="oe_stat_button"
+                                invisible=" entry_count == 0" string="Work Entries">
+                            <i class="oi oi-filled" data-icon="calendar_today" title="Work Entries"/>
+                            <div class="o_stat_info" style="margin-left:2px;">
+                                <span class="o_stat_text">
+                                    Work Entries(<field name="entry_count"/>)
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_expense_sheets" type="object" class="oe_stat_button"
+                                invisible="expense_sheet_count == 0" string="Expenses">
+                            <i class="oi" data-icon="payments" title="Expense Sheets"/>
+                            <div class="o_stat_info" style="margin-left:2px;">
+                                <span class="o_stat_text">
+                                    Expenses(<field name="expense_sheet_count"/>)
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_refund" type="object" class="oe_stat_button"
+                                invisible=" refund_count == 0" string="Refunds">
+                            <i class="oi oi-filled" data-icon="calendar_today" title="Refunds"/>
+                            <div class="o_stat_info" style="margin-left:2px;">
+                                <span class="o_stat_text">
+                                    Refunds(<field name="refund_count"/>)
+                                </span>
+                            </div>
+                        </button>
+                        <button name="action_view_commission_reports" type="object" class="oe_stat_button"
+                                invisible="commission_report_count == 0" string="Commissions">
+                            <i class="oi" data-icon="percent" title="Commissions"/>
+                            <div class="o_stat_info" style="margin-left:2px;">
+                                <span class="o_stat_text">
+                                    Commissions(<field name="commission_report_count"/>)
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <div>
+                        <h1>
+                            <div class="oe_title">
+                                <field name="payslip_name" class="text-break" placeholder="Name"/>
+                            </div>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" widget="many2one_avatar_user"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not date_warning_message">
+                        <field name="date_warning_message" readonly="1"
+                               style="white-space: pre-wrap;"/>
+                        <field name="expense_sheet_ids" invisible="1"/>
+                        <field name="expense_sheet_count" invisible="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <div class="d-flex align-items-center gap-2 flex-wrap" colspan="2">
+                                <field name="start_date" nolabel="1" class="oe_inline"
+                                       readonly="state in ['cancel', 'done', 'paid']"/>
+                                <i class="oi text-muted" data-icon="east" aria-label="To" title="To"/>
+                                <field name="to_date" nolabel="1" class="oe_inline"
+                                       readonly="state in ['cancel', 'done', 'paid']"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="contract_id" invisible="1" force_save="1"
+                                   context="{'default_employee_id': employee_id}"/>
+                            <field name="structure_id" invisible="1" force_save="1"
+                                   required="contract_id"/>
+                            <field name="credit_note" invisible="not credit_note"/>
+                            <field name="total_amount" invisible="1"/>
+                            <field name="salary_attachment_ids" invisible="1"/>
+                            <field name="is_batch_payslip" invisible="1"/>
+                            <field name="batch_payslip_name" invisible="1"/>
+                            <field name="gratuity_settlement_ids" invisible="1"/>
+                            <field name="gratuity_settlement_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="o_payslip_cards_section d-flex flex-column gap-2 mt-2 mb-3">
+                        <field name="employee_worked_days_ids"
+                               nolabel="1"
+                               mode="kanban"
+                               force_save="1"
+                               invisible="not employee_worked_days_ids"
+                               class="o_payslip_cards_grid">
+                            <kanban create="0" delete="0">
+                                <field name="type"/>
+                                <field name="work_entry_type_id"/>
+                                <field name="code"/>
+                                <field name="color"/>
+                                <field name="display_code"/>
+                                <field name="days"/>
+                                <field name="hour"/>
+                                <field name="amount"/>
+                                <field name="currency_id"/>
+                                <templates>
+                                    <t t-name="card" class="p-2">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div t-attf-class="o_payslip_card_icon o_payslip_work_color_#{record.color.raw_value || 0}">
+                                                <span t-if="record.display_code.raw_value"
+                                                      t-out="record.display_code.raw_value"/>
+                                            </div>
+                                            <div class="flex-grow-1 min-w-0">
+                                                <div class="fw-bold text-truncate">
+                                                    <t t-if="record.type.raw_value">
+                                                        <field name="type"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <field name="work_entry_type_id"/>
+                                                    </t>
+                                                </div>
+                                                <div class="text-muted small text-truncate">
+                                                    <t t-out="+((record.days.raw_value || 0).toFixed(2))"/>
+                                                    <t t-if="record.days.raw_value === 1"> day</t>
+                                                    <t t-else=""> days</t>
+                                                    <span> · </span>
+                                                    <t t-out="+((record.hour.raw_value || 0).toFixed(2))"/>h
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+                            <form string="Worked Day" create="0" delete="0">
+                                <group>
+                                    <group>
+                                        <field name="type"/>
+                                        <field name="work_entry_type_id"/>
+                                        <field name="code"/>
+                                    </group>
+                                    <group>
+                                        <field name="days"/>
+                                        <field name="hour" widget="float_time"/>
+                                        <field name="amount" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                        <field name="sequence" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="contract_id" invisible="1"/>
+                                    </group>
+                                </group>
+                            </form>
+                        </field>
+                        <field name="employee_payslip_input_ids"
+                               nolabel="1"
+                               mode="kanban"
+                               add-label="+ Add Inputs"
+                               class="o_payslip_cards_grid"
+                               invisible="not employee_payslip_input_ids and ((state != 'draft' and not credit_note) or credit_note)"
+                               readonly="(state != 'draft' and not credit_note) or credit_note">
+                            <kanban>
+                                <field name="salary_rule_id"/>
+                                <field name="type_id"/>
+                                <field name="code"/>
+                                <field name="amount"/>
+                                <field name="currency_id"/>
+                                <templates>
+                                    <t t-name="menu">
+                                        <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                                    </t>
+                                    <t t-name="card" class="p-2">
+                                        <div class="d-flex align-items-center gap-2 pe-3">
+                                            <div class="o_payslip_card_icon o_payslip_input_icon">
+                                                <i class="oi" data-icon="calculate" title="Input"/>
+                                            </div>
+                                            <div class="flex-grow-1 min-w-0">
+                                                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                                                    <strong class="text-truncate">
+                                                        <t t-if="record.salary_rule_id.raw_value">
+                                                            <field name="salary_rule_id"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <field name="type_id"/>
+                                                        </t>
+                                                    </strong>
+                                                    <strong class="flex-shrink-0">
+                                                        <t t-out="+((record.amount.raw_value || 0).toFixed(2))"/>
+                                                    </strong>
+                                                </div>
+                                                <div class="text-muted small text-truncate">
+                                                    <field name="code"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+                            <form string="Other Input">
+                                <group>
+                                    <group>
+                                        <field name="allowed_type_ids" invisible="1"/>
+                                        <field name="salary_rule_id" readonly="is_attachment"
+                                               required="not type_id" options="{'no_create': True}"/>
+                                        <field name="rule_note" invisible="not rule_note" nolabel="1" colspan="2"
+                                               class="text-muted small"/>
+                                        <field name="type_id" invisible="not type_id or salary_rule_id"
+                                               readonly="1"/>
+                                        <field name="code" required="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="amount" required="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                        <field name="sequence" invisible="1"/>
+                                        <field name="is_attachment" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </group>
+                                </group>
+                            </form>
+                        </field>
+                    </div>
+                    <notebook>
+                        <page string="Salary Computation">
+                            <field name="employee_payslip_line_ids" colspan="4" olabel="1"
+                                   readonly="state != 'draft'">
+                                <list editable="bottom" delete="0" decoration-info="total == 0.0">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="category_id"/>
+                                    <field name="quantity"/>
+                                    <field name="rate"/>
+                                    <field name="employee_salary_rule_id"/>
+                                    <field name="amount"/>
+                                    <field name="total"/>
+                                </list>
+                            </field>
+                            <field name="currency_id" invisible="1"/>
+                            <group invisible="not employee_payslip_line_ids">
+                                <group/>
+                                <group class="oe_subtotal_footer oe_right">
+                                    <field name="net_salary_amount" string="Total" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Other Info">
+                            <group>
+                                <group>
+                                    <field name="payslip_name"/>
+                                    <field name="company_id"/>
+                                    <field name="journal_id"/>
+                                    <field name="account_move_id"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_employee_payslip_tree" model="ir.ui.view">
+        <field name="name">view.employee.payslip.tree</field>
+        <field name="model">employee.payslip</field>
+        <field name="arch" type="xml">
+            <list sample="1">
+                <field name="reference"/>
+                <field name="employee_id" widget="many2one_avatar_user"/>
+                <field name="contract_id"/>
+                <field name="start_date"/>
+                <field name="to_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'paid'"
+                       decoration-info="state == 'done'"
+                       decoration-muted="state == 'draft'"
+                       decoration-danger="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_employee_payslip_search" model="ir.ui.view">
+        <field name="name">view.employee.payslip.search</field>
+        <field name="model">employee.payslip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="reference"/>
+                <field name="employee_id"/>
+                <field name="contract_id"/>
+                <field name="start_date"/>
+                <field name="to_date"/>
+                <field name="state"/>
+                <filter name="to_pay" string="To Pay" domain="[('state', 'in', ('draft', 'done'))]"/>
+                <filter string="Create Date" name="filter_create_date" date="to_date"/>
+                <group>
+                    <filter string="Employee" name="employee" context="{'group_by':'employee_id'}"/>
+                    <filter string="Contract" name="contract" context="{'group_by':'contract_id'}"/>
+                    <filter string="Structure" name="structure"
+                            context="{'group_by':'structure_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_employee_payslip_kanban" model="ir.ui.view">
+        <field name="name">view.employee.payslip.kanban</field>
+        <field name="model">employee.payslip</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_content oe_kanban_global_click">
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong>
+                                        <field name="employee_id" widget="many2one_avatar_user"
+                                               options="{'display_avatar_name': True}"/>
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <span>
+                                    <field name="start_date"/>
+                                    -
+                                    <field name="to_date"/>
+                                </span>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <span>
+                                        <field name="payslip_name"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'paid'"
+                                           decoration-info="state == 'done'"
+                                           decoration-muted="state == 'draft'"
+                                           decoration-danger="state == 'cancel'"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Action-->
+    <record id="action_view_to_pay" model="ir.actions.act_window">
+        <field name="name">Employee Payslip</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee.payslip</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_to_pay':1}</field>
+        <field name="domain">[('credit_note', '=', False),('is_batch_payslip','=',False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Employee Payslip
+            </p>
+            <p>
+                Create New Employee Payslip Here
+            </p>
+        </field>
+    </record>
+    <record id="action_view_all_payslip" model="ir.actions.act_window">
+        <field name="name">Employee Payslip</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee.payslip</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_to_pay':1}</field>
+        <field name="domain">[('credit_note', '=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Employee Payslip
+            </p>
+            <p>
+                Create New Employee Payslip Here
+            </p>
+        </field>
+    </record>
+    <record id="action_view_refunded_payslip" model="ir.actions.act_window">
+        <field name="name">Refunded Payslip</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee.payslip</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="domain">[('credit_note', '=', True),('is_batch_payslip','=',False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Employee Payslip
+            </p>
+            <p>
+                The refunded payslip will be listed here
+            </p>
+        </field>
+        <field name="context">{'create': False, 'edit': False}</field>
+    </record>
+    <record id="action_send_employee_payslip_mail" model="ir.actions.server">
+        <field name="name">Send Payslip by Mail</field>
+        <field name="model_id" ref="cyllo_payroll_management.model_employee_payslip"/>
+        <field name="binding_model_id" ref="cyllo_payroll_management.model_employee_payslip"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[Command.link(ref('cyllo_payroll_management.group_cyllo_payroll_management_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    records.action_send_payslip_mail()
+        </field>
+    </record>
+</odoo>

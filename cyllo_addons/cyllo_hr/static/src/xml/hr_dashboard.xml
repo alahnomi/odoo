@@ -12,21 +12,21 @@
             <div class="cy-hr-date-records">
                 <div class="cy-hr-filter-btn-group">
                     <button class="cy-hr-filter-btn"
-                            t-att-class="state.date_filter === 'today' ? 'cy-hr-filter-btn--active' : ''"
+                            t-att-class="this.state.date_filter === 'today' ? 'cy-hr-filter-btn--active' : ''"
                             t-on-click="() => this.onFilterChange('today')">Daily</button>
                     <button class="cy-hr-filter-btn"
-                            t-att-class="state.date_filter === 'week' ? 'cy-hr-filter-btn--active' : ''"
+                            t-att-class="this.state.date_filter === 'week' ? 'cy-hr-filter-btn--active' : ''"
                             t-on-click="() => this.onFilterChange('week')">Weekly</button>
                     <button class="cy-hr-filter-btn"
-                            t-att-class="state.date_filter === 'month' ? 'cy-hr-filter-btn--active' : ''"
+                            t-att-class="this.state.date_filter === 'month' ? 'cy-hr-filter-btn--active' : ''"
                             t-on-click="() => this.onFilterChange('month')">Monthly</button>
 <!--                    <div class="cy-hr-filter-dropdown">-->
 <!--                        <button class="cy-hr-filter-toggle" t-on-click="() => this.toggleFilterMenu()" title="More periods">-->
-<!--                            <i t-attf-class="fa fa-chevron-#{state.showFilterMenu ? 'up' : 'down'}"/>-->
+<!--                            <i t-attf-class="fa fa-chevron-#{this.state.showFilterMenu ? 'up' : 'down'}"/>-->
 <!--                        </button>-->
-<!--                        <div class="cy-hr-filter-menu" t-if="state.showFilterMenu">-->
+<!--                        <div class="cy-hr-filter-menu" t-if="this.state.showFilterMenu">-->
 <!--                            <button class="cy-hr-filter-menu-item"-->
-<!--                                    t-att-class="state.date_filter === 'year' ? 'cy-hr-filter-menu-item&#45;&#45;active' : ''"-->
+<!--                                    t-att-class="this.state.date_filter === 'year' ? 'cy-hr-filter-menu-item&#45;&#45;active' : ''"-->
 <!--                                    t-on-click="() => this.onFilterChange('year')">Yearly</button>-->
 <!--                        </div>-->
 <!--                    </div>-->
@@ -39,61 +39,61 @@
                 <!-- KPI Cards Section -->
                 <div class="cy-hr-section-row cy-hr-kpi-row">
                     <!-- Total Employees -->
-                    <div class="cy-hr-kpi-card" t-on-click="openEmployees">
+                    <div class="cy-hr-kpi-card" t-on-click="this.openEmployees">
                         <div class="cy-hr-kpi-v5">
                             <div class="cy-hr-kpi-v5-top">
                                 <div class="cy-hr-kpi-v5-lead">
                                     <span class="cy-hr-kpi-v5-title">Total Employee</span>
-                                    <span class="cy-hr-kpi-v5-value"><t t-out="state.total_employees.toLocaleString()"/></span>
+                                    <span class="cy-hr-kpi-v5-value"><t t-out="this.state.total_employees.toLocaleString()"/></span>
                                 </div>
                                 <span class="cy-hr-kpi-v5-icon-chip cy-hr-kpi-icon-olive"><i class="fa fa-user-circle-o"/></span>
                             </div>
                             <div class="cy-hr-kpi-v5-foot">
-                                <span t-attf-class="cy-hr-kpi-delta #{state.total_employees_pct &lt; 0 ? 'cy-hr-kpi-delta--down' : 'cy-hr-kpi-delta--up'}">
-                                    <i t-attf-class="fa fa-#{state.total_employees_pct &lt; 0 ? 'arrow-down' : 'arrow-up'}"/>
-                                    <t t-out="Math.abs(state.total_employees_pct)"/>%
+                                <span t-attf-class="cy-hr-kpi-delta #{this.state.total_employees_pct &lt; 0 ? 'cy-hr-kpi-delta--down' : 'cy-hr-kpi-delta--up'}">
+                                    <i t-attf-class="fa fa-#{this.state.total_employees_pct &lt; 0 ? 'arrow-down' : 'arrow-up'}"/>
+                                    <t t-out="Math.abs(this.state.total_employees_pct)"/>%
                                 </span>
-                                <span class="cy-hr-kpi-compare"><span class="cy-hr-kpi-compare-value"><t t-out="state.total_employees_compare.toLocaleString()"/></span> <t t-out="state.kpi_compare_label"/></span>
+                                <span class="cy-hr-kpi-compare"><span class="cy-hr-kpi-compare-value"><t t-out="this.state.total_employees_compare.toLocaleString()"/></span> <t t-out="this.state.kpi_compare_label"/></span>
                             </div>
                         </div>
                     </div>
                     <!-- Total Job Applied -->
-                    <t t-if="state.is_recruitment_installed">
-                    <div class="cy-hr-kpi-card" t-on-click="openRecruitment">
+                    <t t-if="this.state.is_recruitment_installed">
+                    <div class="cy-hr-kpi-card" t-on-click="this.openRecruitment">
                         <div class="cy-hr-kpi-v5">
                             <div class="cy-hr-kpi-v5-top">
                                 <div class="cy-hr-kpi-v5-lead">
                                     <span class="cy-hr-kpi-v5-title">Total Job Applied</span>
-                                    <span class="cy-hr-kpi-v5-value"><t t-out="state.job_applied_count.toLocaleString()"/></span>
+                                    <span class="cy-hr-kpi-v5-value"><t t-out="this.state.job_applied_count.toLocaleString()"/></span>
                                 </div>
                                 <span class="cy-hr-kpi-v5-icon-chip cy-hr-kpi-icon-olive"><i class="fa fa-briefcase"/></span>
                             </div>
                             <div class="cy-hr-kpi-v5-foot">
-                                <span t-attf-class="cy-hr-kpi-delta #{state.job_applied_pct &lt; 0 ? 'cy-hr-kpi-delta--down' : 'cy-hr-kpi-delta--up'}">
-                                    <i t-attf-class="fa fa-#{state.job_applied_pct &lt; 0 ? 'arrow-down' : 'arrow-up'}"/>
-                                    <t t-out="Math.abs(state.job_applied_pct)"/>%
+                                <span t-attf-class="cy-hr-kpi-delta #{this.state.job_applied_pct &lt; 0 ? 'cy-hr-kpi-delta--down' : 'cy-hr-kpi-delta--up'}">
+                                    <i t-attf-class="fa fa-#{this.state.job_applied_pct &lt; 0 ? 'arrow-down' : 'arrow-up'}"/>
+                                    <t t-out="Math.abs(this.state.job_applied_pct)"/>%
                                 </span>
-                                <span class="cy-hr-kpi-compare"><span class="cy-hr-kpi-compare-value"><t t-out="state.job_applied_compare.toLocaleString()"/></span> <t t-out="state.kpi_compare_label"/></span>
+                                <span class="cy-hr-kpi-compare"><span class="cy-hr-kpi-compare-value"><t t-out="this.state.job_applied_compare.toLocaleString()"/></span> <t t-out="this.state.kpi_compare_label"/></span>
                             </div>
                         </div>
                     </div>
                     </t>
                     <!-- Attendance Rate -->
-                    <div class="cy-hr-kpi-card" t-on-click="openAttendance">
+                    <div class="cy-hr-kpi-card" t-on-click="this.openAttendance">
                         <div class="cy-hr-kpi-v5">
                             <div class="cy-hr-kpi-v5-top">
                                 <div class="cy-hr-kpi-v5-lead">
                                     <span class="cy-hr-kpi-v5-title">Attendance Rate</span>
-                                    <span class="cy-hr-kpi-v5-value"><t t-out="state.attendance_rate"/>%</span>
+                                    <span class="cy-hr-kpi-v5-value"><t t-out="this.state.attendance_rate"/>%</span>
                                 </div>
-                                <span class="cy-hr-kpi-v5-icon-chip cy-hr-kpi-icon-olive"><i class="fa fa-calendar-check-o"/></span>
+                                <span class="cy-hr-kpi-v5-icon-chip cy-hr-kpi-icon-olive"><i class="ri-calendar-check-line"/></span>
                             </div>
                             <div class="cy-hr-kpi-v5-foot">
-                                <span t-attf-class="cy-hr-kpi-delta #{state.attendance_rate_pct &lt; 0 ? 'cy-hr-kpi-delta--down' : 'cy-hr-kpi-delta--up'}">
-                                    <i t-attf-class="fa fa-#{state.attendance_rate_pct &lt; 0 ? 'arrow-down' : 'arrow-up'}"/>
-                                    <t t-out="Math.abs(state.attendance_rate_pct)"/>%
+                                <span t-attf-class="cy-hr-kpi-delta #{this.state.attendance_rate_pct &lt; 0 ? 'cy-hr-kpi-delta--down' : 'cy-hr-kpi-delta--up'}">
+                                    <i t-attf-class="fa fa-#{this.state.attendance_rate_pct &lt; 0 ? 'arrow-down' : 'arrow-up'}"/>
+                                    <t t-out="Math.abs(this.state.attendance_rate_pct)"/>%
                                 </span>
-                                <span class="cy-hr-kpi-compare"><span class="cy-hr-kpi-compare-value"><t t-out="state.attendance_rate_compare"/>%</span> <t t-out="state.kpi_compare_label"/></span>
+                                <span class="cy-hr-kpi-compare"><span class="cy-hr-kpi-compare-value"><t t-out="this.state.attendance_rate_compare"/>%</span> <t t-out="this.state.kpi_compare_label"/></span>
                             </div>
                         </div>
                     </div>
@@ -103,16 +103,16 @@
                             <div class="cy-hr-kpi-v5-top">
                                 <div class="cy-hr-kpi-v5-lead">
                                     <span class="cy-hr-kpi-v5-title">Upcoming time Off</span>
-                                    <span class="cy-hr-kpi-v5-value"><t t-out="state.upcoming_timeoff_count"/></span>
+                                    <span class="cy-hr-kpi-v5-value"><t t-out="this.state.upcoming_timeoff_count"/></span>
                                 </div>
                                 <span class="cy-hr-kpi-v5-icon-chip cy-hr-kpi-icon-olive"><i class="fa fa-clock-o"/></span>
                             </div>
                             <div class="cy-hr-kpi-v5-foot">
-                                <span t-attf-class="cy-hr-kpi-delta #{state.upcoming_timeoff_pct &lt; 0 ? 'cy-hr-kpi-delta--down' : 'cy-hr-kpi-delta--up'}">
-                                    <i t-attf-class="fa fa-#{state.upcoming_timeoff_pct &lt; 0 ? 'arrow-down' : 'arrow-up'}"/>
-                                    <t t-out="Math.abs(state.upcoming_timeoff_pct)"/>%
+                                <span t-attf-class="cy-hr-kpi-delta #{this.state.upcoming_timeoff_pct &lt; 0 ? 'cy-hr-kpi-delta--down' : 'cy-hr-kpi-delta--up'}">
+                                    <i t-attf-class="fa fa-#{this.state.upcoming_timeoff_pct &lt; 0 ? 'arrow-down' : 'arrow-up'}"/>
+                                    <t t-out="Math.abs(this.state.upcoming_timeoff_pct)"/>%
                                 </span>
-                                <span class="cy-hr-kpi-compare"><span class="cy-hr-kpi-compare-value"><t t-out="state.upcoming_timeoff_compare.toLocaleString()"/></span> <t t-out="state.kpi_compare_label"/></span>
+                                <span class="cy-hr-kpi-compare"><span class="cy-hr-kpi-compare-value"><t t-out="this.state.upcoming_timeoff_compare.toLocaleString()"/></span> <t t-out="this.state.kpi_compare_label"/></span>
                             </div>
                         </div>
                     </div>
@@ -126,17 +126,17 @@
                             <div class="cy-hr-card-header">
                                 <h5 class="cy-hr-card-title">Employee Status</h5>
                                 <div class="cy-hr-chart-type-group">
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.employeeStatusChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.employeeStatusChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeEmployeeStatusChartType('bar')"
                                             title="Bar Chart">
                                         <i class="fa fa-bar-chart"/>
                                     </button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.employeeStatusChartType == 'pie' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.employeeStatusChartType == 'pie' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeEmployeeStatusChartType('pie')"
                                             title="Pie Chart">
                                         <i class="fa fa-pie-chart"/>
                                     </button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.employeeStatusChartType == 'doughnut' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.employeeStatusChartType == 'doughnut' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeEmployeeStatusChartType('doughnut')"
                                             title="Doughnut Chart">
                                         <i class="fa fa-circle-o-notch"/>
@@ -144,7 +144,7 @@
                                 </div>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--chart">
-                                <t t-if="state.employee_status_labels.length == 0">
+                                <t t-if="this.state.employee_status_labels.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
                                             <i class="fa fa-users cy-hr-empty-icon"/>
@@ -156,7 +156,7 @@
                                 <t t-else="">
                                 <!-- HTML series legend (outside the grey plot panel) -->
                                 <div class="cy-hr-inline-legend">
-                                    <t t-foreach="state.employee_status_legend" t-as="item" t-key="item_index">
+                                    <t t-foreach="this.state.employee_status_legend" t-as="item" t-key="item_index">
                                         <div class="cy-hr-legend-item">
                                             <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                             <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -165,7 +165,7 @@
                                     <div class="cy-hr-legend-more">
                                         <span class="cy-hr-legend-more-label"/>
                                         <div class="cy-hr-legend-popover">
-                                            <t t-foreach="state.employee_status_legend" t-as="item" t-key="item_index">
+                                            <t t-foreach="this.state.employee_status_legend" t-as="item" t-key="item_index">
                                                 <div class="cy-hr-legend-item">
                                                     <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                                     <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -187,12 +187,12 @@
                             <div class="cy-hr-card-header">
                                 <h5 class="cy-hr-card-title">Monthly Attendance Trend</h5>
                                 <div class="cy-hr-chart-type-group">
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.attendanceTrendChartType == 'line' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.attendanceTrendChartType == 'line' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeAttendanceTrendChartType('line')"
                                             title="Line Chart">
                                         <i class="fa fa-line-chart"/>
                                     </button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.attendanceTrendChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.attendanceTrendChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeAttendanceTrendChartType('bar')"
                                             title="Bar Chart">
                                         <i class="fa fa-bar-chart"/>
@@ -200,7 +200,7 @@
                                 </div>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--chart">
-                                <t t-if="state.attendance_trend_labels.length == 0">
+                                <t t-if="this.state.attendance_trend_labels.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
                                             <i class="fa fa-clock-o cy-hr-empty-icon"/>
@@ -212,7 +212,7 @@
                                 <t t-else="">
                                 <!-- HTML series legend (outside the grey plot panel) -->
                                 <div class="cy-hr-inline-legend">
-                                    <t t-foreach="state.attendance_trend_legend" t-as="item" t-key="item_index">
+                                    <t t-foreach="this.state.attendance_trend_legend" t-as="item" t-key="item_index">
                                         <div class="cy-hr-legend-item">
                                             <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                             <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -221,7 +221,7 @@
                                     <div class="cy-hr-legend-more">
                                         <span class="cy-hr-legend-more-label"/>
                                         <div class="cy-hr-legend-popover">
-                                            <t t-foreach="state.attendance_trend_legend" t-as="item" t-key="item_index">
+                                            <t t-foreach="this.state.attendance_trend_legend" t-as="item" t-key="item_index">
                                                 <div class="cy-hr-legend-item">
                                                     <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                                     <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -249,7 +249,7 @@
                                 <button class="cy-hr-chip-btn" t-on-click="() => this.openPayslips()">View All</button>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--table">
-                                <t t-if="state.pending_payslips.length == 0">
+                                <t t-if="this.state.pending_payslips.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
                                             <i class="fa fa-file-text-o cy-hr-empty-icon"/>
@@ -268,7 +268,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <t t-foreach="state.pending_payslips" t-as="payslip" t-key="payslip.id">
+                                            <t t-foreach="this.state.pending_payslips" t-as="payslip" t-key="payslip.id">
                                                 <tr class="cy-hr-leader-row">
                                                     <td class="cy-hr-leader-td">
                                                         <div class="cy-hr-leader-user">
@@ -304,10 +304,10 @@
                                 <button class="cy-hr-chip-btn" t-on-click="() => this.openEndContracts()">View All</button>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--table">
-                                <t t-if="state.ending_contracts.length == 0">
+                                <t t-if="this.state.ending_contracts.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
-                                            <i class="fa fa-hourglass-end cy-hr-empty-icon"/>
+                                            <i class="ri-hourglass-line cy-hr-empty-icon"/>
                                             <h4 class="cy-hr-empty-title">No Contracts Ending</h4>
                                             <p class="cy-hr-empty-text">Contracts nearing their end date will appear here for this period.</p>
                                         </div>
@@ -323,7 +323,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <t t-foreach="state.ending_contracts" t-as="contract" t-key="contract.id">
+                                            <t t-foreach="this.state.ending_contracts" t-as="contract" t-key="contract.id">
                                                 <tr class="cy-hr-leader-row">
                                                     <td class="cy-hr-leader-td">
                                                         <div class="cy-hr-leader-user">
@@ -356,7 +356,7 @@
                                 <h5 class="cy-hr-card-title">Commission Earned</h5>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--table">
-                                <t t-if="state.leaderboard_data.length == 0">
+                                <t t-if="this.state.leaderboard_data.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
                                             <i class="fa fa-trophy cy-hr-empty-icon"/>
@@ -375,7 +375,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <t t-foreach="state.leaderboard_data" t-as="entry" t-key="entry.user_id">
+                                            <t t-foreach="this.state.leaderboard_data" t-as="entry" t-key="entry.user_id">
                                                 <tr class="cy-hr-leader-row" t-on-click="() => this.openCommission(entry)">
                                                     <td class="cy-hr-leader-td">
                                                         <div class="cy-hr-leader-user">
@@ -415,19 +415,19 @@
                                     <h5 class="cy-hr-card-title">Contract Types</h5>
                                 </div>
                                 <div class="cy-hr-chart-type-group">
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.contractTypeChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.contractTypeChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeContractTypeChartType('bar')"
                                             title="Bar Chart"><i class="fa fa-bar-chart"/></button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.contractTypeChartType == 'pie' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.contractTypeChartType == 'pie' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeContractTypeChartType('pie')"
                                             title="Pie Chart"><i class="fa fa-pie-chart"/></button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.contractTypeChartType == 'doughnut' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.contractTypeChartType == 'doughnut' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeContractTypeChartType('doughnut')"
                                             title="Doughnut Chart"><i class="fa fa-circle-o-notch"/></button>
                                 </div>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--chart">
-                                <t t-if="state.contract_type_labels.length == 0">
+                                <t t-if="this.state.contract_type_labels.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
                                             <i class="fa fa-briefcase cy-hr-empty-icon"/>
@@ -439,7 +439,7 @@
                                 <t t-else="">
                                 <!-- HTML series legend (outside the grey plot panel) -->
                                 <div class="cy-hr-inline-legend">
-                                    <t t-foreach="state.contract_type_legend" t-as="item" t-key="item_index">
+                                    <t t-foreach="this.state.contract_type_legend" t-as="item" t-key="item_index">
                                         <div class="cy-hr-legend-item">
                                             <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                             <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -448,7 +448,7 @@
                                     <div class="cy-hr-legend-more">
                                         <span class="cy-hr-legend-more-label"/>
                                         <div class="cy-hr-legend-popover">
-                                            <t t-foreach="state.contract_type_legend" t-as="item" t-key="item_index">
+                                            <t t-foreach="this.state.contract_type_legend" t-as="item" t-key="item_index">
                                                 <div class="cy-hr-legend-item">
                                                     <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                                     <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -473,19 +473,19 @@
                                     <h5 class="cy-hr-card-title">Contract Status</h5>
                                 </div>
                                 <div class="cy-hr-chart-type-group">
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.contractStatusChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.contractStatusChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeContractStatusChartType('bar')"
                                             title="Bar Chart"><i class="fa fa-bar-chart"/></button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.contractStatusChartType == 'pie' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.contractStatusChartType == 'pie' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeContractStatusChartType('pie')"
                                             title="Pie Chart"><i class="fa fa-pie-chart"/></button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.contractStatusChartType == 'doughnut' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.contractStatusChartType == 'doughnut' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeContractStatusChartType('doughnut')"
                                             title="Doughnut Chart"><i class="fa fa-circle-o-notch"/></button>
                                 </div>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--chart">
-                                <t t-if="state.contract_status_labels.length == 0">
+                                <t t-if="this.state.contract_status_labels.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
                                             <i class="fa fa-check-circle-o cy-hr-empty-icon"/>
@@ -497,7 +497,7 @@
                                 <t t-else="">
                                 <!-- HTML series legend (outside the grey plot panel) -->
                                 <div class="cy-hr-inline-legend">
-                                    <t t-foreach="state.contract_status_legend" t-as="item" t-key="item_index">
+                                    <t t-foreach="this.state.contract_status_legend" t-as="item" t-key="item_index">
                                         <div class="cy-hr-legend-item">
                                             <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                             <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -506,7 +506,7 @@
                                     <div class="cy-hr-legend-more">
                                         <span class="cy-hr-legend-more-label"/>
                                         <div class="cy-hr-legend-popover">
-                                            <t t-foreach="state.contract_status_legend" t-as="item" t-key="item_index">
+                                            <t t-foreach="this.state.contract_status_legend" t-as="item" t-key="item_index">
                                                 <div class="cy-hr-legend-item">
                                                     <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                                     <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -531,19 +531,19 @@
                                     <h5 class="cy-hr-card-title">Recruitment Pipeline</h5>
                                 </div>
                                 <div class="cy-hr-chart-type-group">
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.recruitmentChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.recruitmentChartType == 'bar' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeRecruitmentChartType('bar')"
                                             title="Bar Chart"><i class="fa fa-bar-chart"/></button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.recruitmentChartType == 'pie' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.recruitmentChartType == 'pie' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeRecruitmentChartType('pie')"
                                             title="Pie Chart"><i class="fa fa-pie-chart"/></button>
-                                    <button t-attf-class="cy-hr-chart-type-btn #{state.recruitmentChartType == 'doughnut' ? 'cy-hr-chart-type-btn--active' : ''}"
+                                    <button t-attf-class="cy-hr-chart-type-btn #{this.state.recruitmentChartType == 'doughnut' ? 'cy-hr-chart-type-btn--active' : ''}"
                                             t-on-click="() => this.changeRecruitmentChartType('doughnut')"
                                             title="Doughnut Chart"><i class="fa fa-circle-o-notch"/></button>
                                 </div>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--chart">
-                                <t t-if="state.recruitment_stages_labels.length == 0">
+                                <t t-if="this.state.recruitment_stages_labels.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
                                             <i class="fa fa-user-plus cy-hr-empty-icon"/>
@@ -555,7 +555,7 @@
                                 <t t-else="">
                                 <!-- HTML series legend (outside the grey plot panel) -->
                                 <div class="cy-hr-inline-legend">
-                                    <t t-foreach="state.recruitment_stages_legend" t-as="item" t-key="item_index">
+                                    <t t-foreach="this.state.recruitment_stages_legend" t-as="item" t-key="item_index">
                                         <div class="cy-hr-legend-item">
                                             <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                             <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -564,7 +564,7 @@
                                     <div class="cy-hr-legend-more">
                                         <span class="cy-hr-legend-more-label"/>
                                         <div class="cy-hr-legend-popover">
-                                            <t t-foreach="state.recruitment_stages_legend" t-as="item" t-key="item_index">
+                                            <t t-foreach="this.state.recruitment_stages_legend" t-as="item" t-key="item_index">
                                                 <div class="cy-hr-legend-item">
                                                     <span class="cy-hr-legend-dot" t-att-style="'background-color: ' + item.color"/>
                                                     <span class="cy-hr-legend-text" t-out="item.label"/>
@@ -591,7 +591,7 @@
                                 <button class="cy-hr-chip-btn" t-on-click="() => this.openTimeOffAll()">View All</button>
                             </div>
                             <div class="cy-hr-card-body cy-hr-card-body--table">
-                                <t t-if="state.timeoff_records.length == 0">
+                                <t t-if="this.state.timeoff_records.length == 0">
                                     <div class="cy-hr-empty-state">
                                         <div class="cy-hr-empty-content">
                                             <i class="fa fa-calendar-o cy-hr-empty-icon"/>
@@ -614,7 +614,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <t t-foreach="state.timeoff_records" t-as="record" t-key="record.id + record.request_type">
+                                            <t t-foreach="this.state.timeoff_records" t-as="record" t-key="record.id + record.request_type">
                                                 <tr class="cy-hr-leader-row" t-on-click="() => this.openTimeOff(record)">
                                                     <td class="cy-hr-leader-td">
                                                         <div class="cy-hr-leader-user">

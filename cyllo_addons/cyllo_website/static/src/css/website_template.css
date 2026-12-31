@@ -9,7 +9,7 @@
 }
 
 img[src="/web/static/img/smiling_face.svg"] {
-    content: url("/cyllo_website/static/img/cyllo_smiling_face.svg");
+    content: url("/cyllo_website/static/img/cyllo_smiling_face.svg?v=dcab");
 }
 /*
  * Website ships `section > *:not(.stretched-link) { position: relative }`. The Cyllo

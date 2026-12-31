@@ -5,8 +5,8 @@
         <xpath expr="//div[hasclass('o_portal_sidebar_content')]/div[last()]" position="replace">
             <div class="d-none d-lg-block mt-4 small text-center text-muted">
                 Powered by
-                <a target="_blank" href="https://www.cyllo.com/" title="cyllo">
-                    <img src="/cyllo_website/static/img/cyllo_logo.svg" alt="Cyllo Logo" height="15"/>
+                <a target="_blank" href="https://dcab.com/" title="dcab">
+                    <img src="/cyllo_web/static/src/img/dcab_logo.png" alt="dcab" height="15"/>
                 </a>
             </div>
         </xpath>

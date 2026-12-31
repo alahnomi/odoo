@@ -1,0 +1,2 @@
+id,name,model_id/id,group_id/id,operation,domain
+access_asset_quality_user,asset.quality.user,cyllo_asset_management.model_asset_asset,cyllo_quality.group_cyllo_quality_user,r,

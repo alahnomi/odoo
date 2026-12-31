@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <!-- Email Template for the employee resignation report-->
+    <record id="mail_template_resignation_request" model="mail.template">
+        <field name="name">Resignation Request</field>
+        <field name="model_id" ref="cyllo_payroll_management.model_employee_resignation"/>
+        <field name="email_from">{{ (object.employee_id.work_email or user.email_formatted) }}</field>
+        <field name="subject">Employee Resignation Request - "{{ object.employee_id.name }}"</field>
+        <field name="description">Sent Resignation Request To The Manager</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    Hi&#155;Team,
+                    <br/>
+                    I hereby submit my resignation from the position of&#155;
+                    <span t-out="object.employee_id.job_id.name or ''">
+                    </span>
+                    <br/>
+                    Please find more details from the attached Resignation
+                    Request of&#155;
+                    <t t-if="object.employee_id">
+                        "<span t-out="object.employee_id.name or ''">
+                    </span>"
+                    </t>
+                    <br/>
+                    <br/>
+                </p>
+            </div>
+        </field>
+        <field name="lang">{{ object.employee_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <!-- Email Template for sending employee payslip -->
+    <record id="mail_template_employee_payslip" model="mail.template">
+        <field name="name">Payslip: Send by Mail</field>
+        <field name="model_id" ref="cyllo_payroll_management.model_employee_payslip"/>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.employee_id.work_email or object.employee_id.private_email or '' }}</field>
+        <field name="subject">Payslip {{ object.reference or object.payslip_name or '' }} - {{ object.employee_id.name }}</field>
+        <field name="description">Send Employee Payslip by Mail</field>
+        <field name="report_template_ids" eval="[(4, ref('cyllo_payroll_management.report_employee_payslip_report'))]"/>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    Dear <t t-out="object.employee_id.name or ''"/>,
+                    <br/><br/>
+                    Please find attached your payslip
+                    <t t-if="object.reference">(<t t-out="object.reference"/>)</t>
+                    for the period <t t-out="object.start_date or ''"/> to <t t-out="object.to_date or ''"/>.
+                    <br/><br/>
+                    Best regards,
+                    <br/>
+                    <t t-out="object.company_id.name or ''"/>
+                </p>
+            </div>
+        </field>
+        <field name="lang">{{ object.employee_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

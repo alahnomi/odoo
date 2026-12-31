@@ -24,7 +24,7 @@
     'summary': "Base module for Cyllo",
     'description': """Cyllo rebranding machinery: app and module icons, dcabot,
     branded email layouts, Cyllo translation exports and an uninstall guard.""",
-    'version': "3.0.0",
+    'version': "3.4.0",
     'author': "Cyllo",
     'company': "Cyllo",
     'maintainer': "Cyllo",

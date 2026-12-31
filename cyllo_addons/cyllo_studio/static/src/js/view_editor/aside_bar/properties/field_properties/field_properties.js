@@ -1108,7 +1108,7 @@ export class FieldProperties extends Component {
             args.model = modelName;
             if (!this.props.edit &&
                 ((this.state.selectedFieldType == 'one2many' && !this.state.relatedModelField) ||
-                    (['many2one', 'many2many'].includes(this.state.selectedFieldType) && !this.props.related_model))) {
+                    (['many2one', 'many2many'].includes(this.state.selectedFieldType) && !this.state.related_model))) {
                 this.notification.add({
                     title: _t("Validation Error"),
                     message: "Unable to save the field.",

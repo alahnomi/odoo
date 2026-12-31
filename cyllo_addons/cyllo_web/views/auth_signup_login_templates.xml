@@ -125,9 +125,10 @@
                                     class="d-flex justify-content-center success_box_section my-auto">
                                     <div class="cy_success_box text-center">
                                         <i class="ri-checkbox-circle-line reset_success_tick text-success"></i>
-                                        <h4 class="cyllo_semibold">Reset Link Sent!</h4>
-                                        <p>Password reset instructions have been sent to your email
-                                            address.</p>
+                                        <!-- with a token the new password was just saved, without one the link was e-mailed -->
+                                        <h4 class="cyllo_semibold" t-if="token">Password Changed!</h4>
+                                        <h4 class="cyllo_semibold" t-else="">Reset Link Sent!</h4>
+                                        <p t-out="message" />
                                         <a class="click" href="/web/login">Back to Login</a>
                                     </div>
                                 </div>

@@ -1,0 +1,155 @@
+// Dark mode for the Commission dashboard.
+// Loaded through the `cyllo_web.assets_backend_dark` bundle, after dashboard.css.
+
+$cc-bg: #100e1d;
+$cc-card: #17142A;
+$cc-muted: #2a2545;
+$cc-popup: #13111f;
+$cc-text: #e8eaed;
+$cc-text-soft: #b6bac1;
+$cc-text-dim: #8b909a;
+$cc-line: rgba(255, 255, 255, 0.1);
+$cc-hover: rgba(255, 255, 255, 0.06);
+
+.commission-dashboard-container {
+    background-color: $cc-bg;
+    color: $cc-text;
+
+    // ---- headings and plain text
+    .dashboard-title, .dashboard-subtitle, .kpi-title, .chart-title, .metric-label,
+    .plan-selector-label, .plan-selector-dropdown .select-label, .plan-selector-dropdown .select-arrow,
+    .no-data-title {
+        color: $cc-text;
+    }
+    .kpi-value, .demo-title, .plan-name, .commission-value, .leaderboard-title,
+    .plan-selector-title, .metrics-title, .metric-value, .filters-popup-title,
+    .filters-heading {
+        color: $cc-text;
+    }
+    .commission-label, .commission-subtitle, .leaderboard-filter, .breakdown-details,
+    .breakdown-commission .commission-label, .metrics-subtitle, .filters-popup-subtitle,
+    .filters-subheading, .export-option-icon, .scroll-indicator, .no-plan-selected,
+    .no-data-cell, .select-value.placeholder, .custom-select.multiple .select-placeholder {
+        color: $cc-text-dim;
+    }
+    .no-plan-icon { color: $cc-text-dim; }
+
+    // ---- surfaces
+    .kpi-card, .chart-container, .leaderboard, .plan-selector-section,
+    .performance-metrics, .filters-section {
+        background-color: $cc-card;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    .leaderboard-header, .plan-selector-header, .performance-selector-header,
+    .leaderboard-table th, .commission-total, .selected-plan-card, .metric-card,
+    .filter-actions {
+        background-color: $cc-muted;
+    }
+    .leaderboard-table th { color: $cc-text-soft; border-bottom-color: $cc-line; }
+    .leaderboard-table td, .plan-header, .breakdown-person, .leaderboard-header,
+    .plan-selector-header, .performance-selector-header, .filters-header-section,
+    .filters-content, .filters-popup-header, .filters-popup-footer, .export-option,
+    .filters-content .select-option, .filter-actions {
+        border-color: $cc-line;
+    }
+    .leaderboard-table tr:hover td { background-color: $cc-hover; }
+    .selected-plan-card { border-color: $cc-line; }
+    .progress-bar { background-color: rgba(255, 255, 255, 0.12); }
+    .chart-icon:hover { background-color: $cc-hover; }
+    .chart-icon svg { color: $cc-text-dim; }
+    .chart-action { background-color: $cc-muted; color: $cc-text-soft; }
+    .chart-action:hover { background-color: lighten($cc-muted, 6%); }
+
+    // ---- KPI icon chips: keep the hue, drop the pastel
+    .icon-money { background-color: rgba(37, 99, 235, 0.2); color: #60a5fa; }
+    .icon-performance { background-color: rgba(5, 150, 105, 0.2); color: #34d399; }
+    .icon-team { background-color: rgba(124, 58, 237, 0.2); color: #a78bfa; }
+    .icon-goal { background-color: rgba(217, 119, 6, 0.2); color: #fbbf24; }
+    .icon-product { background-color: rgba(79, 70, 229, 0.2); color: #818cf8; }
+    .icon-conversion { background-color: rgba(219, 39, 119, 0.2); color: #f472b6; }
+    .icon-order { background-color: rgba(234, 88, 12, 0.2); color: #fb923c; }
+    .icon-commission { background-color: rgba(13, 148, 136, 0.2); color: #2dd4bf; }
+    .trend-up, .commission, .breakdown-commission { color: #34d399; }
+    .trend-down { color: #f87171; }
+
+    .plan-type { background-color: rgba(3, 105, 161, 0.25); color: #7dd3fc; }
+    .plan-type.contribution { background-color: rgba(37, 99, 235, 0.25); color: #93c5fd; }
+    .plan-type.target { background-color: rgba(22, 163, 74, 0.25); color: #86efac; }
+
+    .metric-icon {
+        &.customers, &.sales-team { background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(37, 99, 235, 0.15)); }
+        &.deal-size { background: linear-gradient(135deg, rgba(217, 119, 6, 0.3), rgba(217, 119, 6, 0.15)); }
+        &.win-rate { background: linear-gradient(135deg, rgba(22, 163, 74, 0.3), rgba(22, 163, 74, 0.15)); }
+        &.product-mix { background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(147, 51, 234, 0.15)); }
+        &.highest-revenue { background: linear-gradient(135deg, rgba(5, 150, 105, 0.3), rgba(5, 150, 105, 0.15)); }
+        &.conversion { background: linear-gradient(135deg, rgba(219, 39, 119, 0.3), rgba(219, 39, 119, 0.15)); }
+        &.territory { background: linear-gradient(135deg, rgba(234, 88, 12, 0.3), rgba(234, 88, 12, 0.15)); }
+    }
+
+    // ---- buttons, filters, dropdowns
+    .header-button, .filter-reset, .filter-popup-reset {
+        background-color: $cc-muted;
+        border-color: $cc-line;
+        color: $cc-text-soft;
+        &:hover { background-color: lighten($cc-muted, 6%); color: $cc-text; border-color: rgba(255, 255, 255, 0.2); }
+    }
+    .filters-button.active { background-color: $cc-muted; border-color: $cc-line; }
+    .filters-popup, .export-dropdown {
+        background-color: $cc-popup;
+        border-color: $cc-line;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+    .export-option-text, .select-label, .filters-content .select-label { color: $cc-text-soft; }
+    .export-option:hover { background-color: $cc-hover; }
+
+    .select-trigger, .filters-content .select-trigger,
+    .plan-selector-select, .plan-selector-dropdown .select-trigger {
+        background: $cc-muted;
+        border-color: $cc-line;
+        color: $cc-text;
+        box-shadow: none;
+    }
+    .select-dropdown, .filters-content .select-dropdown, .plan-selector-dropdown .select-dropdown {
+        background: $cc-popup;
+        border-color: $cc-line;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+    .select-option, .filters-content .select-option, .plan-selector-dropdown .select-option {
+        color: $cc-text-soft;
+        border-bottom-color: $cc-line;
+    }
+    .select-option:hover, .filters-content .select-option:hover,
+    .plan-selector-dropdown .select-option:hover {
+        background: $cc-hover;
+        color: #A590F4;
+    }
+    .select-option.selected, .filters-content .select-option.selected { background-color: #2563eb; color: #fff; }
+    .plan-selector-dropdown .select-option.selected { color: #fff; }
+    .filters-content .select-arrow { color: $cc-text-dim; }
+    .select-value.placeholder { background: transparent; }
+    .filter-popup-backdrop { background-color: rgba(0, 0, 0, 0.35); }
+
+    .custom-select.multiple {
+        .selected-option-tag {
+            background-color: lighten($cc-muted, 6%);
+            border-color: $cc-line;
+            color: $cc-text;
+            &:hover { background-color: lighten($cc-muted, 10%); }
+            .remove-tag { color: $cc-text; background-color: rgba(255, 255, 255, 0.1); }
+        }
+        .select-option:before { background-color: $cc-muted; border-color: rgba(255, 255, 255, 0.25); }
+    }
+
+    .tooltip { background: $cc-popup; color: $cc-text; border-color: $cc-line; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6); }
+    .tooltip::before { border-bottom-color: $cc-popup; }
+}
+
+// scrollbars of the dashboard
+.commission-dashboard-container,
+.commission-dashboard-container .commission-plans.scrollable,
+.commission-dashboard-container .custom-select.multiple .select-value,
+.commission-dashboard-container .plan-selector-dropdown .select-dropdown {
+    &::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+    &::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); }
+    &::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
+}

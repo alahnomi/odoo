@@ -25,6 +25,7 @@
  * This patch allows seamless creation and integration of graph views in
  * Cyllo Studio while maintaining compatibility with Odoo's standard graph views.
  */
+import { registry } from "@web/core/registry";
 import { patch } from "@web/core/utils/patch";
 import { GraphController } from "@web/views/graph/graph_controller";
 import { useService } from "@web/core/utils/hooks";
@@ -38,7 +39,8 @@ patch(GraphController.prototype, {
         this.rpc = rpc
         this.action = useService('action')
         onMounted(async () => {
-            if (!this.env.config.viewId) {
+            // studio_reload only exists in Studio mode; this view is loaded everywhere
+            if (!this.env.config.viewId && registry.category("actions").contains("studio_reload")) {
                 await this.createGraphView()
             }
             this.env.bus.trigger('graphDetails', {

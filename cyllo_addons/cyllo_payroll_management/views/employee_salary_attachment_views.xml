@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--  Employee Payslip Adjustment form view  -->
+    <record id="view_employee_salary_attachment_form" model="ir.ui.view">
+        <field name="name">view.employee.salary.attachment.form</field>
+        <field name="model">employee.salary.attachment</field>
+        <field name="arch" type="xml">
+            <form string="Payslip Adjustment">
+                <header>
+                    <button name="action_done" type="object" string="Done"
+                            invisible="state not in ('running', 'cancelled')"/>
+                    <button name="action_open" type="object" string="Running"
+                            invisible="state not in ('completed', 'cancelled')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state != 'running'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="running,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_payslips" type="object"
+                                class="oe_stat_button" icon="article"
+                                invisible="payslip_count == 0">
+                            <field name="payslip_count" widget="statinfo" string="Payslips"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'running'"/>
+                            <field name="salary_rule_id" readonly="state != 'running'"
+                                   required="not employee_payslip_other_input_id"
+                                   options="{'no_create': True}"/>
+                            <field name="rule_note" invisible="not rule_note" nolabel="1" colspan="2"
+                                   class="text-muted small"/>
+                            <field name="employee_payslip_other_input_id" invisible="1"/>
+                            <field name="month_amount" string="Amount" readonly="state != 'running'"/>
+                            <field name="start_date" readonly="state != 'running'"/>
+                            <label for="is_recurring" string="Repeat"/>
+                            <div class="o_row">
+                                <field name="is_recurring" readonly="state != 'running'" nolabel="1"/>
+                                <field name="until_mode"
+                                       invisible="not is_recurring"
+                                       required="is_recurring"
+                                       readonly="state != 'running'"
+                                       nolabel="1"/>
+                            </div>
+                            <field name="end_date"
+                                   invisible="not is_recurring or until_mode != 'specific_date'"
+                                   required="is_recurring and until_mode == 'specific_date'"
+                                   readonly="state != 'running'"/>
+                            <field name="total_amount"
+                                   invisible="not is_recurring or until_mode != 'total_amount'"
+                                   required="is_recurring and until_mode == 'total_amount'"
+                                   readonly="state != 'running'"/>
+                            <field name="end_date" string="Estimated End Date"
+                                   invisible="not is_recurring or until_mode != 'total_amount' or not end_date"
+                                   readonly="1"/>
+                            <field name="description" string="Payslip Description"
+                                   readonly="state != 'running'"
+                                   placeholder="Description shown on the payslip"/>
+                        </group>
+                        <group>
+                            <field name="attachment_name" invisible="1"/>
+                            <field name="attachment" filename="attachment_name" readonly="state != 'running'"/>
+                            <field name="paid_amount" invisible="paid_amount == 0"/>
+                            <field name="balance" invisible="not is_recurring or until_mode != 'total_amount' or paid_amount == 0"/>
+                            <field name="duration" invisible="1"/>
+                            <field name="no_end_date" invisible="1"/>
+                            <field name="is_total_amount" invisible="1"/>
+                            <field name="active_amount" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <!--  Employee Payslip Adjustment list view  -->
+    <record id="view_employee_salary_attachment_tree" model="ir.ui.view">
+        <field name="name">view.employee.salary.attachment.tree</field>
+        <field name="model">employee.salary.attachment</field>
+        <field name="arch" type="xml">
+            <list string="Payslip Adjustments">
+                <field name="employee_id"/>
+                <field name="description" string="Payslip Description"/>
+                <field name="salary_rule_id"/>
+                <field name="employee_payslip_other_input_id" optional="hide"/>
+                <field name="month_amount" string="Amount"/>
+                <field name="until_display" string="Until"/>
+                <field name="paid_amount" optional="hide"/>
+                <field name="balance" optional="hide"/>
+                <field name="start_date" optional="show"/>
+                <field name="end_date" optional="hide"/>
+                <field name="total_amount" optional="hide"/>
+                <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                <field name="state"
+                       decoration-success="state == 'completed'"
+                       decoration-info="state == 'running'"
+                       decoration-danger="state == 'cancelled'"
+                       widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <!--  Payslip Adjustment search view  -->
+    <record id="view_employee_salary_attachment_search" model="ir.ui.view">
+        <field name="name">view.employee.salary.attachment.search</field>
+        <field name="model">employee.salary.attachment</field>
+        <field name="arch" type="xml">
+            <search string="Search Payslip Adjustments">
+                <field name="employee_id"/>
+                <field name="description"/>
+                <field name="salary_rule_id"/>
+                <field name="employee_payslip_other_input_id"/>
+                <filter string="Running" name="running" domain="[('state','=','running')]" help="Running Adjustments"/>
+                <filter string="Done" name="completed" domain="[('state','=','completed')]" help="Completed Adjustments"/>
+                <filter string="Cancelled" name="cancelled" domain="[('state','=','cancelled')]" help="Cancelled Adjustments"/>
+                <group>
+                    <filter string="Employees" name="employee_id" context="{'group_by':'employee_id'}"/>
+                    <filter string="Salary Rule" name="salary_rule_id"
+                            context="{'group_by':'salary_rule_id'}"/>
+                    <filter string="Adjustment Type" name="employee_payslip_other_input_id"
+                            context="{'group_by':'employee_payslip_other_input_id'}"/>
+                    <filter string="Repeat Until" name="until_mode" context="{'group_by':'until_mode'}"/>
+                    <filter string="Companies" name="company_id" groups="base.group_multi_company" context="{'group_by':'company_id'}"/>
+                    <filter string="States" name="state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <!-- Action window for Payslip Adjustments -->
+    <record id="action_view_salary_attachment" model="ir.actions.act_window">
+        <field name="name">Payslip Adjustments</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">employee.salary.attachment</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a payslip adjustment for an employee</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- The Sales groups give the matching commission access, so the
+         commission keeps working for the sales users as before. -->
+    <record id="sales_team.group_sale_salesman" model="res.groups">
+        <field name="implied_ids"
+               eval="[Command.link(ref('cyllo_commission.group_commission_user'))]"/>
+    </record>
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field name="implied_ids"
+               eval="[Command.link(ref('cyllo_commission.group_commission_manager'))]"/>
+    </record>
+</odoo>

@@ -1,7 +1,7 @@
 
 /** @odoo-module **/
 import { registry } from '@web/core/registry';
-import { Component, useState, onWillStart, onMounted, onWillUnmount } from "@odoo/owl";
+import { Component, proxy, onWillStart, onMounted, onWillUnmount } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 
 // Read dashboard colours from the theme CSS, so charts follow dark mode.
@@ -11,7 +11,8 @@ const cssVar = (name, fallback) => {
 };
 
 // Olive shades (dark -> light) used by the bar/pie mockup design
-const CY_OLIVE_SHADES = ['#48521b', '#5c6a1e', '#7e8c2f', '#9ea700', '#a9b85a', '#c9d49a', '#e2e8c2'];
+// dcab purple and green, alternated so neighbouring slices and bars stay distinct
+const CY_DCAB_COLORS = ['#876BED', '#34E19A', '#4A3A9E', '#CFC4F8', '#138A5C', '#AB97F2', '#9EEFCB'];
 const CY_GRID_LINE = cssVar('--cy-hr-chart-grid', 'rgba(17, 17, 17, 0.05)');
 const CY_TICK_COLOR = cssVar('--cy-hr-chart-tick', '#a1a1aa');
 const CY_LABEL_COLOR = cssVar('--cy-hr-chart-label', '#52525b');
@@ -44,7 +45,7 @@ export class HrDashboard extends Component {
 	setup() {
 		this.orm = useService("orm");
 		this.action = useService("action");
-		this.state = useState({
+		this.state = proxy({
 			total_employees: 0,
 			job_applied_count: 0,
 			attendance_rate: 0,
@@ -204,7 +205,7 @@ export class HrDashboard extends Component {
 				datasets: [{
 					label: 'Employee Role',
 					data: this.state.employee_status_counts,
-					backgroundColor: CY_OLIVE_SHADES,
+					backgroundColor: CY_DCAB_COLORS,
 					borderRadius: type === 'bar' ? 8 : 0,
 					maxBarThickness: 28,
 				}]
@@ -239,7 +240,7 @@ export class HrDashboard extends Component {
 
 	renderAttendanceTrendChart() {
 		// Single-series HTML legend for the trend card
-		this.state.attendance_trend_legend = [{ label: 'Attendance', color: '#9ea700' }];
+		this.state.attendance_trend_legend = [{ label: 'Attendance', color: '#876BED' }];
 
 		const ctx = document.getElementById("attendanceTrendChart");
 		if (!ctx) return;
@@ -257,14 +258,14 @@ export class HrDashboard extends Component {
 				datasets: [{
 					label: 'Attendance',
 					data: this.state.attendance_trend_data,
-					borderColor: '#9ea700',
-					backgroundColor: type === 'line' ? 'rgba(158, 167, 0, 0.08)' : '#9ea700',
+					borderColor: '#876BED',
+					backgroundColor: type === 'line' ? 'rgba(135, 107, 237, 0.08)' : '#876BED',
 					fill: type === 'line',
 					borderWidth: type === 'line' ? 2 : 0,
 					tension: type === 'line' ? 0.45 : 0,
 					pointRadius: type === 'line' ? 4 : 0,
 					pointHoverRadius: type === 'line' ? 6 : 0,
-					pointBackgroundColor: '#9ea700',
+					pointBackgroundColor: '#876BED',
 					pointBorderColor: '#fff',
 					pointBorderWidth: 2,
 					borderRadius: type === 'bar' ? 8 : 0,
@@ -312,7 +313,7 @@ export class HrDashboard extends Component {
 				datasets: [{
 					label: 'Applications',
 					data: this.state.recruitment_stages_counts,
-					backgroundColor: CY_OLIVE_SHADES,
+					backgroundColor: CY_DCAB_COLORS,
 					borderWidth: 0,
 					borderRadius: type === 'bar' ? 8 : 0,
 					maxBarThickness: 28,
@@ -380,7 +381,7 @@ export class HrDashboard extends Component {
 				datasets: [{
 					label: 'Contract Type',
 					data: this.state.contract_type_counts,
-					backgroundColor: CY_OLIVE_SHADES,
+					backgroundColor: CY_DCAB_COLORS,
 					borderWidth: 0,
 					borderRadius: type === 'bar' ? 8 : 0,
 					maxBarThickness: 28,
@@ -406,8 +407,8 @@ export class HrDashboard extends Component {
 				y: { beginAtZero: true, border: { display: false }, grid: { color: CY_GRID_LINE }, ticks: { color: CY_TICK_COLOR } },
 				x: { border: { display: false }, grid: { display: false }, ticks: { color: CY_TICK_COLOR, maxRotation: 0, autoSkip: true, maxTicksLimit: 3 } }
 			};
-			config.data.datasets[0].backgroundColor = CY_OLIVE_SHADES;
-			config.data.datasets[0].borderColor = '#9ea700';
+			config.data.datasets[0].backgroundColor = CY_DCAB_COLORS;
+			config.data.datasets[0].borderColor = '#876BED';
 			config.data.datasets[0].borderWidth = 0;
 			config.data.datasets[0].barThickness = 28;
 		}
@@ -440,7 +441,7 @@ export class HrDashboard extends Component {
 				datasets: [{
 					label: 'Contract Status',
 					data: this.state.contract_status_counts,
-					backgroundColor: CY_OLIVE_SHADES,
+					backgroundColor: CY_DCAB_COLORS,
 					borderWidth: 0,
 					borderRadius: type === 'bar' ? 8 : 0,
 					maxBarThickness: 28,
@@ -477,10 +478,10 @@ export class HrDashboard extends Component {
 	}
 
 	buildLegend(labels) {
-		// HTML legend items (dot color mirrors the CY_OLIVE_SHADES used per slice/bar)
+		// HTML legend items (dot color mirrors the CY_DCAB_COLORS used per slice/bar)
 		return (labels || []).map((label, i) => ({
 			label: String(label),
-			color: CY_OLIVE_SHADES[i % CY_OLIVE_SHADES.length],
+			color: CY_DCAB_COLORS[i % CY_DCAB_COLORS.length],
 		}));
 	}
 

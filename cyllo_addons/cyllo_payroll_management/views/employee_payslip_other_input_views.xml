@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Payslip other input form view  -->
+    <record id="view_employee_payslip_other_input_form" model="ir.ui.view">
+        <field name="name">view.employee.payslip.other.input.form</field>
+        <field name="model">employee.payslip.other.input</field>
+        <field name="arch" type="xml">
+            <form string="Salary Input Type">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Loan"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="structure_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="available_in_attachments"/>
+                            <field name="no_end_date" invisible="not available_in_attachments"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Payslip other input list view  -->
+    <record id="view_employee_payslip_other_input_tree" model="ir.ui.view">
+        <field name="name">view.employee.payslip.other.input.tree</field>
+        <field name="model">employee.payslip.other.input</field>
+        <field name="arch" type="xml">
+            <list string="Salary Input Types" sample="1">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="available_in_attachments" optional="show"/>
+                <field name="no_end_date" optional="hide"/>
+                <field name="structure_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+    <!-- Payslip other input action  -->
+    <record id="action_view_other_inputs" model="ir.actions.act_window">
+        <field name="name">Salary Input Types</field>
+        <field name="res_model">employee.payslip.other.input</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Employees salary input types</p>
+        </field>
+    </record>
+</odoo>

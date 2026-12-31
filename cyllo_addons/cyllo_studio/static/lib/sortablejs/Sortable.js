@@ -979,6 +979,9 @@
     _detectNearestEmptySortable = function _detectNearestEmptySortable(x, y) {
       var ret;
       sortables.some(function (sortable) {
+        // Studio: an element can carry two Sortables (field move + panel drop);
+        // destroying one may leave the other registered without its marker.
+        if (!sortable[expando]) return;
         var threshold = sortable[expando].options.emptyInsertThreshold;
         if (!threshold || lastChild(sortable)) return;
         var rect = getRect(sortable),
@@ -2169,7 +2172,8 @@
     destroy: function destroy() {
       pluginEvent('destroy', this);
       var el = this.el;
-      el[expando] = null;
+      // Studio: keep the marker when it belongs to another Sortable of this element.
+      if (el[expando] === this) el[expando] = null;
       off(el, 'mousedown', this._onTapStart);
       off(el, 'touchstart', this._onTapStart);
       off(el, 'pointerdown', this._onTapStart);

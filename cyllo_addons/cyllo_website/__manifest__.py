@@ -27,7 +27,7 @@
         dcab, ships the dcab website palette and favicon, and keeps the
         Website backend assets compatible with dcab's CSS-variable theme.
     """,
-    'version': "3.0.0",
+    'version': "3.1.0",
     'author': "Cyllo",
     'company': "Cyllo",
     'maintainer': "Cyllo",

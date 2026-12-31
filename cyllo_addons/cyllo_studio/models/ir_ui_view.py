@@ -52,10 +52,10 @@ class View(models.Model):
         many2one-based grouping views.
         """
         # Check if 'studio' is not in the debug session
-        studio = request.session.get('studio')
+        studio = request.session.get('studio') if request else None
         is_not_studio_debug = '1' not in studio if studio else True
         # Check if the user is not part of the 'base.group_erp_manager' group
-        is_not_erp_manager = not request.env.user.has_group('cyllo_studio.group_cyllo_studio_user')
+        is_not_erp_manager = not self.env.user.has_group('cyllo_studio.group_cyllo_studio_user')
 
         if is_not_studio_debug or is_not_erp_manager:
             return super()._postprocess_access_rights(tree)
@@ -196,16 +196,16 @@ class View(models.Model):
                 # user_has_groups() on the model is gone in 19.
                 lacks_access = bool(attrib_groups) and not self.env.user.has_groups(attrib_groups)
             if lacks_access:
-                if tree.tag in ['list', 'kanban'] and request.session.get('invisible',
+                if tree.tag in ['list', 'kanban'] and request and request.session.get('invisible',
                                                                           'False') != "False":
                     node.set('striped', 'true')
-                elif tree.tag == 'form' and request.session.get('invisible', 'False') != "False":
+                elif tree.tag == 'form' and request and request.session.get('invisible', 'False') != "False":
                     if node.tag == 'div' and 'class' in node.attrib and 'o_row' in node.attrib[
                         'class'].split():
                         node.set('class', f"{node.attrib['class']} cy-studio-striped")
                     else:
                         node.set('striped', 'true')
-                elif tree.tag == 'search' and request.session.get('show_invisible_search'):
+                elif tree.tag == 'search' and request and request.session.get('show_invisible_search'):
                     node.set('striped', 'true')
                 elif tree.tag == 'search' and node.tag == 'searchpanel':
                     node.set('isInvisible', 'true')
@@ -385,9 +385,9 @@ class Model(models.AbstractModel):
             views.remove('form')
 
         result = super().get_view(view_id, view_type, **options)
-        studio = request.session.get('studio')
+        studio = request.session.get('studio') if request else None
         is_not_studio_debug = '1' not in studio if studio else True
-        is_not_erp_manager = not request.env.user.has_group('cyllo_studio.group_cyllo_studio_user')
+        is_not_erp_manager = not self.env.user.has_group('cyllo_studio.group_cyllo_studio_user')
 
         if is_not_studio_debug or is_not_erp_manager:
             return result

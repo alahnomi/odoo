@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Odoo 20 merged hr.leave.type into hr.work.entry.type -->
+    <record id="hr_leave_type_form_view" model="ir.ui.view">
+        <field name="name">Leave type form view</field>
+        <field name="model">hr.work.entry.type</field>
+        <field name="inherit_id" ref="hr_holidays.hr_work_entry_type_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='leave_validation_type']" position="after">
+                <field name="extend_training"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

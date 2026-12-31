@@ -160,9 +160,9 @@
                                                    line-height: 22px; text-align: center;
                                                    padding: 20px;">
                                             Powered by
-                                            <a href="https://www.cyllo.com" target="_blank"
+                                            <a href="https://dcab.com/" target="_blank"
                                                style="text-decoration: none; color: #656565;">
-                                                <span style="white-space: nowrap;">Cyllo</span>
+                                                <span style="white-space: nowrap;">dcab</span>
                                             </a>
                                             <span t-if="show_unfollow" id="mail_unfollow">
                                                 |
@@ -294,9 +294,9 @@
                     <tr>
                         <td align="center" style="min-width: 0;">
                             Powered by
-                            <a target="_blank" href="https://www.cyllo.com"
+                            <a target="_blank" href="https://dcab.com/"
                                t-att-style="'color: ' + (company.email_secondary_color or '#876BED') + ';'">
-                                Cyllo
+                                dcab
                             </a>
                             <span t-if="show_unfollow" id="mail_unfollow">
                                 |

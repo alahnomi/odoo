@@ -132,8 +132,8 @@ def change_email_color(env):
         company.write({
             "primary_color": "#876BED",
             "secondary_color": "#17142A",
-            "email_primary_color": "#876BED",
-            "email_secondary_color": "#17142A",
+            "email_primary_color": "#FFFFFF",  # button text
+            "email_secondary_color": "#876BED",  # button background
         })
 
 

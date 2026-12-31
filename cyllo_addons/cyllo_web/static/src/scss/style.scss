@@ -85,7 +85,7 @@
 // pseudo-element, so replacing its background keeps every backend no-content
 // helper on the Cyllo artwork.
 .o_view_nocontent .o_nocontent_help .o_view_nocontent_smiling_face:before {
-    background: transparent url("/cyllo_base/static/src/img/cyllo_smiling_face.svg") no-repeat center;
+    background: transparent url("/cyllo_base/static/src/img/cyllo_smiling_face.svg?v=dcab") no-repeat center;
     background-size: contain;
 }
 

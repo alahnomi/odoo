@@ -9,7 +9,7 @@
     </function>
 
     <record id="auth_signup.set_password_email" model="mail.template">
-        <field name="subject">{{ object.create_uid.name }} from {{ object.company_id.name }} invites you to connect to Cyllo</field>
+        <field name="subject">{{ object.create_uid.name }} from {{ object.company_id.name }} invites you to connect to dcab</field>
         <field name="body_html" type="html">
             <table border="0" cellpadding="0" cellspacing="0"
                    style="padding-top: 16px; background-color: #FFFFFF;
@@ -35,7 +35,7 @@
                                                     <span style="font-size: 10px; color: #876BED;
                                                                  text-transform: uppercase;
                                                                  letter-spacing: 1px;">
-                                                        Welcome to Cyllo
+                                                        Welcome to dcab
                                                     </span>
                                                     <br/>
                                                     <span style="font-size: 20px; font-weight: bold;">
@@ -78,8 +78,8 @@
                                                         You have been invited by
                                                         <t t-out="object.create_uid.name or ''">dcabot</t>
                                                         of
-                                                        <t t-out="object.company_id.name or 'Cyllo'">Cyllo</t>
-                                                        to connect on Cyllo.
+                                                        <t t-out="object.company_id.name or 'dcab'">dcab</t>
+                                                        to connect on dcab.
                                                         <div style="margin: 16px 0;">
                                                             <a t-att-href="object.partner_id._get_signup_url()"
                                                                t-attf-style="background-color: {{ object.company_id.email_secondary_color or '#876BED' }};
@@ -91,7 +91,7 @@
                                                             </a>
                                                         </div>
                                                         <t t-set="website_url" t-value="object.get_base_url()"/>
-                                                        Your Cyllo domain is:
+                                                        Your dcab domain is:
                                                         <b>
                                                             <a t-att-href="website_url"
                                                                style="color: #876BED;"
@@ -107,23 +107,23 @@
                                                         </b>
                                                         <br/>
                                                         <br/>
-                                                        Never heard of Cyllo? It is an all-in-one
+                                                        Never heard of dcab? It is an all-in-one
                                                         business software loved by millions of users.
                                                         It will considerably improve your experience
                                                         at work and increase your productivity.
                                                         <br/>
                                                         <br/>
                                                         Have a look at the
-                                                        <a href="https://www.cyllo.com/" style="color: #876BED;">
-                                                            Cyllo
+                                                        <a href="https://dcab.com/" style="color: #876BED;">
+                                                            dcab
                                                         </a>
                                                         to discover the tool.
                                                         <br/>
                                                         <br/>
-                                                        Enjoy Cyllo!
+                                                        Enjoy dcab!
                                                         <br/>
                                                         --<br/>
-                                                        The <t t-out="object.company_id.name or 'Cyllo'">Cyllo</t> Team
+                                                        The <t t-out="object.company_id.name or 'dcab'">dcab</t> Team
                                                     </div>
                                                 </td>
                                             </tr>
@@ -140,7 +140,7 @@
                                                       border-collapse: separate;">
                                             <tr>
                                                 <td valign="middle" align="left">
-                                                    <t t-out="object.company_id.name or 'Cyllo'">Cyllo</t>
+                                                    <t t-out="object.company_id.name or 'dcab'">dcab</t>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -173,9 +173,9 @@
                                             <tr>
                                                 <td style="text-align: center; font-size: 13px;">
                                                     Powered by
-                                                    <a target="_blank" href="https://www.cyllo.com/"
+                                                    <a target="_blank" href="https://dcab.com/"
                                                        style="color: #876BED;">
-                                                        Cyllo
+                                                        dcab
                                                     </a>
                                                 </td>
                                             </tr>
@@ -312,7 +312,7 @@
                                                       border-collapse: separate;">
                                             <tr>
                                                 <td valign="middle" align="left">
-                                                    <t t-out="object.company_id.name or 'Cyllo'">Cyllo</t>
+                                                    <t t-out="object.company_id.name or 'dcab'">dcab</t>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -345,9 +345,9 @@
                                             <tr>
                                                 <td style="text-align: center; font-size: 13px;">
                                                     Powered by
-                                                    <a target="_blank" href="https://www.cyllo.com/"
+                                                    <a target="_blank" href="https://dcab.com/"
                                                        style="color: #876BED;">
-                                                        Cyllo
+                                                        dcab
                                                     </a>
                                                 </td>
                                             </tr>
@@ -437,11 +437,11 @@
                                                         Dear <t t-out="object.name or 'there'">there</t>,
                                                         <br/>
                                                         <br/>
-                                                        A password reset was requested for the Cyllo
+                                                        A password reset was requested for the dcab
                                                         account linked to this email.
                                                         You may change your password by following this
                                                         link, which will remain valid during
-                                                        <t t-out="user.env['ir.config_parameter'].sudo().get_param('auth_signup.reset_password.validity.hours', 4)"/>
+                                                        <t t-out="user.env['ir.config_parameter'].sudo().get_int('auth_signup.reset_password.validity.hours') or 4"/>
                                                         hours:
                                                         <div style="margin: 16px 0;">
                                                             <a t-att-href="object.partner_id._get_signup_url()"
@@ -478,7 +478,7 @@
                                                       border-collapse: separate;">
                                             <tr>
                                                 <td valign="middle" align="left">
-                                                    <t t-out="object.company_id.name or 'Cyllo'">Cyllo</t>
+                                                    <t t-out="object.company_id.name or 'dcab'">dcab</t>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -511,9 +511,9 @@
                                             <tr>
                                                 <td style="text-align: center; font-size: 13px;">
                                                     Powered by
-                                                    <a target="_blank" href="https://www.cyllo.com/"
+                                                    <a target="_blank" href="https://dcab.com/"
                                                        style="color: #876BED;">
-                                                        Cyllo
+                                                        dcab
                                                     </a>
                                                 </td>
                                             </tr>

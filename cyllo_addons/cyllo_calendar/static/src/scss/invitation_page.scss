@@ -1,0 +1,24 @@
+// Public invitation page (calendar.invitation_page_anonymous): core shows the
+// company logo at its original size above a full-width card.
+.container:has(> .o_logo + .card .o_event_table) {
+    max-width: 720px;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+
+    > .o_logo {
+        text-align: center;
+        margin-bottom: 1.5rem;
+
+        img {
+            width: auto;
+            height: auto;
+            max-width: 220px;
+            max-height: 48px;
+        }
+    }
+
+    .card-header h2 {
+        font-size: 1.25rem;
+        margin: .25rem 0;
+    }
+}

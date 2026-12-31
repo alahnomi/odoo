@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form view of Wizard used to filter employees for generating payslip batches -->
+    <record id="view_employee_payslip_batch_list_form" model="ir.ui.view">
+        <field name="name">view.employee.payslip.batch.list.form</field>
+        <field name="model">employee.payslip.batch.list</field>
+        <field name="arch" type="xml">
+            <form string="Generate Payslips">
+                <sheet>
+                    <p class="text-muted">
+                        Choose the pay structure and department to filter eligible employees.
+                    </p>
+                    <group>
+                        <group>
+                            <field name="structure_id"/>
+                            <field name="department_id"/>
+                        </group>
+                    </group>
+                    <field name="batch_payslip_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <footer>
+                    <button string="Continue" name="action_continue" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_view_employee_payslip_batch_list" model="ir.actions.act_window">
+        <field name="name">Generate Payslips</field>
+        <field name="res_model">employee.payslip.batch.list</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_employee_payslip_batch_list_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

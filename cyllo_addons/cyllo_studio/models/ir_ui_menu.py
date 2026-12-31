@@ -134,7 +134,7 @@ class IrUiMenu(models.Model):
 
         # menus are loaded fully unlike a regular tree view, cause there are a
         # limited number of items (752 when all 6.1 addons are installed)
-        studio = request.session.get('studio')
+        studio = request.session.get('studio') if request else None
         studio_mode = '1' in studio if studio else False
         menus_domain = [('id', 'child_of', menu_roots.ids)]
         if studio_mode:
